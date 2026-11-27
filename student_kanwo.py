@@ -1,0 +1,174 @@
+"""Accept only named classroom controls from the existing paired console."""
+import asyncio
+import ctypes
+from ctypes import wintypes
+import ipaddress
+from pathlib import Path
+import os
+import subprocess
+import sys
+from functools import wraps
+
+from PySide6.QtGui import QIcon
+from shared.protocol import MessageType, send_json
+from student_app.handlers.router import CommandRouter
+from student_app.network.client import StudentClient
+from teacher_app.ui import theme as _student_theme
+
+_default_icon = _student_theme.make_app_icon
+
+
+def _kanwo_icon(*args, **kwargs):
+    file = Path(sys.executable).with_name("Oracle Kanwo Edition.ico")
+    return QIcon(str(file)) if file.is_file() else _default_icon(*args, **kwargs)
+
+
+_student_theme.make_app_icon = _kanwo_icon
+
+
+_BROWSERS = frozenset({
+    "chrome.exe", "msedge.exe", "firefox.exe", "opera.exe", "brave.exe",
+    "vivaldi.exe", "chromium.exe", "waterfox.exe", "librewolf.exe",
+})
+_TASKS = {
+    "ORACLE_PAUSE_INTERNET": (r"\Oracle Kanwo - Pause Internet", "paused"),
+    "ORACLE_RESUME_INTERNET": (r"\Oracle Kanwo - Resume Internet", "ready"),
+}
+_NETWORK_FOLDER = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Oracle Kanwo Network"
+_LAN_RANGES = tuple(ipaddress.ip_network(value) for value in (
+    "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16",
+    "172.16.0.0/12", "192.168.0.0/16", "fc00::/7", "fe80::/10", "::1/128",
+))
+
+def _network_status():
+    if not (_NETWORK_FOLDER / "OracleNetwork.exe").is_file():
+        message = "Пауза интернета на этом ПК не настроена."
+    else:
+        try:
+            status = (_NETWORK_FOLDER / "status.txt").read_text(encoding="ascii").strip()
+        except (OSError, UnicodeError):
+            status = ""
+        message = {
+            "ready": "Сетевой режим настроен. Пауза Oracle выключена.",
+            "paused": "Пауза интернета сейчас действует.",
+            "starting": "Windows применяет правило паузы.",
+            "error": "Windows сообщила об ошибке сетевого режима.",
+        }.get(status, "Сетевой режим установлен, последнее состояние неизвестно.")
+    return {"ok": True, "data": {"message": message}}
+
+def _close_browsers():
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    user32.EnumWindows.argtypes = [callback_type, wintypes.LPARAM]
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+    user32.IsWindowVisible.argtypes = [wintypes.HWND]
+    user32.GetWindowTextLengthW.argtypes = [wintypes.HWND]
+    user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.QueryFullProcessImageNameW.argtypes = [
+        wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD),
+    ]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    posted = 0
+
+    @callback_type
+    def each_window(hwnd, _unused):
+        nonlocal posted
+        if not user32.IsWindowVisible(hwnd) or not user32.GetWindowTextLengthW(hwnd):
+            return True
+        pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        process = kernel32.OpenProcess(0x1000, False, pid.value)
+        if process:
+            try:
+                buffer = ctypes.create_unicode_buffer(32768)
+                size = wintypes.DWORD(len(buffer))
+                if kernel32.QueryFullProcessImageNameW(process, 0, buffer, ctypes.byref(size)):
+                    leaf = Path(buffer.value).name.lower()
+                    yandex = leaf == "browser.exe" and "yandex" in {part.lower() for part in Path(buffer.value).parts}
+                    if leaf in _BROWSERS or yandex:
+                        if user32.PostMessageW(hwnd, 0x0010, 0, 0):
+                            posted += 1
+            finally:
+                kernel32.CloseHandle(process)
+        return True
+
+    user32.EnumWindows(each_window, 0)
+    return posted
+
+
+async def _request_network_action(command):
+    if not (_NETWORK_FOLDER / "OracleNetwork.exe").is_file():
+        return {"ok": False, "error": "Сетевое управление не включено. Добавьте его на этом ПК через установщик."}
+    task, expected = _TASKS[command]
+    system = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+    try:
+        result = await asyncio.to_thread(
+            subprocess.run, [str(system / "schtasks.exe"), "/Run", "/TN", task],
+            capture_output=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return {"ok": False, "error": "Планировщик Windows недоступен."}
+    if result.returncode:
+        return {"ok": False, "error": "Windows не запустила сетевое действие. Проверьте настройку в установщике."}
+    for _ in range(28):
+        try:
+            state = (_NETWORK_FOLDER / "status.txt").read_text(encoding="ascii").strip()
+        except (OSError, UnicodeError):
+            state = ""
+        if state == expected:
+            message = "интернет приостановлен на 10 минут" if expected == "paused" else "правило паузы снято"
+            return {"ok": True, "data": {"message": message}}
+        await asyncio.sleep(.2)
+    return {"ok": False, "error": "Windows не подтвердила применение правила."}
+
+
+_original_dispatch = CommandRouter.dispatch
+_original_request = StudentClient._handle_cmd_request
+
+
+def _private_teacher(writer):
+    peer = writer.get_extra_info("peername")
+    if not peer:
+        return False
+    try:
+        address = ipaddress.ip_address(peer[0])
+    except ValueError:
+        return False
+    address = getattr(address, "ipv4_mapped", None) or address
+    return any(address in network for network in _LAN_RANGES)
+
+
+@wraps(_original_request)
+async def _kanwo_request(client, writer, write_lock, req):
+    action = str(req.get("command", "")).strip().upper()
+    if action == "ORACLE_PAUSE_INTERNET" and not _private_teacher(writer):
+        async with write_lock:
+            await send_json(writer, MessageType.CMD_RESPONSE, {
+                "request_id": str(req.get("request_id", "")), "ok": False, "data": {},
+                "error": "Пауза доступна, когда учитель подключён по частному адресу локальной сети.",
+            })
+        return
+    await _original_request(client, writer, write_lock, req)
+
+
+@wraps(_original_dispatch)
+async def _kanwo_dispatch(router, command, params):
+    action = command.strip().upper()
+    if action == "POWERSHELL":
+        return {"ok": False, "error": "Принимаются только готовые действия Oracle."}
+    if action == "ORACLE_CLOSE_BROWSERS":
+        total = await asyncio.to_thread(_close_browsers)
+        label = f"запрос на закрытие отправлен ({total} окон)" if total else "открытых браузеров нет"
+        return {"ok": True, "data": {"message": label}}
+    if action == "ORACLE_NETWORK_STATUS":
+        return await asyncio.to_thread(_network_status)
+    if action in _TASKS:
+        return await _request_network_action(action)
+    return await _original_dispatch(router, command, params)
+
+
+CommandRouter.dispatch = _kanwo_dispatch
+StudentClient._handle_cmd_request = _kanwo_request
