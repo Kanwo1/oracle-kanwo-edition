@@ -1,0 +1,150 @@
+"""Expose named, single-PC Oracle tools on the existing authenticated loopback server."""
+import hashlib
+from teacher_app.network.mcp_server import ClassroomMCPServer
+
+
+_ORACLE_MCP_TOOLS = {
+    "list_pcs": (None, "Показать подключённые ПК кабинета", True),
+    "ping_pc": ("PING", "Проверить связь с ПК", True),
+    "pc_info": ("GET_SYSTEM_INFO", "Посмотреть версию Windows и число мониторов ПК", True),
+    "network_status": ("ORACLE_NETWORK_STATUS", "Проверить, действует ли пауза интернета Oracle", True),
+    "pause_internet": ("ORACLE_PAUSE_INTERNET", "Приостановить интернет одного ПК на 10 минут", False),
+    "restore_internet": ("ORACLE_RESUME_INTERNET", "Снять правило паузы интернета Oracle для одного ПК", False),
+    "close_browsers": ("ORACLE_CLOSE_BROWSERS", "Закрыть открытые окна браузеров одного ПК", False),
+    "lock_screen": ("LOCK_SCREEN", "Заблокировать экран одного ПК средствами Oracle", False),
+    "unlock_screen": ("UNLOCK_SCREEN", "Разблокировать экран одного ПК средствами Oracle", False),
+    "update_student": (_UPDATE_APPLY, "Запустить обновление одного указанного ПК из подписанного пакета учителя", False),
+    "update_status": (_UPDATE_STATUS, "Показать ход обновления или версию Oracle одного ПК", True),
+    "set_wallpaper": (_WALLPAPER_APPLY, "Поставить одному указанному ПК его номерные обои из комплекта кабинета", False),
+    "wallpaper_status": (_WALLPAPER_STATUS, "Проверить номер установленных обоев одного ПК", True),
+}
+_oracle_original_rpc = ClassroomMCPServer._dispatch_rpc
+
+
+def _oracle_tool_list():
+    pc_field = {"type": "string", "description": "Точная подпись ПК в текущем кабинете", "minLength": 1, "maxLength": 80}
+    return [
+        {
+            "name": name,
+            "description": description,
+            "inputSchema": {
+                "type": "object",
+                "properties": {"pc": pc_field} if command else {},
+                "required": ["pc"] if command else [],
+                "additionalProperties": False,
+            },
+            "annotations": {"readOnlyHint": read_only, "destructiveHint": name in {"close_browsers", "pause_internet", "lock_screen", "update_student"}},
+        }
+        for name, (command, description, read_only) in _ORACLE_MCP_TOOLS.items()
+    ]
+
+
+async def _oracle_tool_call(mcp, params):
+    if not isinstance(params, dict):
+        return False, "Укажите инструмент и один ПК."
+    name, arguments = params.get("name"), params.get("arguments", {})
+    if not isinstance(name, str) or name not in _ORACLE_MCP_TOOLS:
+        return False, "Неизвестный инструмент Oracle."
+    server = mcp.teacher_server
+    room = server.config.classroom_id.strip().casefold()
+    online = [session for session in server.clients.values() if session.classroom_id.strip().casefold() == room]
+    if name == "list_pcs":
+        if arguments != {}:
+            return False, "Список ПК не принимает параметров."
+        return True, ", ".join(sorted(session.label for session in online)) or "В кабинете пока нет подключённых ПК."
+    if not isinstance(arguments, dict) or arguments.keys() != {"pc"}:
+        return False, "Укажите точную подпись одного ПК в поле pc."
+    label = arguments["pc"]
+    if not isinstance(label, str) or not 1 <= len(label.strip()) <= 80:
+        return False, "Подпись ПК должна содержать от 1 до 80 символов."
+    if name == "update_status":
+        record = _update_records(server).get((room, label.strip().casefold()))
+        if record:
+            return True, record["message"]
+    matches = [session for session in online if session.label.strip().casefold() == label.strip().casefold()]
+    if len(matches) != 1:
+        return False, "В текущем кабинете должен быть подключён ровно один ПК с этой подписью."
+    session = matches[0]
+    if name == "update_student":
+        package = _default_update_package(server)
+        if not package.is_file():
+            return False, "Выберите подписанный пакет в учительском Oracle, в разделе «Обновить учеников»."
+        queued = _queue_oracle_update(server, [(session.client_id, session.label)], package)
+        return True, "Обновление поставлено в очередь. Проверьте update_status." if queued else "Обновление уже запущено."
+    command = _ORACLE_MCP_TOOLS[name][0]
+    try:
+        if name == "lock_screen":
+            response = await server.lock_screen(session.client_id, "Экран заблокирован учителем.")
+        elif name == "unlock_screen":
+            response = await server.unlock_screen(session.client_id)
+        elif name == "set_wallpaper":
+            return await _send_numbered_wallpaper(server, session)
+        else:
+            response = await server.send_command(session.client_id, command, {}, timeout=14)
+    except (OSError, TimeoutError):
+        return False, "Агент ПК не ответил."
+    if not response.get("ok"):
+        return False, str(response.get("error") or "Oracle не подтвердил выполнение.")
+    data = response.get("data") or {}
+    if name == "update_status":
+        if not data.get("ready"):
+            return True, "Нужна разовая установка Oracle с поддержкой обновлений."
+        return True, f"Oracle на связи. Версия {data['version']}."
+    if name == "wallpaper_status":
+        number = data.get("number")
+        return True, f"Активны обои №{number}." if number else "Номерные обои Oracle сейчас не активны."
+    if name == "pc_info":
+        return True, f"{data.get('os', 'Windows')} · мониторов: {len(data.get('monitors') or [])}"
+    message = {"ping_pc": "Агент отвечает.", "lock_screen": "Экран заблокирован.", "unlock_screen": "Экран разблокирован."}.get(name) or data.get("message")
+    return bool(message), str(message or "Ответ агента не содержит результата.")
+
+
+async def _send_numbered_wallpaper(server, session):
+    match = NUMBERED_PC.fullmatch(session.label.strip())
+    if not match or not 1 <= int(match[1]) <= 10:
+        return False, "В комплекте есть только номера ПК от 1 до 10."
+    number = int(match[1])
+    folder = Path(os.environ.get("SystemDrive", "C:") + "\\Oracle") / "Wallpapers"
+    source = folder / f"Moon_New_Year_4K_PC_{number:02d}.png"
+    token = uuid.uuid4().hex
+    with tempfile.TemporaryDirectory(prefix="OracleWallpaper-") as staging:
+        image = Path(staging) / (token + ".png")
+        try:
+            with source.open("rb") as handle:
+                data = handle.read(_WALLPAPER_LIMIT + 1)
+            if not 32 < len(data) <= _WALLPAPER_LIMIT:
+                return False, "Размер файла обоев недопустим."
+            image.write_bytes(data)
+        except OSError:
+            return False, f"Файл обоев №{number} не найден или недоступен."
+        result = await server.send_file(session.client_id, image, dest_dir=_WALLPAPER_ALIAS,
+                                        overwrite=False, open_after=False, timeout=8)
+        if not result.get("ok"):
+            return False, str(result.get("error") or "Передача обоев не удалась.")
+        result = await server.send_command(session.client_id, _WALLPAPER_APPLY,
+                                          {"token": token, "number": number, "sha256": hashlib.sha256(data).hexdigest()}, timeout=9)
+    if not result.get("ok") or (result.get("data") or {}).get("number") != number:
+        return False, str(result.get("error") or "Ученический ПК не подтвердил номер обоев.")
+    return True, f"Windows подтвердила обои №{number}."
+
+
+async def _oracle_mcp_dispatch(mcp, request):
+    method = request.get("method")
+    if method in ("initialize", "ping") or isinstance(method, str) and method.startswith("notifications/"):
+        result = await _oracle_original_rpc(mcp, request)
+        if method == "initialize":
+            result["result"]["serverInfo"] = {"name": "oracle-kanwo", "version": "1.2"}
+            result["result"]["instructions"] = "Используй изменяющие команды только по явной просьбе пользователя с указанным номером ПК. После проверки паузы сразу сними её и проверь статус."
+        return result
+    reply = {"jsonrpc": "2.0", "id": request.get("id")}
+    if method == "tools/list":
+        reply["result"] = {"tools": _oracle_tool_list()}
+    elif method == "tools/call":
+        ok, message = await _oracle_tool_call(mcp, request.get("params"))
+        reply["result"] = {"content": [{"type": "text", "text": message}], "isError": not ok}
+    else:
+        reply["error"] = {"code": -32601, "message": "Метод MCP недоступен."}
+    return reply
+
+
+ClassroomMCPServer._dispatch_rpc = _oracle_mcp_dispatch

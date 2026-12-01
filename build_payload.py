@@ -2,6 +2,7 @@
 from pathlib import Path
 import marshal
 import sys
+import time
 from types import CodeType
 import zlib
 
@@ -27,7 +28,7 @@ def app_name(code):
     return code.replace(co_consts=constants)
 
 
-def build(original, output, scripts):
+def build(original, output, scripts, release=None):
     raw, start, where, cookie, entries = read_archive(original)
     assert cookie[4] == 312 and len(raw) == where + COOKIE.size
     body = bytearray()
@@ -43,6 +44,12 @@ def build(original, output, scripts):
 
     for name, entry in entries.items():
         if name == "main":
+            if release is not None:
+                write("oracle_release", packed(compile(f"_ORACLE_RELEASE = {release}\n", "oracle_release.py", "exec")))
+            if "pointer_protocol" in scripts:
+                for asset in sorted((HERE / "stickers").glob("*.webp")):
+                    data = asset.read_bytes()
+                    write(f"oracle-stickers\\{asset.name}", (data, len(data), 0, b"x"))
             for script in scripts:
                 source = HERE / f"{script}.py"
                 write(script, packed(compile(source.read_text(encoding="utf-8"), source.name, "exec")))
@@ -61,8 +68,12 @@ if __name__ == "__main__":
     if sys.version_info[:2] != (3, 12):
         raise SystemExit("Python 3.12 is required to match the supplied role executables.")
     test = "--check" in sys.argv
+    release = int(sys.argv[sys.argv.index("--release-version") + 1]) if "--release-version" in sys.argv else time.time_ns() // 1_000_000
+    if not 0 < release < 2**63:
+        raise SystemExit("Invalid Oracle release number.")
     folder = HERE / ("check" if test else "payload")
     build(PROJECT / "ClassroomTeacher (5).exe", folder / "OracleTeacher.exe",
-          ["monitor_switch", "oracle_ui", "teacher_kanwo", "control_panel"] + (["check_kanwo_teacher"] if test else []))
+          ["monitor_switch", "remote_cursor", "remote_control", "pointer_protocol", "teacher_sticker", "teacher_pointer", "oracle_ui", "update_protocol", "wallpaper_protocol", "teacher_update", "teacher_kanwo",
+           "control_panel", "oracle_mcp"] + (["check_kanwo_teacher"] if test else []))
     build(PROJECT / "ClassroomStudent (1).exe", folder / "OracleStudent.exe",
-          ["student_kanwo"] + (["check_kanwo_student"] if test else []))
+          ["remote_cursor", "pointer_protocol", "student_pointer", "update_protocol", "student_update", "wallpaper_protocol", "student_wallpaper", "student_sticker", "student_kanwo"] + (["check_kanwo_student"] if test else []), release)

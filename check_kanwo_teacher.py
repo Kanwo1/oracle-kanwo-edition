@@ -1,19 +1,30 @@
 import asyncio
+import http.client
+import json
+import os
 from pathlib import Path
+import secrets
+import subprocess
 import sys
 import traceback
 
-from PySide6.QtWidgets import QApplication, QLabel, QMessageBox
-from PySide6.QtCore import QCoreApplication, QEvent
+from PySide6.QtWidgets import QApplication, QLabel, QMessageBox, QPushButton
+from PySide6.QtCore import QBuffer, QCoreApplication, QEvent, QIODevice, QPointF, QRect, Qt
+from PySide6.QtGui import QFocusEvent, QFont, QFontDatabase, QImage, QKeyEvent, QMouseEvent
 from shared.config import TeacherConfig
+from shared.protocol import MessageType, ScreenMode, decode_json, read_frame
 from teacher_app.network.server import StudentSession
 from teacher_app.ui.main_window import StudentCardWidget, TeacherMainWindow, ServerSignals
 from teacher_app.ui.dialogs import TeacherLoginDialog
+from teacher_app.ui.remote_view import RemoteControlDialog, RemoteScreenCanvas, QUALITY_PRESETS
 from teacher_app.ui.theme import get_stylesheet
 
 
 async def _check(report):
     app = QApplication(["Oracle test"])
+    font_id = QFontDatabase.addApplicationFont(str(Path(os.environ["WINDIR"]) / "Fonts" / "segoeui.ttf"))
+    if font_id >= 0:
+        app.setFont(QFont(QFontDatabase.applicationFontFamilies(font_id)[0], 10))
     app.setStyleSheet(get_stylesheet("dark"))
     config = TeacherConfig()
     config.classroom_id = "test"
@@ -25,7 +36,8 @@ async def _check(report):
     assert any(label.text() == "KANWO EDITION" for label in window.findChildren(QLabel))
     login = TeacherLoginDialog("placeholder", "test")
     assert "Oracle" in login.windowTitle()
-    assert window.btn_power.text() == "Действия" and not config.mcp_enabled
+    assert window.btn_power.text() == "Действия" and config.mcp_enabled
+    assert any(button.text() == "Обновить учеников" for button in window.findChildren(QPushButton))
     for item in ["3", "10", "ПК 2", "1"]:
         session = StudentSession(item, "host", item, "user", "Windows", "127.0.0.1",
             1920, 1080, None, classroom_id="test", monitors=[{"index": 1}, {"index": 2}])
@@ -37,12 +49,346 @@ async def _check(report):
               for i in range(window.grid_layout.count())]
     assert labels == ["1", "ПК 2", "3", "10"], labels
     assert not (await window.server.run_powershell())["ok"]
+    await _check_preview_quality(window, report)
+    await _check_teacher_pointer(window)
+    _check_remote_canvas(app)
     await _check_controls(window)
+    await _check_mcp(window)
     window.grab().save(str(report.with_suffix(".png")))
     login.deleteLater()
     window.deleteLater()
     QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
     app.processEvents()
+
+
+async def _check_preview_quality(window, report):
+    class ScreenWriter:
+        def __init__(self):
+            self.reader = asyncio.StreamReader()
+
+        def write(self, data):
+            self.reader.feed_data(data)
+
+        async def drain(self):
+            pass
+
+    clients = window.server.clients
+    for session in clients.values():
+        session.writer = ScreenWriter()
+    clients["3"].screen_mode = ScreenMode.THUMB
+    clients["10"].screen_mode = ScreenMode.LIVE
+    clients["1"].screen_mode = ScreenMode.OFF
+    picker = window.preview_quality
+    toolbar = window.grid_toolbar_widget.layout()
+    assert toolbar.indexOf(picker) == toolbar.indexOf(window.btn_ping) + 1
+    assert picker.currentData() == window.config.thumb_width
+    for width in (320, 800):
+        index = picker.findData(width)
+        picker.setCurrentIndex(index)
+        picker.activated.emit(index)
+        kind, frame = await asyncio.wait_for(read_frame(clients["3"].writer.reader), 1)
+        assert kind == MessageType.SCREEN_CONTROL
+        command = decode_json(frame)
+        assert command["width"] == width and command["monitor"] == 2
+        assert window.config.thumb_width == width
+    assert clients["10"].screen_mode == ScreenMode.LIVE
+    assert clients["1"].screen_mode == ScreenMode.OFF
+    assert '"thumb_width": 800' in window.config_path.read_text(encoding="utf-8")
+    assert any(width == 1280 and fps == 25 for _, width, _, fps in QUALITY_PRESETS)
+    window._select_client("3")
+    window.resize(1422, 892)
+    window.show()
+    QApplication.processEvents()
+    window._relayout_grid()
+    assert picker.isVisible() and picker.width() >= picker.minimumSizeHint().width()
+    window.grab().save(str(report.with_name("oracle-preview-toolbar.png")))
+    window.hide()
+
+
+def _check_remote_canvas(app):
+    messages = []
+    canvas = RemoteScreenCanvas(messages.append)
+    canvas.resize(200, 100)
+    canvas.show()
+    canvas.set_control_enabled(True)
+    app.processEvents()
+    assert canvas.hasFocus()
+    key = Qt.Key
+    event_type = QEvent.Type
+    modifiers = Qt.KeyboardModifier
+
+    def send(kind, code, vk, mods=modifiers.NoModifier, value="", repeated=False):
+        event = QKeyEvent(kind, code, mods, 1, vk, 0, value, repeated)
+        QApplication.sendEvent(canvas, event)
+        assert event.isAccepted()
+
+    send(event_type.ShortcutOverride, key.Key_C, 0x43, modifiers.ControlModifier)
+    send(event_type.KeyPress, key.Key_Control, 0x11, modifiers.ControlModifier)
+    send(event_type.KeyPress, key.Key_C, 0x43, modifiers.ControlModifier)
+    send(event_type.KeyRelease, key.Key_C, 0x43)
+    send(event_type.KeyRelease, key.Key_Control, 0x11)
+    send(event_type.KeyPress, key.Key_Tab, 0x09)
+    send(event_type.KeyRelease, key.Key_Tab, 0x09)
+    send(event_type.KeyPress, key.Key_Alt, 0x12, modifiers.AltModifier)
+    QApplication.sendEvent(canvas, QFocusEvent(event_type.FocusOut))
+    assert [(message["event"], message["vk"]) for message in messages] == [
+        ("key_down", 0x11), ("key_down", 0x43), ("key_up", 0x43), ("key_up", 0x11),
+        ("key_down", 0x09), ("key_up", 0x09), ("key_down", 0x12), ("key_up", 0x12),
+    ]
+    send(event_type.KeyPress, key.Key_unknown, 0xE7, value="Ж")
+    assert messages[-1] == {"event": "key_text", "text": "Ж"}
+
+    image = QImage(20, 20, QImage.Format.Format_RGB32)
+    image.fill(Qt.GlobalColor.white)
+    buffer = QBuffer()
+    assert buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+    assert image.save(buffer, "JPEG")
+    jpeg = bytes(buffer.data())
+    for cursor_id, shape in ((32513, Qt.CursorShape.IBeamCursor), (32649, Qt.CursorShape.PointingHandCursor)):
+        canvas.update_frame(with_frame_cursor(jpeg, cursor_id))
+        assert canvas.cursor().shape() == shape
+        assert not canvas._source_pixmap.isNull()
+    canvas.update_frame(jpeg)
+    assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
+    canvas.set_control_enabled(False)
+    received = len(messages)
+    QApplication.sendEvent(canvas, QKeyEvent(event_type.KeyPress, key.Key_A, modifiers.NoModifier, "a"))
+    assert len(messages) == received
+    canvas.close()
+
+
+async def _check_teacher_pointer(window):
+    session = window.server.clients["3"]
+    dialog = RemoteControlDialog(window.server, session, window)
+    pointer = dialog.teacher_pointer
+    dialog.canvas._image_rect = QRect(0, 0, 200, 100)
+    initial_send_command = window.server.send_command
+    supported = False
+    notes = []
+    assets_supported = False
+
+    async def check_version(client_id, command, params, timeout):
+        assert client_id == "3"
+        if command in _STICKER_COMMANDS:
+            if command == _STICKER_SET:
+                note = params["note"]
+                assert _valid_sticker(note)
+                if params.get("move"):
+                    notes[:] = [active for active in notes if active["id"] != note["id"]]
+                notes.append(note)
+            if command == _STICKER_DELETE:
+                notes[:] = [note for note in notes if note["id"] != params["id"]]
+            data = {"notes": notes[:]}
+            if assets_supported:
+                data["assets"] = list(_STICKER_ASSETS)
+            return {"ok": True, "data": data}
+        assert (client_id, command) == ("3", _POINTER_STATUS)
+        if supported:
+            return {"ok": True, "data": {"version": _POINTER_VERSION}}
+        return {"ok": False, "error": "Неизвестная команда"}
+
+    async def next_pointer_packet():
+        await pointer._sender
+        while True:
+            kind, frame = await asyncio.wait_for(read_frame(session.writer.reader), 1)
+            if kind == MessageType.REMOTE_INPUT:
+                data = decode_json(frame)
+                assert data["event"] == _POINTER_EVENT and _valid_pointer_snapshot(data)
+                return data
+
+    def mouse(kind, x, y, *, moving=False):
+        left = Qt.MouseButton.LeftButton
+        button = Qt.MouseButton.NoButton if moving else left
+        buttons = Qt.MouseButton.NoButton if kind == QEvent.Type.MouseButtonRelease else left
+        event = QMouseEvent(kind, QPointF(x, y), QPointF(x, y), button, buttons,
+                            Qt.KeyboardModifier.NoModifier)
+        QApplication.sendEvent(dialog.canvas, event)
+
+    window.server.send_command = check_version
+    try:
+        pointer.button.setChecked(True)
+        await pointer._check
+        assert not pointer.button.isChecked() and not pointer._active
+        supported = True
+        dialog.control_btn.setChecked(True)
+        pointer.button.setChecked(True)
+        assert not dialog.control_btn.isChecked() and not dialog.canvas._control_enabled
+        await pointer._check
+        assert pointer._active
+        mouse(QEvent.Type.MouseButtonPress, 40, 20)
+        mouse(QEvent.Type.MouseButtonRelease, 40, 20)
+        mouse(QEvent.Type.MouseButtonPress, 60, 30)
+        mouse(QEvent.Type.MouseMove, 80, 35, moving=True)
+        mouse(QEvent.Type.MouseButtonRelease, 120, 60)
+        pointer._flush()
+        drawn = await next_pointer_packet()
+        assert drawn["monitor"] == 2 and drawn["position"] == [0.6, 0.6]
+        assert drawn["marks"] == [[0.2, 0.2]]
+        assert drawn["paths"] == [[[0.3, 0.3], [0.4, 0.35], [0.6, 0.6]]]
+        sticker = pointer.sticker
+        if sticker.task is not None:
+            await sticker.task
+        right_click = QMouseEvent(QEvent.Type.MouseButtonRelease, QPointF(150, 40), QPointF(150, 40),
+                                  Qt.MouseButton.RightButton, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier)
+        assert QApplication.sendEvent(dialog.canvas, right_click)
+        actions = sticker.menu.actions()
+        assert [action.text() for action in actions] == ["Заметка", "Стикер"]
+        assert actions[0].isEnabled() and not actions[1].isEnabled()
+        actions[0].trigger()
+        if sticker.menu is not None:
+            sticker.menu.close()
+        editor = next(child for child in dialog.findChildren(QDialog) if child.windowTitle() == "Заметка ученику")
+        editor.findChild(QPlainTextEdit).setPlainText("Проверь позу на 24 кадре")
+        next(button for button in editor.findChildren(QPushButton) if button.text() == "Прикрепить").click()
+        await sticker.task
+        assert notes[0]["monitor"] == 2 and notes[0]["position"] == [.75, .4]
+        assert not sticker.row.isHidden() and sticker.selected.count() == 1
+        sticker.move(notes[0], 1, (.8, .7))
+        await sticker.task
+        assert notes[0]["monitor"] == 1 and notes[0]["position"] == [.8, .7]
+        dialog.control_btn.setChecked(True)
+        cleared = await next_pointer_packet()
+        assert not pointer._active and dialog.canvas._control_enabled
+        assert cleared["position"] is None and not cleared["paths"] and not cleared["marks"]
+        assert len(sticker.notes) == 1
+        sticker.delete_button.click()
+        await sticker.task
+        assert not notes and sticker.row.isHidden()
+        pointer.button.setChecked(True)
+        await pointer._check
+        assets_supported = True
+        sticker.refresh()
+        await sticker.task
+        assert QApplication.sendEvent(dialog.canvas, right_click)
+        animated = sticker.menu.actions()[1].menu().actions()
+        assert len(animated) == 5 and all(not item.icon().isNull() for item in animated)
+        animated[-1].trigger()
+        if sticker.menu is not None:
+            sticker.menu.close()
+        await sticker.task
+        assert notes[0]["asset"] == "cat-wave" and notes[0]["position"] == [.75, .4]
+        assert sticker.selected.findData(notes[0]["id"]) >= 0
+        sticker.delete_button.click()
+        await sticker.task
+        assert not notes
+        pointer._flush()
+        await next_pointer_packet()
+        dialog.close()
+        assert not pointer._active
+        cleared = await next_pointer_packet()
+        assert cleared["position"] is None and not cleared["paths"] and not cleared["marks"]
+    finally:
+        window.server.send_command = initial_send_command
+        dialog.close()
+        await asyncio.sleep(0)
+        dialog.deleteLater()
+
+
+async def _check_mcp(window):
+    mcp = window.mcp_server
+    advertised = await mcp._dispatch_rpc({"id": 1, "method": "tools/list"})
+    names = {tool["name"] for tool in advertised["result"]["tools"]}
+    assert names == {"list_pcs", "ping_pc", "pc_info", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status"}
+    calls = []
+
+    async def reply(client_id, command, params, timeout):
+        calls.append((client_id, command))
+        return {"ok": True, "data": {"message": "Пауза выключена."}}
+
+    window.server.send_command = reply
+    for name, args, ok in [("network_status", {"pc": "3"}, True), ("run_powershell", {"pc": "3"}, False), ("restore_internet", {"pc": "all"}, False)]:
+        result = await mcp._dispatch_rpc({"id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}})
+        assert result["result"]["isError"] is not ok
+    assert calls == [("3", "ORACLE_NETWORK_STATUS")]
+
+
+async def _check_update_end_to_end(folder):
+    from shared.config import StudentConfig, save_config
+
+    config = TeacherConfig(classroom_id="OracleUpdateQA", class_secret=secrets.token_hex(16),
+                           bind_host="127.0.0.1", tcp_port=0, discovery_enabled=False)
+    server = TeacherServer(config, folder / "teacher-test")
+    server.oracle_update_package = folder / _UPDATE_PACKAGE
+    ctl = ClassroomMCPServer(server, 0, secrets.token_hex(16))
+    original = folder / "student-test" / "OracleStudent.exe"
+    new_version = _update_version(server.oracle_update_package)
+    await server.start()
+    await ctl.start()
+
+    def http_rpc(method, params):
+        conn = http.client.HTTPConnection("127.0.0.1", ctl.bound_port, timeout=12)
+        try:
+            conn.request("POST", "/mcp", json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}),
+                         {"Authorization": f"Bearer {ctl.token}", "Content-Type": "application/json"})
+            response = conn.getresponse()
+            assert response.status == 200, response.status
+            return json.loads(response.read())["result"]
+        finally:
+            conn.close()
+
+    async def call(name, label="QA-PC"):
+        result = await asyncio.to_thread(http_rpc, "tools/call", {"name": name, "arguments": {"pc": label}})
+        return result["isError"], result["content"][0]["text"]
+
+    appdata = folder / "profiles"
+    path = appdata / "student" / "config.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    save_config(path, StudentConfig(initialized=True, admin_password_hash="qa-test-only",
+                classroom_id=config.classroom_id, class_secret=config.class_secret, discovery_enabled=False,
+                manual_host="127.0.0.1", manual_port=server.bound_port,
+                pinned_fingerprint=server.cert_fingerprint, display_name="QA-PC"))
+    environment = {key: value for key, value in os.environ.items() if not key.startswith("_PYI_")}
+    environment.update(CLASSROOM_DATA_DIR=str(appdata), QT_QPA_PLATFORM="offscreen", PYINSTALLER_RESET_ENVIRONMENT="1")
+    subprocess.Popen([str(original)], env=environment, cwd=original.parent, creationflags=subprocess.CREATE_NO_WINDOW)
+    try:
+        for _ in range(80):
+            if server.clients:
+                break
+            await asyncio.sleep(.25)
+        assert len(server.clients) == 1, "Test student did not connect"
+        client_id = next(iter(server.clients))
+        assert (await call("update_status")) == (False, f"Oracle на связи. Версия {new_version - 1}.")
+        note = {"id": uuid.uuid4().hex, "text": "Проверь кадр 24", "monitor": 1, "position": [.87, .91]}
+        reply = await server.send_command(client_id, _STICKER_SET, {"note": note}, timeout=8)
+        assert reply.get("ok") and reply["data"]["notes"] == [note], reply
+        pin = {"id": uuid.uuid4().hex, "asset": "cat-closeup", "monitor": 1, "position": [.2, .3]}
+        reply = await server.send_command(client_id, _STICKER_SET, {"note": pin}, timeout=8)
+        assert reply.get("ok") and reply["data"]["notes"] == [note, pin], reply
+        assert (await call("update_student", "all"))[0]
+
+        # A package can arrive intact over the transport and still have an invalid publisher signature.
+        token = uuid.uuid4().hex
+        damaged = folder / (token + _UPDATE_EXT)
+        shutil.copyfile(server.oracle_update_package, damaged)
+        with damaged.open("r+b") as file:
+            file.seek(56)
+            byte = file.read(1)
+            file.seek(56)
+            file.write(bytes((byte[0] ^ 1,)))
+        assert (await server.send_file(client_id, damaged, dest_dir=_UPDATE_ALIAS, overwrite=False, open_after=False))["ok"]
+        declined = await server.send_command(client_id, _UPDATE_APPLY, {"token": token, "version": new_version}, timeout=25)
+        assert not declined["ok"], declined
+        assert (await call("update_status")) == (False, f"Oracle на связи. Версия {new_version - 1}.")
+
+        assert (await call("update_student")) == (False, "Обновление поставлено в очередь. Проверьте update_status.")
+        for _ in range(70):
+            error, message = await call("update_status")
+            if not message in ("Ожидает отправки", "Отправка пакета", "Проверка пакета и перезапуск Oracle"):
+                break
+            await asyncio.sleep(1)
+        assert (error, message) == (False, "Обновлён. Oracle снова на связи."), (error, message)
+        assert next(iter(server.clients)) == client_id
+        assert (await server.send_command(client_id, _UPDATE_STATUS, {}, timeout=8))["data"]["version"] == new_version
+        restored = await server.send_command(client_id, _STICKER_STATUS, {}, timeout=8)
+        assert restored.get("ok") and restored["data"]["notes"] == [note, pin], restored
+        assert restored["data"]["assets"] == list(_STICKER_ASSETS)
+        deleted = await server.send_command(client_id, _STICKER_DELETE, {"id": note["id"]}, timeout=8)
+        assert deleted.get("ok") and deleted["data"]["notes"] == [pin], deleted
+        deleted = await server.send_command(client_id, _STICKER_DELETE, {"id": pin["id"]}, timeout=8)
+        assert deleted.get("ok") and not deleted["data"]["notes"], deleted
+    finally:
+        await ctl.stop()
+        await server.stop()
 
 
 async def _check_controls(window):
@@ -96,11 +442,22 @@ async def _check_controls(window):
     await panel.execute("GET_SYSTEM_INFO", "Информация о ПК", [("3", "3")])
 
 
+if "--oracle-update-check" in sys.argv:
+    report = Path(sys.argv[-1])
+    try:
+        asyncio.run(_check_update_end_to_end(report.parent))
+        report.write_text("PASS: teacher note and animated sticker coexist, persist across signed Oracle restart, and remove independently")
+    except Exception:
+        report.write_text(traceback.format_exc(), encoding="utf-8")
+        raise SystemExit(1)
+    raise SystemExit(0)
+
+
 if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:
         asyncio.run(_check(report))
-        report.write_text("PASS teacher: Kanwo UI, numeric cards, six action buttons on test PC 3, confirmation and offline-target handling")
+        report.write_text("PASS teacher: right-click notes and stickers menu, pin/move/delete, pointer and existing classroom controls")
     except Exception:
         report.write_text(traceback.format_exc(), encoding="utf-8")
         raise SystemExit(1)

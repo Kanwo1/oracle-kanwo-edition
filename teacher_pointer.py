@@ -1,0 +1,198 @@
+"""Point and annotate from the live view without sending mouse or keyboard input."""
+import asyncio
+from collections import deque
+from functools import wraps
+import time
+
+from PySide6.QtCore import QEvent, QObject, QTimer, Qt
+from PySide6.QtWidgets import QPushButton
+from teacher_app.ui.remote_view import RemoteControlDialog
+
+
+class TeacherPointer(QObject):
+    def __init__(self, dialog):
+        super().__init__(dialog)
+        self.dialog = dialog
+        self.canvas = dialog.canvas
+        self.server, self.client_id = dialog.server, dialog.client_id
+        self.button = QPushButton("Указка учителя", dialog.control_btn.parentWidget())
+        self.button.setCheckable(True)
+        self.button.setToolTip("Левый щелчок ставит метку, правая кнопка открывает меню заметок и стикеров.")
+        toolbar = self.button.parentWidget().layout()
+        toolbar.insertWidget(toolbar.indexOf(dialog.control_btn) + 1, self.button)
+        self.button.toggled.connect(self.toggle)
+        dialog.control_btn.toggled.connect(self._control_toggled)
+        dialog.monitor_combo.currentIndexChanged.connect(self.stop)
+        dialog.finished.connect(self.stop)
+        self.canvas.installEventFilter(self)
+        self.timer = QTimer(self)
+        self.timer.setInterval(40)
+        self.timer.timeout.connect(self._flush)
+        self._active = False
+        self._monitor = 1
+        self._position = None
+        self._drag = None
+        self._marks = deque(maxlen=_MAX_POINTER_MARKS)
+        self._paths = deque(maxlen=_MAX_POINTER_PATHS)
+        self._last_sent_at = 0.0
+        self._last_snapshot = None
+        self._pending = None
+        self._sender = None
+        self._check = None
+        self.sticker = TeacherSticker(self)
+
+    def stop(self, *_):
+        self.button.setChecked(False)
+
+    def _control_toggled(self, enabled):
+        if enabled:
+            self.stop()
+
+    def toggle(self, enabled):
+        if enabled:
+            self.dialog.control_btn.setChecked(False)
+            self._check = asyncio.create_task(self._start())
+            return
+        if self._check is not None:
+            self._check.cancel()
+            self._check = None
+        if self._active:
+            self._active = False
+            self.timer.stop()
+            self._position = self._drag = None
+            self._marks.clear()
+            self._paths.clear()
+            self._queue(self._snapshot(time.monotonic()))
+            self.canvas.setCursor(self.canvas._remote_cursor if self.dialog.control_btn.isChecked()
+                                  else Qt.CursorShape.ArrowCursor)
+        self.button.setText("Указка учителя")
+        self.dialog._update_footer_label(self.dialog.control_btn.isChecked())
+
+    async def _start(self):
+        try:
+            reply = await self.server.send_command(self.client_id, _POINTER_STATUS, {}, timeout=3)
+        except Exception:
+            reply = {}
+        self._check = None
+        if not self.button.isChecked():
+            return
+        if not reply.get("ok") or (reply.get("data") or {}).get("version") != _POINTER_VERSION:
+            self.stop()
+            self.dialog.info_label.setText("Для указки нужен подключённый ПК с обновлённым Oracle.")
+            return
+
+        monitor = self.dialog.monitor_combo.currentData()
+        self._monitor = int(monitor) if monitor is not None else 1
+        self._active = True
+        self._last_snapshot = None
+        self.canvas.setCursor(Qt.CursorShape.CrossCursor)
+        self.button.setText("Указка: ВКЛ")
+        self.dialog.info_label.setText("Левая кнопка — метка или линия. Правая кнопка — заметка или стикер.")
+        if not self.sticker.available:
+            self.sticker.refresh()
+        self.timer.start()
+
+    def eventFilter(self, watched, event):
+        if not self._active or watched is not self.canvas:
+            return False
+        kind = event.type()
+        if kind == QEvent.Type.ContextMenu:
+            return True
+        if kind == QEvent.Type.Leave:
+            self._position = None
+            self._finish_drag()
+        elif kind == QEvent.Type.MouseMove:
+            self._move(event.position())
+        elif kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick, QEvent.Type.MouseButtonRelease):
+            if event.button() == Qt.MouseButton.RightButton:
+                if kind == QEvent.Type.MouseButtonRelease:
+                    point = self.canvas._map_pos(event.position())
+                    if point is not None:
+                        self.sticker.show_menu(event.globalPosition().toPoint(), self._monitor, point)
+            elif event.button() == Qt.MouseButton.LeftButton:
+                self._move(event.position())
+                if kind == QEvent.Type.MouseButtonRelease:
+                    self._finish_drag(mark=True)
+                elif self._position is not None:
+                    self._drag = [self._position]
+        else:
+            return False
+        return True
+
+    def _move(self, location):
+        point = self.canvas._map_pos(location)
+        self._position = None if point is None else tuple(round(value, 4) for value in point)
+        if self._position is None:
+            self._finish_drag()
+        elif self._drag and self._position != self._drag[-1]:
+            start = self._drag[0]
+            if len(self._drag) > 1 or abs(self._position[0] - start[0]) + abs(self._position[1] - start[1]) > .005:
+                if len(self._drag) >= _MAX_POINTER_POINTS:
+                    self._drag = self._drag[::2] + [self._drag[-1]]
+                self._drag.append(self._position)
+
+    def _finish_drag(self, mark=False):
+        if not self._drag:
+            return
+        now = time.monotonic()
+        if len(self._drag) > 1:
+            self._paths.append((now + 3, tuple(self._drag)))
+        elif mark and self._position is not None:
+            self._marks.append((now + 2, self._position))
+        self._drag = None
+
+    def _snapshot(self, now):
+        marks = [point for expires, point in self._marks if expires > now]
+        paths = [path for expires, path in self._paths if expires > now]
+        if self._drag and len(self._drag) > 1:
+            paths = paths[-(_MAX_POINTER_PATHS - 1):] + [tuple(self._drag)]
+        return {"event": _POINTER_EVENT, "monitor": self._monitor, "position": self._position,
+                "marks": marks, "paths": [list(path) for path in paths]}
+
+    def _flush(self):
+        now = time.monotonic()
+        snapshot = self._snapshot(now)
+        has_annotations = snapshot["position"] is not None or snapshot["marks"] or snapshot["paths"]
+        if snapshot != self._last_snapshot or (has_annotations and now - self._last_sent_at >= .5):
+            self._last_sent_at = now
+            self._last_snapshot = snapshot
+            self._queue(snapshot)
+
+    def _queue(self, snapshot):
+        self._pending = snapshot
+        if self._sender is None:
+            self._sender = asyncio.create_task(self._send_latest())
+
+    async def _send_latest(self):
+        try:
+            while self._pending is not None:
+                payload, self._pending = self._pending, None
+                try:
+                    await asyncio.wait_for(
+                        self.server.send_remote_input(self.client_id, payload), timeout=1,
+                    )
+                except (OSError, TimeoutError):
+                    # The receiver hides the overlay automatically if the connection stalls.
+                    pass
+        finally:
+            self._sender = None
+
+
+_original_pointer_dialog_init = RemoteControlDialog.__init__
+_original_pointer_dialog_close = RemoteControlDialog.closeEvent
+
+
+@wraps(_original_pointer_dialog_init)
+def _pointer_dialog_init(dialog, *args, **kwargs):
+    _original_pointer_dialog_init(dialog, *args, **kwargs)
+    dialog.teacher_pointer = TeacherPointer(dialog)
+
+
+@wraps(_original_pointer_dialog_close)
+def _pointer_dialog_close(dialog, event):
+    dialog.teacher_pointer.stop()
+    _original_pointer_dialog_close(dialog, event)
+
+
+RemoteControlDialog.__init__ = _pointer_dialog_init
+RemoteControlDialog.closeEvent = _pointer_dialog_close

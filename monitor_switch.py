@@ -1,12 +1,72 @@
 """Use the existing student screen stream from a monitor button on each card."""
 from functools import wraps
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QPushButton
+from PySide6.QtCore import QSignalBlocker, Qt
+from PySide6.QtWidgets import QComboBox, QMessageBox, QPushButton
 
+from shared.config import save_config
 from shared.protocol import ScreenMode
 from teacher_app.network.server import StudentSession, TeacherServer
-from teacher_app.ui.main_window import StudentCardWidget, _spawn_task
+from teacher_app.ui.main_window import StudentCardWidget, TeacherMainWindow, _spawn_task
+
+
+_PREVIEW_WIDTHS = (("Эконом", 320), ("Стандарт", 480), ("Чётко", 800))
+
+
+def sync_preview_quality(window):
+    picker = window.preview_quality
+    width = window.config.thumb_width
+    with QSignalBlocker(picker):
+        if picker.count() > len(_PREVIEW_WIDTHS):
+            picker.removeItem(len(_PREVIEW_WIDTHS))
+        index = picker.findData(width)
+        if index < 0:
+            picker.addItem(f"Превью: {width} пикс.", width)
+            index = picker.count() - 1
+        picker.setCurrentIndex(index)
+
+
+def change_preview_width(window, width):
+    config = window.config
+    previous = config.thumb_width
+    if width == previous:
+        return
+    config.thumb_width = width
+    try:
+        save_config(window.config_path, config)
+    except OSError:
+        config.thumb_width = previous
+        sync_preview_quality(window)
+        QMessageBox.warning(window, "Oracle", "Не удалось сохранить качество превью.")
+        return
+
+    refresh_thumbnails(window.server)
+
+
+def refresh_thumbnails(server):
+    for session in server.clients.values():
+        if session.screen_mode == ScreenMode.THUMB:
+            _spawn_task(refresh_thumbnail(server, session))
+
+
+async def refresh_thumbnail(server, session):
+    if server.clients.get(session.client_id) is not session or session.screen_mode != ScreenMode.THUMB:
+        return
+    await switch_thumbnail(server, session, session.active_monitor)
+
+
+def add_preview_quality(window):
+    toolbar = window.grid_toolbar_widget
+    picker = QComboBox(toolbar)
+    picker.setAccessibleName("Качество предпросмотра экранов класса")
+    picker.setToolTip("Качество превью в общем списке. Прямое управление имеет отдельные настройки.")
+    for label, width in _PREVIEW_WIDTHS:
+        picker.addItem(f"Превью: {label.lower()}", width)
+        picker.setItemData(picker.count() - 1, f"Ширина превью {width} пикс.", Qt.ItemDataRole.ToolTipRole)
+    window.preview_quality = picker
+    sync_preview_quality(window)
+    toolbar.layout().insertWidget(toolbar.layout().indexOf(window.btn_ping) + 1, picker)
+    picker.activated.connect(lambda index: change_preview_width(window, picker.itemData(index)))
 
 
 def monitor_numbers(session):
@@ -79,6 +139,21 @@ def install():
     original_set_screen_mode = TeacherServer.set_screen_mode
     original_card_init = StudentCardWidget.__init__
     original_update_session = StudentCardWidget.update_session
+    original_build_ui = TeacherMainWindow._build_ui
+    original_open_settings = TeacherMainWindow._open_settings
+
+    @wraps(original_build_ui)
+    def build_ui(window):
+        original_build_ui(window)
+        add_preview_quality(window)
+
+    @wraps(original_open_settings)
+    def open_settings(window):
+        previous = window.config.thumb_width
+        original_open_settings(window)
+        sync_preview_quality(window)
+        if window.config.thumb_width != previous:
+            refresh_thumbnails(window.server)
 
     @wraps(original_session_init)
     def session_init(session, *args, **kwargs):
@@ -126,6 +201,8 @@ def install():
     TeacherServer.set_screen_mode = set_screen_mode
     StudentCardWidget.update_session = update_session
     StudentCardWidget.__init__ = card_init
+    TeacherMainWindow._build_ui = build_ui
+    TeacherMainWindow._open_settings = open_settings
 
 
 install()

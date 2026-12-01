@@ -86,7 +86,6 @@ def kanwo_menu(window):
 
 @wraps(_original_main)
 def kanwo_main(window, config, *args, **kwargs):
-    config.mcp_enabled = False
     if not config.grid_sort_mode:
         config.grid_sort_mode = "natural_asc"
     _original_main(window, config, *args, **kwargs)
@@ -110,6 +109,7 @@ def kanwo_main(window, config, *args, **kwargs):
                 nested.insertWidget(nested.indexOf(title) + 1, edition)
                 break
     window.btn_power.setText("Действия")
+    _add_update_button(window)
     window.nav_commands.hide()
     for button in (window.btn_mcp_toggle, window.btn_mcp_copy_cfg, window.btn_mcp_regen_token):
         button.setEnabled(False)

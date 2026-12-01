@@ -5,6 +5,9 @@ from tempfile import TemporaryDirectory
 import traceback
 from types import SimpleNamespace
 
+from PySide6.QtCore import QCoreApplication, QEvent, QEventLoop, QTimer
+from PySide6.QtWidgets import QApplication
+from shared.protocol import ScreenMode, unpack_screen_frame
 from student_app.handlers.router import CommandRouter
 
 
@@ -14,6 +17,10 @@ async def _check():
     assert not _private_teacher(SimpleNamespace(get_extra_info=lambda _: ("8.8.8.8", 45455)))
     assert (await router.dispatch("PING", {}))["ok"]
     assert not (await router.dispatch("powershell", {}))["ok"]
+    _check_cursor_frame()
+    assert (await router.dispatch(_POINTER_STATUS, {}))["data"]["version"] == _POINTER_VERSION
+    await _check_student_pointer()
+    _check_student_stickers()
     raw_close = _close_browsers
     try:
         globals()["_close_browsers"] = lambda: 2
@@ -53,11 +60,200 @@ async def _check():
         assert [argv[1:] for argv in requests] == [["/Run", "/TN", _TASKS[command][0]] for command in (pause, resume)]
 
 
+def _check_cursor_frame():
+    cursor_id = system_cursor_id()
+    assert cursor_id is None or cursor_id in _SYSTEM_CURSOR_IDS
+    jpeg = b"\xff\xd8\xff\xd9"
+    pack = _student_client.pack_screen_frame
+    current_cursor = system_cursor_id
+    globals()["system_cursor_id"] = lambda: 32513
+    try:
+        live = unpack_screen_frame(pack(1920, 1080, ScreenMode.LIVE, jpeg))
+        thumb = unpack_screen_frame(pack(1920, 1080, ScreenMode.THUMB, jpeg))
+        assert frame_cursor_id(live[-1]) == 32513
+        assert thumb[-1] == jpeg
+    finally:
+        globals()["system_cursor_id"] = current_cursor
+
+
+async def _check_student_pointer():
+    app = QApplication(["Oracle pointer test"])
+    screen = app.primaryScreen().geometry()
+    native_rect = (screen.x(), screen.y(), screen.width(), screen.height())
+    entry = dict(zip(("left", "top", "width", "height"), native_rect), index=2)
+    previous_monitors = list_monitors
+    previous_rect = get_monitor_rect
+    overlay = StudentPointer()
+    globals()["list_monitors"] = lambda: [entry]
+    globals()["get_monitor_rect"] = lambda index: native_rect if index == 2 else None
+    globals()["_student_pointer"] = overlay
+    try:
+        snapshot = {"event": _POINTER_EVENT, "monitor": 2, "position": [0.25, 0.25],
+                    "marks": [[0.45, 0.45]], "paths": [[[0.4, 0.5], [0.6, 0.5]]]}
+        bad = {**snapshot, "position": [float("nan"), 0]}
+        await asyncio.to_thread(_student_client.handle_remote_input, bad)
+        app.processEvents()
+        assert not overlay._windows
+        await asyncio.to_thread(_student_client.handle_remote_input, snapshot)
+        app.processEvents()
+        layer, = overlay._windows
+        assert layer.isVisible() and layer.snapshot == snapshot
+        assert layer.windowFlags() & Qt.WindowType.WindowTransparentForInput
+        assert layer.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
+        assert layer.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+        assert layer.point((0.5, 0.5)).toPoint().x() in (screen.width() // 2, screen.width() // 2 - 1)
+        sample = layer.grab().toImage()
+        assert sample.pixelColor(10, 10).alpha() == 0
+        assert sample.pixelColor(layer.point((0.5, 0.5)).toPoint()).red() == _POINTER_COLOR.red()
+        assert overlay._expiry.isActive()
+        overlay._expiry.timeout.emit()
+        assert layer.isHidden()
+        await asyncio.to_thread(_student_client.handle_remote_input, snapshot)
+        app.processEvents()
+        assert layer.isVisible()
+        cleared = {**snapshot, "position": None, "marks": [], "paths": []}
+        await asyncio.to_thread(_student_client.handle_remote_input, cleared)
+        app.processEvents()
+        assert layer.isHidden()
+    finally:
+        globals()["_student_pointer"] = None
+        globals()["list_monitors"] = previous_monitors
+        globals()["get_monitor_rect"] = previous_rect
+        overlay.stop()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+def _check_native_pointer_windows():
+    app = QApplication(["Oracle pointer native test"])
+    overlay = StudentPointer()
+    get_style = ctypes.WinDLL("user32").GetWindowLongW
+    get_style.argtypes = [wintypes.HWND, ctypes.c_int]
+    get_style.restype = wintypes.LONG
+    transparent_and_nonactivating = 0x00000020 | 0x00080000 | 0x08000000
+    try:
+        overlay._set_monitor(0)
+        assert len(overlay._windows) == len(app.screens())
+        for window in overlay._windows:
+            assert window.isHidden()
+            assert get_style(int(window.winId()), -20) & transparent_and_nonactivating == transparent_and_nonactivating
+    finally:
+        overlay.stop()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+def _check_student_stickers():
+    app = QApplication.instance() or QApplication(["Oracle sticky note test"])
+    with TemporaryDirectory(prefix="oracle-note-qa-") as folder:
+        client = SimpleNamespace(config_path=Path(folder) / "config.json", config=SimpleNamespace(classroom_id="QA"))
+        notes = StudentSticker(client)
+        assert notes.assets == list(_STICKER_ASSETS)
+        note = {"id": "a" * 32, "monitor": 1, "position": [.98, .97], "text": "Проверь силуэт персонажа\nна кадре 24."}
+        assert not notes.command(_STICKER_SET, {"note": {**note, "text": "x" * 241}})["ok"]
+        assert notes.command(_STICKER_SET, {"note": note}) == _update_ok(notes=[note], assets=notes.assets)
+        window = notes.windows[note["id"]]
+        app.processEvents()
+        assert window.isVisible() and (window.windowFlags() & Qt.WindowType.WindowTransparentForInput)
+        assert window.windowHandle().screen().availableGeometry().contains(window.geometry())
+        assert window.text == note["text"] and not window.grab().isNull()
+        restored = StudentSticker(client)
+        restored.render()
+        assert restored.command(_STICKER_STATUS, {}) == _update_ok(notes=[note], assets=notes.assets)
+        assert notes.command(_STICKER_DELETE, {"id": "b" * 32}) == _update_ok(notes=[note], assets=notes.assets)
+        for i, asset in enumerate(notes.assets, 1):
+            pin = {"id": f"{i:032x}", "monitor": 1, "position": [.37, .41], "asset": asset}
+            result = notes.command(_STICKER_SET, {"note": pin})
+            assert result["ok"] and result["data"]["notes"] == [note, pin], result
+            graphic = notes.windows[pin["id"]]
+            app.processEvents()
+            assert graphic.asset == asset and not graphic.image.isNull() and graphic.isVisible()
+            assert not graphic.grab().isNull()
+            if _STICKER_ASSETS[asset][1]:
+                movie = graphic.movie
+                assert movie.isValid() and movie.state() == QMovie.MovieState.Running
+                assert movie.frameCount() >= 5 and movie.loopCount() == -1
+                first = movie.currentImage().copy()
+                frames = [movie.currentFrameNumber()]
+                changed = []
+                playback = QEventLoop()
+
+                def see_frame(index):
+                    changed.append(movie.currentImage() != first)
+                    if index < frames[-1]:
+                        playback.quit()
+                    frames.append(index)
+
+                movie.frameChanged.connect(see_frame)
+                timeout = QTimer()
+                timeout.setSingleShot(True)
+                timeout.timeout.connect(playback.quit)
+                timeout.start(3700 if asset == "cat-closeup" else 600)
+                playback.exec()
+                timeout.stop()
+                movie.frameChanged.disconnect(see_frame)
+                assert any(changed) and frames[-1] < frames[-2], (asset, frames, changed)
+            else:
+                assert graphic.movie is None and graphic.image.hasAlphaChannel()
+            assert notes.command(_STICKER_DELETE, {"id": pin["id"]}) == _update_ok(notes=[note], assets=notes.assets)
+            assert not graphic.isVisible()
+        assert notes.command(_STICKER_DELETE, {"id": note["id"]}) == _update_ok(notes=[], assets=notes.assets)
+        assert not notes.windows
+        restored.render()
+        assert not restored.windows
+        notes.deleteLater()
+        restored.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+if "--wallpaper-check" in sys.argv:
+    from shutil import copyfile
+    report = Path(sys.argv[-1])
+    try:
+        desktop = _desktop_wallpaper()  # Query the real Shell API without changing the teacher desktop.
+        assert desktop and all(isinstance(path, Path) for _, path in desktop)
+        asset = Path(r"C:\Oracle\Wallpapers\Moon_New_Year_4K_PC_10.png")
+        with TemporaryDirectory(prefix="oracle-wallpaper-qa-") as folder:
+            globals()["_WALLPAPER_HOME"] = Path(folder)
+            token = "a" * 32
+            copyfile(asset, Path(folder) / (token + ".png"))
+            digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+            current = []
+
+            def desktop_mock(paths=None):
+                global current
+                if paths is not None:
+                    current = sorted(paths.items())
+                return current
+
+            globals()["_desktop_wallpaper"] = desktop_mock
+            assert not _wallpaper_apply({"token": "..\\file", "number": 10, "sha256": digest})["ok"]
+            assert _wallpaper_apply({"token": token, "number": 10, "sha256": digest}) == _update_ok(number=10, monitors=2)
+            assert _wallpaper_status() == _update_ok(number=10, monitors=2)
+            landscape, portrait = _wallpaper_images(asset.read_bytes())
+            assert portrait is not None and current[0][1] != current[1][1]
+            assert current[0][1].read_bytes() == landscape and current[1][1].read_bytes() == portrait
+        report.write_text("PASS: actual Windows monitor enumeration, distinct landscape and portrait PNGs, per-monitor confirmation")
+    except Exception:
+        report.write_text(traceback.format_exc(), encoding="utf-8")
+        raise SystemExit(1)
+    raise SystemExit(0)
+
+
+if "--pointer-native-check" in sys.argv:
+    report = Path(sys.argv[-1])
+    try:
+        _check_native_pointer_windows()
+        report.write_text("PASS Windows: overlay matches monitor layout, is layered, passes clicks and cannot activate")
+    except Exception:
+        report.write_text(traceback.format_exc(), encoding="utf-8")
+        raise SystemExit(1)
+    raise SystemExit(0)
+
+
 if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:
         asyncio.run(_check())
-        report.write_text("PASS student: ping, browser action, pause/status/resume on simulated Windows policy and unavailable helper handling")
+        report.write_text("PASS student: all five bundled assets render, both animations loop and advance, notes and stickers remove independently")
     except Exception:
         report.write_text(traceback.format_exc(), encoding="utf-8")
         raise SystemExit(1)

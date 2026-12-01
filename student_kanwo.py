@@ -10,8 +10,9 @@ import sys
 from functools import wraps
 
 from PySide6.QtGui import QIcon
-from shared.protocol import MessageType, send_json
+from shared.protocol import MessageType, ScreenMode, send_json
 from student_app.handlers.router import CommandRouter
+from student_app.network import client as _student_client
 from student_app.network.client import StudentClient
 from teacher_app.ui import theme as _student_theme
 
@@ -24,6 +25,59 @@ def _kanwo_icon(*args, **kwargs):
 
 
 _student_theme.make_app_icon = _kanwo_icon
+
+
+_original_pack_screen_frame = _student_client.pack_screen_frame
+
+
+def _pack_screen_frame(width, height, mode, jpeg):
+    if mode == ScreenMode.LIVE:
+        jpeg = with_frame_cursor(jpeg, system_cursor_id())
+    return _original_pack_screen_frame(width, height, mode, jpeg)
+
+
+_student_client.pack_screen_frame = _pack_screen_frame
+
+_student_pointer = None
+_original_remote_input = _student_client.handle_remote_input
+_original_connect_and_serve = StudentClient._connect_and_serve
+_original_start_with_update = StudentClient.start
+
+
+@wraps(_original_start_with_update)
+def _start_student_with_stickers(client):
+    if not hasattr(client, "oracle_sticker"):
+        client.oracle_sticker = StudentSticker(client)
+    client.oracle_sticker.render()
+    return _original_start_with_update(client)
+
+
+def _pointer_remote_input(payload):
+    if isinstance(payload, dict) and payload.get("event") == _POINTER_EVENT:
+        overlay = _student_pointer
+        if overlay is not None and _valid_pointer_snapshot(payload):
+            overlay.received.emit(payload)
+        return
+    return _original_remote_input(payload)
+
+
+@wraps(_original_connect_and_serve)
+async def _pointer_connection(client, *args, **kwargs):
+    global _student_pointer
+    overlay = StudentPointer()
+    _student_pointer = overlay
+    try:
+        client.oracle_sticker.render()
+        return await _original_connect_and_serve(client, *args, **kwargs)
+    finally:
+        if _student_pointer is overlay:
+            _student_pointer = None
+        overlay.stop()
+
+
+_student_client.handle_remote_input = _pointer_remote_input
+StudentClient._connect_and_serve = _pointer_connection
+StudentClient.start = _start_student_with_stickers
 
 
 _BROWSERS = frozenset({
@@ -144,6 +198,31 @@ def _private_teacher(writer):
 @wraps(_original_request)
 async def _kanwo_request(client, writer, write_lock, req):
     action = str(req.get("command", "")).strip().upper()
+    if action in (_UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, *_STICKER_COMMANDS):
+        params = req.get("params")
+        params = params if isinstance(params, dict) else {}
+        if not _private_teacher(writer):
+            reply = _update_error("Действие доступно из локальной сети кабинета.")
+        elif action in _STICKER_COMMANDS:
+            reply = client.oracle_sticker.command(action, params)
+        elif action == _UPDATE_STATUS:
+            reply = _student_update_status(params)
+        elif action == _WALLPAPER_STATUS:
+            reply = await asyncio.to_thread(_wallpaper_status)
+        elif action == _WALLPAPER_APPLY:
+            reply = await asyncio.to_thread(_wallpaper_apply, params)
+        else:
+            reply = await _prepare_student_update(params)
+        try:
+            async with write_lock:
+                await send_json(writer, MessageType.CMD_RESPONSE, {
+                    "request_id": str(req.get("request_id", "")),
+                    "ok": reply["ok"], "data": reply.get("data", {}), "error": reply.get("error", ""),
+                })
+        finally:
+            if action == _UPDATE_APPLY and reply["ok"]:
+                QCoreApplication.quit()
+        return
     if action == "ORACLE_PAUSE_INTERNET" and not _private_teacher(writer):
         async with write_lock:
             await send_json(writer, MessageType.CMD_RESPONSE, {
@@ -157,6 +236,8 @@ async def _kanwo_request(client, writer, write_lock, req):
 @wraps(_original_dispatch)
 async def _kanwo_dispatch(router, command, params):
     action = command.strip().upper()
+    if action == _POINTER_STATUS:
+        return {"ok": True, "data": {"version": _POINTER_VERSION}}
     if action == "POWERSHELL":
         return {"ok": False, "error": "Принимаются только готовые действия Oracle."}
     if action == "ORACLE_CLOSE_BROWSERS":

@@ -90,7 +90,7 @@ internal static class OracleSetup
 
     private static int CheckPackage()
     {
-        foreach (string id in new[] { "teacher", "student", "network", "icon", "graphic", "guide" })
+        foreach (string id in new[] { "teacher", "student", "network", "update", "icon", "graphic", "guide" })
         {
             using (Stream resource = Package.GetManifestResourceStream(id))
                 if (resource == null || resource.Length < 100) return 2;
@@ -210,6 +210,7 @@ internal static class OracleSetup
             return "Эта роль уже запущена. Закройте Oracle, затем снова откройте установщик.";
         string icon = Path.Combine(InstallFolder, IconName);
         string guide = Path.Combine(InstallFolder, GuideName);
+        WriteResource("update", Path.Combine(InstallFolder, "OracleUpdate.exe"));
         WriteResource(role, fullPath);
         WriteResource("icon", icon);
         WriteResource("guide", guide);
