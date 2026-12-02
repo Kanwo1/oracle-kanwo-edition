@@ -11,6 +11,8 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Установщик Oracle для школьного компьютерного класса")]
 [assembly: AssemblyProduct("Oracle Kanwo Edition")]
 [assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyInformationalVersion("1.3.0")]
 
 internal static class OracleSetup
 {
@@ -178,8 +180,13 @@ internal static class OracleSetup
             if (!leaf.Equals(prefix + ".exe", StringComparison.OrdinalIgnoreCase) &&
                 !(leaf.StartsWith(prefix + " (", StringComparison.OrdinalIgnoreCase) &&
                   leaf.EndsWith(").exe", StringComparison.OrdinalIgnoreCase))) continue;
-            var backup = path + ".before-oracle.bak";
-            if (File.Exists(backup)) backup += "." + Guid.NewGuid().ToString("N");
+            var archive = Path.Combine(InstallFolder, "StartupBackups");
+            Directory.CreateDirectory(archive);
+            if ((File.GetAttributes(archive) & FileAttributes.ReparsePoint) != 0)
+                throw new IOException("Папка резервных копий является ссылкой.");
+            var name = Path.GetFileName(path) + ".before-oracle.bak";
+            var backup = Path.Combine(archive, name);
+            if (File.Exists(backup)) backup = Path.Combine(archive, Guid.NewGuid().ToString("N") + "-" + name);
             File.Move(path, backup);
             count++;
         }
@@ -223,7 +230,7 @@ internal static class OracleSetup
         }
         var result = "Установлено. Ярлык Oracle - Kanwo Edition добавлен на рабочий стол.";
         if (RetireOldStartupLinks(role) > 0)
-            result += "\n\nПереименован старый ярлык автозапуска Classroom Manager. Резервная копия лежит в той же папке.";
+            result += "\n\nСтарый ярлык Classroom Manager перенесён из автозагрузки в папку StartupBackups рядом с программой.";
         if (network)
         {
             string mode = forTeacher ? "--teacher-firewall" : "--enable-network";

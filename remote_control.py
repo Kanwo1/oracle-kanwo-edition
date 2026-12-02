@@ -1,5 +1,8 @@
 """Forward keyboard input from the focused live view and mirror the student cursor."""
-from PySide6.QtCore import QEvent, Qt
+from functools import wraps
+from time import monotonic
+
+from PySide6.QtCore import QEvent, Qt, QTimer
 from teacher_app.ui import remote_view as _remote_view
 
 
@@ -81,8 +84,48 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
 
 
 _remote_view.RemoteScreenCanvas = OracleRemoteCanvas
-_remote_view.QUALITY_PRESETS = tuple(
-    ("Быстрое (720p, до 25 к/с)", width, quality, 25.0) if width == 1280
-    else (title, width, quality, fps)
-    for title, width, quality, fps in _remote_view.QUALITY_PRESETS
+_remote_view.QUALITY_PRESETS = (
+    ("Плавно (720p, до 25 к/с)", 1280, 75, 25.0),
+    *(preset for preset in _remote_view.QUALITY_PRESETS if preset[1] != 1280),
 )
+
+
+_original_stream_dialog_init = _remote_view.RemoteControlDialog.__init__
+_original_stream_frame = _remote_view.RemoteControlDialog.on_frame
+
+
+@wraps(_original_stream_dialog_init)
+def _init_stream_meter(dialog, *args, **kwargs):
+    _original_stream_dialog_init(dialog, *args, **kwargs)
+    dialog._stream_title = dialog.windowTitle()
+    dialog._stream_frames = 0
+    dialog._stream_meter = QTimer(dialog)
+    dialog._stream_meter.setInterval(1000)
+
+    def show_rate():
+        now = monotonic()
+        count = dialog._stream_frames
+        rate = round(count / max(.001, now - dialog._stream_since))
+        dialog.setWindowTitle(f"{dialog._stream_title} · {rate} к/с")
+        dialog._stream_frames = 0
+        dialog._stream_since = now
+        if count == 0 or not dialog.isVisible():
+            dialog._stream_meter.stop()
+
+    dialog._stream_meter.timeout.connect(show_rate)
+    dialog.finished.connect(dialog._stream_meter.stop)
+
+
+@wraps(_original_stream_frame)
+def _present_stream_frame(dialog, jpeg):
+    _original_stream_frame(dialog, jpeg)
+    if not dialog._stream_meter.isActive():
+        dialog._stream_frames = 0
+        dialog._stream_since = monotonic()
+        dialog._stream_meter.start()
+    else:
+        dialog._stream_frames += 1
+
+
+_remote_view.RemoteControlDialog.__init__ = _init_stream_meter
+_remote_view.RemoteControlDialog.on_frame = _present_stream_frame

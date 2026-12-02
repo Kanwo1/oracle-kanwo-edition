@@ -13,6 +13,7 @@ _update_transfer_start = _update_transfer.FileTransferReceiver.start_transfer
 _update_resolve = _update_transfer.resolve_destination_dir
 _update_client_start = StudentClient.start
 _update_pending = False
+_startup_archive_error = ""
 
 
 def _resolve_update_destination(folder):
@@ -84,10 +85,15 @@ async def _prepare_student_update(params):
 
 
 def _report_student_startup(client):
+    global _startup_archive_error
     _update_client_start(client)
     request = os.environ.pop("ORACLE_UPDATE_HEALTH", "")
     token, _, release = request.partition(":")
     if _UPDATE_TOKEN.fullmatch(token) and release == str(_ORACLE_RELEASE):
+        try:
+            _archive_legacy_shortcut(_startup_folder(7), _STARTUP_ARCHIVE)
+        except OSError as error:
+            _startup_archive_error = str(error)
         def report():
             try:
                 with (_update_inbox / (token + ".health")).open("x", encoding="ascii") as file:

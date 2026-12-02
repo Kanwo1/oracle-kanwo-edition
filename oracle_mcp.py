@@ -7,6 +7,7 @@ _ORACLE_MCP_TOOLS = {
     "list_pcs": (None, "Показать подключённые ПК кабинета", True),
     "ping_pc": ("PING", "Проверить связь с ПК", True),
     "pc_info": ("GET_SYSTEM_INFO", "Посмотреть версию Windows и число мониторов ПК", True),
+    "startup_status": ("ORACLE_STARTUP_STATUS", "Проверить путь запуска Oracle и файлы .bak в папках автозагрузки одного ПК", True),
     "network_status": ("ORACLE_NETWORK_STATUS", "Проверить, действует ли пауза интернета Oracle", True),
     "pause_internet": ("ORACLE_PAUSE_INTERNET", "Приостановить интернет одного ПК на 10 минут", False),
     "restore_internet": ("ORACLE_RESUME_INTERNET", "Снять правило паузы интернета Oracle для одного ПК", False),

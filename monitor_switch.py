@@ -1,5 +1,7 @@
 """Use the existing student screen stream from a monitor button on each card."""
+import asyncio
 from functools import wraps
+from time import monotonic
 
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtWidgets import QComboBox, QMessageBox, QPushButton
@@ -11,6 +13,7 @@ from teacher_app.ui.main_window import StudentCardWidget, TeacherMainWindow, _sp
 
 
 _PREVIEW_WIDTHS = (("Эконом", 320), ("Стандарт", 480), ("Чётко", 800))
+_BACKGROUND_FPS = 0.5
 
 
 def sync_preview_quality(window):
@@ -43,9 +46,9 @@ def change_preview_width(window, width):
     refresh_thumbnails(window.server)
 
 
-def refresh_thumbnails(server):
+def refresh_thumbnails(server, exclude=None):
     for session in server.clients.values():
-        if session.screen_mode == ScreenMode.THUMB:
+        if session is not exclude and session.screen_mode == ScreenMode.THUMB:
             _spawn_task(refresh_thumbnail(server, session))
 
 
@@ -53,6 +56,60 @@ async def refresh_thumbnail(server, session):
     if server.clients.get(session.client_id) is not session or session.screen_mode != ScreenMode.THUMB:
         return
     await switch_thumbnail(server, session, session.active_monitor)
+
+
+def set_stream_priority(server, session, next_mode):
+    other_live = any(peer.screen_mode == ScreenMode.LIVE
+                     for peer in server.clients.values() if peer is not session)
+    active = next_mode == ScreenMode.LIVE or other_live
+    if active != getattr(server, "_oracle_live_priority", False):
+        server._oracle_live_priority = active
+        refresh_thumbnails(server, exclude=session)
+    return active
+
+
+class LatestScreenFrames:
+    """Coalesce before the network loop hands JPEGs to the Qt event queue."""
+
+    def __init__(self, server, deliver):
+        self.server = server
+        self.deliver = deliver
+        self.pending = {}
+        self.scheduled = False
+
+    def offer(self, client_id, width, height, mode, jpeg):
+        session = self.server.clients.get(client_id)
+        if session is None or session.screen_mode != mode or mode == ScreenMode.OFF:
+            return
+        self.pending[client_id] = (session, width, height, mode, jpeg)
+        if not self.scheduled:
+            self.scheduled = True
+            asyncio.get_running_loop().call_soon(self.flush)
+
+    def flush(self):
+        self.scheduled = False
+        frames, self.pending = self.pending, {}
+        # Present open screens first when several PCs arrive in the same network burst.
+        for client_id, (session, width, height, mode, jpeg) in sorted(
+            frames.items(), key=lambda item: item[1][3] != ScreenMode.LIVE
+        ):
+            if self.server.clients.get(client_id) is session and session.screen_mode == mode:
+                self.deliver(client_id, width, height, mode, jpeg)
+
+
+def show_screen_frame(window, client_id, width, height, mode, jpeg):
+    card = window.cards.get(client_id)
+    if mode == ScreenMode.LIVE:
+        dialog = window.remote_dialogs.get(client_id)
+        if dialog is not None and dialog.isVisible():
+            dialog.on_frame(jpeg)
+        if card is not None:
+            now = monotonic()
+            if now < getattr(card, "_oracle_next_live_preview", 0):
+                return
+            card._oracle_next_live_preview = now + 1 / _BACKGROUND_FPS
+    if card is not None:
+        card.update_thumbnail(jpeg)
 
 
 def add_preview_quality(window):
@@ -108,7 +165,7 @@ async def switch_thumbnail(server, session, target):
     config = server.config
     mode = ScreenMode.THUMB if config.thumb_fps > 0 else ScreenMode.OFF
     await server.set_screen_mode(
-        session.client_id, mode, fps=max(0.5, config.thumb_fps),
+        session.client_id, mode, fps=config.thumb_fps if mode == ScreenMode.THUMB else 0.5,
         width=config.thumb_width, quality=72, monitor=target,
     )
 
@@ -137,6 +194,8 @@ def switch_from_card(card):
 def install():
     original_session_init = StudentSession.__init__
     original_set_screen_mode = TeacherServer.set_screen_mode
+    original_cleanup = TeacherServer._cleanup_session
+    original_connect_signals = TeacherMainWindow._connect_signals
     original_card_init = StudentCardWidget.__init__
     original_update_session = StudentCardWidget.update_session
     original_build_ui = TeacherMainWindow._build_ui
@@ -162,14 +221,30 @@ def install():
             session.active_monitor = 2
 
     @wraps(original_set_screen_mode)
-    async def set_screen_mode(server, client_id, *args, **kwargs):
+    async def set_screen_mode(server, client_id, mode, fps, width, quality=85, monitor=None):
         session = server.clients.get(client_id)
-        old = session.active_monitor if session is not None else None
-        result = await original_set_screen_mode(server, client_id, *args, **kwargs)
+        if session is None:
+            return
+        old = session.active_monitor
+        if set_stream_priority(server, session, mode) and mode == ScreenMode.THUMB:
+            fps = min(fps, _BACKGROUND_FPS)
+        result = await original_set_screen_mode(server, client_id, mode, fps, width, quality, monitor)
         if (session is not None and server.clients.get(client_id) is session
                 and session.active_monitor != old and server.on_client_updated):
             server.on_client_updated(session)
         return result
+
+    @wraps(original_cleanup)
+    async def cleanup(server, session):
+        if server.clients.get(session.client_id) is session:
+            set_stream_priority(server, session, ScreenMode.OFF)
+        return await original_cleanup(server, session)
+
+    @wraps(original_connect_signals)
+    def connect_signals(window):
+        original_connect_signals(window)
+        server = window.server
+        server.on_screen_frame = LatestScreenFrames(server, server.on_screen_frame).offer
 
     @wraps(original_update_session)
     def update_session(card, session):
@@ -199,6 +274,9 @@ def install():
 
     StudentSession.__init__ = session_init
     TeacherServer.set_screen_mode = set_screen_mode
+    TeacherServer._cleanup_session = cleanup
+    TeacherMainWindow._connect_signals = connect_signals
+    TeacherMainWindow._on_screen_frame = show_screen_frame
     StudentCardWidget.update_session = update_session
     StudentCardWidget.__init__ = card_init
     TeacherMainWindow._build_ui = build_ui

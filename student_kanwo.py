@@ -7,6 +7,9 @@ from pathlib import Path
 import os
 import subprocess
 import sys
+import stat
+import uuid
+import winreg
 from functools import wraps
 
 from PySide6.QtGui import QIcon
@@ -183,6 +186,85 @@ _original_dispatch = CommandRouter.dispatch
 _original_request = StudentClient._handle_cmd_request
 
 
+_LEGACY_STARTUP_BACKUP = "ClassroomStudent (1) — ярлык.lnk.before-oracle.bak"
+_STARTUP_ARCHIVE = _UPDATE_HOME / "StartupBackups"
+
+
+def _startup_folder(folder_id):
+    folder_path = ctypes.windll.shell32.SHGetFolderPathW
+    folder_path.argtypes = [wintypes.HWND, ctypes.c_int, wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR]
+    folder_path.restype = ctypes.c_long
+    location = ctypes.create_unicode_buffer(260)
+    if folder_path(None, folder_id, None, 0, location) != 0:
+        raise OSError("Windows не вернула путь автозагрузки")
+    return Path(location.value)
+
+
+def _archive_legacy_shortcut(startup, archive):
+    source = startup / _LEGACY_STARTUP_BACKUP
+    try:
+        info = source.lstat()
+    except FileNotFoundError:
+        return
+    if not stat.S_ISREG(info.st_mode) or info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise OSError("Нестандартный тип файла ярлыка")
+    with source.open("rb") as stream:
+        if stream.read(20) != bytes.fromhex("4c0000000114020000000000c000000000000046"):
+            raise OSError("Файл не содержит ярлык Windows")
+    if archive.resolve().is_relative_to(startup.resolve()):
+        raise OSError("Архив находится в автозагрузке")
+    archive.mkdir(exist_ok=True)
+    if archive.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise OSError("Папка резервных копий является ссылкой")
+    try:
+        source.rename(archive / source.name)
+    except FileExistsError:
+        source.rename(archive / (uuid.uuid4().hex + "-" + source.name))
+
+
+def _startup_report():
+    lines = [f"Сборка Oracle: {_ORACLE_RELEASE}", f"Запущен: {sys.executable}"]
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run") as key:
+            value, kind = winreg.QueryValueEx(key, "OracleKanwoEdition")
+        lines.append("Автозапуск Oracle: " + (str(value)[:512] if kind in (winreg.REG_SZ, winreg.REG_EXPAND_SZ) else "необычный тип записи"))
+    except FileNotFoundError:
+        lines.append("Автозапуск Oracle: запись отсутствует")
+    except OSError:
+        lines.append("Автозапуск Oracle: нет доступа к записи")
+
+    for title, folder_id in (("Автозагрузка пользователя", 7), ("Общая автозагрузка", 24)):
+        try:
+            folder = _startup_folder(folder_id)
+        except OSError:
+            lines.append(f"{title}: Windows не вернула путь")
+            continue
+        try:
+            matches = sorted(
+                entry.name for entry in folder.iterdir()
+                if (entry.suffix.casefold() == ".bak" or ".lnk.before-oracle.bak." in entry.name.casefold()
+                    or (entry.suffix.casefold() in (".lnk", ".exe") and
+                        entry.name.casefold().startswith(("classroomstudent", "oraclestudent", "oracle - kanwo"))))
+                and entry.is_file()
+            )
+        except OSError:
+            lines.append(f"{title} ({folder}): не удалось прочитать папку")
+            continue
+        lines.append(f"{title} ({folder}): найдено файлов {len(matches)}")
+        lines.extend("  " + name for name in matches[:32])
+        if len(matches) > 32:
+            lines.append(f"  Ещё файлов: {len(matches) - 32}")
+    try:
+        for backup in sorted(_STARTUP_ARCHIVE.glob("*" + _LEGACY_STARTUP_BACKUP))[:32]:
+            if backup.is_file():
+                lines.append(f"Резервная копия: {backup} ({backup.stat().st_size} байт)")
+    except OSError:
+        lines.append("Не удалось проверить папку резервных копий.")
+    if _startup_archive_error:
+        lines.append("Перенос старого ярлыка: " + _startup_archive_error)
+    return {"ok": True, "data": {"message": "\n".join(lines)}}
+
+
 def _private_teacher(writer):
     peer = writer.get_extra_info("peername")
     if not peer:
@@ -198,11 +280,16 @@ def _private_teacher(writer):
 @wraps(_original_request)
 async def _kanwo_request(client, writer, write_lock, req):
     action = str(req.get("command", "")).strip().upper()
-    if action in (_UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, *_STICKER_COMMANDS):
+    if action in ("ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, *_STICKER_COMMANDS):
         params = req.get("params")
         params = params if isinstance(params, dict) else {}
         if not _private_teacher(writer):
             reply = _update_error("Действие доступно из локальной сети кабинета.")
+        elif action == "ORACLE_STARTUP_STATUS":
+            if req.get("params", {}) != {}:
+                reply = _update_error("Проверка автозагрузки не принимает параметры.")
+            else:
+                reply = await asyncio.to_thread(_startup_report)
         elif action in _STICKER_COMMANDS:
             reply = client.oracle_sticker.command(action, params)
         elif action == _UPDATE_STATUS:

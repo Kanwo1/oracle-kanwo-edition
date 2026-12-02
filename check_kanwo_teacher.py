@@ -54,11 +54,93 @@ async def _check(report):
     _check_remote_canvas(app)
     await _check_controls(window)
     await _check_mcp(window)
+    await _check_smooth_stream(report.parent)
     window.grab().save(str(report.with_suffix(".png")))
     login.deleteLater()
     window.deleteLater()
     QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
     app.processEvents()
+
+
+async def _check_smooth_stream(folder):
+    class Wire:
+        def __init__(self):
+            self.reader = asyncio.StreamReader()
+
+        def write(self, data):
+            self.reader.feed_data(data)
+
+        async def drain(self):
+            pass
+
+        def close(self):
+            pass
+
+        async def wait_closed(self):
+            pass
+
+        async def settings(self):
+            kind, body = await asyncio.wait_for(read_frame(self.reader), 2)
+            assert kind == MessageType.SCREEN_CONTROL
+            return decode_json(body)
+
+    config = TeacherConfig()
+    config.thumb_fps = 3
+    config.classroom_id = "smooth-test"
+    window = TeacherMainWindow(config, folder / "smooth-test.json", folder, ServerSignals())
+    server = window.server
+    sessions = []
+    for number in range(1, 11):
+        name = str(number)
+        s = StudentSession(name, "host", name, "user", "Windows", "127.0.0.1", 1920, 1080,
+                           Wire(), classroom_id=config.classroom_id, monitors=[{"index": 1}, {"index": 2}])
+        server.clients[name] = s
+        s.screen_mode = ScreenMode.THUMB
+        window.cards[name] = StudentCardWidget(s, parent=window)
+        sessions.append(s)
+    front, second = sessions[:2]
+    window._open_remote_for(front.client_id)
+    dialog = window.remote_dialogs[front.client_id]
+    settings = await front.writer.settings()
+    assert (settings["width"], settings["fps"], settings["monitor"]) == (1280, 25, 2)
+    for peer in sessions[1:]:
+        assert (await peer.writer.settings())["fps"] == .5
+
+    assert dialog.quality_combo.currentText() == "Плавно (720p, до 25 к/с)"
+    dialog.quality_combo.setCurrentIndex(1)
+    assert (await front.writer.settings())["width"] == 1920
+    dialog.quality_combo.setCurrentIndex(0)
+    assert (await front.writer.settings())["width"] == 1280
+
+    rendered, grid = [], []
+    order = []
+    def present(jpeg):
+        rendered.append(jpeg)
+        order.append(front.client_id)
+    dialog.on_frame = present
+    window.cards[front.client_id].update_thumbnail = grid.append
+    for peer in sessions[1:]:
+        window.cards[peer.client_id].update_thumbnail = lambda _, cid=peer.client_id: order.append(cid)
+        server.on_screen_frame(peer.client_id, 320, 180, ScreenMode.THUMB, b"preview")
+    for n in range(60):
+        server.on_screen_frame(front.client_id, 1920, 1080, ScreenMode.LIVE, bytes([n]))
+    await asyncio.sleep(0)
+    assert rendered == grid == [bytes([59])]
+    assert order == [peer.client_id for peer in sessions]
+    server.on_screen_frame(front.client_id, 1920, 1080, ScreenMode.THUMB, b"old mode")
+    server.on_screen_frame(front.client_id, 1920, 1080, ScreenMode.LIVE, b"latest")
+    await asyncio.sleep(0)
+    assert rendered[-1] == b"latest" and len(rendered) == 2 and len(grid) == 1
+
+    await server.set_screen_mode(second.client_id, ScreenMode.LIVE, 12, 1920)
+    assert (await second.writer.settings())["fps"] == 12
+    dialog.close()
+    assert (await front.writer.settings())["fps"] == .5
+    await server._cleanup_session(second)
+    for peer in (front, *sessions[2:]):
+        assert (await peer.writer.settings())["fps"] == 3
+    assert config.thumb_fps == 3
+    window.deleteLater()
 
 
 async def _check_preview_quality(window, report):
@@ -288,7 +370,7 @@ async def _check_mcp(window):
     mcp = window.mcp_server
     advertised = await mcp._dispatch_rpc({"id": 1, "method": "tools/list"})
     names = {tool["name"] for tool in advertised["result"]["tools"]}
-    assert names == {"list_pcs", "ping_pc", "pc_info", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status"}
+    assert names == {"list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status"}
     calls = []
 
     async def reply(client_id, command, params, timeout):
@@ -296,10 +378,12 @@ async def _check_mcp(window):
         return {"ok": True, "data": {"message": "Пауза выключена."}}
 
     window.server.send_command = reply
-    for name, args, ok in [("network_status", {"pc": "3"}, True), ("run_powershell", {"pc": "3"}, False), ("restore_internet", {"pc": "all"}, False)]:
+    for name, args, ok in [("network_status", {"pc": "3"}, True), ("startup_status", {"pc": "3"}, True),
+                           ("startup_status", {"pc": "3", "path": "C:\\"}, False),
+                           ("run_powershell", {"pc": "3"}, False), ("restore_internet", {"pc": "all"}, False)]:
         result = await mcp._dispatch_rpc({"id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}})
         assert result["result"]["isError"] is not ok
-    assert calls == [("3", "ORACLE_NETWORK_STATUS")]
+    assert calls == [("3", "ORACLE_NETWORK_STATUS"), ("3", "ORACLE_STARTUP_STATUS")]
 
 
 async def _check_update_end_to_end(folder):

@@ -17,6 +17,8 @@ async def _check():
     assert not _private_teacher(SimpleNamespace(get_extra_info=lambda _: ("8.8.8.8", 45455)))
     assert (await router.dispatch("PING", {}))["ok"]
     assert not (await router.dispatch("powershell", {}))["ok"]
+    startup = _startup_report()["data"]["message"]
+    assert sys.executable in startup and "Автозагрузка пользователя" in startup and "Общая автозагрузка" in startup
     _check_cursor_frame()
     assert (await router.dispatch(_POINTER_STATUS, {}))["data"]["version"] == _POINTER_VERSION
     await _check_student_pointer()
