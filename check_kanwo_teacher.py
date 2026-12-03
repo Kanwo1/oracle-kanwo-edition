@@ -371,6 +371,31 @@ async def _check_teacher_pointer(window):
         cleared = await next_pointer_packet()
         assert notices[-1] == ("off", 2)
         assert cleared["position"] is None and not cleared["paths"] and not cleared["marks"]
+        attention = window.server.attention_button
+        assert attention.isChecked() and "ВКЛ" in attention.text()
+        attention.click()
+        assert not attention.isChecked() and "ВЫКЛ" in attention.text()
+        saved = QSettings(str(window.config_path.with_suffix(".ui.ini")), QSettings.Format.IniFormat)
+        assert not saved.value("connection/attention", True, type=bool)
+        notices.clear()
+        quiet = RemoteControlDialog(window.server, session, window)
+        quiet.control_btn.setChecked(True)
+        assert quiet.canvas._control_enabled
+        quiet.teacher_pointer.button.setChecked(True)
+        await quiet.teacher_pointer._check
+        assert quiet.teacher_pointer._active and not notices
+        attention.click()
+        await asyncio.sleep(0)
+        assert not notices
+        quiet.control_btn.setChecked(True)
+        await asyncio.sleep(0)
+        assert notices == [("control", 2)]
+        attention.click()
+        await asyncio.sleep(0)
+        assert notices[-1] == ("off", 2) and quiet.canvas._control_enabled
+        quiet.close()
+        quiet.deleteLater()
+        attention.click()
     finally:
         window.server.send_command = initial_send_command
         dialog.close()

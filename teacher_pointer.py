@@ -4,9 +4,34 @@ from collections import deque
 from functools import wraps
 import time
 
-from PySide6.QtCore import QEvent, QObject, QTimer, Qt
-from PySide6.QtWidgets import QPushButton
+from PySide6.QtCore import QEvent, QObject, QSettings, QTimer, Qt
+from PySide6.QtWidgets import QMessageBox, QPushButton
 from teacher_app.ui.remote_view import RemoteControlDialog
+
+
+def _add_attention_button(window):
+    files = window.btn_files
+    button = QPushButton(files.parentWidget())
+    button.setCheckable(True)
+    button.setToolTip("При включении управления или указки ученик увидит надпись и свечение по краям экрана.")
+    settings = QSettings(str(window.config_path.with_suffix(".ui.ini")), QSettings.Format.IniFormat)
+
+    def label(enabled):
+        button.setText("Привлечь внимание · " + ("ВКЛ" if enabled else "ВЫКЛ"))
+
+    def changed(enabled):
+        label(enabled)
+        settings.setValue("connection/attention", enabled)
+        settings.sync()
+        if settings.status() != QSettings.Status.NoError:
+            QMessageBox.warning(window, "Oracle", "Выбранный режим действует до выхода. Не удалось сохранить настройку.")
+
+    button.setChecked(settings.value("connection/attention", True, type=bool))
+    label(button.isChecked())
+    button.toggled.connect(changed)
+    layout = files.parentWidget().layout()
+    layout.insertWidget(layout.indexOf(files), button)
+    window.server.attention_button = button
 
 
 class TeacherPointer(QObject):
@@ -42,6 +67,9 @@ class TeacherPointer(QObject):
         self.sticker = TeacherSticker(self)
         self._notice_mode = "off"
         self._notice_tasks = set()
+        self.attention_button = getattr(self.server, "attention_button", None)
+        if self.attention_button is not None:
+            self.attention_button.toggled.connect(self._attention_changed)
         if dialog.control_btn.isChecked():
             self._set_notice("control")
 
@@ -55,7 +83,13 @@ class TeacherPointer(QObject):
         elif self._notice_mode == "control":
             self._set_notice("off")
 
+    def _attention_changed(self, enabled):
+        if not enabled:
+            self._set_notice("off")
+
     def _set_notice(self, mode):
+        if mode != "off" and self.attention_button is not None and not self.attention_button.isChecked():
+            return
         if self._notice_mode == mode:
             return
         self._notice_mode = mode

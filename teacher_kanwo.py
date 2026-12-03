@@ -110,6 +110,7 @@ def kanwo_main(window, config, *args, **kwargs):
                 break
     window.btn_power.setText("Действия")
     _add_update_button(window)
+    _add_attention_button(window)
     window.nav_commands.hide()
     for button in (window.btn_mcp_toggle, window.btn_mcp_copy_cfg, window.btn_mcp_regen_token):
         button.setEnabled(False)
