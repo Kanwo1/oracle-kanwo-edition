@@ -535,6 +535,9 @@ async def _check_controls(window):
     assert panel.target.currentData() is None and not panel.buttons["PING"].isEnabled()
     window.server.clients["3"] = saved
     panel.refresh_targets("3")
+    from PySide6.QtWidgets import QTabWidget
+    assert not panel.findChildren(QTabWidget)
+    assert len(panel.buttons) == 6
     await panel.execute("GET_SYSTEM_INFO", "Информация о ПК", [("3", "3")])
 
 

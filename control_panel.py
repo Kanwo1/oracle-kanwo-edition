@@ -52,10 +52,10 @@ class OracleControlPanel(QWidget):
         target_row = QHBoxLayout(target_box)
         target_row.setContentsMargins(17, 11, 17, 11)
         target_row.setSpacing(12)
-        target_row.addWidget(QLabel("Кому отправить"))
+        target_row.addWidget(QLabel("Получатели"))
         self.scope = QComboBox()
         self.scope.addItem("Один ПК", False)
-        self.scope.addItem("Все ПК в списке", True)
+        self.scope.addItem("Весь класс", True)
         self.scope.currentIndexChanged.connect(self.update_availability)
         target_row.addWidget(self.scope)
         self.target = QComboBox()
@@ -68,8 +68,10 @@ class OracleControlPanel(QWidget):
         target_row.addWidget(self.target_note)
         content.addWidget(target_box)
 
-        content.addWidget(self._action_group("Управление", _CONTROLS))
-        content.addWidget(self._action_group("Диагностика", _DIAGNOSTICS))
+        groups = QHBoxLayout()
+        groups.addWidget(self._action_group("Браузеры и интернет", _CONTROLS))
+        groups.addWidget(self._action_group("Проверка компьютера", _DIAGNOSTICS))
+        content.addLayout(groups)
 
         result_box = GlassFrame(variant="card", radius=16.0, parent=self)
         result_area = QVBoxLayout(result_box)
@@ -79,9 +81,9 @@ class OracleControlPanel(QWidget):
         self.result_title.setObjectName("CardSectionTitle")
         result_header.addWidget(self.result_title)
         result_header.addStretch(1)
-        clear = QPushButton("Очистить")
-        clear.clicked.connect(self.clear_results)
-        result_header.addWidget(clear)
+        self.clear_button = QPushButton("Очистить")
+        self.clear_button.clicked.connect(self.clear_results)
+        result_header.addWidget(self.clear_button)
         result_area.addLayout(result_header)
         self.results = QTableWidget(0, 3)
         self.results.setObjectName("OracleResults")
@@ -107,15 +109,14 @@ class OracleControlPanel(QWidget):
         layout.setHorizontalSpacing(11)
         label = QLabel(title)
         label.setObjectName("CardSectionTitle")
-        layout.addWidget(label, 0, 0, 1, 3)
-        for column, (command, caption, description) in enumerate(commands):
+        layout.addWidget(label, 0, 0)
+        for row, (command, caption, description) in enumerate(commands, 1):
             button = QPushButton(caption)
             button.setToolTip(description)
             button.setMinimumHeight(35)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
             button.clicked.connect(lambda _checked=False, code=command, text=caption: self.run_action(code, text))
-            layout.addWidget(button, 1, column)
-            layout.setColumnStretch(column, 1)
+            layout.addWidget(button, row, 0)
             self.buttons[command] = button
         return box
 
@@ -137,16 +138,19 @@ class OracleControlPanel(QWidget):
         active = self.window._active_clients()
         scoped = bool(self.scope.currentData())
         self.target.setEnabled(not scoped and not self.busy and bool(active))
+        self.target.setVisible(not scoped)
         self.scope.setEnabled(not self.busy)
         self.target_note.setText(f"Онлайн: {len(active)}")
         enabled = (bool(active) if scoped else self.target.currentData() in active) and not self.busy
         for button in self.buttons.values():
             button.setEnabled(enabled)
+        self.clear_button.setEnabled(bool(self.results.rowCount()) and not self.busy)
 
     def clear_results(self):
         if not self.busy:
             self.results.setRowCount(0)
             self.result_title.setText("Результаты")
+            self.clear_button.setEnabled(False)
 
     def run_action(self, command, title):
         if self.busy:
