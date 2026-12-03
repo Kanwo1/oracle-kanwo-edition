@@ -246,11 +246,15 @@ async def _check_teacher_pointer(window):
     dialog.canvas._image_rect = QRect(0, 0, 200, 100)
     initial_send_command = window.server.send_command
     supported = False
+    notices = []
     notes = []
     assets_supported = False
 
     async def check_version(client_id, command, params, timeout):
         assert client_id == "3"
+        if command == _MODE_NOTICE:
+            notices.append((params["mode"], params["monitor"]))
+            return {"ok": True}
         if command in _STICKER_COMMANDS:
             if command == _STICKER_SET:
                 note = params["note"]
@@ -291,12 +295,17 @@ async def _check_teacher_pointer(window):
         pointer.button.setChecked(True)
         await pointer._check
         assert not pointer.button.isChecked() and not pointer._active
+        assert not notices
         supported = True
         dialog.control_btn.setChecked(True)
         pointer.button.setChecked(True)
         assert not dialog.control_btn.isChecked() and not dialog.canvas._control_enabled
         await pointer._check
         assert pointer._active
+        hand = dialog.canvas.cursor()
+        assert not hand.pixmap().isNull() and hand.hotSpot() == _HAND_TIP.toPoint()
+        await asyncio.sleep(0)
+        assert notices == [("control", 2), ("off", 2), ("pointer", 2)], notices
         mouse(QEvent.Type.MouseButtonPress, 40, 20)
         mouse(QEvent.Type.MouseButtonRelease, 40, 20)
         mouse(QEvent.Type.MouseButtonPress, 60, 30)
@@ -304,6 +313,7 @@ async def _check_teacher_pointer(window):
         mouse(QEvent.Type.MouseButtonRelease, 120, 60)
         pointer._flush()
         drawn = await next_pointer_packet()
+        assert len(notices) == 3
         assert drawn["monitor"] == 2 and drawn["position"] == [0.6, 0.6]
         assert drawn["marks"] == [[0.2, 0.2]]
         assert drawn["paths"] == [[[0.3, 0.3], [0.4, 0.35], [0.6, 0.6]]]
@@ -331,6 +341,7 @@ async def _check_teacher_pointer(window):
         dialog.control_btn.setChecked(True)
         cleared = await next_pointer_packet()
         assert not pointer._active and dialog.canvas._control_enabled
+        assert notices[-2:] == [("off", 2), ("control", 2)]
         assert cleared["position"] is None and not cleared["paths"] and not cleared["marks"]
         assert len(sticker.notes) == 1
         sticker.delete_button.click()
@@ -358,6 +369,7 @@ async def _check_teacher_pointer(window):
         dialog.close()
         assert not pointer._active
         cleared = await next_pointer_packet()
+        assert notices[-1] == ("off", 2)
         assert cleared["position"] is None and not cleared["paths"] and not cleared["marks"]
     finally:
         window.server.send_command = initial_send_command

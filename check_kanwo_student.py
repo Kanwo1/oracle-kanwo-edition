@@ -90,6 +90,28 @@ async def _check_student_pointer():
     globals()["get_monitor_rect"] = lambda index: native_rect if index == 2 else None
     globals()["_student_pointer"] = overlay
     try:
+        router = CommandRouter()
+        async def notice(mode, monitor=2):
+            response = await router.dispatch(_MODE_NOTICE, {"mode": mode, "monitor": monitor})
+            app.processEvents()
+            return response["ok"]
+
+        assert not await notice("unknown") and not await notice("control", False)
+        assert overlay._notice is None
+        assert await notice("control")
+        label = overlay._notice
+        assert label.isVisible() and label.text() == "Управление захвачено!"
+        assert label.geometry().center() == screen.center()
+        assert label.windowFlags() & Qt.WindowType.WindowTransparentForInput
+        assert label.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
+        assert label.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+        assert abs(label.windowOpacity() - 0.35) < 0.005
+        assert overlay._notice_timer.interval() == 2500
+        assert await notice("off") and label.isHidden()
+        assert await notice("pointer", 0) and label.text() == "Смотри сюда!"
+        assert label.isVisible() and label.geometry().center() == screen.center()
+        overlay._notice_timer.timeout.emit()
+        assert label.isHidden()
         snapshot = {"event": _POINTER_EVENT, "monitor": 2, "position": [0.25, 0.25],
                     "marks": [[0.45, 0.45]], "paths": [[[0.4, 0.5], [0.6, 0.5]]]}
         bad = {**snapshot, "position": [float("nan"), 0]}
@@ -100,11 +122,15 @@ async def _check_student_pointer():
         app.processEvents()
         layer, = overlay._windows
         assert layer.isVisible() and layer.snapshot == snapshot
+        assert label.isHidden()
         assert layer.windowFlags() & Qt.WindowType.WindowTransparentForInput
         assert layer.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
         assert layer.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         assert layer.point((0.5, 0.5)).toPoint().x() in (screen.width() // 2, screen.width() // 2 - 1)
         sample = layer.grab().toImage()
+        finger = layer.point((0.25, 0.25)).toPoint()
+        assert sample.pixelColor(finger.x(), finger.y() + 7).name() == _HAND_FILL.name()
+        assert sample.pixelColor(finger.x() + 9, finger.y() + 7).alpha() == 0
         assert sample.pixelColor(10, 10).alpha() == 0
         assert sample.pixelColor(layer.point((0.5, 0.5)).toPoint()).red() == _POINTER_COLOR.red()
         assert overlay._expiry.isActive()
@@ -138,6 +164,16 @@ def _check_native_pointer_windows():
         for window in overlay._windows:
             assert window.isHidden()
             assert get_style(int(window.winId()), -20) & transparent_and_nonactivating == transparent_and_nonactivating
+        for entry in list_monitors():
+            overlay._show_notice("control", entry["index"])
+            label = overlay._notice
+            assert label.isVisible()
+            screen = label.windowHandle().screen().geometry()
+            assert (screen.x(), screen.y()) == (entry["left"], entry["top"])
+            app.processEvents()
+            assert (label.geometry().center() - screen.center()).manhattanLength() <= 2, (label.geometry(), screen)
+            assert get_style(int(label.winId()), -20) & transparent_and_nonactivating == transparent_and_nonactivating
+            overlay._hide_notice()
     finally:
         overlay.stop()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)

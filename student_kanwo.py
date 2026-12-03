@@ -325,6 +325,15 @@ async def _kanwo_dispatch(router, command, params):
     action = command.strip().upper()
     if action == _POINTER_STATUS:
         return {"ok": True, "data": {"version": _POINTER_VERSION}}
+    if action == _MODE_NOTICE:
+        if (not isinstance(params, dict) or params.keys() != {"mode", "monitor"}
+                or params["mode"] not in ("off", "control", "pointer")
+                or type(params["monitor"]) is not int or not 0 <= params["monitor"] <= 32):
+            return _update_error("Неизвестный режим или монитор.")
+        if _student_pointer is None:
+            return _update_error("Соединение с учителем закрыто.")
+        _student_pointer.mode_changed.emit(params["mode"], params["monitor"])
+        return _update_ok()
     if action == "POWERSHELL":
         return {"ok": False, "error": "Принимаются только готовые действия Oracle."}
     if action == "ORACLE_CLOSE_BROWSERS":

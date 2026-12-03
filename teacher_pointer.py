@@ -40,6 +40,10 @@ class TeacherPointer(QObject):
         self._sender = None
         self._check = None
         self.sticker = TeacherSticker(self)
+        self._notice_mode = "off"
+        self._notice_tasks = set()
+        if dialog.control_btn.isChecked():
+            self._set_notice("control")
 
     def stop(self, *_):
         self.button.setChecked(False)
@@ -47,6 +51,26 @@ class TeacherPointer(QObject):
     def _control_toggled(self, enabled):
         if enabled:
             self.stop()
+            self._set_notice("control")
+        elif self._notice_mode == "control":
+            self._set_notice("off")
+
+    def _set_notice(self, mode):
+        if self._notice_mode == mode:
+            return
+        self._notice_mode = mode
+        current = self.dialog.monitor_combo.currentData()
+        monitor = int(current) if current is not None else 1
+        task = asyncio.create_task(self._send_notice(mode, monitor))
+        self._notice_tasks.add(task)
+        task.add_done_callback(self._notice_tasks.discard)
+
+    async def _send_notice(self, mode, monitor):
+        try:
+            await self.server.send_command(self.client_id, _MODE_NOTICE,
+                                           {"mode": mode, "monitor": monitor}, timeout=3)
+        except OSError:
+            pass
 
     def toggle(self, enabled):
         if enabled:
@@ -58,6 +82,7 @@ class TeacherPointer(QObject):
             self._check = None
         if self._active:
             self._active = False
+            self._set_notice("off")
             self.timer.stop()
             self._position = self._drag = None
             self._marks.clear()
@@ -84,8 +109,9 @@ class TeacherPointer(QObject):
         monitor = self.dialog.monitor_combo.currentData()
         self._monitor = int(monitor) if monitor is not None else 1
         self._active = True
+        self._set_notice("pointer")
         self._last_snapshot = None
-        self.canvas.setCursor(Qt.CursorShape.CrossCursor)
+        self.canvas.setCursor(_teacher_hand_cursor(self.canvas.devicePixelRatioF()))
         self.button.setText("Указка: ВКЛ")
         self.dialog.info_label.setText("Левая кнопка — метка или линия. Правая кнопка — заметка или стикер.")
         if not self.sticker.available:
@@ -191,6 +217,7 @@ def _pointer_dialog_init(dialog, *args, **kwargs):
 @wraps(_original_pointer_dialog_close)
 def _pointer_dialog_close(dialog, event):
     dialog.teacher_pointer.stop()
+    dialog.teacher_pointer._set_notice("off")
     _original_pointer_dialog_close(dialog, event)
 
 
