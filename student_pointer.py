@@ -1,7 +1,7 @@
 """Draw teacher annotations in translucent Windows that do not receive input."""
-from PySide6.QtCore import QObject, QPointF, QRectF, QTimer, Qt, Signal, Slot
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
-from PySide6.QtWidgets import QApplication, QLabel, QWidget
+from PySide6.QtCore import QObject, QPointF, QRect, QRectF, QTimer, QVariantAnimation, Qt, Signal, Slot
+from PySide6.QtGui import QColor, QFont, QFontMetricsF, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF, QTransform
+from PySide6.QtWidgets import QApplication, QWidget
 from student_app.handlers.screen_capture import get_monitor_rect, list_monitors
 
 
@@ -65,6 +65,130 @@ class PointerWindow(QWidget):
         painter.drawText(box, Qt.AlignmentFlag.AlignCenter, label)
 
 
+class NoticeEdge(QWidget):
+    def __init__(self, flags, side):
+        super().__init__(None, flags)
+        self.side = side
+        self.strength = 1.0
+
+    def paintEvent(self, event):
+        w, h = self.width(), self.height()
+        directions = ((0, 0, 0, h), (0, h, 0, 0), (0, 0, w, 0), (w, 0, 0, 0))
+        gradient = QLinearGradient(*directions[self.side])
+        for stop, alpha in ((0.0, 255), (0.24, 255), (0.46, 196), (1.0, 0)):
+            gradient.setColorAt(stop, QColor(40, 224, 170, round(0.25 * alpha * self.strength)))
+        painter = QPainter(self)
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_Source)
+        painter.fillRect(self.rect(), gradient)
+        painter.end()
+
+
+class ModeNotice(QWidget):
+    def __init__(self):
+        flags = Qt.WindowType
+        overlay_flags = (flags.Tool | flags.FramelessWindowHint | flags.WindowStaysOnTopHint
+                         | flags.WindowTransparentForInput | flags.WindowDoesNotAcceptFocus)
+        super().__init__(None, overlay_flags)
+        # Separate narrow windows let Windows animate the edges without repainting the desktop.
+        self.edges = [NoticeEdge(overlay_flags, side) for side in range(4)]
+        for edge in self.edges:
+            self.destroyed.connect(edge.deleteLater)
+        for window in (self, *self.edges):
+            window.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+            window.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+            window.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+            window.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            window.winId()
+        self.setWindowOpacity(0.35)
+        self.lettering = QPainterPath()
+        self.pulse = QVariantAnimation(self)
+        self.pulse.setDuration(2500)
+        self.pulse.setKeyValues([(0.0, 1.0), (0.12, 1.0), (0.38, 0.16),
+                                 (0.62, 0.85), (1.0, 0.5)])
+        self.pulse.valueChanged.connect(self._shade_edges)
+        self.ambient = QVariantAnimation(self)
+        self.ambient.setDuration(3200)
+        self.ambient.setLoopCount(-1)
+        self.ambient.setKeyValues([(0.0, 0.5), (0.5, 0.16), (1.0, 0.5)])
+        self.ambient.valueChanged.connect(self._shade_edges)
+        self.pulse.finished.connect(self._continue_glow)
+
+    def _continue_glow(self):
+        self.hide()
+        self.ambient.start()
+
+    def _shade_edges(self, strength):
+        for edge in self.edges:
+            if round(strength * 64) == round(edge.strength * 64):
+                continue
+            edge.strength = strength
+            edge.update()
+
+    def _layout_text(self, area, message):
+        available_w, available_h = max(1, area.width() - 88), max(1, area.height() - 80)
+        font = QFont("Segoe UI")
+        font.setBold(True)
+        font.setPixelSize(126)
+        self.setFont(font)
+        metrics = QFontMetricsF(font, self)
+        lines = [message] if metrics.horizontalAdvance(message) <= available_w else message.split(" ", 1)
+        paths = []
+        for line in lines:
+            path = QPainterPath()
+            path.addText(QPointF(0, 0), font, line)
+            paths.append(path)
+        width = max(path.boundingRect().width() for path in paths)
+        block = QPainterPath()
+        top = 0
+        for path in paths:
+            ink = path.boundingRect()
+            block.addPath(path.translated((width - ink.width()) / 2 - ink.left(), top - ink.top()))
+            top += ink.height() + 0.10 * font.pixelSize()
+        # Preserve letter height on wide displays and keep narrow displays legible.
+        scale_y = min(1.0, available_h / block.boundingRect().height(), available_w / (0.72 * width))
+        scale_x = min(scale_y, available_w / width)
+        self.lettering = QTransform.fromScale(scale_x, scale_y).map(block).translated(28, 18)
+        self.setAccessibleName(message)
+        bounds = self.lettering.boundingRect().toAlignedRect()
+        self.resize(bounds.right() + 29, bounds.bottom() + 19)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.fillPath(self.lettering, QColor("#fff5dc"))
+        painter.end()
+
+    def present(self, screen, message):
+        self.dismiss()
+        area = screen.geometry()
+        for window in (self, *self.edges):
+            window.windowHandle().setScreen(screen)
+
+        self._layout_text(area, message)
+        box = QRect(self.rect())
+        box.moveCenter(area.center())
+        self.setGeometry(box)
+
+        x, y, w, h = area.getRect()
+        band = max(1, min(48, max(28, round(min(w, h) * 0.04)), w // 4, h // 4))
+        bars = (QRect(x, y, w, band), QRect(x, y + h - band, w, band),
+                QRect(x, y + band, band, h - 2 * band), QRect(x + w - band, y + band, band, h - 2 * band))
+        self._shade_edges(1.0)
+        self.show()
+        for edge, rect in zip(self.edges, bars):
+            edge.setGeometry(rect)
+            edge.show()
+            edge.raise_()
+        self.pulse.start()
+
+    def dismiss(self):
+        self.pulse.stop()
+        self.ambient.stop()
+        for edge in self.edges:
+            edge.hide()
+        self.hide()
+
+
 class StudentPointer(QObject):
     received = Signal(dict)
     mode_changed = Signal(str, int)
@@ -76,9 +200,6 @@ class StudentPointer(QObject):
         self._last = None
         self._closed = False
         self._notice = None
-        self._notice_timer = QTimer(self)
-        self._notice_timer.setSingleShot(True)
-        self._notice_timer.timeout.connect(self._hide_notice)
         self.mode_changed.connect(self._show_notice, Qt.ConnectionType.QueuedConnection)
         self._expiry = QTimer(self)
         self._expiry.setSingleShot(True)
@@ -90,9 +211,8 @@ class StudentPointer(QObject):
         app.screenRemoved.connect(self._hide_notice)
 
     def _hide_notice(self, *_):
-        self._notice_timer.stop()
         if self._notice is not None:
-            self._notice.hide()
+            self._notice.dismiss()
 
     @Slot(str, int)
     def _show_notice(self, mode, monitor):
@@ -109,28 +229,8 @@ class StudentPointer(QObject):
         if screen is None:
             return
         if self._notice is None:
-            flags = Qt.WindowType
-            label = QLabel(None, flags.Tool | flags.FramelessWindowHint | flags.WindowStaysOnTopHint
-                           | flags.WindowTransparentForInput | flags.WindowDoesNotAcceptFocus)
-            label.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
-            label.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
-            label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-            label.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-            label.setWindowOpacity(0.35)
-            label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            label.setStyleSheet("QLabel { background: #282033; color: #fff5dc; border: 2px solid #ffb449;"
-                                " border-radius: 16px; padding: 12px 20px; font: bold 20px 'Segoe UI'; }")
-            self._notice = label
-            label.winId()
-        label = self._notice
-        label.windowHandle().setScreen(screen)
-        label.setText("Управление захвачено!" if mode == "control" else "Смотри сюда!")
-        label.adjustSize()
-        box = label.geometry()
-        box.moveCenter(screen.geometry().center())
-        label.setGeometry(box)
-        label.show()
-        self._notice_timer.start(2500)
+            self._notice = ModeNotice()
+        self._notice.present(screen, "Управление захвачено!" if mode == "control" else "Смотри сюда!")
 
     def _reset_windows(self, *_):
         self.clear()

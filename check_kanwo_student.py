@@ -100,18 +100,53 @@ async def _check_student_pointer():
         assert overlay._notice is None
         assert await notice("control")
         label = overlay._notice
-        assert label.isVisible() and label.text() == "Управление захвачено!"
+        assert label.isVisible() and label.accessibleName() == "Управление захвачено!"
         assert label.geometry().center() == screen.center()
         assert label.windowFlags() & Qt.WindowType.WindowTransparentForInput
         assert label.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
         assert label.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         assert abs(label.windowOpacity() - 0.35) < 0.005
-        assert overlay._notice_timer.interval() == 2500
+        assert label.font().pixelSize() == 126 and screen.contains(label.geometry())
+        assert label.rect().contains(label.lettering.boundingRect().toAlignedRect())
+        assert label.pulse.duration() == 2500 and all(edge.isVisible() for edge in label.edges)
+        for at, alpha in ((0, 64), (250, 64), (950, 10), (1550, 54)):
+            label.pulse.setCurrentTime(at)
+            for edge in label.edges:
+                image = edge.grab().toImage()
+                w, h = image.width(), image.height()
+                pos = ((w // 2, 1), (w // 2, h - 2), (1, h // 2), (w - 2, h // 2))[edge.side]
+                color = image.pixelColor(*pos)
+                assert abs(color.alpha() - alpha) <= 2, (at, edge.side, color.getRgb())
+                assert color.green() > color.blue() > color.red(), (at, edge.side, color.getRgb())
         assert await notice("off") and label.isHidden()
-        assert await notice("pointer", 0) and label.text() == "Смотри сюда!"
+        assert all(edge.isHidden() for edge in label.edges)
+        assert await notice("pointer", 0) and label.accessibleName() == "Смотри сюда!"
         assert label.isVisible() and label.geometry().center() == screen.center()
-        overlay._notice_timer.timeout.emit()
-        assert label.isHidden()
+        assert screen.contains(label.geometry()) and label.rect().contains(label.lettering.boundingRect().toAlignedRect())
+        label.pulse.setCurrentTime(2500)
+        assert label.isHidden() and all(edge.isVisible() for edge in label.edges)
+        assert label.ambient.loopCount() == -1
+        for at, alpha in ((0, 32), (1600, 10), (3200, 32), (4800, 10)):
+            label.ambient.setCurrentTime(at)
+            top = label.edges[0].grab().toImage()
+            assert abs(top.pixelColor(top.width() // 2, 1).alpha() - alpha) <= 1
+        assert await notice("control") and label.isVisible() and label.ambient.state() == QVariantAnimation.State.Stopped
+        label.pulse.setCurrentTime(2500)
+        assert await notice("off") and label.ambient.state() == QVariantAnimation.State.Stopped
+        assert label.isHidden() and all(edge.isHidden() for edge in label.edges)
+        for message in ("Управление захвачено!", "Смотри сюда!"):
+            label._layout_text(QRect(0, 0, 2560, 1440), message)
+            bounds = label.lettering.boundingRect()
+            reference = QFont(label.font())
+            reference.setPixelSize(126)
+            original_ink = QPainterPath()
+            original_ink.addText(QPointF(), reference, message)
+            assert abs(bounds.height() - original_ink.boundingRect().height()) < 1
+            rendered = label.grab().toImage()
+            assert rendered.pixelColor(rendered.width() // 2, 5).alpha() == 0
+            assert any(rendered.pixelColor(x, y).alpha() > 0
+                       for y in range(0, rendered.height(), 8) for x in range(0, rendered.width(), 8))
+            assert label.width() <= 2560 and label.height() <= 1440
         snapshot = {"event": _POINTER_EVENT, "monitor": 2, "position": [0.25, 0.25],
                     "marks": [[0.45, 0.45]], "paths": [[[0.4, 0.5], [0.6, 0.5]]]}
         bad = {**snapshot, "position": [float("nan"), 0]}
@@ -128,11 +163,13 @@ async def _check_student_pointer():
         assert layer.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         assert layer.point((0.5, 0.5)).toPoint().x() in (screen.width() // 2, screen.width() // 2 - 1)
         sample = layer.grab().toImage()
-        finger = layer.point((0.25, 0.25)).toPoint()
-        assert sample.pixelColor(finger.x(), finger.y() + 7).name() == _HAND_FILL.name()
-        assert sample.pixelColor(finger.x() + 9, finger.y() + 7).alpha() == 0
+        def sample_at(position, dx=0, dy=0):
+            point = (layer.point(position) + QPointF(dx, dy)) * sample.devicePixelRatio()
+            return sample.pixelColor(point.toPoint())
+        assert sample_at((0.25, 0.25), dy=7).name() == _HAND_FILL.name(), (sample.devicePixelRatio(), sample_at((0.25, 0.25), dy=7).getRgb())
+        assert sample_at((0.25, 0.25), 9, 7).alpha() == 0
         assert sample.pixelColor(10, 10).alpha() == 0
-        assert sample.pixelColor(layer.point((0.5, 0.5)).toPoint()).red() == _POINTER_COLOR.red()
+        assert sample_at((0.5, 0.5)).red() == _POINTER_COLOR.red()
         assert overlay._expiry.isActive()
         overlay._expiry.timeout.emit()
         assert layer.isHidden()
@@ -152,6 +189,7 @@ async def _check_student_pointer():
 
 
 def _check_native_pointer_windows():
+    import mss
     app = QApplication(["Oracle pointer native test"])
     overlay = StudentPointer()
     get_style = ctypes.WinDLL("user32").GetWindowLongW
@@ -172,8 +210,52 @@ def _check_native_pointer_windows():
             assert (screen.x(), screen.y()) == (entry["left"], entry["top"])
             app.processEvents()
             assert (label.geometry().center() - screen.center()).manhattanLength() <= 2, (label.geometry(), screen)
+            assert screen.contains(label.geometry())
+            assert label.font().pixelSize() == 126 and label.rect().contains(label.lettering.boundingRect().toAlignedRect())
             assert get_style(int(label.winId()), -20) & transparent_and_nonactivating == transparent_and_nonactivating
-            overlay._hide_notice()
+            for edge in label.edges:
+                assert edge.isVisible() and screen.contains(edge.geometry()), (screen, edge.geometry())
+                assert get_style(int(edge.winId()), -20) & transparent_and_nonactivating == transparent_and_nonactivating
+            # Sample the composed desktop through the same capture library as the classroom stream.
+            x, y, w, h = (entry[k] for k in ("left", "top", "width", "height"))
+            points = [(x + w // 2, y + 2), (x + w // 2, y + h - 3),
+                      (x + 2, y + h // 2), (x + w - 3, y + h // 2)]
+            with mss.mss() as capture:
+                label.pulse.pause()
+                label.pulse.setCurrentTime(0)
+                settle = QEventLoop()
+                QTimer.singleShot(220, settle.quit)
+                settle.exec()
+                ctypes.windll.dwmapi.DwmFlush()
+                def read_edges():
+                    return [capture.grab((px, py, px + 1, py + 1)).pixel(0, 0) for px, py in points]
+                shown = read_edges()
+                # Capture the full-strength edge color on this display. Windows
+                # can apply a different output transform to each monitor.
+                label._shade_edges(4.0)
+                app.processEvents()
+                ctypes.windll.dwmapi.DwmFlush()
+                full = read_edges()
+                assert all(g > b > r for r, g, b in full), full
+                label.pulse.resume()
+                label.pulse.setCurrentTime(2500)
+                label.ambient.pause()
+                app.processEvents()
+                ctypes.windll.dwmapi.DwmFlush()
+                dimmed = read_edges()
+                assert label.isHidden() and all(edge.isVisible() for edge in label.edges)
+                overlay._hide_notice()
+                app.processEvents()
+                ctypes.windll.dwmapi.DwmFlush()
+                background = read_edges()
+                for actual, base, reference in zip(shown, background, full):
+                    expected = tuple(b + (channel - b) * 0.25 for b, channel in zip(base, reference))
+                    assert max(abs(a - e) for a, e in zip(actual, expected)) < 12, (actual, base, expected)
+                assert background != shown
+                for actual, base, initial in zip(dimmed, background, shown):
+                    expected = tuple((b + start) / 2 for b, start in zip(base, initial))
+                    assert max(abs(a - e) for a, e in zip(actual, expected)) < 6, (actual, base, expected)
+            assert all(edge.isHidden() for edge in label.edges)
     finally:
         overlay.stop()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
