@@ -85,8 +85,9 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
 
 _remote_view.RemoteScreenCanvas = OracleRemoteCanvas
 _remote_view.QUALITY_PRESETS = (
+    *(preset for preset in _remote_view.QUALITY_PRESETS if preset[1] == 1920),
     ("Плавно (720p, до 25 к/с)", 1280, 75, 25.0),
-    *(preset for preset in _remote_view.QUALITY_PRESETS if preset[1] != 1280),
+    *(preset for preset in _remote_view.QUALITY_PRESETS if preset[1] not in (1920, 1280)),
 )
 
 

@@ -369,6 +369,54 @@ if "--pointer-native-check" in sys.argv:
     raise SystemExit(0)
 
 
+async def _check_demo_displays(report):
+    from student_app.ui.demo_overlay import DemoViewerOverlay
+    app = QApplication.instance() or QApplication(["Oracle demo display test"])
+    screen_list = list_monitors()
+    overlay = DemoViewerOverlay()
+    overlay.setWindowOpacity(0)
+    agent = SimpleNamespace(demo_overlay=overlay, config=SimpleNamespace(hotkey=""),
+                            _on_demo_control=lambda *_: overlay.stop_demo())
+    display = StudentDemoDisplay(agent)
+    class Wire:
+        def __init__(self):
+            self.reader = asyncio.StreamReader()
+        def write(self, data):
+            self.reader.feed_data(data)
+        async def drain(self):
+            pass
+    wire = Wire()
+    for index in [entry["index"] for entry in screen_list] + [999, None]:
+        payload = {"active": True, "title": "Урок", "fullscreen": True}
+        if index is not None:
+            payload["target_monitor"] = index
+        await send_json(wire, MessageType.DEMO_CONTROL, payload)
+        _, body = await _demo_client.read_frame(wire.reader)
+        display.receive(True, decode_json(body)["title"], True)
+        app.processEvents()
+        screen = overlay.windowHandle().screen()
+        entry = next((e for e in screen_list if e["index"] == index), None)
+        if entry:
+            assert (screen.geometry().x(), screen.geometry().y()) == (entry["left"], entry["top"])
+        else:
+            assert screen == app.primaryScreen()
+        assert overlay.isFullScreen() and overlay.geometry() == screen.geometry()
+        display.receive(False, "", True)
+        app.processEvents()
+        assert not overlay.isVisible()
+    report.write_text(f"PASS: {len(screen_list)} Windows monitors, fullscreen placement, fallback, legacy source, stop")
+
+
+if "--demo-display-check" in sys.argv:
+    report = Path(sys.argv[-1])
+    try:
+        asyncio.run(_check_demo_displays(report))
+    except Exception:
+        report.write_text(traceback.format_exc(), encoding="utf-8")
+        raise SystemExit(1)
+    raise SystemExit(0)
+
+
 if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:

@@ -98,19 +98,34 @@ async def _check_smooth_stream(folder):
         s.screen_mode = ScreenMode.THUMB
         window.cards[name] = StudentCardWidget(s, parent=window)
         sessions.append(s)
+    picker = window.demo_target_picker
+    picker.refresh()
+    picker.setCurrentIndex(picker.findData(2))
+    assert server.demo_target_monitor == 2
+    layout = window.btn_demo.parentWidget().layout()
+    assert layout.indexOf(picker) == layout.indexOf(window.btn_demo) - 1
+    assert layout.indexOf(window.demo_mon_combo) < layout.indexOf(picker)
+    await server.start_demo_broadcast(monitor=1)
+    for session in sessions:
+        kind, data = await read_frame(session.writer.reader)
+        assert kind == MessageType.DEMO_CONTROL and decode_json(data)["target_monitor"] == 2
+    await server.stop_demo_broadcast()
+    for session in sessions:
+        kind, data = await read_frame(session.writer.reader)
+        assert kind == MessageType.DEMO_CONTROL and not decode_json(data)["active"]
     front, second = sessions[:2]
     window._open_remote_for(front.client_id)
     dialog = window.remote_dialogs[front.client_id]
     settings = await front.writer.settings()
-    assert (settings["width"], settings["fps"], settings["monitor"]) == (1280, 25, 2)
+    assert (settings["width"], settings["quality"], settings["fps"], settings["monitor"]) == (1920, 88, 12, 2)
     for peer in sessions[1:]:
         assert (await peer.writer.settings())["fps"] == .5
 
-    assert dialog.quality_combo.currentText() == "Плавно (720p, до 25 к/с)"
+    assert dialog.quality_combo.currentText() == "HD Чёткое (1080p, 88%)"
     dialog.quality_combo.setCurrentIndex(1)
-    assert (await front.writer.settings())["width"] == 1920
-    dialog.quality_combo.setCurrentIndex(0)
     assert (await front.writer.settings())["width"] == 1280
+    dialog.quality_combo.setCurrentIndex(0)
+    assert (await front.writer.settings())["width"] == 1920
 
     rendered, grid = [], []
     order = []

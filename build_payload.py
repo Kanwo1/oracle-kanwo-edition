@@ -74,6 +74,6 @@ if __name__ == "__main__":
     folder = HERE / ("check" if test else "payload")
     build(PROJECT / "ClassroomTeacher (5).exe", folder / "OracleTeacher.exe",
           ["monitor_switch", "remote_cursor", "remote_control", "pointer_protocol", "pointer_hand", "teacher_sticker", "teacher_pointer", "oracle_ui", "update_protocol", "wallpaper_protocol", "teacher_update", "teacher_kanwo",
-           "control_panel", "oracle_mcp"] + (["check_kanwo_teacher"] if test else []))
+           "control_panel", "oracle_mcp", "teacher_demo"] + (["check_kanwo_teacher"] if test else []))
     build(PROJECT / "ClassroomStudent (1).exe", folder / "OracleStudent.exe",
-          ["remote_cursor", "pointer_protocol", "pointer_hand", "student_pointer", "update_protocol", "student_update", "wallpaper_protocol", "student_wallpaper", "student_sticker", "student_kanwo"] + (["check_kanwo_student"] if test else []), release)
+          ["remote_cursor", "pointer_protocol", "pointer_hand", "student_pointer", "update_protocol", "student_update", "wallpaper_protocol", "student_wallpaper", "student_sticker", "student_kanwo", "student_demo"] + (["check_kanwo_student"] if test else []), release)
