@@ -1,0 +1,585 @@
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Native Windows global hotkey registration via Win32 RegisterHotKey + Qt event filter.')
+              6 STORE_NAME               0 (__doc__)
+
+  3           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+  5          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (ctypes)
+             26 STORE_NAME               3 (ctypes)
+
+  6          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (logging)
+             34 STORE_NAME               4 (logging)
+
+  7          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (sys)
+             42 STORE_NAME               5 (sys)
+
+  8          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('wintypes',))
+             48 IMPORT_NAME              3 (ctypes)
+             50 IMPORT_FROM              6 (wintypes)
+             52 STORE_NAME               6 (wintypes)
+             54 POP_TOP
+
+  9          56 LOAD_CONST               1 (0)
+             58 LOAD_CONST               5 (('Callable',))
+             60 IMPORT_NAME              7 (typing)
+             62 IMPORT_FROM              8 (Callable)
+             64 STORE_NAME               8 (Callable)
+             66 POP_TOP
+
+ 11          68 LOAD_CONST               1 (0)
+             70 LOAD_CONST               6 (('QAbstractNativeEventFilter',))
+             72 IMPORT_NAME              9 (PySide6.QtCore)
+             74 IMPORT_FROM             10 (QAbstractNativeEventFilter)
+             76 STORE_NAME              10 (QAbstractNativeEventFilter)
+             78 POP_TOP
+
+ 13          80 PUSH_NULL
+             82 LOAD_NAME                4 (logging)
+             84 LOAD_ATTR               22 (getLogger)
+            104 LOAD_CONST               7 ('classroom_manager.student.hotkey')
+            106 CALL                     1
+            114 STORE_NAME              12 (logger)
+
+ 15         116 LOAD_CONST               8 (786)
+            118 STORE_NAME              13 (WM_HOTKEY)
+
+ 16         120 LOAD_CONST               9 (1)
+            122 STORE_NAME              14 (MOD_ALT)
+
+ 17         124 LOAD_CONST              10 (2)
+            126 STORE_NAME              15 (MOD_CONTROL)
+
+ 18         128 LOAD_CONST              11 (4)
+            130 STORE_NAME              16 (MOD_SHIFT)
+
+ 19         132 LOAD_CONST              12 (8)
+            134 STORE_NAME              17 (MOD_WIN)
+
+ 20         136 LOAD_CONST              13 (16384)
+            138 STORE_NAME              18 (MOD_NOREPEAT)
+
+ 22         140 BUILD_MAP                0
+
+ 23         142 LOAD_CONST              14 ('F1')
+            144 LOAD_CONST              15 (112)
+
+ 22         146 MAP_ADD                  1
+
+ 24         148 LOAD_CONST              16 ('F2')
+            150 LOAD_CONST              17 (113)
+
+ 22         152 MAP_ADD                  1
+
+ 25         154 LOAD_CONST              18 ('F3')
+            156 LOAD_CONST              19 (114)
+
+ 22         158 MAP_ADD                  1
+
+ 26         160 LOAD_CONST              20 ('F4')
+            162 LOAD_CONST              21 (115)
+
+ 22         164 MAP_ADD                  1
+
+ 27         166 LOAD_CONST              22 ('F5')
+            168 LOAD_CONST              23 (116)
+
+ 22         170 MAP_ADD                  1
+
+ 28         172 LOAD_CONST              24 ('F6')
+            174 LOAD_CONST              25 (117)
+
+ 22         176 MAP_ADD                  1
+
+ 29         178 LOAD_CONST              26 ('F7')
+            180 LOAD_CONST              27 (118)
+
+ 22         182 MAP_ADD                  1
+
+ 30         184 LOAD_CONST              28 ('F8')
+            186 LOAD_CONST              29 (119)
+
+ 22         188 MAP_ADD                  1
+
+ 31         190 LOAD_CONST              30 ('F9')
+            192 LOAD_CONST              31 (120)
+
+ 22         194 MAP_ADD                  1
+
+ 32         196 LOAD_CONST              32 ('F10')
+            198 LOAD_CONST              33 (121)
+
+ 22         200 MAP_ADD                  1
+
+ 33         202 LOAD_CONST              34 ('F11')
+            204 LOAD_CONST              35 (122)
+
+ 22         206 MAP_ADD                  1
+
+ 34         208 LOAD_CONST              36 ('F12')
+            210 LOAD_CONST              37 (123)
+
+ 22         212 MAP_ADD                  1
+
+ 35         214 LOAD_CONST              38 ('HOME')
+            216 LOAD_CONST              39 (36)
+
+ 22         218 MAP_ADD                  1
+
+ 36         220 LOAD_CONST              40 ('END')
+            222 LOAD_CONST              41 (35)
+
+ 22         224 MAP_ADD                  1
+
+ 37         226 LOAD_CONST              42 ('INSERT')
+            228 LOAD_CONST              43 (45)
+
+ 22         230 MAP_ADD                  1
+
+ 38         232 LOAD_CONST              44 ('DELETE')
+            234 LOAD_CONST              45 (46)
+
+ 22         236 MAP_ADD                  1
+
+ 39         238 LOAD_CONST              46 ('SPACE')
+            240 LOAD_CONST              47 (32)
+
+ 22         242 MAP_ADD                  1
+            244 STORE_NAME              19 (SPECIAL_VK_MAP)
+            246 LOAD_CONST              48 ('dict[str, int]')
+            248 LOAD_NAME               20 (__annotations__)
+            250 LOAD_CONST              49 ('SPECIAL_VK_MAP')
+            252 STORE_SUBSCR
+
+ 43         256 LOAD_CONST              53 (('hotkey_str', 'str', 'return', 'tuple[int, int] | None'))
+            258 LOAD_CONST              50 (<code object parse_hotkey_string, file "student_app\ui\hotkey.py", line 43>)
+            260 MAKE_FUNCTION            4 (annotations)
+            262 STORE_NAME              21 (parse_hotkey_string)
+
+ 72         264 PUSH_NULL
+            266 LOAD_BUILD_CLASS
+            268 LOAD_CONST              51 (<code object Win32GlobalHotkey, file "student_app\ui\hotkey.py", line 72>)
+            270 MAKE_FUNCTION            0
+            272 LOAD_CONST              52 ('Win32GlobalHotkey')
+            274 LOAD_NAME               10 (QAbstractNativeEventFilter)
+            276 CALL                     3
+            284 STORE_NAME              22 (Win32GlobalHotkey)
+            286 RETURN_CONST             3 (None)
+
+Disassembly of <code object parse_hotkey_string, file "student_app\ui\hotkey.py", line 43>:
+ 43           0 RESUME                   0
+
+ 45           2 LOAD_FAST                0 (hotkey_str)
+              4 LOAD_ATTR                1 (NULL|self + split)
+             24 LOAD_CONST               1 ('+')
+             26 CALL                     1
+             34 GET_ITER
+             36 LOAD_FAST_AND_CLEAR      1 (p)
+             38 SWAP                     2
+             40 BUILD_LIST               0
+             42 SWAP                     2
+        >>   44 FOR_ITER                49 (to 146)
+             48 STORE_FAST               1 (p)
+             50 LOAD_FAST                1 (p)
+             52 LOAD_ATTR                3 (NULL|self + strip)
+             72 CALL                     0
+             80 POP_JUMP_IF_TRUE         1 (to 84)
+             82 JUMP_BACKWARD           20 (to 44)
+        >>   84 LOAD_FAST                1 (p)
+             86 LOAD_ATTR                3 (NULL|self + strip)
+            106 CALL                     0
+            114 LOAD_ATTR                5 (NULL|self + upper)
+            134 CALL                     0
+            142 LIST_APPEND              2
+            144 JUMP_BACKWARD           51 (to 44)
+        >>  146 END_FOR
+            148 STORE_FAST               2 (parts)
+            150 STORE_FAST               1 (p)
+
+ 46         152 LOAD_FAST                2 (parts)
+            154 POP_JUMP_IF_TRUE         1 (to 158)
+
+ 47         156 RETURN_CONST             2 (None)
+
+ 49     >>  158 LOAD_GLOBAL              6 (MOD_NOREPEAT)
+            168 STORE_FAST               3 (mods)
+
+ 50         170 LOAD_CONST               3 (0)
+            172 STORE_FAST               4 (vk)
+
+ 51         174 LOAD_FAST                2 (parts)
+            176 GET_ITER
+        >>  178 FOR_ITER               133 (to 448)
+            182 STORE_FAST               5 (part)
+
+ 52         184 LOAD_FAST                5 (part)
+            186 LOAD_CONST               4 (('CTRL', 'CONTROL'))
+            188 CONTAINS_OP              0
+            190 POP_JUMP_IF_FALSE       10 (to 212)
+
+ 53         192 LOAD_FAST                3 (mods)
+            194 LOAD_GLOBAL              8 (MOD_CONTROL)
+            204 BINARY_OP               20 (|=)
+            208 STORE_FAST               3 (mods)
+            210 JUMP_BACKWARD           17 (to 178)
+
+ 54     >>  212 LOAD_FAST                5 (part)
+            214 LOAD_CONST               5 ('ALT')
+            216 COMPARE_OP              40 (==)
+            220 POP_JUMP_IF_FALSE       10 (to 242)
+
+ 55         222 LOAD_FAST                3 (mods)
+            224 LOAD_GLOBAL             10 (MOD_ALT)
+            234 BINARY_OP               20 (|=)
+            238 STORE_FAST               3 (mods)
+            240 JUMP_BACKWARD           32 (to 178)
+
+ 56     >>  242 LOAD_FAST                5 (part)
+            244 LOAD_CONST               6 ('SHIFT')
+            246 COMPARE_OP              40 (==)
+            250 POP_JUMP_IF_FALSE       10 (to 272)
+
+ 57         252 LOAD_FAST                3 (mods)
+            254 LOAD_GLOBAL             12 (MOD_SHIFT)
+            264 BINARY_OP               20 (|=)
+            268 STORE_FAST               3 (mods)
+            270 JUMP_BACKWARD           47 (to 178)
+
+ 58     >>  272 LOAD_FAST                5 (part)
+            274 LOAD_CONST               7 (('WIN', 'META'))
+            276 CONTAINS_OP              0
+            278 POP_JUMP_IF_FALSE       10 (to 300)
+
+ 59         280 LOAD_FAST                3 (mods)
+            282 LOAD_GLOBAL             14 (MOD_WIN)
+            292 BINARY_OP               20 (|=)
+            296 STORE_FAST               3 (mods)
+            298 JUMP_BACKWARD           61 (to 178)
+
+ 60     >>  300 LOAD_FAST                5 (part)
+            302 LOAD_GLOBAL             16 (SPECIAL_VK_MAP)
+            312 CONTAINS_OP              0
+            314 POP_JUMP_IF_FALSE       10 (to 336)
+
+ 61         316 LOAD_GLOBAL             16 (SPECIAL_VK_MAP)
+            326 LOAD_FAST                5 (part)
+            328 BINARY_SUBSCR
+            332 STORE_FAST               4 (vk)
+            334 JUMP_BACKWARD           79 (to 178)
+
+ 62     >>  336 LOAD_GLOBAL             19 (NULL + len)
+            346 LOAD_FAST                5 (part)
+            348 CALL                     1
+            356 LOAD_CONST               8 (1)
+            358 COMPARE_OP              40 (==)
+            362 POP_JUMP_IF_FALSE       40 (to 444)
+            364 LOAD_CONST               9 ('A')
+            366 LOAD_FAST                5 (part)
+            368 SWAP                     2
+            370 COPY                     2
+            372 COMPARE_OP              26 (<=)
+            376 POP_JUMP_IF_FALSE        5 (to 388)
+            378 LOAD_CONST              10 ('Z')
+            380 COMPARE_OP              26 (<=)
+            384 POP_JUMP_IF_TRUE        17 (to 420)
+            386 JUMP_FORWARD             1 (to 390)
+        >>  388 POP_TOP
+        >>  390 LOAD_CONST              11 ('0')
+            392 LOAD_FAST                5 (part)
+            394 SWAP                     2
+            396 COPY                     2
+            398 COMPARE_OP              26 (<=)
+            402 POP_JUMP_IF_FALSE        5 (to 414)
+            404 LOAD_CONST              12 ('9')
+            406 COMPARE_OP              26 (<=)
+            410 POP_JUMP_IF_FALSE       16 (to 444)
+            412 JUMP_FORWARD             3 (to 420)
+        >>  414 POP_TOP
+
+ 65         416 POP_TOP
+            418 RETURN_CONST             2 (None)
+
+ 63     >>  420 LOAD_GLOBAL             21 (NULL + ord)
+            430 LOAD_FAST                5 (part)
+            432 CALL                     1
+            440 STORE_FAST               4 (vk)
+            442 JUMP_BACKWARD          133 (to 178)
+
+ 65     >>  444 POP_TOP
+            446 RETURN_CONST             2 (None)
+
+ 51     >>  448 END_FOR
+
+ 67         450 LOAD_FAST                4 (vk)
+            452 LOAD_CONST               3 (0)
+            454 COMPARE_OP              40 (==)
+            458 POP_JUMP_IF_FALSE        1 (to 462)
+
+ 68         460 RETURN_CONST             2 (None)
+
+ 69     >>  462 LOAD_FAST                3 (mods)
+            464 LOAD_FAST                4 (vk)
+            466 BUILD_TUPLE              2
+            468 RETURN_VALUE
+        >>  470 SWAP                     2
+            472 POP_TOP
+
+ 45         474 SWAP                     2
+            476 STORE_FAST               1 (p)
+            478 RERAISE                  0
+ExceptionTable:
+  40 to 80 -> 470 [2]
+  84 to 146 -> 470 [2]
+
+Disassembly of <code object Win32GlobalHotkey, file "student_app\ui\hotkey.py", line 72>:
+              0 MAKE_CELL                0 (__class__)
+
+ 72           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('Win32GlobalHotkey')
+             10 STORE_NAME               2 (__qualname__)
+
+ 73          12 LOAD_CONST               1 ('Registers a thread-level Win32 global hotkey and fires a callback when pressed.')
+             14 STORE_NAME               3 (__doc__)
+
+ 75          16 LOAD_CONST               6 (('hotkey_id', 'int', 'callback', 'Callable[[], None]', 'return', 'None'))
+             18 LOAD_CLOSURE             0 (__class__)
+             20 BUILD_TUPLE              1
+             22 LOAD_CONST               2 (<code object __init__, file "student_app\ui\hotkey.py", line 75>)
+             24 MAKE_FUNCTION           12 (annotations, closure)
+             26 STORE_NAME               4 (__init__)
+
+ 81          28 LOAD_CONST               7 (('hotkey_str', 'str', 'return', 'bool'))
+             30 LOAD_CONST               3 (<code object register, file "student_app\ui\hotkey.py", line 81>)
+             32 MAKE_FUNCTION            4 (annotations)
+             34 STORE_NAME               5 (register)
+
+ 98          36 LOAD_CONST               8 (('return', 'None'))
+             38 LOAD_CONST               4 (<code object unregister, file "student_app\ui\hotkey.py", line 98>)
+             40 MAKE_FUNCTION            4 (annotations)
+             42 STORE_NAME               6 (unregister)
+
+103          44 LOAD_CONST               5 (<code object nativeEventFilter, file "student_app\ui\hotkey.py", line 103>)
+             46 MAKE_FUNCTION            0
+             48 STORE_NAME               7 (nativeEventFilter)
+             50 LOAD_CLOSURE             0 (__class__)
+             52 COPY                     1
+             54 STORE_NAME               8 (__classcell__)
+             56 RETURN_VALUE
+
+Disassembly of <code object __init__, file "student_app\ui\hotkey.py", line 75>:
+              0 COPY_FREE_VARS           1
+
+ 75           2 RESUME                   0
+
+ 76           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               3 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 CALL                     0
+             30 POP_TOP
+
+ 77          32 LOAD_FAST                1 (hotkey_id)
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (_hotkey_id)
+
+ 78          46 LOAD_FAST                2 (callback)
+             48 LOAD_FAST                0 (self)
+             50 STORE_ATTR               3 (_callback)
+
+ 79          60 LOAD_CONST               1 (False)
+             62 LOAD_FAST                0 (self)
+             64 STORE_ATTR               4 (_registered)
+             74 RETURN_CONST             0 (None)
+
+Disassembly of <code object register, file "student_app\ui\hotkey.py", line 81>:
+ 81           0 RESUME                   0
+
+ 82           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+ 83          40 RETURN_CONST             2 (False)
+
+ 84     >>   42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                5 (NULL|self + unregister)
+             64 CALL                     0
+             72 POP_TOP
+
+ 85          74 LOAD_GLOBAL              7 (NULL + parse_hotkey_string)
+             84 LOAD_FAST                1 (hotkey_str)
+             86 CALL                     1
+             94 STORE_FAST               2 (parsed)
+
+ 86          96 LOAD_FAST                2 (parsed)
+             98 POP_JUMP_IF_NOT_NONE    23 (to 146)
+
+ 87         100 LOAD_GLOBAL              8 (logger)
+            110 LOAD_ATTR               11 (NULL|self + warning)
+            130 LOAD_CONST               3 ('Invalid hotkey format: %s')
+            132 LOAD_FAST                1 (hotkey_str)
+            134 CALL                     2
+            142 POP_TOP
+
+ 88         144 RETURN_CONST             2 (False)
+
+ 89     >>  146 LOAD_FAST                2 (parsed)
+            148 UNPACK_SEQUENCE          2
+            152 STORE_FAST               3 (mods)
+            154 STORE_FAST               4 (vk)
+
+ 90         156 LOAD_GLOBAL             13 (NULL + bool)
+            166 LOAD_GLOBAL             14 (ctypes)
+            176 LOAD_ATTR               16 (windll)
+            196 LOAD_ATTR               18 (user32)
+            216 LOAD_ATTR               21 (NULL|self + RegisterHotKey)
+            236 LOAD_CONST               0 (None)
+            238 LOAD_FAST                0 (self)
+            240 LOAD_ATTR               22 (_hotkey_id)
+            260 LOAD_FAST                3 (mods)
+            262 LOAD_FAST                4 (vk)
+            264 CALL                     4
+            272 CALL                     1
+            280 STORE_FAST               5 (ok)
+
+ 91         282 LOAD_FAST                5 (ok)
+            284 LOAD_FAST                0 (self)
+            286 STORE_ATTR              12 (_registered)
+
+ 92         296 LOAD_FAST                5 (ok)
+            298 POP_JUMP_IF_FALSE       24 (to 348)
+
+ 93         300 LOAD_GLOBAL              8 (logger)
+            310 LOAD_ATTR               27 (NULL|self + info)
+            330 LOAD_CONST               4 ('Registered global hotkey: %s')
+            332 LOAD_FAST                1 (hotkey_str)
+            334 CALL                     2
+            342 POP_TOP
+
+ 96         344 LOAD_FAST                5 (ok)
+            346 RETURN_VALUE
+
+ 95     >>  348 LOAD_GLOBAL              8 (logger)
+            358 LOAD_ATTR               11 (NULL|self + warning)
+            378 LOAD_CONST               5 ('Could not register global hotkey %s (already in use?)')
+            380 LOAD_FAST                1 (hotkey_str)
+            382 CALL                     2
+            390 POP_TOP
+
+ 96         392 LOAD_FAST                5 (ok)
+            394 RETURN_VALUE
+
+Disassembly of <code object unregister, file "student_app\ui\hotkey.py", line 98>:
+ 98           0 RESUME                   0
+
+ 99           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       73 (to 186)
+             40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                4 (_registered)
+             62 POP_JUMP_IF_FALSE       60 (to 184)
+
+100          64 LOAD_GLOBAL              6 (ctypes)
+             74 LOAD_ATTR                8 (windll)
+             94 LOAD_ATTR               10 (user32)
+            114 LOAD_ATTR               13 (NULL|self + UnregisterHotKey)
+            134 LOAD_CONST               0 (None)
+            136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR               14 (_hotkey_id)
+            158 CALL                     2
+            166 POP_TOP
+
+101         168 LOAD_CONST               2 (False)
+            170 LOAD_FAST                0 (self)
+            172 STORE_ATTR               2 (_registered)
+            182 RETURN_CONST             0 (None)
+
+ 99     >>  184 RETURN_CONST             0 (None)
+        >>  186 RETURN_CONST             0 (None)
+
+Disassembly of <code object nativeEventFilter, file "student_app\ui\hotkey.py", line 103>:
+103           0 RESUME                   0
+
+104           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+105          40 RETURN_CONST             2 ((False, 0))
+
+106     >>   42 NOP
+
+107          44 LOAD_GLOBAL              5 (NULL + bytes)
+             54 LOAD_FAST                1 (eventType)
+             56 CALL                     1
+             64 LOAD_CONST               3 ((b'windows_generic_MSG', b'windows_dispatcher_MSG'))
+             66 CONTAINS_OP              0
+             68 POP_JUMP_IF_FALSE      101 (to 272)
+
+108          70 LOAD_GLOBAL              6 (wintypes)
+             80 LOAD_ATTR                8 (MSG)
+            100 LOAD_ATTR               11 (NULL|self + from_address)
+            120 LOAD_GLOBAL             13 (NULL + int)
+            130 LOAD_FAST                2 (message)
+            132 CALL                     1
+            140 CALL                     1
+            148 STORE_FAST               3 (msg)
+
+109         150 LOAD_FAST                3 (msg)
+            152 LOAD_ATTR               14 (message)
+            172 LOAD_GLOBAL             16 (WM_HOTKEY)
+            182 COMPARE_OP              40 (==)
+            186 POP_JUMP_IF_FALSE       42 (to 272)
+            188 LOAD_FAST                3 (msg)
+            190 LOAD_ATTR               18 (wParam)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR               20 (_hotkey_id)
+            232 COMPARE_OP              40 (==)
+            236 POP_JUMP_IF_FALSE       17 (to 272)
+
+110         238 LOAD_FAST                0 (self)
+            240 LOAD_ATTR               23 (NULL|self + _callback)
+            260 CALL                     0
+            268 POP_TOP
+
+111         270 RETURN_CONST             4 ((True, 0))
+
+114     >>  272 RETURN_CONST             2 ((False, 0))
+        >>  274 PUSH_EXC_INFO
+
+112         276 LOAD_GLOBAL             24 (Exception)
+            286 CHECK_EXC_MATCH
+            288 POP_JUMP_IF_FALSE        3 (to 296)
+            290 POP_TOP
+
+113         292 POP_EXCEPT
+
+114         294 RETURN_CONST             2 ((False, 0))
+
+112     >>  296 RERAISE                  0
+        >>  298 COPY                     3
+            300 POP_EXCEPT
+            302 RERAISE                  1
+ExceptionTable:
+  44 to 268 -> 274 [0]
+  274 to 290 -> 298 [1] lasti
+  296 to 296 -> 298 [1] lasti

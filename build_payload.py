@@ -46,13 +46,13 @@ def build(original, output, scripts, release=None):
         if name == "main":
             if release is not None:
                 write("oracle_release", packed(compile(f"_ORACLE_RELEASE = {release}\n", "oracle_release.py", "exec")))
-            if "pointer_protocol" in scripts:
-                for asset in sorted((HERE / "stickers").glob("*.webp")):
+            if "src/shared/pointer_protocol" in scripts:
+                for asset in sorted((HERE / "src/shared/stickers").glob("*.webp")):
                     data = asset.read_bytes()
                     write(f"oracle-stickers\\{asset.name}", (data, len(data), 0, b"x"))
             for script in scripts:
                 source = HERE / f"{script}.py"
-                write(script, packed(compile(source.read_text(encoding="utf-8"), source.name, "exec")))
+                write(source.stem, packed(compile(source.read_text(encoding="utf-8"), source.name, "exec")))
             entry = packed(app_name(marshal.loads(unpack(entry))))
         write(name, entry)
     trailer = COOKIE.pack(cookie[0], len(body) + len(toc) + COOKIE.size,
@@ -61,7 +61,7 @@ def build(original, output, scripts, release=None):
     output.write_bytes(raw[:start] + body + toc + trailer)
     _, _, _, _, actual = read_archive(output)
     assert all(actual[k] == v for k, v in entries.items() if k != "main")
-    assert all(list(actual).index(s) < list(actual).index("main") for s in scripts)
+    assert all(list(actual).index(Path(s).name) < list(actual).index("main") for s in scripts)
 
 
 if __name__ == "__main__":
@@ -72,8 +72,21 @@ if __name__ == "__main__":
     if not 0 < release < 2**63:
         raise SystemExit("Invalid Oracle release number.")
     folder = HERE / ("check" if test else "payload")
-    build(PROJECT / "ClassroomTeacher (5).exe", folder / "OracleTeacher.exe",
-          ["monitor_switch", "remote_cursor", "remote_control", "pointer_protocol", "pointer_hand", "teacher_sticker", "teacher_pointer", "oracle_ui", "update_protocol", "wallpaper_protocol", "teacher_update", "teacher_kanwo",
-           "control_panel", "oracle_mcp", "teacher_demo"] + (["check_kanwo_teacher"] if test else []))
-    build(PROJECT / "ClassroomStudent (1).exe", folder / "OracleStudent.exe",
-          ["remote_cursor", "pointer_protocol", "pointer_hand", "student_pointer", "update_protocol", "student_update", "wallpaper_protocol", "student_wallpaper", "student_sticker", "student_kanwo", "student_demo"] + (["check_kanwo_student"] if test else []), release)
+    teacher = [
+        "src/teacher/monitor_switch", "src/shared/remote_cursor", "src/teacher/remote_control",
+        "src/shared/pointer_protocol", "src/shared/pointer_hand", "src/teacher/teacher_sticker",
+        "src/teacher/teacher_pointer", "src/teacher/oracle_ui", "src/shared/update_protocol",
+        "src/shared/wallpaper_protocol", "src/teacher/teacher_update", "src/teacher/teacher_kanwo",
+        "src/teacher/control_panel", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
+    ]
+    student = [
+        "src/shared/remote_cursor", "src/shared/pointer_protocol", "src/shared/pointer_hand",
+        "src/student/student_pointer", "src/shared/update_protocol", "src/student/student_update",
+        "src/shared/wallpaper_protocol", "src/student/student_wallpaper", "src/student/student_sticker",
+        "src/student/student_kanwo", "src/student/student_demo",
+    ]
+    if test:
+        teacher.append("tests/check_kanwo_teacher")
+        student.append("tests/check_kanwo_student")
+    build(PROJECT / "ClassroomTeacher (5).exe", folder / "OracleTeacher.exe", teacher)
+    build(PROJECT / "ClassroomStudent (1).exe", folder / "OracleStudent.exe", student, release)

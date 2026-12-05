@@ -1,0 +1,626 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Windows system info, PowerShell execution, and power actions for the Student agent.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (ctypes)
+             32 STORE_NAME               4 (ctypes)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (getpass)
+             40 STORE_NAME               5 (getpass)
+
+  8          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (os)
+             48 STORE_NAME               6 (os)
+
+  9          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               3 (None)
+             54 IMPORT_NAME              7 (platform)
+             56 STORE_NAME               7 (platform)
+
+ 10          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               3 (None)
+             62 IMPORT_NAME              8 (socket)
+             64 STORE_NAME               8 (socket)
+
+ 11          66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               3 (None)
+             70 IMPORT_NAME              9 (subprocess)
+             72 STORE_NAME               9 (subprocess)
+
+ 12          74 LOAD_CONST               1 (0)
+             76 LOAD_CONST               3 (None)
+             78 IMPORT_NAME             10 (sys)
+             80 STORE_NAME              10 (sys)
+
+ 13          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               4 (('Any',))
+             86 IMPORT_NAME             11 (typing)
+             88 IMPORT_FROM             12 (Any)
+             90 STORE_NAME              12 (Any)
+             92 POP_TOP
+
+ 15          94 LOAD_CONST               1 (0)
+             96 LOAD_CONST               5 (('list_monitors',))
+             98 IMPORT_NAME             13 (student_app.handlers.screen_capture)
+            100 IMPORT_FROM             14 (list_monitors)
+            102 STORE_NAME              14 (list_monitors)
+            104 POP_TOP
+
+ 18         106 LOAD_CONST              11 (('return', 'str'))
+            108 LOAD_CONST               6 (<code object get_active_window_title, file "student_app\handlers\system_ops.py", line 18>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              15 (get_active_window_title)
+
+ 37         114 LOAD_CONST              12 (('return', 'tuple[int, int]'))
+            116 LOAD_CONST               7 (<code object get_screen_resolution, file "student_app\handlers\system_ops.py", line 37>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              16 (get_screen_resolution)
+
+ 48         122 LOAD_CONST              13 (('return', 'dict[str, Any]'))
+            124 LOAD_CONST               8 (<code object get_system_info, file "student_app\handlers\system_ops.py", line 48>)
+            126 MAKE_FUNCTION            4 (annotations)
+            128 STORE_NAME              17 (get_system_info)
+
+ 63         130 LOAD_CONST              14 ((30.0,))
+            132 LOAD_CONST              15 (('script', 'str', 'timeout', 'float', 'return', 'dict[str, Any]'))
+            134 LOAD_CONST               9 (<code object run_powershell, file "student_app\handlers\system_ops.py", line 63>)
+            136 MAKE_FUNCTION            5 (defaults, annotations)
+            138 STORE_NAME              18 (run_powershell)
+
+108         140 LOAD_CONST              16 (('action', 'str', 'return', 'dict[str, Any]'))
+            142 LOAD_CONST              10 (<code object execute_power_action, file "student_app\handlers\system_ops.py", line 108>)
+            144 MAKE_FUNCTION            4 (annotations)
+            146 STORE_NAME              19 (execute_power_action)
+            148 RETURN_CONST             3 (None)
+
+Disassembly of <code object get_active_window_title, file "student_app\handlers\system_ops.py", line 18>:
+ 18           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+ 21          40 RETURN_CONST             2 ('')
+
+ 22     >>   42 NOP
+
+ 23          44 LOAD_GLOBAL              4 (ctypes)
+             54 LOAD_ATTR                6 (windll)
+             74 LOAD_ATTR                8 (user32)
+             94 STORE_FAST               0 (user32)
+
+ 24          96 LOAD_FAST                0 (user32)
+             98 LOAD_ATTR               11 (NULL|self + GetForegroundWindow)
+            118 CALL                     0
+            126 STORE_FAST               1 (hwnd)
+
+ 25         128 LOAD_FAST                1 (hwnd)
+            130 POP_JUMP_IF_TRUE         1 (to 134)
+
+ 26         132 RETURN_CONST             2 ('')
+
+ 27     >>  134 LOAD_FAST                0 (user32)
+            136 LOAD_ATTR               13 (NULL|self + GetWindowTextLengthW)
+            156 LOAD_FAST                1 (hwnd)
+            158 CALL                     1
+            166 STORE_FAST               2 (length)
+
+ 28         168 LOAD_FAST                2 (length)
+            170 LOAD_CONST               3 (0)
+            172 COMPARE_OP              26 (<=)
+            176 POP_JUMP_IF_FALSE        1 (to 180)
+
+ 29         178 RETURN_CONST             2 ('')
+
+ 30     >>  180 LOAD_GLOBAL              5 (NULL + ctypes)
+            190 LOAD_ATTR               14 (create_unicode_buffer)
+            210 LOAD_FAST                2 (length)
+            212 LOAD_CONST               4 (1)
+            214 BINARY_OP                0 (+)
+            218 CALL                     1
+            226 STORE_FAST               3 (buf)
+
+ 31         228 LOAD_FAST                0 (user32)
+            230 LOAD_ATTR               17 (NULL|self + GetWindowTextW)
+            250 LOAD_FAST                1 (hwnd)
+            252 LOAD_FAST                3 (buf)
+            254 LOAD_FAST                2 (length)
+            256 LOAD_CONST               4 (1)
+            258 BINARY_OP                0 (+)
+            262 CALL                     3
+            270 POP_TOP
+
+ 32         272 LOAD_FAST                3 (buf)
+            274 LOAD_ATTR               18 (value)
+            294 LOAD_CONST               5 (None)
+            296 LOAD_CONST               6 (120)
+            298 BINARY_SLICE
+            300 RETURN_VALUE
+        >>  302 PUSH_EXC_INFO
+
+ 33         304 LOAD_GLOBAL             20 (Exception)
+            314 CHECK_EXC_MATCH
+            316 POP_JUMP_IF_FALSE        3 (to 324)
+            318 POP_TOP
+
+ 34         320 POP_EXCEPT
+            322 RETURN_CONST             2 ('')
+
+ 33     >>  324 RERAISE                  0
+        >>  326 COPY                     3
+            328 POP_EXCEPT
+            330 RERAISE                  1
+ExceptionTable:
+  44 to 130 -> 302 [0]
+  134 to 176 -> 302 [0]
+  180 to 298 -> 302 [0]
+  302 to 318 -> 326 [1] lasti
+  324 to 324 -> 326 [1] lasti
+
+Disassembly of <code object get_screen_resolution, file "student_app\handlers\system_ops.py", line 37>:
+ 37           0 RESUME                   0
+
+ 39           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       79 (to 198)
+
+ 40          40 NOP
+
+ 41          42 LOAD_GLOBAL              4 (ctypes)
+             52 LOAD_ATTR                6 (windll)
+             72 LOAD_ATTR                8 (user32)
+             92 STORE_FAST               0 (user32)
+
+ 42          94 LOAD_GLOBAL             11 (NULL + int)
+            104 LOAD_FAST                0 (user32)
+            106 LOAD_ATTR               13 (NULL|self + GetSystemMetrics)
+            126 LOAD_CONST               2 (0)
+            128 CALL                     1
+            136 CALL                     1
+            144 LOAD_GLOBAL             11 (NULL + int)
+            154 LOAD_FAST                0 (user32)
+            156 LOAD_ATTR               13 (NULL|self + GetSystemMetrics)
+            176 LOAD_CONST               3 (1)
+            178 CALL                     1
+            186 CALL                     1
+            194 BUILD_TUPLE              2
+            196 RETURN_VALUE
+
+ 45     >>  198 RETURN_CONST             4 ((1920, 1080))
+        >>  200 PUSH_EXC_INFO
+
+ 43         202 LOAD_GLOBAL             14 (Exception)
+            212 CHECK_EXC_MATCH
+            214 POP_JUMP_IF_FALSE        3 (to 222)
+            216 POP_TOP
+
+ 44         218 POP_EXCEPT
+
+ 45         220 RETURN_CONST             4 ((1920, 1080))
+
+ 43     >>  222 RERAISE                  0
+        >>  224 COPY                     3
+            226 POP_EXCEPT
+            228 RERAISE                  1
+ExceptionTable:
+  42 to 194 -> 200 [0]
+  200 to 216 -> 224 [1] lasti
+  222 to 222 -> 224 [1] lasti
+
+Disassembly of <code object get_system_info, file "student_app\handlers\system_ops.py", line 48>:
+ 48           0 RESUME                   0
+
+ 50           2 LOAD_GLOBAL              1 (NULL + get_screen_resolution)
+             12 CALL                     0
+             20 UNPACK_SEQUENCE          2
+             24 STORE_FAST               0 (w)
+             26 STORE_FAST               1 (h)
+
+ 52          28 LOAD_GLOBAL              3 (NULL + socket)
+             38 LOAD_ATTR                4 (gethostname)
+             58 CALL                     0
+
+ 53          66 LOAD_GLOBAL              7 (NULL + getpass)
+             76 LOAD_ATTR                8 (getuser)
+             96 CALL                     0
+
+ 54         104 LOAD_GLOBAL             11 (NULL + platform)
+            114 LOAD_ATTR               12 (system)
+            134 CALL                     0
+            142 FORMAT_VALUE             0
+            144 LOAD_CONST               1 (' ')
+            146 LOAD_GLOBAL             11 (NULL + platform)
+            156 LOAD_ATTR               14 (release)
+            176 CALL                     0
+            184 FORMAT_VALUE             0
+            186 LOAD_CONST               2 (' (')
+            188 LOAD_GLOBAL             11 (NULL + platform)
+            198 LOAD_ATTR               16 (version)
+            218 CALL                     0
+            226 FORMAT_VALUE             0
+            228 LOAD_CONST               3 (')')
+            230 BUILD_STRING             6
+
+ 55         232 LOAD_GLOBAL             19 (NULL + os)
+            242 LOAD_ATTR               20 (cpu_count)
+            262 CALL                     0
+            270 COPY                     1
+            272 POP_JUMP_IF_TRUE         2 (to 278)
+            274 POP_TOP
+            276 LOAD_CONST               4 (1)
+
+ 56     >>  278 LOAD_FAST                0 (w)
+
+ 57         280 LOAD_FAST                1 (h)
+
+ 58         282 LOAD_GLOBAL             23 (NULL + list_monitors)
+            292 CALL                     0
+
+ 59         300 LOAD_GLOBAL             25 (NULL + get_active_window_title)
+            310 CALL                     0
+
+ 51         318 LOAD_CONST               5 (('hostname', 'username', 'os', 'cpu_count', 'screen_width', 'screen_height', 'monitors', 'active_window'))
+            320 BUILD_CONST_KEY_MAP      8
+            322 RETURN_VALUE
+
+Disassembly of <code object run_powershell, file "student_app\handlers\system_ops.py", line 63>:
+ 63           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+ 65           6 LOAD_FAST                0 (script)
+              8 POP_JUMP_IF_FALSE       16 (to 42)
+             10 LOAD_FAST                0 (script)
+             12 LOAD_ATTR                1 (NULL|self + strip)
+             32 CALL                     0
+             40 POP_JUMP_IF_TRUE         6 (to 54)
+
+ 66     >>   42 LOAD_CONST               1 (-1)
+             44 LOAD_CONST               2 ('')
+             46 LOAD_CONST               3 ('Пустая команда')
+             48 LOAD_CONST               4 (('returncode', 'stdout', 'stderr'))
+             50 BUILD_CONST_KEY_MAP      3
+             52 RETURN_VALUE
+
+ 69     >>   54 LOAD_CONST               5 ('[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $OutputEncoding = [System.Text.Encoding]::UTF8; ')
+
+ 71          56 LOAD_FAST                0 (script)
+
+ 69          58 BINARY_OP                0 (+)
+
+ 68          62 STORE_FAST               2 (wrapped)
+
+ 74          64 LOAD_GLOBAL              3 (NULL + getattr)
+             74 LOAD_GLOBAL              4 (subprocess)
+             84 LOAD_CONST               6 ('CREATE_NO_WINDOW')
+             86 LOAD_CONST               7 (0)
+             88 CALL                     3
+             96 STORE_FAST               3 (creation_flags)
+
+ 75          98 LOAD_GLOBAL              7 (NULL + asyncio)
+            108 LOAD_ATTR                8 (create_subprocess_exec)
+
+ 76         128 LOAD_CONST               8 ('powershell.exe')
+
+ 77         130 LOAD_CONST               9 ('-NoProfile')
+
+ 78         132 LOAD_CONST              10 ('-NonInteractive')
+
+ 79         134 LOAD_CONST              11 ('-ExecutionPolicy')
+
+ 80         136 LOAD_CONST              12 ('Bypass')
+
+ 81         138 LOAD_CONST              13 ('-Command')
+
+ 82         140 LOAD_FAST                2 (wrapped)
+
+ 83         142 LOAD_GLOBAL              6 (asyncio)
+            152 LOAD_ATTR                4 (subprocess)
+            172 LOAD_ATTR               10 (PIPE)
+
+ 84         192 LOAD_GLOBAL              6 (asyncio)
+            202 LOAD_ATTR                4 (subprocess)
+            222 LOAD_ATTR               10 (PIPE)
+
+ 85         242 LOAD_FAST                3 (creation_flags)
+
+ 75         244 KW_NAMES                14 (('stdout', 'stderr', 'creationflags'))
+            246 CALL                    10
+            254 GET_AWAITABLE            0
+            256 LOAD_CONST              15 (None)
+        >>  258 SEND                     3 (to 268)
+            262 YIELD_VALUE              2
+            264 RESUME                   3
+            266 JUMP_BACKWARD_NO_INTERRUPT     5 (to 258)
+        >>  268 END_SEND
+            270 STORE_FAST               4 (proc)
+
+ 88         272 NOP
+
+ 89         274 LOAD_GLOBAL              7 (NULL + asyncio)
+            284 LOAD_ATTR               12 (wait_for)
+            304 LOAD_FAST                4 (proc)
+            306 LOAD_ATTR               15 (NULL|self + communicate)
+            326 CALL                     0
+            334 LOAD_FAST                1 (timeout)
+            336 KW_NAMES                16 (('timeout',))
+            338 CALL                     2
+            346 GET_AWAITABLE            0
+            348 LOAD_CONST              15 (None)
+        >>  350 SEND                     3 (to 360)
+            354 YIELD_VALUE              3
+            356 RESUME                   3
+            358 JUMP_BACKWARD_NO_INTERRUPT     5 (to 350)
+        >>  360 END_SEND
+            362 UNPACK_SEQUENCE          2
+            366 STORE_FAST               5 (stdout_b)
+            368 STORE_FAST               6 (stderr_b)
+
+101         370 LOAD_GLOBAL             23 (NULL + int)
+            380 LOAD_FAST                4 (proc)
+            382 LOAD_ATTR               24 (returncode)
+            402 COPY                     1
+            404 POP_JUMP_IF_TRUE         2 (to 410)
+            406 POP_TOP
+            408 LOAD_CONST               7 (0)
+        >>  410 CALL                     1
+
+102         418 LOAD_FAST                5 (stdout_b)
+            420 LOAD_ATTR               27 (NULL|self + decode)
+            440 LOAD_CONST              22 ('utf-8')
+            442 LOAD_CONST              23 ('replace')
+            444 KW_NAMES                24 (('errors',))
+            446 CALL                     2
+
+103         454 LOAD_FAST                6 (stderr_b)
+            456 LOAD_ATTR               27 (NULL|self + decode)
+            476 LOAD_CONST              22 ('utf-8')
+            478 LOAD_CONST              23 ('replace')
+            480 KW_NAMES                24 (('errors',))
+            482 CALL                     2
+
+104         490 LOAD_CONST              25 (False)
+
+100         492 LOAD_CONST              21 (('returncode', 'stdout', 'stderr', 'timed_out'))
+            494 BUILD_CONST_KEY_MAP      4
+            496 RETURN_VALUE
+
+ 75     >>  498 CLEANUP_THROW
+            500 JUMP_BACKWARD          117 (to 268)
+
+ 89     >>  502 CLEANUP_THROW
+            504 JUMP_BACKWARD           73 (to 360)
+        >>  506 PUSH_EXC_INFO
+
+ 90         508 LOAD_GLOBAL              6 (asyncio)
+            518 LOAD_ATTR               16 (TimeoutError)
+            538 CHECK_EXC_MATCH
+            540 POP_JUMP_IF_FALSE       56 (to 654)
+            542 POP_TOP
+
+ 91         544 LOAD_FAST                4 (proc)
+            546 LOAD_ATTR               19 (NULL|self + kill)
+            566 CALL                     0
+            574 POP_TOP
+
+ 92         576 LOAD_FAST                4 (proc)
+            578 LOAD_ATTR               21 (NULL|self + wait)
+            598 CALL                     0
+            606 GET_AWAITABLE            0
+            608 LOAD_CONST              15 (None)
+        >>  610 SEND                     4 (to 622)
+            614 YIELD_VALUE              3
+            616 RESUME                   3
+            618 JUMP_BACKWARD_NO_INTERRUPT     5 (to 610)
+        >>  620 CLEANUP_THROW
+        >>  622 END_SEND
+            624 POP_TOP
+
+ 94         626 LOAD_CONST               1 (-1)
+
+ 95         628 LOAD_CONST               2 ('')
+
+ 96         630 LOAD_CONST              17 ('Превышен таймаут выполнения (')
+            632 LOAD_FAST                1 (timeout)
+            634 LOAD_CONST              18 ('.0f')
+            636 FORMAT_VALUE             4 (with format)
+            638 LOAD_CONST              19 (' с)')
+            640 BUILD_STRING             3
+
+ 97         642 LOAD_CONST              20 (True)
+
+ 93         644 LOAD_CONST              21 (('returncode', 'stdout', 'stderr', 'timed_out'))
+            646 BUILD_CONST_KEY_MAP      4
+            648 SWAP                     2
+            650 POP_EXCEPT
+            652 RETURN_VALUE
+
+ 90     >>  654 RERAISE                  0
+        >>  656 COPY                     3
+            658 POP_EXCEPT
+            660 RERAISE                  1
+        >>  662 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            664 RERAISE                  1
+ExceptionTable:
+  4 to 260 -> 662 [0] lasti
+  262 to 262 -> 498 [2]
+  264 to 270 -> 662 [0] lasti
+  274 to 352 -> 506 [0]
+  354 to 354 -> 502 [2]
+  356 to 368 -> 506 [0]
+  370 to 498 -> 662 [0] lasti
+  502 to 502 -> 506 [0]
+  506 to 612 -> 656 [1] lasti
+  614 to 614 -> 620 [3]
+  616 to 648 -> 656 [1] lasti
+  650 to 652 -> 662 [0] lasti
+  654 to 654 -> 656 [1] lasti
+  656 to 660 -> 662 [0] lasti
+
+Disassembly of <code object execute_power_action, file "student_app\handlers\system_ops.py", line 108>:
+108           0 RESUME                   0
+
+110           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_FALSE        5 (to 50)
+
+111          40 LOAD_CONST               2 (False)
+             42 LOAD_CONST               3 ('Доступно только на Windows')
+             44 LOAD_CONST               4 (('ok', 'detail'))
+             46 BUILD_CONST_KEY_MAP      2
+             48 RETURN_VALUE
+
+113     >>   50 LOAD_FAST                0 (action)
+             52 LOAD_ATTR                5 (NULL|self + strip)
+             72 CALL                     0
+             80 LOAD_ATTR                7 (NULL|self + lower)
+            100 CALL                     0
+            108 STORE_FAST               0 (action)
+
+114         110 LOAD_GLOBAL              9 (NULL + getattr)
+            120 LOAD_GLOBAL             10 (subprocess)
+            130 LOAD_CONST               5 ('CREATE_NO_WINDOW')
+            132 LOAD_CONST               6 (0)
+            134 CALL                     3
+            142 STORE_FAST               1 (creation_flags)
+
+116         144 LOAD_FAST                0 (action)
+            146 LOAD_CONST               7 ('lock_os')
+            148 COMPARE_OP              40 (==)
+            152 POP_JUMP_IF_FALSE       45 (to 244)
+
+117         154 LOAD_GLOBAL             12 (ctypes)
+            164 LOAD_ATTR               14 (windll)
+            184 LOAD_ATTR               16 (user32)
+            204 LOAD_ATTR               19 (NULL|self + LockWorkStation)
+            224 CALL                     0
+            232 POP_TOP
+
+118         234 LOAD_CONST               8 (True)
+            236 LOAD_CONST               9 ('Рабочая станция Windows заблокирована')
+            238 LOAD_CONST               4 (('ok', 'detail'))
+            240 BUILD_CONST_KEY_MAP      2
+            242 RETURN_VALUE
+
+120     >>  244 LOAD_FAST                0 (action)
+            246 LOAD_CONST              10 ('shutdown')
+            248 COMPARE_OP              40 (==)
+            252 POP_JUMP_IF_FALSE       30 (to 314)
+
+121         254 LOAD_GLOBAL             11 (NULL + subprocess)
+            264 LOAD_ATTR               20 (Popen)
+
+122         284 BUILD_LIST               0
+            286 LOAD_CONST              11 (('shutdown', '/s', '/t', '5', '/c', 'Команда учителя: выключение ПК'))
+            288 LIST_EXTEND              1
+
+123         290 LOAD_FAST                1 (creation_flags)
+
+121         292 KW_NAMES                12 (('creationflags',))
+            294 CALL                     2
+            302 POP_TOP
+
+125         304 LOAD_CONST               8 (True)
+            306 LOAD_CONST              13 ('Выключение запланировано через 5 секунд')
+            308 LOAD_CONST               4 (('ok', 'detail'))
+            310 BUILD_CONST_KEY_MAP      2
+            312 RETURN_VALUE
+
+127     >>  314 LOAD_FAST                0 (action)
+            316 LOAD_CONST              14 ('reboot')
+            318 COMPARE_OP              40 (==)
+            322 POP_JUMP_IF_FALSE       30 (to 384)
+
+128         324 LOAD_GLOBAL             11 (NULL + subprocess)
+            334 LOAD_ATTR               20 (Popen)
+
+129         354 BUILD_LIST               0
+            356 LOAD_CONST              15 (('shutdown', '/r', '/t', '5', '/c', 'Команда учителя: перезагрузка ПК'))
+            358 LIST_EXTEND              1
+
+130         360 LOAD_FAST                1 (creation_flags)
+
+128         362 KW_NAMES                12 (('creationflags',))
+            364 CALL                     2
+            372 POP_TOP
+
+132         374 LOAD_CONST               8 (True)
+            376 LOAD_CONST              16 ('Перезагрузка запланирована через 5 секунд')
+            378 LOAD_CONST               4 (('ok', 'detail'))
+            380 BUILD_CONST_KEY_MAP      2
+            382 RETURN_VALUE
+
+134     >>  384 LOAD_FAST                0 (action)
+            386 LOAD_CONST              17 ('logoff')
+            388 COMPARE_OP              40 (==)
+            392 POP_JUMP_IF_FALSE       30 (to 454)
+
+135         394 LOAD_GLOBAL             11 (NULL + subprocess)
+            404 LOAD_ATTR               20 (Popen)
+            424 LOAD_CONST              10 ('shutdown')
+            426 LOAD_CONST              18 ('/l')
+            428 BUILD_LIST               2
+            430 LOAD_FAST                1 (creation_flags)
+            432 KW_NAMES                12 (('creationflags',))
+            434 CALL                     2
+            442 POP_TOP
+
+136         444 LOAD_CONST               8 (True)
+            446 LOAD_CONST              19 ('Выход из сеанса Windows выполнен')
+            448 LOAD_CONST               4 (('ok', 'detail'))
+            450 BUILD_CONST_KEY_MAP      2
+            452 RETURN_VALUE
+
+138     >>  454 LOAD_FAST                0 (action)
+            456 LOAD_CONST              20 ('cancel_shutdown')
+            458 COMPARE_OP              40 (==)
+            462 POP_JUMP_IF_FALSE       30 (to 524)
+
+139         464 LOAD_GLOBAL             11 (NULL + subprocess)
+            474 LOAD_ATTR               20 (Popen)
+            494 LOAD_CONST              10 ('shutdown')
+            496 LOAD_CONST              21 ('/a')
+            498 BUILD_LIST               2
+            500 LOAD_FAST                1 (creation_flags)
+            502 KW_NAMES                12 (('creationflags',))
+            504 CALL                     2
+            512 POP_TOP
+
+140         514 LOAD_CONST               8 (True)
+            516 LOAD_CONST              22 ('Отмена выключения/перезагрузки отправлена')
+            518 LOAD_CONST               4 (('ok', 'detail'))
+            520 BUILD_CONST_KEY_MAP      2
+            522 RETURN_VALUE
+
+142     >>  524 LOAD_CONST               2 (False)
+            526 LOAD_CONST              23 ('Неизвестное действие питания: ')
+            528 LOAD_FAST                0 (action)
+            530 FORMAT_VALUE             0
+            532 BUILD_STRING             2
+            534 LOAD_CONST               4 (('ok', 'detail'))
+            536 BUILD_CONST_KEY_MAP      2
+            538 RETURN_VALUE

@@ -1,0 +1,1259 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Fullscreen pure-black ban overlay with frosted crimson glass ring and razor-sharp red cross.\n\nCreates one dedicated frameless always-on-top overlay per physical monitor so mixed resolutions\nand mixed DPI scales (e.g. 4K 150% + 1080p 100%) each display a perfectly centered ban screen.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  7           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  9          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('QPointF', 'QRectF', 'Qt', 'QTimer'))
+             22 IMPORT_NAME              3 (PySide6.QtCore)
+             24 IMPORT_FROM              4 (QPointF)
+             26 STORE_NAME               4 (QPointF)
+             28 IMPORT_FROM              5 (QRectF)
+             30 STORE_NAME               5 (QRectF)
+             32 IMPORT_FROM              6 (Qt)
+             34 STORE_NAME               6 (Qt)
+             36 IMPORT_FROM              7 (QTimer)
+             38 STORE_NAME               7 (QTimer)
+             40 POP_TOP
+
+ 10          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('QColor', 'QGuiApplication', 'QLinearGradient', 'QPainter', 'QPainterPath', 'QPen', 'QRadialGradient', 'QScreen'))
+             46 IMPORT_NAME              8 (PySide6.QtGui)
+             48 IMPORT_FROM              9 (QColor)
+             50 STORE_NAME               9 (QColor)
+             52 IMPORT_FROM             10 (QGuiApplication)
+             54 STORE_NAME              10 (QGuiApplication)
+             56 IMPORT_FROM             11 (QLinearGradient)
+             58 STORE_NAME              11 (QLinearGradient)
+             60 IMPORT_FROM             12 (QPainter)
+             62 STORE_NAME              12 (QPainter)
+             64 IMPORT_FROM             13 (QPainterPath)
+             66 STORE_NAME              13 (QPainterPath)
+             68 IMPORT_FROM             14 (QPen)
+             70 STORE_NAME              14 (QPen)
+             72 IMPORT_FROM             15 (QRadialGradient)
+             74 STORE_NAME              15 (QRadialGradient)
+             76 IMPORT_FROM             16 (QScreen)
+             78 STORE_NAME              16 (QScreen)
+             80 POP_TOP
+
+ 20          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               5 (('QLabel', 'QVBoxLayout', 'QWidget'))
+             86 IMPORT_NAME             17 (PySide6.QtWidgets)
+             88 IMPORT_FROM             18 (QLabel)
+             90 STORE_NAME              18 (QLabel)
+             92 IMPORT_FROM             19 (QVBoxLayout)
+             94 STORE_NAME              19 (QVBoxLayout)
+             96 IMPORT_FROM             20 (QWidget)
+             98 STORE_NAME              20 (QWidget)
+            100 POP_TOP
+
+ 22         102 LOAD_CONST               1 (0)
+            104 LOAD_CONST               6 (('make_app_icon',))
+            106 IMPORT_NAME             21 (teacher_app.ui.theme)
+            108 IMPORT_FROM             22 (make_app_icon)
+            110 STORE_NAME              22 (make_app_icon)
+            112 POP_TOP
+
+ 25         114 LOAD_CONST              15 (('message', 'str', 'return', 'str'))
+            116 LOAD_CONST               7 (<code object _normalize_ban_message, file "student_app\ui\lock_overlay.py", line 25>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              23 (_normalize_ban_message)
+
+ 34         122 PUSH_NULL
+            124 LOAD_BUILD_CLASS
+            126 LOAD_CONST               8 (<code object _RedCrossWidget, file "student_app\ui\lock_overlay.py", line 34>)
+            128 MAKE_FUNCTION            0
+            130 LOAD_CONST               9 ('_RedCrossWidget')
+            132 LOAD_NAME               20 (QWidget)
+            134 CALL                     3
+            142 STORE_NAME              24 (_RedCrossWidget)
+
+110         144 PUSH_NULL
+            146 LOAD_BUILD_CLASS
+            148 LOAD_CONST              10 (<code object _SingleMonitorBanWindow, file "student_app\ui\lock_overlay.py", line 110>)
+            150 MAKE_FUNCTION            0
+            152 LOAD_CONST              11 ('_SingleMonitorBanWindow')
+            154 LOAD_NAME               20 (QWidget)
+            156 CALL                     3
+            164 STORE_NAME              25 (_SingleMonitorBanWindow)
+
+221         166 PUSH_NULL
+            168 LOAD_BUILD_CLASS
+            170 LOAD_CONST              12 (<code object ScreenLockOverlay, file "student_app\ui\lock_overlay.py", line 221>)
+            172 MAKE_FUNCTION            0
+            174 LOAD_CONST              13 ('ScreenLockOverlay')
+            176 LOAD_NAME               25 (_SingleMonitorBanWindow)
+            178 CALL                     3
+            186 STORE_NAME              26 (ScreenLockOverlay)
+            188 RETURN_CONST            14 (None)
+
+Disassembly of <code object _normalize_ban_message, file "student_app\ui\lock_overlay.py", line 25>:
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_FAST                0 (message)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 LOAD_CONST               1 ('')
+        >>   12 LOAD_ATTR                1 (NULL|self + strip)
+             32 CALL                     0
+             40 STORE_FAST               1 (clean)
+
+ 27          42 LOAD_FAST                1 (clean)
+             44 LOAD_ATTR                3 (NULL|self + startswith)
+             64 LOAD_CONST               2 ('(')
+             66 CALL                     1
+             74 POP_JUMP_IF_FALSE       50 (to 176)
+             76 LOAD_FAST                1 (clean)
+             78 LOAD_ATTR                5 (NULL|self + endswith)
+             98 LOAD_CONST               3 (')')
+            100 CALL                     1
+            108 POP_JUMP_IF_FALSE       33 (to 176)
+            110 LOAD_GLOBAL              7 (NULL + len)
+            120 LOAD_FAST                1 (clean)
+            122 CALL                     1
+            130 LOAD_CONST               4 (2)
+            132 COMPARE_OP              68 (>)
+            136 POP_JUMP_IF_FALSE       19 (to 176)
+
+ 28         138 LOAD_FAST                1 (clean)
+            140 LOAD_CONST               5 (1)
+            142 LOAD_CONST               6 (-1)
+            144 BINARY_SLICE
+            146 LOAD_ATTR                1 (NULL|self + strip)
+            166 CALL                     0
+            174 STORE_FAST               1 (clean)
+
+ 29     >>  176 LOAD_FAST                1 (clean)
+            178 POP_JUMP_IF_FALSE        4 (to 188)
+            180 LOAD_CONST               7 ('Внимание на учителя')
+            182 LOAD_FAST                1 (clean)
+            184 CONTAINS_OP              0
+            186 POP_JUMP_IF_FALSE        2 (to 192)
+
+ 30     >>  188 LOAD_CONST               8 ('срок бана: 1000 лет')
+            190 STORE_FAST               1 (clean)
+
+ 31     >>  192 LOAD_FAST                1 (clean)
+            194 RETURN_VALUE
+
+Disassembly of <code object _RedCrossWidget, file "student_app\ui\lock_overlay.py", line 34>:
+              0 MAKE_CELL                0 (__class__)
+
+ 34           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('_RedCrossWidget')
+             10 STORE_NAME               2 (__qualname__)
+
+ 35          12 LOAD_CONST               1 ('Draws a radial crimson ambient glow, frosted glass ring, and rounded red X cross.')
+             14 STORE_NAME               3 (__doc__)
+
+ 37          16 LOAD_CONST               4 ((220, None))
+             18 LOAD_CONST               5 (('size', 'int', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "student_app\ui\lock_overlay.py", line 37>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+ 42          30 LOAD_CONST               6 (('return', 'None'))
+             32 LOAD_CONST               3 (<code object paintEvent, file "student_app\ui\lock_overlay.py", line 42>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (paintEvent)
+             38 LOAD_CLOSURE             0 (__class__)
+             40 COPY                     1
+             42 STORE_NAME               6 (__classcell__)
+             44 RETURN_VALUE
+
+Disassembly of <code object __init__, file "student_app\ui\lock_overlay.py", line 37>:
+              0 COPY_FREE_VARS           1
+
+ 37           2 RESUME                   0
+
+ 38           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               3 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                2 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+ 39          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setFixedSize)
+             56 LOAD_FAST                1 (size)
+             58 LOAD_FAST                1 (size)
+             60 CALL                     2
+             68 POP_TOP
+
+ 40          70 LOAD_FAST                0 (self)
+             72 LOAD_ATTR                7 (NULL|self + setAttribute)
+             92 LOAD_GLOBAL              8 (Qt)
+            102 LOAD_ATTR               10 (WidgetAttribute)
+            122 LOAD_ATTR               12 (WA_TranslucentBackground)
+            142 CALL                     1
+            150 POP_TOP
+            152 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent, file "student_app\ui\lock_overlay.py", line 42>:
+ 42           0 RESUME                   0
+
+ 43           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+ 44          24 LOAD_FAST                2 (painter)
+             26 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             46 LOAD_GLOBAL              0 (QPainter)
+             56 LOAD_ATTR                4 (RenderHint)
+             76 LOAD_ATTR                6 (Antialiasing)
+             96 CALL                     1
+            104 POP_TOP
+
+ 46         106 LOAD_GLOBAL              9 (NULL + float)
+            116 LOAD_FAST                0 (self)
+            118 LOAD_ATTR               11 (NULL|self + width)
+            138 CALL                     0
+            146 CALL                     1
+            154 STORE_FAST               3 (w)
+
+ 47         156 LOAD_GLOBAL              9 (NULL + float)
+            166 LOAD_FAST                0 (self)
+            168 LOAD_ATTR               13 (NULL|self + height)
+            188 CALL                     0
+            196 CALL                     1
+            204 STORE_FAST               4 (h)
+
+ 48         206 LOAD_GLOBAL             15 (NULL + QPointF)
+            216 LOAD_FAST                3 (w)
+            218 LOAD_CONST               1 (0.5)
+            220 BINARY_OP                5 (*)
+            224 LOAD_FAST                4 (h)
+            226 LOAD_CONST               1 (0.5)
+            228 BINARY_OP                5 (*)
+            232 CALL                     2
+            240 STORE_FAST               5 (center)
+
+ 49         242 LOAD_GLOBAL             17 (NULL + min)
+            252 LOAD_FAST                3 (w)
+            254 LOAD_FAST                4 (h)
+            256 CALL                     2
+            264 LOAD_CONST               1 (0.5)
+            266 BINARY_OP                5 (*)
+            270 STORE_FAST               6 (outer_r)
+
+ 52         272 LOAD_GLOBAL             19 (NULL + QRadialGradient)
+            282 LOAD_FAST                5 (center)
+            284 LOAD_FAST                6 (outer_r)
+            286 CALL                     2
+            294 STORE_FAST               7 (glow)
+
+ 53         296 LOAD_FAST                7 (glow)
+            298 LOAD_ATTR               21 (NULL|self + setColorAt)
+            318 LOAD_CONST               2 (0.0)
+            320 LOAD_GLOBAL             23 (NULL + QColor)
+            330 LOAD_CONST               3 (255)
+            332 LOAD_CONST               4 (69)
+            334 LOAD_CONST               5 (58)
+            336 LOAD_CONST               6 (61)
+            338 CALL                     4
+            346 CALL                     2
+            354 POP_TOP
+
+ 54         356 LOAD_FAST                7 (glow)
+            358 LOAD_ATTR               21 (NULL|self + setColorAt)
+            378 LOAD_CONST               7 (0.55)
+            380 LOAD_GLOBAL             23 (NULL + QColor)
+            390 LOAD_CONST               3 (255)
+            392 LOAD_CONST               4 (69)
+            394 LOAD_CONST               5 (58)
+            396 LOAD_CONST               8 (22)
+            398 CALL                     4
+            406 CALL                     2
+            414 POP_TOP
+
+ 55         416 LOAD_FAST                7 (glow)
+            418 LOAD_ATTR               21 (NULL|self + setColorAt)
+            438 LOAD_CONST               9 (1.0)
+            440 LOAD_GLOBAL             23 (NULL + QColor)
+            450 LOAD_CONST               3 (255)
+            452 LOAD_CONST               4 (69)
+            454 LOAD_CONST               5 (58)
+            456 LOAD_CONST              10 (0)
+            458 CALL                     4
+            466 CALL                     2
+            474 POP_TOP
+
+ 56         476 LOAD_FAST                2 (painter)
+            478 LOAD_ATTR               25 (NULL|self + setPen)
+            498 LOAD_GLOBAL             26 (Qt)
+            508 LOAD_ATTR               28 (PenStyle)
+            528 LOAD_ATTR               30 (NoPen)
+            548 CALL                     1
+            556 POP_TOP
+
+ 57         558 LOAD_FAST                2 (painter)
+            560 LOAD_ATTR               33 (NULL|self + setBrush)
+            580 LOAD_FAST                7 (glow)
+            582 CALL                     1
+            590 POP_TOP
+
+ 58         592 LOAD_FAST                2 (painter)
+            594 LOAD_ATTR               35 (NULL|self + drawEllipse)
+            614 LOAD_GLOBAL             37 (NULL + QRectF)
+            624 LOAD_CONST               2 (0.0)
+            626 LOAD_CONST               2 (0.0)
+            628 LOAD_FAST                3 (w)
+            630 LOAD_FAST                4 (h)
+            632 CALL                     4
+            640 CALL                     1
+            648 POP_TOP
+
+ 61         650 LOAD_FAST                3 (w)
+            652 LOAD_CONST              11 (0.165)
+            654 BINARY_OP                5 (*)
+            658 STORE_FAST               8 (inset)
+
+ 62         660 LOAD_GLOBAL             37 (NULL + QRectF)
+            670 LOAD_FAST                8 (inset)
+            672 LOAD_FAST                8 (inset)
+            674 LOAD_FAST                3 (w)
+            676 LOAD_CONST              12 (2.0)
+            678 LOAD_FAST                8 (inset)
+            680 BINARY_OP                5 (*)
+            684 BINARY_OP               10 (-)
+            688 LOAD_FAST                4 (h)
+            690 LOAD_CONST              12 (2.0)
+            692 LOAD_FAST                8 (inset)
+            694 BINARY_OP                5 (*)
+            698 BINARY_OP               10 (-)
+            702 CALL                     4
+            710 STORE_FAST               9 (ring_rect)
+
+ 63         712 LOAD_FAST                2 (painter)
+            714 LOAD_ATTR               33 (NULL|self + setBrush)
+            734 LOAD_GLOBAL             23 (NULL + QColor)
+            744 LOAD_CONST               3 (255)
+            746 LOAD_CONST               4 (69)
+            748 LOAD_CONST               5 (58)
+            750 LOAD_CONST              13 (26)
+            752 CALL                     4
+            760 CALL                     1
+            768 POP_TOP
+
+ 64         770 LOAD_FAST                2 (painter)
+            772 LOAD_ATTR               25 (NULL|self + setPen)
+            792 LOAD_GLOBAL             39 (NULL + QPen)
+            802 LOAD_GLOBAL             23 (NULL + QColor)
+            812 LOAD_CONST               3 (255)
+            814 LOAD_CONST              14 (105)
+            816 LOAD_CONST              15 (97)
+            818 LOAD_CONST              16 (115)
+            820 CALL                     4
+            828 LOAD_CONST              17 (1.5)
+            830 CALL                     2
+            838 CALL                     1
+            846 POP_TOP
+
+ 65         848 LOAD_FAST                2 (painter)
+            850 LOAD_ATTR               35 (NULL|self + drawEllipse)
+            870 LOAD_FAST                9 (ring_rect)
+            872 CALL                     1
+            880 POP_TOP
+
+ 68         882 LOAD_GLOBAL             41 (NULL + QPainterPath)
+            892 CALL                     0
+            900 STORE_FAST              10 (ring_path)
+
+ 69         902 LOAD_FAST               10 (ring_path)
+            904 LOAD_ATTR               43 (NULL|self + addEllipse)
+            924 LOAD_FAST                9 (ring_rect)
+            926 CALL                     1
+            934 POP_TOP
+
+ 70         936 LOAD_GLOBAL             45 (NULL + QLinearGradient)
+
+ 71         946 LOAD_FAST                9 (ring_rect)
+            948 LOAD_ATTR               47 (NULL|self + left)
+            968 CALL                     0
+
+ 72         976 LOAD_FAST                9 (ring_rect)
+            978 LOAD_ATTR               49 (NULL|self + top)
+            998 CALL                     0
+
+ 73        1006 LOAD_FAST                9 (ring_rect)
+           1008 LOAD_ATTR               47 (NULL|self + left)
+           1028 CALL                     0
+
+ 74        1036 LOAD_FAST                9 (ring_rect)
+           1038 LOAD_ATTR               49 (NULL|self + top)
+           1058 CALL                     0
+           1066 LOAD_FAST                9 (ring_rect)
+           1068 LOAD_ATTR               13 (NULL|self + height)
+           1088 CALL                     0
+           1096 LOAD_CONST              18 (0.48)
+           1098 BINARY_OP                5 (*)
+           1102 BINARY_OP                0 (+)
+
+ 70        1106 CALL                     4
+           1114 STORE_FAST              11 (sheen)
+
+ 76        1116 LOAD_FAST               11 (sheen)
+           1118 LOAD_ATTR               21 (NULL|self + setColorAt)
+           1138 LOAD_CONST               2 (0.0)
+           1140 LOAD_GLOBAL             23 (NULL + QColor)
+           1150 LOAD_CONST               3 (255)
+           1152 LOAD_CONST               3 (255)
+           1154 LOAD_CONST               3 (255)
+           1156 LOAD_CONST               8 (22)
+           1158 CALL                     4
+           1166 CALL                     2
+           1174 POP_TOP
+
+ 77        1176 LOAD_FAST               11 (sheen)
+           1178 LOAD_ATTR               21 (NULL|self + setColorAt)
+           1198 LOAD_CONST               9 (1.0)
+           1200 LOAD_GLOBAL             23 (NULL + QColor)
+           1210 LOAD_CONST               3 (255)
+           1212 LOAD_CONST               3 (255)
+           1214 LOAD_CONST               3 (255)
+           1216 LOAD_CONST              10 (0)
+           1218 CALL                     4
+           1226 CALL                     2
+           1234 POP_TOP
+
+ 78        1236 LOAD_FAST                2 (painter)
+           1238 LOAD_ATTR               51 (NULL|self + fillPath)
+           1258 LOAD_FAST               10 (ring_path)
+           1260 LOAD_FAST               11 (sheen)
+           1262 CALL                     2
+           1270 POP_TOP
+
+ 81        1272 LOAD_FAST                3 (w)
+           1274 LOAD_CONST              19 (0.345)
+           1276 BINARY_OP                5 (*)
+           1280 STORE_FAST              12 (pad)
+
+ 82        1282 LOAD_GLOBAL             15 (NULL + QPointF)
+           1292 LOAD_FAST               12 (pad)
+           1294 LOAD_FAST               12 (pad)
+           1296 CALL                     2
+           1304 STORE_FAST              13 (p1)
+
+ 83        1306 LOAD_GLOBAL             15 (NULL + QPointF)
+           1316 LOAD_FAST                3 (w)
+           1318 LOAD_FAST               12 (pad)
+           1320 BINARY_OP               10 (-)
+           1324 LOAD_FAST                4 (h)
+           1326 LOAD_FAST               12 (pad)
+           1328 BINARY_OP               10 (-)
+           1332 CALL                     2
+           1340 STORE_FAST              14 (p2)
+
+ 84        1342 LOAD_GLOBAL             15 (NULL + QPointF)
+           1352 LOAD_FAST                3 (w)
+           1354 LOAD_FAST               12 (pad)
+           1356 BINARY_OP               10 (-)
+           1360 LOAD_FAST               12 (pad)
+           1362 CALL                     2
+           1370 STORE_FAST              15 (p3)
+
+ 85        1372 LOAD_GLOBAL             15 (NULL + QPointF)
+           1382 LOAD_FAST               12 (pad)
+           1384 LOAD_FAST                4 (h)
+           1386 LOAD_FAST               12 (pad)
+           1388 BINARY_OP               10 (-)
+           1392 CALL                     2
+           1400 STORE_FAST              16 (p4)
+
+ 87        1402 LOAD_GLOBAL             39 (NULL + QPen)
+
+ 88        1412 LOAD_GLOBAL             23 (NULL + QColor)
+           1422 LOAD_CONST               3 (255)
+           1424 LOAD_CONST               4 (69)
+           1426 LOAD_CONST               5 (58)
+           1428 LOAD_CONST              20 (65)
+           1430 CALL                     4
+
+ 89        1438 LOAD_FAST                3 (w)
+           1440 LOAD_CONST              21 (0.105)
+           1442 BINARY_OP                5 (*)
+
+ 90        1446 LOAD_GLOBAL             26 (Qt)
+           1456 LOAD_ATTR               28 (PenStyle)
+           1476 LOAD_ATTR               52 (SolidLine)
+
+ 91        1496 LOAD_GLOBAL             26 (Qt)
+           1506 LOAD_ATTR               54 (PenCapStyle)
+           1526 LOAD_ATTR               56 (RoundCap)
+
+ 87        1546 CALL                     4
+           1554 STORE_FAST              17 (bloom_pen)
+
+ 93        1556 LOAD_FAST                2 (painter)
+           1558 LOAD_ATTR               25 (NULL|self + setPen)
+           1578 LOAD_FAST               17 (bloom_pen)
+           1580 CALL                     1
+           1588 POP_TOP
+
+ 94        1590 LOAD_FAST                2 (painter)
+           1592 LOAD_ATTR               59 (NULL|self + drawLine)
+           1612 LOAD_FAST               13 (p1)
+           1614 LOAD_FAST               14 (p2)
+           1616 CALL                     2
+           1624 POP_TOP
+
+ 95        1626 LOAD_FAST                2 (painter)
+           1628 LOAD_ATTR               59 (NULL|self + drawLine)
+           1648 LOAD_FAST               15 (p3)
+           1650 LOAD_FAST               16 (p4)
+           1652 CALL                     2
+           1660 POP_TOP
+
+ 97        1662 LOAD_GLOBAL             39 (NULL + QPen)
+
+ 98        1672 LOAD_GLOBAL             23 (NULL + QColor)
+           1682 LOAD_CONST              22 ('#FF453A')
+           1684 CALL                     1
+
+ 99        1692 LOAD_FAST                3 (w)
+           1694 LOAD_CONST              23 (0.068)
+           1696 BINARY_OP                5 (*)
+
+100        1700 LOAD_GLOBAL             26 (Qt)
+           1710 LOAD_ATTR               28 (PenStyle)
+           1730 LOAD_ATTR               52 (SolidLine)
+
+101        1750 LOAD_GLOBAL             26 (Qt)
+           1760 LOAD_ATTR               54 (PenCapStyle)
+           1780 LOAD_ATTR               56 (RoundCap)
+
+ 97        1800 CALL                     4
+           1808 STORE_FAST              18 (cross_pen)
+
+103        1810 LOAD_FAST                2 (painter)
+           1812 LOAD_ATTR               25 (NULL|self + setPen)
+           1832 LOAD_FAST               18 (cross_pen)
+           1834 CALL                     1
+           1842 POP_TOP
+
+104        1844 LOAD_FAST                2 (painter)
+           1846 LOAD_ATTR               59 (NULL|self + drawLine)
+           1866 LOAD_FAST               13 (p1)
+           1868 LOAD_FAST               14 (p2)
+           1870 CALL                     2
+           1878 POP_TOP
+
+105        1880 LOAD_FAST                2 (painter)
+           1882 LOAD_ATTR               59 (NULL|self + drawLine)
+           1902 LOAD_FAST               15 (p3)
+           1904 LOAD_FAST               16 (p4)
+           1906 CALL                     2
+           1914 POP_TOP
+
+107        1916 LOAD_FAST                2 (painter)
+           1918 LOAD_ATTR               61 (NULL|self + end)
+           1938 CALL                     0
+           1946 POP_TOP
+           1948 RETURN_CONST             0 (None)
+
+Disassembly of <code object _SingleMonitorBanWindow, file "student_app\ui\lock_overlay.py", line 110>:
+              0 MAKE_CELL                0 (__class__)
+
+110           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('_SingleMonitorBanWindow')
+             10 STORE_NAME               2 (__qualname__)
+
+111          12 LOAD_CONST               1 ('Pure-black ban window covering a single physical QScreen with centered content.')
+             14 STORE_NAME               3 (__doc__)
+
+113          16 LOAD_CONST               9 ((None,))
+             18 LOAD_CONST              10 (('return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "student_app\ui\lock_overlay.py", line 113>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+163          30 LOAD_CONST              10 (('return', 'None'))
+             32 LOAD_CONST               3 (<code object paintEvent, file "student_app\ui\lock_overlay.py", line 163>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (paintEvent)
+
+168          38 LOAD_CONST              11 (('screen', 'QScreen | None', 'message', 'str', 'return', 'None'))
+             40 LOAD_CONST               4 (<code object show_on_screen, file "student_app\ui\lock_overlay.py", line 168>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (show_on_screen)
+
+194          46 LOAD_CONST              12 (('screen', 'QScreen', 'return', 'None'))
+             48 LOAD_CONST               5 (<code object _enforce_screen_geometry, file "student_app\ui\lock_overlay.py", line 194>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               7 (_enforce_screen_geometry)
+
+204          54 LOAD_CONST              10 (('return', 'None'))
+             56 LOAD_CONST               6 (<code object hide_overlay, file "student_app\ui\lock_overlay.py", line 204>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME               8 (hide_overlay)
+
+208          62 LOAD_CONST              10 (('return', 'None'))
+             64 LOAD_CLOSURE             0 (__class__)
+             66 BUILD_TUPLE              1
+             68 LOAD_CONST               7 (<code object closeEvent, file "student_app\ui\lock_overlay.py", line 208>)
+             70 MAKE_FUNCTION           12 (annotations, closure)
+             72 STORE_NAME               9 (closeEvent)
+
+214          74 LOAD_CONST              10 (('return', 'None'))
+             76 LOAD_CLOSURE             0 (__class__)
+             78 BUILD_TUPLE              1
+             80 LOAD_CONST               8 (<code object keyPressEvent, file "student_app\ui\lock_overlay.py", line 214>)
+             82 MAKE_FUNCTION           12 (annotations, closure)
+             84 STORE_NAME              10 (keyPressEvent)
+             86 LOAD_CLOSURE             0 (__class__)
+             88 COPY                     1
+             90 STORE_NAME              11 (__classcell__)
+             92 RETURN_VALUE
+
+Disassembly of <code object __init__, file "student_app\ui\lock_overlay.py", line 113>:
+              0 COPY_FREE_VARS           1
+
+113           2 RESUME                   0
+
+114           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               3 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+
+115          22 LOAD_FAST                1 (parent)
+
+116          24 LOAD_GLOBAL              4 (Qt)
+             34 LOAD_ATTR                6 (WindowType)
+             54 LOAD_ATTR                8 (FramelessWindowHint)
+
+117          74 LOAD_GLOBAL              4 (Qt)
+             84 LOAD_ATTR                6 (WindowType)
+            104 LOAD_ATTR               10 (WindowStaysOnTopHint)
+
+116         124 BINARY_OP                7 (|)
+
+118         128 LOAD_GLOBAL              4 (Qt)
+            138 LOAD_ATTR                6 (WindowType)
+            158 LOAD_ATTR               12 (Tool)
+
+116         178 BINARY_OP                7 (|)
+
+114         182 CALL                     2
+            190 POP_TOP
+
+120         192 LOAD_CONST               1 (False)
+            194 LOAD_FAST                0 (self)
+            196 STORE_ATTR               7 (_locked)
+
+121         206 LOAD_FAST                0 (self)
+            208 LOAD_ATTR               17 (NULL|self + setWindowTitle)
+            228 LOAD_CONST               2 ('Экран заблокирован')
+            230 CALL                     1
+            238 POP_TOP
+
+122         240 LOAD_FAST                0 (self)
+            242 LOAD_ATTR               19 (NULL|self + setWindowIcon)
+            262 LOAD_GLOBAL             21 (NULL + make_app_icon)
+            272 LOAD_CONST               3 ('student')
+            274 CALL                     1
+            282 CALL                     1
+            290 POP_TOP
+
+123         292 LOAD_FAST                0 (self)
+            294 LOAD_ATTR               23 (NULL|self + setAttribute)
+            314 LOAD_GLOBAL              4 (Qt)
+            324 LOAD_ATTR               24 (WidgetAttribute)
+            344 LOAD_ATTR               26 (WA_StyledBackground)
+            364 LOAD_CONST               4 (True)
+            366 CALL                     2
+            374 POP_TOP
+
+124         376 LOAD_FAST                0 (self)
+            378 LOAD_ATTR               29 (NULL|self + setObjectName)
+            398 LOAD_CONST               5 ('ScreenLockRoot')
+            400 CALL                     1
+            408 POP_TOP
+
+125         410 LOAD_FAST                0 (self)
+            412 LOAD_ATTR               31 (NULL|self + setStyleSheet)
+            432 LOAD_CONST               6 ('QWidget#ScreenLockRoot { background-color: #000000; }')
+            434 CALL                     1
+            442 POP_TOP
+
+127         444 LOAD_GLOBAL             33 (NULL + QVBoxLayout)
+            454 LOAD_FAST                0 (self)
+            456 CALL                     1
+            464 STORE_FAST               2 (layout)
+
+128         466 LOAD_FAST                2 (layout)
+            468 LOAD_ATTR               35 (NULL|self + setContentsMargins)
+            488 LOAD_CONST               7 (32)
+            490 LOAD_CONST               7 (32)
+            492 LOAD_CONST               7 (32)
+            494 LOAD_CONST               7 (32)
+            496 CALL                     4
+            504 POP_TOP
+
+129         506 LOAD_FAST                2 (layout)
+            508 LOAD_ATTR               37 (NULL|self + setAlignment)
+            528 LOAD_GLOBAL              4 (Qt)
+            538 LOAD_ATTR               38 (AlignmentFlag)
+            558 LOAD_ATTR               40 (AlignCenter)
+            578 CALL                     1
+            586 POP_TOP
+
+130         588 LOAD_FAST                2 (layout)
+            590 LOAD_ATTR               43 (NULL|self + setSpacing)
+            610 LOAD_CONST               8 (18)
+            612 CALL                     1
+            620 POP_TOP
+
+132         622 LOAD_GLOBAL             45 (NULL + _RedCrossWidget)
+            632 LOAD_CONST               9 (220)
+            634 LOAD_FAST                0 (self)
+            636 CALL                     2
+            644 LOAD_FAST                0 (self)
+            646 STORE_ATTR              23 (cross)
+
+133         656 LOAD_FAST                2 (layout)
+            658 LOAD_ATTR               49 (NULL|self + addWidget)
+            678 LOAD_FAST                0 (self)
+            680 LOAD_ATTR               46 (cross)
+            700 LOAD_GLOBAL              4 (Qt)
+            710 LOAD_ATTR               38 (AlignmentFlag)
+            730 LOAD_ATTR               40 (AlignCenter)
+            750 KW_NAMES                10 (('alignment',))
+            752 CALL                     2
+            760 POP_TOP
+
+135         762 LOAD_GLOBAL             51 (NULL + QLabel)
+            772 LOAD_CONST              11 ('ЗАБАНЕН')
+            774 CALL                     1
+            782 LOAD_FAST                0 (self)
+            784 STORE_ATTR              26 (title_lbl)
+
+136         794 LOAD_FAST                0 (self)
+            796 LOAD_ATTR               52 (title_lbl)
+            816 LOAD_ATTR               37 (NULL|self + setAlignment)
+            836 LOAD_GLOBAL              4 (Qt)
+            846 LOAD_ATTR               38 (AlignmentFlag)
+            866 LOAD_ATTR               40 (AlignCenter)
+            886 CALL                     1
+            894 POP_TOP
+
+137         896 LOAD_FAST                0 (self)
+            898 LOAD_ATTR               52 (title_lbl)
+            918 LOAD_ATTR               31 (NULL|self + setStyleSheet)
+
+138         938 LOAD_CONST              12 ('font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;font-size: 54px;font-weight: 900;letter-spacing: 5px;color: #F8FAFC;background: transparent;')
+
+137         940 CALL                     1
+            948 POP_TOP
+
+145         950 LOAD_FAST                2 (layout)
+            952 LOAD_ATTR               49 (NULL|self + addWidget)
+            972 LOAD_FAST                0 (self)
+            974 LOAD_ATTR               52 (title_lbl)
+            994 LOAD_GLOBAL              4 (Qt)
+           1004 LOAD_ATTR               38 (AlignmentFlag)
+           1024 LOAD_ATTR               40 (AlignCenter)
+           1044 KW_NAMES                10 (('alignment',))
+           1046 CALL                     2
+           1054 POP_TOP
+
+147        1056 LOAD_GLOBAL             51 (NULL + QLabel)
+           1066 LOAD_CONST              13 ('срок бана: 1000 лет')
+           1068 CALL                     1
+           1076 LOAD_FAST                0 (self)
+           1078 STORE_ATTR              27 (msg_lbl)
+
+148        1088 LOAD_FAST                0 (self)
+           1090 LOAD_ATTR               54 (msg_lbl)
+           1110 LOAD_ATTR               37 (NULL|self + setAlignment)
+           1130 LOAD_GLOBAL              4 (Qt)
+           1140 LOAD_ATTR               38 (AlignmentFlag)
+           1160 LOAD_ATTR               40 (AlignCenter)
+           1180 CALL                     1
+           1188 POP_TOP
+
+149        1190 LOAD_FAST                0 (self)
+           1192 LOAD_ATTR               54 (msg_lbl)
+           1212 LOAD_ATTR               57 (NULL|self + setWordWrap)
+           1232 LOAD_CONST               4 (True)
+           1234 CALL                     1
+           1242 POP_TOP
+
+150        1244 LOAD_FAST                0 (self)
+           1246 LOAD_ATTR               54 (msg_lbl)
+           1266 LOAD_ATTR               59 (NULL|self + setMaximumWidth)
+           1286 LOAD_CONST              14 (900)
+           1288 CALL                     1
+           1296 POP_TOP
+
+151        1298 LOAD_FAST                0 (self)
+           1300 LOAD_ATTR               54 (msg_lbl)
+           1320 LOAD_ATTR               31 (NULL|self + setStyleSheet)
+
+152        1340 LOAD_CONST              15 ('font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;font-size: 19px;font-weight: 600;color: #FF6961;background-color: rgba(255, 69, 58, 0.12);border: 1px solid rgba(255, 105, 97, 0.34);border-radius: 16px;padding: 8px 24px;')
+
+151        1342 CALL                     1
+           1350 POP_TOP
+
+161        1352 LOAD_FAST                2 (layout)
+           1354 LOAD_ATTR               49 (NULL|self + addWidget)
+           1374 LOAD_FAST                0 (self)
+           1376 LOAD_ATTR               54 (msg_lbl)
+           1396 LOAD_GLOBAL              4 (Qt)
+           1406 LOAD_ATTR               38 (AlignmentFlag)
+           1426 LOAD_ATTR               40 (AlignCenter)
+           1446 KW_NAMES                10 (('alignment',))
+           1448 CALL                     2
+           1456 POP_TOP
+           1458 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent, file "student_app\ui\lock_overlay.py", line 163>:
+163           0 RESUME                   0
+
+164           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+165          24 LOAD_FAST                2 (painter)
+             26 LOAD_ATTR                3 (NULL|self + fillRect)
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                5 (NULL|self + rect)
+             68 CALL                     0
+             76 LOAD_GLOBAL              7 (NULL + QColor)
+             86 LOAD_CONST               1 ('#000000')
+             88 CALL                     1
+             96 CALL                     2
+            104 POP_TOP
+
+166         106 LOAD_FAST                2 (painter)
+            108 LOAD_ATTR                9 (NULL|self + end)
+            128 CALL                     0
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+Disassembly of <code object show_on_screen, file "student_app\ui\lock_overlay.py", line 168>:
+              0 MAKE_CELL                0 (self)
+
+168           2 RESUME                   0
+
+169           4 LOAD_CONST               1 (True)
+              6 LOAD_DEREF               0 (self)
+              8 STORE_ATTR               0 (_locked)
+
+170          18 LOAD_DEREF               0 (self)
+             20 LOAD_ATTR                2 (msg_lbl)
+             40 LOAD_ATTR                5 (NULL|self + setText)
+             60 LOAD_FAST                2 (message)
+             62 CALL                     1
+             70 POP_TOP
+
+172          72 LOAD_FAST                1 (screen)
+             74 POP_JUMP_IF_NOT_NONE    33 (to 142)
+
+173          76 LOAD_DEREF               0 (self)
+             78 LOAD_ATTR                7 (NULL|self + showFullScreen)
+             98 CALL                     0
+            106 POP_TOP
+
+174         108 LOAD_DEREF               0 (self)
+            110 LOAD_ATTR                9 (NULL|self + raise_)
+            130 CALL                     0
+            138 POP_TOP
+
+175         140 RETURN_CONST             0 (None)
+
+177     >>  142 LOAD_FAST                1 (screen)
+            144 LOAD_ATTR               11 (NULL|self + geometry)
+            164 CALL                     0
+            172 STORE_FAST               3 (geom)
+
+179         174 LOAD_DEREF               0 (self)
+            176 LOAD_ATTR               13 (NULL|self + createWinId)
+            196 CALL                     0
+            204 POP_TOP
+
+180         206 LOAD_DEREF               0 (self)
+            208 LOAD_ATTR               15 (NULL|self + windowHandle)
+            228 CALL                     0
+            236 STORE_FAST               4 (handle)
+
+181         238 LOAD_FAST                4 (handle)
+            240 POP_JUMP_IF_NONE        17 (to 276)
+
+182         242 LOAD_FAST                4 (handle)
+            244 LOAD_ATTR               17 (NULL|self + setScreen)
+            264 LOAD_FAST                1 (screen)
+            266 CALL                     1
+            274 POP_TOP
+
+184     >>  276 LOAD_DEREF               0 (self)
+            278 LOAD_ATTR               19 (NULL|self + setGeometry)
+            298 LOAD_FAST                3 (geom)
+            300 CALL                     1
+            308 POP_TOP
+
+185         310 LOAD_DEREF               0 (self)
+            312 LOAD_ATTR               21 (NULL|self + show)
+            332 CALL                     0
+            340 POP_TOP
+
+187         342 LOAD_DEREF               0 (self)
+            344 LOAD_ATTR               19 (NULL|self + setGeometry)
+            364 LOAD_FAST                3 (geom)
+            366 CALL                     1
+            374 POP_TOP
+
+188         376 LOAD_DEREF               0 (self)
+            378 LOAD_ATTR                9 (NULL|self + raise_)
+            398 CALL                     0
+            406 POP_TOP
+
+189         408 LOAD_GLOBAL             23 (NULL + QTimer)
+            418 LOAD_ATTR               24 (singleShot)
+
+190         438 LOAD_CONST               2 (60)
+
+191         440 LOAD_FAST                1 (screen)
+            442 BUILD_TUPLE              1
+            444 LOAD_CLOSURE             0 (self)
+            446 BUILD_TUPLE              1
+            448 LOAD_CONST               3 (<code object <lambda>, file "student_app\ui\lock_overlay.py", line 191>)
+            450 MAKE_FUNCTION            9 (defaults, closure)
+
+189         452 CALL                     2
+            460 POP_TOP
+            462 RETURN_CONST             0 (None)
+
+Disassembly of <code object <lambda>, file "student_app\ui\lock_overlay.py", line 191>:
+              0 COPY_FREE_VARS           1
+
+191           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                1 (NULL|self + _enforce_screen_geometry)
+             26 LOAD_FAST                0 (s)
+             28 CALL                     1
+             36 RETURN_VALUE
+
+Disassembly of <code object _enforce_screen_geometry, file "student_app\ui\lock_overlay.py", line 194>:
+194           0 RESUME                   0
+
+195           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_locked)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+196          26 RETURN_CONST             0 (None)
+
+197     >>   28 NOP
+
+198          30 LOAD_FAST                1 (screen)
+             32 LOAD_ATTR                3 (NULL|self + geometry)
+             52 CALL                     0
+             60 STORE_FAST               2 (geom)
+
+201          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                7 (NULL|self + setGeometry)
+             84 LOAD_FAST                2 (geom)
+             86 CALL                     1
+             94 POP_TOP
+
+202          96 LOAD_FAST                0 (self)
+             98 LOAD_ATTR                9 (NULL|self + raise_)
+            118 CALL                     0
+            126 POP_TOP
+            128 RETURN_CONST             0 (None)
+        >>  130 PUSH_EXC_INFO
+
+199         132 LOAD_GLOBAL              4 (RuntimeError)
+            142 CHECK_EXC_MATCH
+            144 POP_JUMP_IF_FALSE        3 (to 152)
+            146 POP_TOP
+
+200         148 POP_EXCEPT
+            150 RETURN_CONST             0 (None)
+
+199     >>  152 RERAISE                  0
+        >>  154 COPY                     3
+            156 POP_EXCEPT
+            158 RERAISE                  1
+ExceptionTable:
+  30 to 60 -> 130 [0]
+  130 to 146 -> 154 [1] lasti
+  152 to 152 -> 154 [1] lasti
+
+Disassembly of <code object hide_overlay, file "student_app\ui\lock_overlay.py", line 204>:
+204           0 RESUME                   0
+
+205           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_locked)
+
+206          16 LOAD_FAST                0 (self)
+             18 LOAD_ATTR                3 (NULL|self + hide)
+             38 CALL                     0
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+Disassembly of <code object closeEvent, file "student_app\ui\lock_overlay.py", line 208>:
+              0 COPY_FREE_VARS           1
+
+208           2 RESUME                   0
+
+209           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_locked)
+             26 POP_JUMP_IF_FALSE       17 (to 62)
+
+210          28 LOAD_FAST                1 (event)
+             30 LOAD_ATTR                3 (NULL|self + ignore)
+             50 CALL                     0
+             58 POP_TOP
+
+211          60 RETURN_CONST             0 (None)
+
+212     >>   62 LOAD_GLOBAL              4 (super)
+             72 LOAD_DEREF               2 (__class__)
+             74 LOAD_FAST                0 (self)
+             76 LOAD_SUPER_ATTR         13 (NULL|self + closeEvent)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+Disassembly of <code object keyPressEvent, file "student_app\ui\lock_overlay.py", line 214>:
+              0 COPY_FREE_VARS           1
+
+214           2 RESUME                   0
+
+215           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_locked)
+             26 POP_JUMP_IF_FALSE       17 (to 62)
+
+216          28 LOAD_FAST                1 (event)
+             30 LOAD_ATTR                3 (NULL|self + accept)
+             50 CALL                     0
+             58 POP_TOP
+
+217          60 RETURN_CONST             0 (None)
+
+218     >>   62 LOAD_GLOBAL              4 (super)
+             72 LOAD_DEREF               2 (__class__)
+             74 LOAD_FAST                0 (self)
+             76 LOAD_SUPER_ATTR         13 (NULL|self + keyPressEvent)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+Disassembly of <code object ScreenLockOverlay, file "student_app\ui\lock_overlay.py", line 221>:
+              0 MAKE_CELL                0 (__class__)
+
+221           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ScreenLockOverlay')
+             10 STORE_NAME               2 (__qualname__)
+
+222          12 LOAD_CONST               1 ('Multi-monitor ban controller: covers primary screen itself and spawns one window per extra screen.')
+             14 STORE_NAME               3 (__doc__)
+
+224          16 LOAD_CONST               7 (('Ctrl+Alt+Shift+M',))
+             18 LOAD_CONST               8 (('hotkey_hint', 'str', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "student_app\ui\lock_overlay.py", line 224>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+228          30 LOAD_CONST               9 (('_hotkey', 'str', 'return', 'None'))
+             32 LOAD_CONST               3 (<code object set_hotkey_hint, file "student_app\ui\lock_overlay.py", line 228>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (set_hotkey_hint)
+
+232          38 LOAD_CONST              10 (('return', 'None'))
+             40 LOAD_CONST               4 (<code object _clear_extra_overlays, file "student_app\ui\lock_overlay.py", line 232>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (_clear_extra_overlays)
+
+238          46 LOAD_CONST              11 (('срок бана: 1000 лет',))
+             48 LOAD_CONST              12 (('message', 'str', 'return', 'None'))
+             50 LOAD_CONST               5 (<code object lock, file "student_app\ui\lock_overlay.py", line 238>)
+             52 MAKE_FUNCTION            5 (defaults, annotations)
+             54 STORE_NAME               7 (lock)
+
+260          56 LOAD_CONST              10 (('return', 'None'))
+             58 LOAD_CONST               6 (<code object unlock, file "student_app\ui\lock_overlay.py", line 260>)
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME               8 (unlock)
+             64 LOAD_CLOSURE             0 (__class__)
+             66 COPY                     1
+             68 STORE_NAME               9 (__classcell__)
+             70 RETURN_VALUE
+
+Disassembly of <code object __init__, file "student_app\ui\lock_overlay.py", line 224>:
+              0 COPY_FREE_VARS           1
+
+224           2 RESUME                   0
+
+225           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_CONST               0 (None)
+             24 CALL                     1
+             32 POP_TOP
+
+226          34 BUILD_LIST               0
+             36 LOAD_FAST                0 (self)
+             38 STORE_ATTR               2 (_extra_overlays)
+             48 RETURN_CONST             0 (None)
+
+Disassembly of <code object set_hotkey_hint, file "student_app\ui\lock_overlay.py", line 228>:
+228           0 RESUME                   0
+
+230           2 RETURN_CONST             0 (None)
+
+Disassembly of <code object _clear_extra_overlays, file "student_app\ui\lock_overlay.py", line 232>:
+232           0 RESUME                   0
+
+233           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_extra_overlays)
+             24 GET_ITER
+        >>   26 FOR_ITER                34 (to 98)
+             30 STORE_FAST               1 (overlay)
+
+234          32 LOAD_FAST                1 (overlay)
+             34 LOAD_ATTR                3 (NULL|self + hide_overlay)
+             54 CALL                     0
+             62 POP_TOP
+
+235          64 LOAD_FAST                1 (overlay)
+             66 LOAD_ATTR                5 (NULL|self + deleteLater)
+             86 CALL                     0
+             94 POP_TOP
+             96 JUMP_BACKWARD           36 (to 26)
+
+233     >>   98 END_FOR
+
+236         100 LOAD_FAST                0 (self)
+            102 LOAD_ATTR                0 (_extra_overlays)
+            122 LOAD_ATTR                7 (NULL|self + clear)
+            142 CALL                     0
+            150 POP_TOP
+            152 RETURN_CONST             0 (None)
+
+Disassembly of <code object lock, file "student_app\ui\lock_overlay.py", line 238>:
+238           0 RESUME                   0
+
+239           2 LOAD_GLOBAL              1 (NULL + _normalize_ban_message)
+             12 LOAD_FAST                1 (message)
+             14 CALL                     1
+             22 STORE_FAST               2 (clean)
+
+240          24 LOAD_FAST                0 (self)
+             26 LOAD_ATTR                3 (NULL|self + _clear_extra_overlays)
+             46 CALL                     0
+             54 POP_TOP
+
+242          56 LOAD_GLOBAL              5 (NULL + QGuiApplication)
+             66 LOAD_ATTR                6 (screens)
+             86 CALL                     0
+             94 STORE_FAST               3 (screens)
+
+243          96 LOAD_FAST                3 (screens)
+             98 POP_JUMP_IF_TRUE        35 (to 170)
+
+244         100 LOAD_FAST                0 (self)
+            102 LOAD_ATTR                9 (NULL|self + show_on_screen)
+            122 LOAD_CONST               0 (None)
+            124 LOAD_FAST                2 (clean)
+            126 CALL                     2
+            134 POP_TOP
+
+245         136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR               11 (NULL|self + activateWindow)
+            158 CALL                     0
+            166 POP_TOP
+
+246         168 RETURN_CONST             0 (None)
+
+249     >>  170 LOAD_FAST                0 (self)
+            172 LOAD_ATTR                9 (NULL|self + show_on_screen)
+            192 LOAD_FAST                3 (screens)
+            194 LOAD_CONST               1 (0)
+            196 BINARY_SUBSCR
+            200 LOAD_FAST                2 (clean)
+            202 CALL                     2
+            210 POP_TOP
+
+252         212 LOAD_FAST                3 (screens)
+            214 LOAD_CONST               2 (1)
+            216 LOAD_CONST               0 (None)
+            218 BINARY_SLICE
+            220 GET_ITER
+        >>  222 FOR_ITER                58 (to 342)
+            226 STORE_FAST               4 (scr)
+
+253         228 LOAD_GLOBAL             13 (NULL + _SingleMonitorBanWindow)
+            238 LOAD_CONST               0 (None)
+            240 CALL                     1
+            248 STORE_FAST               5 (extra)
+
+254         250 LOAD_FAST                5 (extra)
+            252 LOAD_ATTR                9 (NULL|self + show_on_screen)
+            272 LOAD_FAST                4 (scr)
+            274 LOAD_FAST                2 (clean)
+            276 CALL                     2
+            284 POP_TOP
+
+255         286 LOAD_FAST                0 (self)
+            288 LOAD_ATTR               14 (_extra_overlays)
+            308 LOAD_ATTR               17 (NULL|self + append)
+            328 LOAD_FAST                5 (extra)
+            330 CALL                     1
+            338 POP_TOP
+            340 JUMP_BACKWARD           60 (to 222)
+
+252     >>  342 END_FOR
+
+257         344 LOAD_FAST                0 (self)
+            346 LOAD_ATTR               19 (NULL|self + raise_)
+            366 CALL                     0
+            374 POP_TOP
+
+258         376 LOAD_FAST                0 (self)
+            378 LOAD_ATTR               11 (NULL|self + activateWindow)
+            398 CALL                     0
+            406 POP_TOP
+            408 RETURN_CONST             0 (None)
+
+Disassembly of <code object unlock, file "student_app\ui\lock_overlay.py", line 260>:
+260           0 RESUME                   0
+
+261           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _clear_extra_overlays)
+             24 CALL                     0
+             32 POP_TOP
+
+262          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + hide_overlay)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             0 (None)

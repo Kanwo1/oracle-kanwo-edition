@@ -1,0 +1,2823 @@
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Full-resolution live screen viewer, monitor switcher, quality selector, and remote control (Liquid Glass HUD).')
+              6 STORE_NAME               0 (__doc__)
+
+  3           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+  5          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (asyncio)
+             26 STORE_NAME               3 (asyncio)
+
+  6          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (time)
+             34 STORE_NAME               4 (time)
+
+  7          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               4 (('Any', 'Callable'))
+             40 IMPORT_NAME              5 (typing)
+             42 IMPORT_FROM              6 (Any)
+             44 STORE_NAME               6 (Any)
+             46 IMPORT_FROM              7 (Callable)
+             48 STORE_NAME               7 (Callable)
+             50 POP_TOP
+
+  9          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               5 (('QRect', 'QSize', 'Qt'))
+             56 IMPORT_NAME              8 (PySide6.QtCore)
+             58 IMPORT_FROM              9 (QRect)
+             60 STORE_NAME               9 (QRect)
+             62 IMPORT_FROM             10 (QSize)
+             64 STORE_NAME              10 (QSize)
+             66 IMPORT_FROM             11 (Qt)
+             68 STORE_NAME              11 (Qt)
+             70 POP_TOP
+
+ 10          72 LOAD_CONST               1 (0)
+             74 LOAD_CONST               6 (('QAction', 'QKeyEvent', 'QMouseEvent', 'QPixmap', 'QWheelEvent'))
+             76 IMPORT_NAME             12 (PySide6.QtGui)
+             78 IMPORT_FROM             13 (QAction)
+             80 STORE_NAME              13 (QAction)
+             82 IMPORT_FROM             14 (QKeyEvent)
+             84 STORE_NAME              14 (QKeyEvent)
+             86 IMPORT_FROM             15 (QMouseEvent)
+             88 STORE_NAME              15 (QMouseEvent)
+             90 IMPORT_FROM             16 (QPixmap)
+             92 STORE_NAME              16 (QPixmap)
+             94 IMPORT_FROM             17 (QWheelEvent)
+             96 STORE_NAME              17 (QWheelEvent)
+             98 POP_TOP
+
+ 11         100 LOAD_CONST               1 (0)
+            102 LOAD_CONST               7 (('QComboBox', 'QHBoxLayout', 'QLabel', 'QMenu', 'QMessageBox', 'QPushButton', 'QSizePolicy', 'QVBoxLayout'))
+            104 IMPORT_NAME             18 (PySide6.QtWidgets)
+            106 IMPORT_FROM             19 (QComboBox)
+            108 STORE_NAME              19 (QComboBox)
+            110 IMPORT_FROM             20 (QHBoxLayout)
+            112 STORE_NAME              20 (QHBoxLayout)
+            114 IMPORT_FROM             21 (QLabel)
+            116 STORE_NAME              21 (QLabel)
+            118 IMPORT_FROM             22 (QMenu)
+            120 STORE_NAME              22 (QMenu)
+            122 IMPORT_FROM             23 (QMessageBox)
+            124 STORE_NAME              23 (QMessageBox)
+            126 IMPORT_FROM             24 (QPushButton)
+            128 STORE_NAME              24 (QPushButton)
+            130 IMPORT_FROM             25 (QSizePolicy)
+            132 STORE_NAME              25 (QSizePolicy)
+            134 IMPORT_FROM             26 (QVBoxLayout)
+            136 STORE_NAME              26 (QVBoxLayout)
+            138 POP_TOP
+
+ 22         140 LOAD_CONST               1 (0)
+            142 LOAD_CONST               8 (('ScreenMode',))
+            144 IMPORT_NAME             27 (shared.protocol)
+            146 IMPORT_FROM             28 (ScreenMode)
+            148 STORE_NAME              28 (ScreenMode)
+            150 POP_TOP
+
+ 23         152 LOAD_CONST               1 (0)
+            154 LOAD_CONST               9 (('StudentSession', 'TeacherServer'))
+            156 IMPORT_NAME             29 (teacher_app.network.server)
+            158 IMPORT_FROM             30 (StudentSession)
+            160 STORE_NAME              30 (StudentSession)
+            162 IMPORT_FROM             31 (TeacherServer)
+            164 STORE_NAME              31 (TeacherServer)
+            166 POP_TOP
+
+ 24         168 LOAD_CONST               1 (0)
+            170 LOAD_CONST              10 (('GlassFrame', 'LiquidDialog', 'get_tokens', 'make_app_icon', 'make_icon'))
+            172 IMPORT_NAME             32 (teacher_app.ui.theme)
+            174 IMPORT_FROM             33 (GlassFrame)
+            176 STORE_NAME              33 (GlassFrame)
+            178 IMPORT_FROM             34 (LiquidDialog)
+            180 STORE_NAME              34 (LiquidDialog)
+            182 IMPORT_FROM             35 (get_tokens)
+            184 STORE_NAME              35 (get_tokens)
+            186 IMPORT_FROM             36 (make_app_icon)
+            188 STORE_NAME              36 (make_app_icon)
+            190 IMPORT_FROM             37 (make_icon)
+            192 STORE_NAME              37 (make_icon)
+            194 POP_TOP
+
+ 32         196 BUILD_MAP                0
+
+ 33         198 PUSH_NULL
+            200 LOAD_NAME               38 (int)
+            202 LOAD_NAME               11 (Qt)
+            204 LOAD_ATTR               78 (Key)
+            224 LOAD_ATTR               80 (Key_Backspace)
+            244 CALL                     1
+            252 LOAD_CONST              11 (8)
+
+ 32         254 MAP_ADD                  1
+
+ 34         256 PUSH_NULL
+            258 LOAD_NAME               38 (int)
+            260 LOAD_NAME               11 (Qt)
+            262 LOAD_ATTR               78 (Key)
+            282 LOAD_ATTR               82 (Key_Tab)
+            302 CALL                     1
+            310 LOAD_CONST              12 (9)
+
+ 32         312 MAP_ADD                  1
+
+ 35         314 PUSH_NULL
+            316 LOAD_NAME               38 (int)
+            318 LOAD_NAME               11 (Qt)
+            320 LOAD_ATTR               78 (Key)
+            340 LOAD_ATTR               84 (Key_Return)
+            360 CALL                     1
+            368 LOAD_CONST              13 (13)
+
+ 32         370 MAP_ADD                  1
+
+ 36         372 PUSH_NULL
+            374 LOAD_NAME               38 (int)
+            376 LOAD_NAME               11 (Qt)
+            378 LOAD_ATTR               78 (Key)
+            398 LOAD_ATTR               86 (Key_Enter)
+            418 CALL                     1
+            426 LOAD_CONST              13 (13)
+
+ 32         428 MAP_ADD                  1
+
+ 37         430 PUSH_NULL
+            432 LOAD_NAME               38 (int)
+            434 LOAD_NAME               11 (Qt)
+            436 LOAD_ATTR               78 (Key)
+            456 LOAD_ATTR               88 (Key_Shift)
+            476 CALL                     1
+            484 LOAD_CONST              14 (16)
+
+ 32         486 MAP_ADD                  1
+
+ 38         488 PUSH_NULL
+            490 LOAD_NAME               38 (int)
+            492 LOAD_NAME               11 (Qt)
+            494 LOAD_ATTR               78 (Key)
+            514 LOAD_ATTR               90 (Key_Control)
+            534 CALL                     1
+            542 LOAD_CONST              15 (17)
+
+ 32         544 MAP_ADD                  1
+
+ 39         546 PUSH_NULL
+            548 LOAD_NAME               38 (int)
+            550 LOAD_NAME               11 (Qt)
+            552 LOAD_ATTR               78 (Key)
+            572 LOAD_ATTR               92 (Key_Alt)
+            592 CALL                     1
+            600 LOAD_CONST              16 (18)
+
+ 32         602 MAP_ADD                  1
+
+ 40         604 PUSH_NULL
+            606 LOAD_NAME               38 (int)
+            608 LOAD_NAME               11 (Qt)
+            610 LOAD_ATTR               78 (Key)
+            630 LOAD_ATTR               94 (Key_Pause)
+            650 CALL                     1
+            658 LOAD_CONST              17 (19)
+
+ 32         660 MAP_ADD                  1
+
+ 41         662 PUSH_NULL
+            664 LOAD_NAME               38 (int)
+            666 LOAD_NAME               11 (Qt)
+            668 LOAD_ATTR               78 (Key)
+            688 LOAD_ATTR               96 (Key_CapsLock)
+            708 CALL                     1
+            716 LOAD_CONST              18 (20)
+
+ 32         718 MAP_ADD                  1
+
+ 42         720 PUSH_NULL
+            722 LOAD_NAME               38 (int)
+            724 LOAD_NAME               11 (Qt)
+            726 LOAD_ATTR               78 (Key)
+            746 LOAD_ATTR               98 (Key_Escape)
+            766 CALL                     1
+            774 LOAD_CONST              19 (27)
+
+ 32         776 MAP_ADD                  1
+
+ 43         778 PUSH_NULL
+            780 LOAD_NAME               38 (int)
+            782 LOAD_NAME               11 (Qt)
+            784 LOAD_ATTR               78 (Key)
+            804 LOAD_ATTR              100 (Key_Space)
+            824 CALL                     1
+            832 LOAD_CONST              20 (32)
+
+ 32         834 MAP_ADD                  1
+
+ 44         836 PUSH_NULL
+            838 LOAD_NAME               38 (int)
+            840 LOAD_NAME               11 (Qt)
+            842 LOAD_ATTR               78 (Key)
+            862 LOAD_ATTR              102 (Key_PageUp)
+            882 CALL                     1
+            890 LOAD_CONST              21 (33)
+
+ 32         892 MAP_ADD                  1
+
+ 45         894 PUSH_NULL
+            896 LOAD_NAME               38 (int)
+            898 LOAD_NAME               11 (Qt)
+            900 LOAD_ATTR               78 (Key)
+            920 LOAD_ATTR              104 (Key_PageDown)
+            940 CALL                     1
+            948 LOAD_CONST              22 (34)
+
+ 32         950 MAP_ADD                  1
+
+ 46         952 PUSH_NULL
+            954 LOAD_NAME               38 (int)
+            956 LOAD_NAME               11 (Qt)
+            958 LOAD_ATTR               78 (Key)
+            978 LOAD_ATTR              106 (Key_End)
+            998 CALL                     1
+           1006 LOAD_CONST              23 (35)
+
+ 32        1008 MAP_ADD                  1
+
+ 47        1010 PUSH_NULL
+           1012 LOAD_NAME               38 (int)
+           1014 LOAD_NAME               11 (Qt)
+           1016 LOAD_ATTR               78 (Key)
+           1036 LOAD_ATTR              108 (Key_Home)
+           1056 CALL                     1
+           1064 LOAD_CONST              24 (36)
+
+ 32        1066 MAP_ADD                  1
+
+ 48        1068 PUSH_NULL
+           1070 LOAD_NAME               38 (int)
+           1072 LOAD_NAME               11 (Qt)
+           1074 LOAD_ATTR               78 (Key)
+           1094 LOAD_ATTR              110 (Key_Left)
+           1114 CALL                     1
+           1122 LOAD_CONST              25 (37)
+
+ 32        1124 MAP_ADD                  1
+
+ 49        1126 PUSH_NULL
+           1128 LOAD_NAME               38 (int)
+           1130 LOAD_NAME               11 (Qt)
+           1132 LOAD_ATTR               78 (Key)
+           1152 LOAD_ATTR              112 (Key_Up)
+           1172 CALL                     1
+           1180 LOAD_CONST              26 (38)
+
+ 32        1182 MAP_ADD                  1
+           1184 BUILD_MAP                0
+
+ 50        1186 PUSH_NULL
+           1188 LOAD_NAME               38 (int)
+           1190 LOAD_NAME               11 (Qt)
+           1192 LOAD_ATTR               78 (Key)
+           1212 LOAD_ATTR              114 (Key_Right)
+           1232 CALL                     1
+           1240 LOAD_CONST              27 (39)
+
+ 32        1242 MAP_ADD                  1
+
+ 51        1244 PUSH_NULL
+           1246 LOAD_NAME               38 (int)
+           1248 LOAD_NAME               11 (Qt)
+           1250 LOAD_ATTR               78 (Key)
+           1270 LOAD_ATTR              116 (Key_Down)
+           1290 CALL                     1
+           1298 LOAD_CONST              28 (40)
+
+ 32        1300 MAP_ADD                  1
+
+ 52        1302 PUSH_NULL
+           1304 LOAD_NAME               38 (int)
+           1306 LOAD_NAME               11 (Qt)
+           1308 LOAD_ATTR               78 (Key)
+           1328 LOAD_ATTR              118 (Key_Insert)
+           1348 CALL                     1
+           1356 LOAD_CONST              29 (45)
+
+ 32        1358 MAP_ADD                  1
+
+ 53        1360 PUSH_NULL
+           1362 LOAD_NAME               38 (int)
+           1364 LOAD_NAME               11 (Qt)
+           1366 LOAD_ATTR               78 (Key)
+           1386 LOAD_ATTR              120 (Key_Delete)
+           1406 CALL                     1
+           1414 LOAD_CONST              30 (46)
+
+ 32        1416 MAP_ADD                  1
+
+ 54        1418 PUSH_NULL
+           1420 LOAD_NAME               38 (int)
+           1422 LOAD_NAME               11 (Qt)
+           1424 LOAD_ATTR               78 (Key)
+           1444 LOAD_ATTR              122 (Key_Meta)
+           1464 CALL                     1
+           1472 LOAD_CONST              31 (91)
+
+ 32        1474 MAP_ADD                  1
+
+ 55        1476 PUSH_NULL
+           1478 LOAD_NAME               38 (int)
+           1480 LOAD_NAME               11 (Qt)
+           1482 LOAD_ATTR               78 (Key)
+           1502 LOAD_ATTR              124 (Key_F1)
+           1522 CALL                     1
+           1530 LOAD_CONST              32 (112)
+
+ 32        1532 MAP_ADD                  1
+
+ 56        1534 PUSH_NULL
+           1536 LOAD_NAME               38 (int)
+           1538 LOAD_NAME               11 (Qt)
+           1540 LOAD_ATTR               78 (Key)
+           1560 LOAD_ATTR              126 (Key_F2)
+           1580 CALL                     1
+           1588 LOAD_CONST              33 (113)
+
+ 32        1590 MAP_ADD                  1
+
+ 57        1592 PUSH_NULL
+           1594 LOAD_NAME               38 (int)
+           1596 LOAD_NAME               11 (Qt)
+           1598 LOAD_ATTR               78 (Key)
+           1618 LOAD_ATTR              128 (Key_F3)
+           1638 CALL                     1
+           1646 LOAD_CONST              34 (114)
+
+ 32        1648 MAP_ADD                  1
+
+ 58        1650 PUSH_NULL
+           1652 LOAD_NAME               38 (int)
+           1654 LOAD_NAME               11 (Qt)
+           1656 LOAD_ATTR               78 (Key)
+           1676 LOAD_ATTR              130 (Key_F4)
+           1696 CALL                     1
+           1704 LOAD_CONST              35 (115)
+
+ 32        1706 MAP_ADD                  1
+
+ 59        1708 PUSH_NULL
+           1710 LOAD_NAME               38 (int)
+           1712 LOAD_NAME               11 (Qt)
+           1714 LOAD_ATTR               78 (Key)
+           1734 LOAD_ATTR              132 (Key_F5)
+           1754 CALL                     1
+           1762 LOAD_CONST              36 (116)
+
+ 32        1764 MAP_ADD                  1
+
+ 60        1766 PUSH_NULL
+           1768 LOAD_NAME               38 (int)
+           1770 LOAD_NAME               11 (Qt)
+           1772 LOAD_ATTR               78 (Key)
+           1792 LOAD_ATTR              134 (Key_F6)
+           1812 CALL                     1
+           1820 LOAD_CONST              37 (117)
+
+ 32        1822 MAP_ADD                  1
+
+ 61        1824 PUSH_NULL
+           1826 LOAD_NAME               38 (int)
+           1828 LOAD_NAME               11 (Qt)
+           1830 LOAD_ATTR               78 (Key)
+           1850 LOAD_ATTR              136 (Key_F7)
+           1870 CALL                     1
+           1878 LOAD_CONST              38 (118)
+
+ 32        1880 MAP_ADD                  1
+
+ 62        1882 PUSH_NULL
+           1884 LOAD_NAME               38 (int)
+           1886 LOAD_NAME               11 (Qt)
+           1888 LOAD_ATTR               78 (Key)
+           1908 LOAD_ATTR              138 (Key_F8)
+           1928 CALL                     1
+           1936 LOAD_CONST              39 (119)
+
+ 32        1938 MAP_ADD                  1
+
+ 63        1940 PUSH_NULL
+           1942 LOAD_NAME               38 (int)
+           1944 LOAD_NAME               11 (Qt)
+           1946 LOAD_ATTR               78 (Key)
+           1966 LOAD_ATTR              140 (Key_F9)
+           1986 CALL                     1
+           1994 LOAD_CONST              40 (120)
+
+ 32        1996 MAP_ADD                  1
+
+ 64        1998 PUSH_NULL
+           2000 LOAD_NAME               38 (int)
+           2002 LOAD_NAME               11 (Qt)
+           2004 LOAD_ATTR               78 (Key)
+           2024 LOAD_ATTR              142 (Key_F10)
+           2044 CALL                     1
+           2052 LOAD_CONST              41 (121)
+
+ 32        2054 MAP_ADD                  1
+
+ 65        2056 PUSH_NULL
+           2058 LOAD_NAME               38 (int)
+           2060 LOAD_NAME               11 (Qt)
+           2062 LOAD_ATTR               78 (Key)
+           2082 LOAD_ATTR              144 (Key_F11)
+           2102 CALL                     1
+           2110 LOAD_CONST              42 (122)
+
+ 32        2112 MAP_ADD                  1
+
+ 66        2114 PUSH_NULL
+           2116 LOAD_NAME               38 (int)
+           2118 LOAD_NAME               11 (Qt)
+           2120 LOAD_ATTR               78 (Key)
+           2140 LOAD_ATTR              146 (Key_F12)
+           2160 CALL                     1
+           2168 LOAD_CONST              43 (123)
+
+ 32        2170 MAP_ADD                  1
+           2172 DICT_UPDATE              1
+           2174 STORE_NAME              74 (QT_KEY_TO_VK)
+           2176 LOAD_CONST              44 ('dict[int, int]')
+           2178 LOAD_NAME               75 (__annotations__)
+           2180 LOAD_CONST              45 ('QT_KEY_TO_VK')
+           2182 STORE_SUBSCR
+
+ 69        2186 BUILD_LIST               0
+           2188 LOAD_CONST              46 ((('HD Чёткое (1080p, 88%)', 1920, 88, 12.0), ('Ультра 1:1 (Оригинал, 95%)', 0, 95, 10.0), ('Быстрое (720p, 75%)', 1280, 75, 14.0)))
+           2190 LIST_EXTEND              1
+           2192 STORE_NAME              76 (QUALITY_PRESETS)
+           2194 LOAD_CONST              47 ('list[tuple[str, int, int, float]]')
+           2196 LOAD_NAME               75 (__annotations__)
+           2198 LOAD_CONST              48 ('QUALITY_PRESETS')
+           2200 STORE_SUBSCR
+
+ 76        2204 PUSH_NULL
+           2206 LOAD_BUILD_CLASS
+           2208 LOAD_CONST              49 (<code object RemoteScreenCanvas, file "teacher_app\ui\remote_view.py", line 76>)
+           2210 MAKE_FUNCTION            0
+           2212 LOAD_CONST              50 ('RemoteScreenCanvas')
+           2214 LOAD_NAME               21 (QLabel)
+           2216 CALL                     3
+           2224 STORE_NAME              77 (RemoteScreenCanvas)
+
+258        2226 PUSH_NULL
+           2228 LOAD_BUILD_CLASS
+           2230 LOAD_CONST              51 (<code object RemoteControlDialog, file "teacher_app\ui\remote_view.py", line 258>)
+           2232 MAKE_FUNCTION            0
+           2234 LOAD_CONST              52 ('RemoteControlDialog')
+           2236 LOAD_NAME               34 (LiquidDialog)
+           2238 CALL                     3
+           2246 STORE_NAME              78 (RemoteControlDialog)
+           2248 RETURN_CONST             3 (None)
+
+Disassembly of <code object RemoteScreenCanvas, file "teacher_app\ui\remote_view.py", line 76>:
+              0 MAKE_CELL                0 (__class__)
+
+ 76           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('RemoteScreenCanvas')
+             10 STORE_NAME               2 (__qualname__)
+
+ 77          12 LOAD_CONST               1 ("Displays student's screen and forwards mouse/keyboard events when control is active.")
+             14 STORE_NAME               3 (__doc__)
+
+ 79          16 LOAD_CONST              16 ((None,))
+             18 LOAD_CONST              17 (('on_input', 'Callable[[dict[str, Any]], None]', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\remote_view.py", line 79>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+102          30 LOAD_CONST              18 (('monitor_index', 'int', 'return', 'None'))
+             32 LOAD_CONST               3 (<code object set_monitor_index, file "teacher_app\ui\remote_view.py", line 102>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (set_monitor_index)
+
+105          38 LOAD_CONST              19 (('enabled', 'bool', 'return', 'None'))
+             40 LOAD_CONST               4 (<code object set_control_enabled, file "teacher_app\ui\remote_view.py", line 105>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (set_control_enabled)
+
+111          46 LOAD_CONST              20 (('jpeg_bytes', 'bytes', 'return', 'None'))
+             48 LOAD_CONST               5 (<code object update_frame, file "teacher_app\ui\remote_view.py", line 111>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               7 (update_frame)
+
+117          54 LOAD_CONST              21 (('return', 'None'))
+             56 LOAD_CLOSURE             0 (__class__)
+             58 BUILD_TUPLE              1
+             60 LOAD_CONST               6 (<code object resizeEvent, file "teacher_app\ui\remote_view.py", line 117>)
+             62 MAKE_FUNCTION           12 (annotations, closure)
+             64 STORE_NAME               8 (resizeEvent)
+
+121          66 LOAD_CONST              21 (('return', 'None'))
+             68 LOAD_CONST               7 (<code object _render_scaled, file "teacher_app\ui\remote_view.py", line 121>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME               9 (_render_scaled)
+
+134          74 LOAD_CONST              22 (('return', 'tuple[float, float] | None'))
+             76 LOAD_CONST               8 (<code object _map_pos, file "teacher_app\ui\remote_view.py", line 134>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME              10 (_map_pos)
+
+145          82 LOAD_NAME               11 (staticmethod)
+
+146          84 LOAD_CONST              23 (('btn', 'Qt.MouseButton', 'return', 'str | None'))
+             86 LOAD_CONST               9 (<code object _qt_button_name, file "teacher_app\ui\remote_view.py", line 145>)
+             88 MAKE_FUNCTION            4 (annotations)
+
+145          90 CALL                     0
+
+146          98 STORE_NAME              12 (_qt_button_name)
+
+155         100 LOAD_CONST              24 (('event', 'QMouseEvent', 'return', 'None'))
+            102 LOAD_CONST              10 (<code object mouseMoveEvent, file "teacher_app\ui\remote_view.py", line 155>)
+            104 MAKE_FUNCTION            4 (annotations)
+            106 STORE_NAME              13 (mouseMoveEvent)
+
+168         108 LOAD_CONST              24 (('event', 'QMouseEvent', 'return', 'None'))
+            110 LOAD_CONST              11 (<code object mousePressEvent, file "teacher_app\ui\remote_view.py", line 168>)
+            112 MAKE_FUNCTION            4 (annotations)
+            114 STORE_NAME              14 (mousePressEvent)
+
+185         116 LOAD_CONST              24 (('event', 'QMouseEvent', 'return', 'None'))
+            118 LOAD_CONST              12 (<code object mouseReleaseEvent, file "teacher_app\ui\remote_view.py", line 185>)
+            120 MAKE_FUNCTION            4 (annotations)
+            122 STORE_NAME              15 (mouseReleaseEvent)
+
+201         124 LOAD_CONST              25 (('event', 'QWheelEvent', 'return', 'None'))
+            126 LOAD_CONST              13 (<code object wheelEvent, file "teacher_app\ui\remote_view.py", line 201>)
+            128 MAKE_FUNCTION            4 (annotations)
+            130 STORE_NAME              16 (wheelEvent)
+
+208         132 LOAD_CONST              26 (('event', 'QKeyEvent', 'return', 'None'))
+            134 LOAD_CLOSURE             0 (__class__)
+            136 BUILD_TUPLE              1
+            138 LOAD_CONST              14 (<code object keyPressEvent, file "teacher_app\ui\remote_view.py", line 208>)
+            140 MAKE_FUNCTION           12 (annotations, closure)
+            142 STORE_NAME              17 (keyPressEvent)
+
+240         144 LOAD_CONST              26 (('event', 'QKeyEvent', 'return', 'None'))
+            146 LOAD_CLOSURE             0 (__class__)
+            148 BUILD_TUPLE              1
+            150 LOAD_CONST              15 (<code object keyReleaseEvent, file "teacher_app\ui\remote_view.py", line 240>)
+            152 MAKE_FUNCTION           12 (annotations, closure)
+            154 STORE_NAME              18 (keyReleaseEvent)
+            156 LOAD_CLOSURE             0 (__class__)
+            158 COPY                     1
+            160 STORE_NAME              19 (__classcell__)
+            162 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\remote_view.py", line 79>:
+              0 COPY_FREE_VARS           1
+
+ 79           2 RESUME                   0
+
+ 80           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               3 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                2 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+ 81          34 LOAD_FAST                1 (on_input)
+             36 LOAD_FAST                0 (self)
+             38 STORE_ATTR               2 (_on_input)
+
+ 82          48 LOAD_CONST               1 (False)
+             50 LOAD_FAST                0 (self)
+             52 STORE_ATTR               3 (_control_enabled)
+
+ 83          62 LOAD_CONST               2 (1)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               4 (_monitor_index)
+
+ 84          76 LOAD_CONST               0 (None)
+             78 LOAD_FAST                0 (self)
+             80 STORE_ATTR               5 (_source_pixmap)
+
+ 85          90 LOAD_GLOBAL             13 (NULL + QRect)
+            100 CALL                     0
+            108 LOAD_FAST                0 (self)
+            110 STORE_ATTR               7 (_image_rect)
+
+ 86         120 LOAD_CONST               3 (0.0)
+            122 LOAD_FAST                0 (self)
+            124 STORE_ATTR               8 (_last_move_ts)
+
+ 88         134 LOAD_FAST                0 (self)
+            136 LOAD_ATTR               19 (NULL|self + setAlignment)
+            156 LOAD_GLOBAL             20 (Qt)
+            166 LOAD_ATTR               22 (AlignmentFlag)
+            186 LOAD_ATTR               24 (AlignCenter)
+            206 CALL                     1
+            214 POP_TOP
+
+ 89         216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR               27 (NULL|self + setSizePolicy)
+            238 LOAD_GLOBAL             28 (QSizePolicy)
+            248 LOAD_ATTR               30 (Policy)
+            268 LOAD_ATTR               32 (Expanding)
+            288 LOAD_GLOBAL             28 (QSizePolicy)
+            298 LOAD_ATTR               30 (Policy)
+            318 LOAD_ATTR               32 (Expanding)
+            338 CALL                     2
+            346 POP_TOP
+
+ 90         348 LOAD_FAST                0 (self)
+            350 LOAD_ATTR               35 (NULL|self + setMinimumSize)
+            370 LOAD_CONST               4 (780)
+            372 LOAD_CONST               5 (450)
+            374 CALL                     2
+            382 POP_TOP
+
+ 91         384 LOAD_FAST                0 (self)
+            386 LOAD_ATTR               37 (NULL|self + setStyleSheet)
+
+ 92         406 LOAD_CONST               6 ('background-color: #050811; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; color: #8B9BB4; font-size: 13px;')
+
+ 91         408 CALL                     1
+            416 POP_TOP
+
+ 98         418 LOAD_FAST                0 (self)
+            420 LOAD_ATTR               39 (NULL|self + setText)
+            440 LOAD_CONST               7 ('Ожидание HD-видеопотока от компьютера ученика...')
+            442 CALL                     1
+            450 POP_TOP
+
+ 99         452 LOAD_FAST                0 (self)
+            454 LOAD_ATTR               41 (NULL|self + setMouseTracking)
+            474 LOAD_CONST               8 (True)
+            476 CALL                     1
+            484 POP_TOP
+
+100         486 LOAD_FAST                0 (self)
+            488 LOAD_ATTR               43 (NULL|self + setFocusPolicy)
+            508 LOAD_GLOBAL             20 (Qt)
+            518 LOAD_ATTR               44 (FocusPolicy)
+            538 LOAD_ATTR               46 (StrongFocus)
+            558 CALL                     1
+            566 POP_TOP
+            568 RETURN_CONST             0 (None)
+
+Disassembly of <code object set_monitor_index, file "teacher_app\ui\remote_view.py", line 102>:
+102           0 RESUME                   0
+
+103           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_FAST                1 (monitor_index)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (_monitor_index)
+             34 RETURN_CONST             0 (None)
+
+Disassembly of <code object set_control_enabled, file "teacher_app\ui\remote_view.py", line 105>:
+105           0 RESUME                   0
+
+106           2 LOAD_FAST                1 (enabled)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_control_enabled)
+
+107          16 LOAD_FAST                0 (self)
+             18 LOAD_ATTR                3 (NULL|self + setCursor)
+             38 LOAD_FAST                1 (enabled)
+             40 POP_JUMP_IF_FALSE       26 (to 94)
+             42 LOAD_GLOBAL              4 (Qt)
+             52 LOAD_ATTR                6 (CursorShape)
+             72 LOAD_ATTR                8 (CrossCursor)
+             92 JUMP_FORWARD            25 (to 144)
+        >>   94 LOAD_GLOBAL              4 (Qt)
+            104 LOAD_ATTR                6 (CursorShape)
+            124 LOAD_ATTR               10 (ArrowCursor)
+        >>  144 CALL                     1
+            152 POP_TOP
+
+108         154 LOAD_FAST                1 (enabled)
+            156 POP_JUMP_IF_FALSE       17 (to 192)
+
+109         158 LOAD_FAST                0 (self)
+            160 LOAD_ATTR               13 (NULL|self + setFocus)
+            180 CALL                     0
+            188 POP_TOP
+            190 RETURN_CONST             0 (None)
+
+108     >>  192 RETURN_CONST             0 (None)
+
+Disassembly of <code object update_frame, file "teacher_app\ui\remote_view.py", line 111>:
+111           0 RESUME                   0
+
+112           2 LOAD_GLOBAL              1 (NULL + QPixmap)
+             12 CALL                     0
+             20 STORE_FAST               2 (pm)
+
+113          22 LOAD_FAST                2 (pm)
+             24 LOAD_ATTR                3 (NULL|self + loadFromData)
+             44 LOAD_FAST                1 (jpeg_bytes)
+             46 LOAD_CONST               1 ('JPG')
+             48 CALL                     2
+             56 POP_JUMP_IF_FALSE       24 (to 106)
+
+114          58 LOAD_FAST                2 (pm)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               2 (_source_pixmap)
+
+115          72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                7 (NULL|self + _render_scaled)
+             94 CALL                     0
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+113     >>  106 RETURN_CONST             0 (None)
+
+Disassembly of <code object resizeEvent, file "teacher_app\ui\remote_view.py", line 117>:
+              0 COPY_FREE_VARS           1
+
+117           2 RESUME                   0
+
+118           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + resizeEvent)
+             22 LOAD_FAST                1 (event)
+             24 CALL                     1
+             32 POP_TOP
+
+119          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + _render_scaled)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             0 (None)
+
+Disassembly of <code object _render_scaled, file "teacher_app\ui\remote_view.py", line 121>:
+121           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_source_pixmap)
+             24 POP_JUMP_IF_NONE        26 (to 78)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                0 (_source_pixmap)
+             48 LOAD_ATTR                3 (NULL|self + isNull)
+             68 CALL                     0
+             76 POP_JUMP_IF_FALSE        1 (to 80)
+
+123     >>   78 RETURN_CONST             0 (None)
+
+124     >>   80 LOAD_FAST                0 (self)
+             82 LOAD_ATTR                0 (_source_pixmap)
+            102 LOAD_ATTR                5 (NULL|self + scaled)
+
+125         122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                7 (NULL|self + size)
+            144 CALL                     0
+
+126         152 LOAD_GLOBAL              8 (Qt)
+            162 LOAD_ATTR               10 (AspectRatioMode)
+            182 LOAD_ATTR               12 (KeepAspectRatio)
+
+127         202 LOAD_GLOBAL              8 (Qt)
+            212 LOAD_ATTR               14 (TransformationMode)
+            232 LOAD_ATTR               16 (SmoothTransformation)
+
+124         252 CALL                     3
+            260 STORE_FAST               1 (scaled)
+
+129         262 LOAD_FAST                0 (self)
+            264 LOAD_ATTR               19 (NULL|self + width)
+            284 CALL                     0
+            292 LOAD_FAST                1 (scaled)
+            294 LOAD_ATTR               19 (NULL|self + width)
+            314 CALL                     0
+            322 BINARY_OP               10 (-)
+            326 LOAD_CONST               1 (2)
+            328 BINARY_OP                2 (//)
+            332 STORE_FAST               2 (x)
+
+130         334 LOAD_FAST                0 (self)
+            336 LOAD_ATTR               21 (NULL|self + height)
+            356 CALL                     0
+            364 LOAD_FAST                1 (scaled)
+            366 LOAD_ATTR               21 (NULL|self + height)
+            386 CALL                     0
+            394 BINARY_OP               10 (-)
+            398 LOAD_CONST               1 (2)
+            400 BINARY_OP                2 (//)
+            404 STORE_FAST               3 (y)
+
+131         406 LOAD_GLOBAL             23 (NULL + QRect)
+            416 LOAD_FAST                2 (x)
+            418 LOAD_FAST                3 (y)
+            420 LOAD_FAST                1 (scaled)
+            422 LOAD_ATTR               19 (NULL|self + width)
+            442 CALL                     0
+            450 LOAD_FAST                1 (scaled)
+            452 LOAD_ATTR               21 (NULL|self + height)
+            472 CALL                     0
+            480 CALL                     4
+            488 LOAD_FAST                0 (self)
+            490 STORE_ATTR              12 (_image_rect)
+
+132         500 LOAD_FAST                0 (self)
+            502 LOAD_ATTR               27 (NULL|self + setPixmap)
+            522 LOAD_FAST                1 (scaled)
+            524 CALL                     1
+            532 POP_TOP
+            534 RETURN_CONST             0 (None)
+
+Disassembly of <code object _map_pos, file "teacher_app\ui\remote_view.py", line 134>:
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_image_rect)
+             24 LOAD_ATTR                3 (NULL|self + isEmpty)
+             44 CALL                     0
+             52 POP_JUMP_IF_FALSE        1 (to 56)
+
+136          54 RETURN_CONST             0 (None)
+
+137     >>   56 LOAD_FAST                1 (pos)
+             58 LOAD_ATTR                5 (NULL|self + x)
+             78 CALL                     0
+             86 STORE_FAST               2 (px)
+
+138          88 LOAD_FAST                1 (pos)
+             90 LOAD_ATTR                7 (NULL|self + y)
+            110 CALL                     0
+            118 STORE_FAST               3 (py)
+
+139         120 LOAD_FAST                0 (self)
+            122 LOAD_ATTR                0 (_image_rect)
+            142 LOAD_ATTR                9 (NULL|self + contains)
+            162 LOAD_GLOBAL             11 (NULL + int)
+            172 LOAD_FAST                2 (px)
+            174 CALL                     1
+            182 LOAD_GLOBAL             11 (NULL + int)
+            192 LOAD_FAST                3 (py)
+            194 CALL                     1
+            202 CALL                     2
+            210 POP_JUMP_IF_TRUE         1 (to 214)
+
+140         212 RETURN_CONST             0 (None)
+
+141     >>  214 LOAD_FAST                2 (px)
+            216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                0 (_image_rect)
+            238 LOAD_ATTR                5 (NULL|self + x)
+            258 CALL                     0
+            266 BINARY_OP               10 (-)
+            270 LOAD_GLOBAL             13 (NULL + max)
+            280 LOAD_CONST               1 (1)
+            282 LOAD_FAST                0 (self)
+            284 LOAD_ATTR                0 (_image_rect)
+            304 LOAD_ATTR               15 (NULL|self + width)
+            324 CALL                     0
+            332 CALL                     2
+            340 BINARY_OP               11 (/)
+            344 STORE_FAST               4 (nx)
+
+142         346 LOAD_FAST                3 (py)
+            348 LOAD_FAST                0 (self)
+            350 LOAD_ATTR                0 (_image_rect)
+            370 LOAD_ATTR                7 (NULL|self + y)
+            390 CALL                     0
+            398 BINARY_OP               10 (-)
+            402 LOAD_GLOBAL             13 (NULL + max)
+            412 LOAD_CONST               1 (1)
+            414 LOAD_FAST                0 (self)
+            416 LOAD_ATTR                0 (_image_rect)
+            436 LOAD_ATTR               17 (NULL|self + height)
+            456 CALL                     0
+            464 CALL                     2
+            472 BINARY_OP               11 (/)
+            476 STORE_FAST               5 (ny)
+
+143         478 LOAD_GLOBAL             13 (NULL + max)
+            488 LOAD_CONST               2 (0.0)
+            490 LOAD_GLOBAL             19 (NULL + min)
+            500 LOAD_CONST               3 (1.0)
+            502 LOAD_FAST                4 (nx)
+            504 CALL                     2
+            512 CALL                     2
+            520 LOAD_GLOBAL             13 (NULL + max)
+            530 LOAD_CONST               2 (0.0)
+            532 LOAD_GLOBAL             19 (NULL + min)
+            542 LOAD_CONST               3 (1.0)
+            544 LOAD_FAST                5 (ny)
+            546 CALL                     2
+            554 CALL                     2
+            562 BUILD_TUPLE              2
+            564 RETURN_VALUE
+
+Disassembly of <code object _qt_button_name, file "teacher_app\ui\remote_view.py", line 145>:
+145           0 RESUME                   0
+
+147           2 LOAD_FAST                0 (btn)
+              4 LOAD_GLOBAL              0 (Qt)
+             14 LOAD_ATTR                2 (MouseButton)
+             34 LOAD_ATTR                4 (LeftButton)
+             54 COMPARE_OP              40 (==)
+             58 POP_JUMP_IF_FALSE        1 (to 62)
+
+148          60 RETURN_CONST             1 ('left')
+
+149     >>   62 LOAD_FAST                0 (btn)
+             64 LOAD_GLOBAL              0 (Qt)
+             74 LOAD_ATTR                2 (MouseButton)
+             94 LOAD_ATTR                6 (RightButton)
+            114 COMPARE_OP              40 (==)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+150         120 RETURN_CONST             2 ('right')
+
+151     >>  122 LOAD_FAST                0 (btn)
+            124 LOAD_GLOBAL              0 (Qt)
+            134 LOAD_ATTR                2 (MouseButton)
+            154 LOAD_ATTR                8 (MiddleButton)
+            174 COMPARE_OP              40 (==)
+            178 POP_JUMP_IF_FALSE        1 (to 182)
+
+152         180 RETURN_CONST             3 ('middle')
+
+153     >>  182 RETURN_CONST             0 (None)
+
+Disassembly of <code object mouseMoveEvent, file "teacher_app\ui\remote_view.py", line 155>:
+155           0 RESUME                   0
+
+156           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_control_enabled)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+157          26 RETURN_CONST             0 (None)
+
+158     >>   28 LOAD_GLOBAL              3 (NULL + time)
+             38 LOAD_ATTR                4 (monotonic)
+             58 CALL                     0
+             66 STORE_FAST               2 (now)
+
+159          68 LOAD_FAST                2 (now)
+             70 LOAD_FAST                0 (self)
+             72 LOAD_ATTR                6 (_last_move_ts)
+             92 BINARY_OP               10 (-)
+             96 LOAD_CONST               1 (0.03)
+             98 COMPARE_OP               2 (<)
+            102 POP_JUMP_IF_FALSE        1 (to 106)
+
+160         104 RETURN_CONST             0 (None)
+
+161     >>  106 LOAD_FAST                0 (self)
+            108 LOAD_ATTR                9 (NULL|self + _map_pos)
+            128 LOAD_FAST                1 (event)
+            130 LOAD_ATTR               11 (NULL|self + position)
+            150 CALL                     0
+            158 CALL                     1
+            166 STORE_FAST               3 (coords)
+
+162         168 LOAD_FAST                3 (coords)
+            170 POP_JUMP_IF_NONE        46 (to 264)
+
+163         172 LOAD_FAST                2 (now)
+            174 LOAD_FAST                0 (self)
+            176 STORE_ATTR               3 (_last_move_ts)
+
+164         186 LOAD_FAST                0 (self)
+            188 LOAD_ATTR               13 (NULL|self + _on_input)
+
+165         208 LOAD_CONST               2 ('mouse_move')
+            210 LOAD_FAST                3 (coords)
+            212 LOAD_CONST               3 (0)
+            214 BINARY_SUBSCR
+            218 LOAD_FAST                3 (coords)
+            220 LOAD_CONST               4 (1)
+            222 BINARY_SUBSCR
+            226 LOAD_FAST                0 (self)
+            228 LOAD_ATTR               14 (_monitor_index)
+            248 LOAD_CONST               5 (('event', 'x', 'y', 'monitor'))
+            250 BUILD_CONST_KEY_MAP      4
+
+164         252 CALL                     1
+            260 POP_TOP
+            262 RETURN_CONST             0 (None)
+
+162     >>  264 RETURN_CONST             0 (None)
+
+Disassembly of <code object mousePressEvent, file "teacher_app\ui\remote_view.py", line 168>:
+168           0 RESUME                   0
+
+169           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + setFocus)
+             24 CALL                     0
+             32 POP_TOP
+
+170          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                2 (_control_enabled)
+             56 POP_JUMP_IF_TRUE         1 (to 60)
+
+171          58 RETURN_CONST             0 (None)
+
+172     >>   60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                5 (NULL|self + _map_pos)
+             82 LOAD_FAST                1 (event)
+             84 LOAD_ATTR                7 (NULL|self + position)
+            104 CALL                     0
+            112 CALL                     1
+            120 STORE_FAST               2 (coords)
+
+173         122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                9 (NULL|self + _qt_button_name)
+            144 LOAD_FAST                1 (event)
+            146 LOAD_ATTR               11 (NULL|self + button)
+            166 CALL                     0
+            174 CALL                     1
+            182 STORE_FAST               3 (btn)
+
+174         184 LOAD_FAST                2 (coords)
+            186 POP_JUMP_IF_NONE        43 (to 274)
+            188 LOAD_FAST                3 (btn)
+            190 POP_JUMP_IF_FALSE       40 (to 272)
+
+175         192 LOAD_FAST                0 (self)
+            194 LOAD_ATTR               13 (NULL|self + _on_input)
+
+177         214 LOAD_CONST               1 ('mouse_down')
+
+178         216 LOAD_FAST                3 (btn)
+
+179         218 LOAD_FAST                2 (coords)
+            220 LOAD_CONST               2 (0)
+            222 BINARY_SUBSCR
+
+180         226 LOAD_FAST                2 (coords)
+            228 LOAD_CONST               3 (1)
+            230 BINARY_SUBSCR
+
+181         234 LOAD_FAST                0 (self)
+            236 LOAD_ATTR               14 (_monitor_index)
+
+176         256 LOAD_CONST               4 (('event', 'button', 'x', 'y', 'monitor'))
+            258 BUILD_CONST_KEY_MAP      5
+
+175         260 CALL                     1
+            268 POP_TOP
+            270 RETURN_CONST             0 (None)
+
+174     >>  272 RETURN_CONST             0 (None)
+        >>  274 RETURN_CONST             0 (None)
+
+Disassembly of <code object mouseReleaseEvent, file "teacher_app\ui\remote_view.py", line 185>:
+185           0 RESUME                   0
+
+186           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_control_enabled)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+187          26 RETURN_CONST             0 (None)
+
+188     >>   28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                3 (NULL|self + _map_pos)
+             50 LOAD_FAST                1 (event)
+             52 LOAD_ATTR                5 (NULL|self + position)
+             72 CALL                     0
+             80 CALL                     1
+             88 STORE_FAST               2 (coords)
+
+189          90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                7 (NULL|self + _qt_button_name)
+            112 LOAD_FAST                1 (event)
+            114 LOAD_ATTR                9 (NULL|self + button)
+            134 CALL                     0
+            142 CALL                     1
+            150 STORE_FAST               3 (btn)
+
+190         152 LOAD_FAST                2 (coords)
+            154 POP_JUMP_IF_NONE        43 (to 242)
+            156 LOAD_FAST                3 (btn)
+            158 POP_JUMP_IF_FALSE       40 (to 240)
+
+191         160 LOAD_FAST                0 (self)
+            162 LOAD_ATTR               11 (NULL|self + _on_input)
+
+193         182 LOAD_CONST               1 ('mouse_up')
+
+194         184 LOAD_FAST                3 (btn)
+
+195         186 LOAD_FAST                2 (coords)
+            188 LOAD_CONST               2 (0)
+            190 BINARY_SUBSCR
+
+196         194 LOAD_FAST                2 (coords)
+            196 LOAD_CONST               3 (1)
+            198 BINARY_SUBSCR
+
+197         202 LOAD_FAST                0 (self)
+            204 LOAD_ATTR               12 (_monitor_index)
+
+192         224 LOAD_CONST               4 (('event', 'button', 'x', 'y', 'monitor'))
+            226 BUILD_CONST_KEY_MAP      5
+
+191         228 CALL                     1
+            236 POP_TOP
+            238 RETURN_CONST             0 (None)
+
+190     >>  240 RETURN_CONST             0 (None)
+        >>  242 RETURN_CONST             0 (None)
+
+Disassembly of <code object wheelEvent, file "teacher_app\ui\remote_view.py", line 201>:
+201           0 RESUME                   0
+
+202           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_control_enabled)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+203          26 RETURN_CONST             0 (None)
+
+204     >>   28 LOAD_FAST                1 (event)
+             30 LOAD_ATTR                3 (NULL|self + angleDelta)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + y)
+             78 CALL                     0
+             86 STORE_FAST               2 (delta)
+
+205          88 LOAD_FAST                2 (delta)
+             90 LOAD_CONST               1 (0)
+             92 COMPARE_OP              55 (!=)
+             96 POP_JUMP_IF_FALSE       30 (to 158)
+
+206          98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                7 (NULL|self + _on_input)
+            120 LOAD_CONST               2 ('mouse_wheel')
+            122 LOAD_GLOBAL              9 (NULL + int)
+            132 LOAD_FAST                2 (delta)
+            134 CALL                     1
+            142 LOAD_CONST               3 (('event', 'delta'))
+            144 BUILD_CONST_KEY_MAP      2
+            146 CALL                     1
+            154 POP_TOP
+            156 RETURN_CONST             0 (None)
+
+205     >>  158 RETURN_CONST             0 (None)
+
+Disassembly of <code object keyPressEvent, file "teacher_app\ui\remote_view.py", line 208>:
+              0 COPY_FREE_VARS           1
+
+208           2 RESUME                   0
+
+209           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_control_enabled)
+             26 POP_JUMP_IF_TRUE        16 (to 60)
+
+210          28 LOAD_GLOBAL              2 (super)
+             38 LOAD_DEREF               7 (__class__)
+             40 LOAD_FAST                0 (self)
+             42 LOAD_SUPER_ATTR          9 (NULL|self + keyPressEvent)
+             46 LOAD_FAST                1 (event)
+             48 CALL                     1
+             56 POP_TOP
+
+211          58 RETURN_CONST             0 (None)
+
+213     >>   60 LOAD_GLOBAL              7 (NULL + int)
+             70 LOAD_FAST                1 (event)
+             72 LOAD_ATTR                9 (NULL|self + key)
+             92 CALL                     0
+            100 CALL                     1
+            108 STORE_FAST               2 (qt_key)
+
+214         110 LOAD_FAST                1 (event)
+            112 LOAD_ATTR               11 (NULL|self + modifiers)
+            132 CALL                     0
+            140 STORE_FAST               3 (mods)
+
+215         142 LOAD_GLOBAL             13 (NULL + bool)
+
+216         152 LOAD_FAST                3 (mods)
+            154 LOAD_GLOBAL             14 (Qt)
+            164 LOAD_ATTR               16 (KeyboardModifier)
+            184 LOAD_ATTR               18 (ControlModifier)
+            204 LOAD_GLOBAL             14 (Qt)
+            214 LOAD_ATTR               16 (KeyboardModifier)
+            234 LOAD_ATTR               20 (AltModifier)
+            254 BINARY_OP                7 (|)
+            258 BINARY_OP                1 (&)
+
+215         262 CALL                     1
+            270 STORE_FAST               4 (has_ctrl_or_alt)
+
+219         272 LOAD_FAST                2 (qt_key)
+            274 LOAD_GLOBAL             22 (QT_KEY_TO_VK)
+            284 CONTAINS_OP              0
+            286 POP_JUMP_IF_FALSE       44 (to 376)
+
+220         288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               25 (NULL|self + _on_input)
+            310 LOAD_CONST               1 ('key_down')
+            312 LOAD_GLOBAL             22 (QT_KEY_TO_VK)
+            322 LOAD_FAST                2 (qt_key)
+            324 BINARY_SUBSCR
+            328 LOAD_CONST               2 (('event', 'vk'))
+            330 BUILD_CONST_KEY_MAP      2
+            332 CALL                     1
+            340 POP_TOP
+
+221         342 LOAD_FAST                1 (event)
+            344 LOAD_ATTR               27 (NULL|self + accept)
+            364 CALL                     0
+            372 POP_TOP
+
+222         374 RETURN_CONST             0 (None)
+
+224     >>  376 LOAD_FAST                4 (has_ctrl_or_alt)
+            378 POP_JUMP_IF_FALSE       51 (to 482)
+            380 LOAD_CONST               3 (32)
+            382 LOAD_FAST                2 (qt_key)
+            384 SWAP                     2
+            386 COPY                     2
+            388 COMPARE_OP              26 (<=)
+            392 POP_JUMP_IF_FALSE        5 (to 404)
+            394 LOAD_CONST               4 (126)
+            396 COMPARE_OP              26 (<=)
+            400 POP_JUMP_IF_FALSE       40 (to 482)
+            402 JUMP_FORWARD             2 (to 408)
+        >>  404 POP_TOP
+            406 JUMP_FORWARD            37 (to 482)
+
+225     >>  408 LOAD_FAST                0 (self)
+            410 LOAD_ATTR               25 (NULL|self + _on_input)
+            430 LOAD_CONST               1 ('key_down')
+            432 LOAD_FAST                2 (qt_key)
+            434 LOAD_CONST               2 (('event', 'vk'))
+            436 BUILD_CONST_KEY_MAP      2
+            438 CALL                     1
+            446 POP_TOP
+
+226         448 LOAD_FAST                1 (event)
+            450 LOAD_ATTR               27 (NULL|self + accept)
+            470 CALL                     0
+            478 POP_TOP
+
+227         480 RETURN_CONST             0 (None)
+
+229     >>  482 LOAD_FAST                1 (event)
+            484 LOAD_ATTR               29 (NULL|self + text)
+            504 CALL                     0
+            512 STORE_FAST               5 (text)
+
+230         514 LOAD_FAST                5 (text)
+            516 POP_JUMP_IF_FALSE       53 (to 624)
+            518 LOAD_FAST                5 (text)
+            520 LOAD_ATTR               31 (NULL|self + isprintable)
+            540 CALL                     0
+            548 POP_JUMP_IF_FALSE       37 (to 624)
+
+231         550 LOAD_FAST                0 (self)
+            552 LOAD_ATTR               25 (NULL|self + _on_input)
+            572 LOAD_CONST               5 ('key_text')
+            574 LOAD_FAST                5 (text)
+            576 LOAD_CONST               6 (('event', 'text'))
+            578 BUILD_CONST_KEY_MAP      2
+            580 CALL                     1
+            588 POP_TOP
+
+232         590 LOAD_FAST                1 (event)
+            592 LOAD_ATTR               27 (NULL|self + accept)
+            612 CALL                     0
+            620 POP_TOP
+
+233         622 RETURN_CONST             0 (None)
+
+235     >>  624 LOAD_GLOBAL              7 (NULL + int)
+            634 LOAD_FAST                1 (event)
+            636 LOAD_ATTR               33 (NULL|self + nativeVirtualKey)
+            656 CALL                     0
+            664 CALL                     1
+            672 STORE_FAST               6 (vk)
+
+236         674 LOAD_CONST               7 (0)
+            676 LOAD_FAST                6 (vk)
+            678 SWAP                     2
+            680 COPY                     2
+            682 COMPARE_OP               2 (<)
+            686 POP_JUMP_IF_FALSE        5 (to 698)
+            688 LOAD_CONST               8 (254)
+            690 COMPARE_OP              26 (<=)
+            694 POP_JUMP_IF_FALSE       40 (to 776)
+            696 JUMP_FORWARD             2 (to 702)
+        >>  698 POP_TOP
+            700 RETURN_CONST             0 (None)
+
+237     >>  702 LOAD_FAST                0 (self)
+            704 LOAD_ATTR               25 (NULL|self + _on_input)
+            724 LOAD_CONST               1 ('key_down')
+            726 LOAD_FAST                6 (vk)
+            728 LOAD_CONST               2 (('event', 'vk'))
+            730 BUILD_CONST_KEY_MAP      2
+            732 CALL                     1
+            740 POP_TOP
+
+238         742 LOAD_FAST                1 (event)
+            744 LOAD_ATTR               27 (NULL|self + accept)
+            764 CALL                     0
+            772 POP_TOP
+            774 RETURN_CONST             0 (None)
+
+236     >>  776 RETURN_CONST             0 (None)
+
+Disassembly of <code object keyReleaseEvent, file "teacher_app\ui\remote_view.py", line 240>:
+              0 COPY_FREE_VARS           1
+
+240           2 RESUME                   0
+
+241           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_control_enabled)
+             26 POP_JUMP_IF_TRUE        16 (to 60)
+
+242          28 LOAD_GLOBAL              2 (super)
+             38 LOAD_DEREF               5 (__class__)
+             40 LOAD_FAST                0 (self)
+             42 LOAD_SUPER_ATTR          9 (NULL|self + keyReleaseEvent)
+             46 LOAD_FAST                1 (event)
+             48 CALL                     1
+             56 POP_TOP
+
+243          58 RETURN_CONST             0 (None)
+
+244     >>   60 LOAD_GLOBAL              7 (NULL + int)
+             70 LOAD_FAST                1 (event)
+             72 LOAD_ATTR                9 (NULL|self + key)
+             92 CALL                     0
+            100 CALL                     1
+            108 STORE_FAST               2 (qt_key)
+
+245         110 LOAD_FAST                2 (qt_key)
+            112 LOAD_GLOBAL             10 (QT_KEY_TO_VK)
+            122 CONTAINS_OP              0
+            124 POP_JUMP_IF_FALSE       44 (to 214)
+
+246         126 LOAD_FAST                0 (self)
+            128 LOAD_ATTR               13 (NULL|self + _on_input)
+            148 LOAD_CONST               1 ('key_up')
+            150 LOAD_GLOBAL             10 (QT_KEY_TO_VK)
+            160 LOAD_FAST                2 (qt_key)
+            162 BINARY_SUBSCR
+            166 LOAD_CONST               2 (('event', 'vk'))
+            168 BUILD_CONST_KEY_MAP      2
+            170 CALL                     1
+            178 POP_TOP
+
+247         180 LOAD_FAST                1 (event)
+            182 LOAD_ATTR               15 (NULL|self + accept)
+            202 CALL                     0
+            210 POP_TOP
+
+248         212 RETURN_CONST             0 (None)
+
+249     >>  214 LOAD_FAST                1 (event)
+            216 LOAD_ATTR               17 (NULL|self + modifiers)
+            236 CALL                     0
+            244 STORE_FAST               3 (mods)
+
+250         246 LOAD_GLOBAL             19 (NULL + bool)
+
+251         256 LOAD_FAST                3 (mods)
+            258 LOAD_GLOBAL             20 (Qt)
+            268 LOAD_ATTR               22 (KeyboardModifier)
+            288 LOAD_ATTR               24 (ControlModifier)
+            308 LOAD_GLOBAL             20 (Qt)
+            318 LOAD_ATTR               22 (KeyboardModifier)
+            338 LOAD_ATTR               26 (AltModifier)
+            358 BINARY_OP                7 (|)
+            362 BINARY_OP                1 (&)
+
+250         366 CALL                     1
+            374 STORE_FAST               4 (has_ctrl_or_alt)
+
+253         376 LOAD_FAST                4 (has_ctrl_or_alt)
+            378 POP_JUMP_IF_FALSE       52 (to 484)
+            380 LOAD_CONST               3 (32)
+            382 LOAD_FAST                2 (qt_key)
+            384 SWAP                     2
+            386 COPY                     2
+            388 COMPARE_OP              26 (<=)
+            392 POP_JUMP_IF_FALSE        5 (to 404)
+            394 LOAD_CONST               4 (126)
+            396 COMPARE_OP              26 (<=)
+            400 POP_JUMP_IF_FALSE       40 (to 482)
+            402 JUMP_FORWARD             2 (to 408)
+        >>  404 POP_TOP
+            406 RETURN_CONST             0 (None)
+
+254     >>  408 LOAD_FAST                0 (self)
+            410 LOAD_ATTR               13 (NULL|self + _on_input)
+            430 LOAD_CONST               1 ('key_up')
+            432 LOAD_FAST                2 (qt_key)
+            434 LOAD_CONST               2 (('event', 'vk'))
+            436 BUILD_CONST_KEY_MAP      2
+            438 CALL                     1
+            446 POP_TOP
+
+255         448 LOAD_FAST                1 (event)
+            450 LOAD_ATTR               15 (NULL|self + accept)
+            470 CALL                     0
+            478 POP_TOP
+            480 RETURN_CONST             0 (None)
+
+253     >>  482 RETURN_CONST             0 (None)
+        >>  484 RETURN_CONST             0 (None)
+
+Disassembly of <code object RemoteControlDialog, file "teacher_app\ui\remote_view.py", line 258>:
+              0 MAKE_CELL                0 (__class__)
+
+258           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('RemoteControlDialog')
+             10 STORE_NAME               2 (__qualname__)
+
+259          12 LOAD_CONST               1 ('Live HD viewer, multi-monitor switcher, and interactive remote control window.')
+             14 STORE_NAME               3 (__doc__)
+
+261          16 LOAD_CONST              12 ((None,))
+             18 LOAD_CONST              13 (('server', 'TeacherServer', 'session', 'StudentSession', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\remote_view.py", line 261>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+387          30 LOAD_CONST              14 (('return', 'QMenu'))
+             32 LOAD_CONST               3 (<code object _build_power_menu, file "teacher_app\ui\remote_view.py", line 387>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (_build_power_menu)
+
+410          38 LOAD_CONST              15 (('control_active', 'bool', 'return', 'None'))
+             40 LOAD_CONST               4 (<code object _update_footer_label, file "teacher_app\ui\remote_view.py", line 410>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (_update_footer_label)
+
+421          46 LOAD_CONST              16 (('return', 'None'))
+             48 LOAD_CONST               5 (<code object _apply_stream_settings, file "teacher_app\ui\remote_view.py", line 421>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               7 (_apply_stream_settings)
+
+445          54 LOAD_CONST              17 (('checked', 'bool', 'return', 'None'))
+             56 LOAD_CONST               6 (<code object _toggle_fullscreen, file "teacher_app\ui\remote_view.py", line 445>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME               8 (_toggle_fullscreen)
+
+453          62 LOAD_CONST              17 (('checked', 'bool', 'return', 'None'))
+             64 LOAD_CONST               7 (<code object _toggle_control, file "teacher_app\ui\remote_view.py", line 453>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME               9 (_toggle_control)
+
+467          70 LOAD_CONST              18 (('payload', 'dict[str, Any]', 'return', 'None'))
+             72 LOAD_CONST               8 (<code object _send_input, file "teacher_app\ui\remote_view.py", line 467>)
+             74 MAKE_FUNCTION            4 (annotations)
+             76 STORE_NAME              10 (_send_input)
+
+470          78 LOAD_CONST              19 (('action', 'str', 'question', 'str', 'return', 'None'))
+             80 LOAD_CONST               9 (<code object _confirm_power, file "teacher_app\ui\remote_view.py", line 470>)
+             82 MAKE_FUNCTION            4 (annotations)
+             84 STORE_NAME              11 (_confirm_power)
+
+480          86 LOAD_CONST              20 (('jpeg_bytes', 'bytes', 'return', 'None'))
+             88 LOAD_CONST              10 (<code object on_frame, file "teacher_app\ui\remote_view.py", line 480>)
+             90 MAKE_FUNCTION            4 (annotations)
+             92 STORE_NAME              12 (on_frame)
+
+483          94 LOAD_CONST              16 (('return', 'None'))
+             96 LOAD_CLOSURE             0 (__class__)
+             98 BUILD_TUPLE              1
+            100 LOAD_CONST              11 (<code object closeEvent, file "teacher_app\ui\remote_view.py", line 483>)
+            102 MAKE_FUNCTION           12 (annotations, closure)
+            104 STORE_NAME              13 (closeEvent)
+            106 LOAD_CLOSURE             0 (__class__)
+            108 COPY                     1
+            110 STORE_NAME              14 (__classcell__)
+            112 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\remote_view.py", line 261>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                0 (self)
+
+261           4 RESUME                   0
+
+262           6 LOAD_GLOBAL              0 (super)
+             16 LOAD_DEREF              22 (__class__)
+             18 LOAD_DEREF               0 (self)
+             20 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             24 LOAD_FAST                3 (parent)
+             26 CALL                     1
+             34 POP_TOP
+
+263          36 LOAD_FAST                1 (server)
+             38 LOAD_DEREF               0 (self)
+             40 STORE_ATTR               2 (server)
+
+264          50 LOAD_FAST                2 (session)
+             52 LOAD_DEREF               0 (self)
+             54 STORE_ATTR               3 (_session)
+
+265          64 LOAD_FAST                2 (session)
+             66 LOAD_ATTR                8 (client_id)
+             86 LOAD_DEREF               0 (self)
+             88 STORE_ATTR               4 (client_id)
+
+266          98 LOAD_DEREF               0 (self)
+            100 LOAD_ATTR               11 (NULL|self + setWindowFlags)
+
+267         120 LOAD_GLOBAL             12 (Qt)
+            130 LOAD_ATTR               14 (WindowType)
+            150 LOAD_ATTR               16 (Window)
+
+268         170 LOAD_GLOBAL             12 (Qt)
+            180 LOAD_ATTR               14 (WindowType)
+            200 LOAD_ATTR               18 (WindowMinimizeButtonHint)
+
+267         220 BINARY_OP                7 (|)
+
+269         224 LOAD_GLOBAL             12 (Qt)
+            234 LOAD_ATTR               14 (WindowType)
+            254 LOAD_ATTR               20 (WindowMaximizeButtonHint)
+
+267         274 BINARY_OP                7 (|)
+
+270         278 LOAD_GLOBAL             12 (Qt)
+            288 LOAD_ATTR               14 (WindowType)
+            308 LOAD_ATTR               22 (WindowCloseButtonHint)
+
+267         328 BINARY_OP                7 (|)
+
+266         332 CALL                     1
+            340 POP_TOP
+
+272         342 LOAD_DEREF               0 (self)
+            344 LOAD_ATTR               25 (NULL|self + setWindowIcon)
+            364 LOAD_GLOBAL             27 (NULL + make_app_icon)
+            374 LOAD_CONST               1 ('teacher')
+            376 CALL                     1
+            384 CALL                     1
+            392 POP_TOP
+
+273         394 LOAD_DEREF               0 (self)
+            396 LOAD_ATTR               29 (NULL|self + setWindowTitle)
+            416 LOAD_CONST               2 ('Управление ПК — ')
+            418 LOAD_FAST                2 (session)
+            420 LOAD_ATTR               30 (label)
+            440 FORMAT_VALUE             0
+            442 LOAD_CONST               3 (' (')
+            444 LOAD_FAST                2 (session)
+            446 LOAD_ATTR               32 (ip)
+            466 FORMAT_VALUE             0
+            468 LOAD_CONST               4 (')')
+            470 BUILD_STRING             5
+            472 CALL                     1
+            480 POP_TOP
+
+274         482 LOAD_DEREF               0 (self)
+            484 LOAD_ATTR               35 (NULL|self + resize)
+            504 LOAD_CONST               5 (1280)
+            506 LOAD_CONST               6 (760)
+            508 CALL                     2
+            516 POP_TOP
+
+276         518 LOAD_GLOBAL             37 (NULL + get_tokens)
+            528 CALL                     0
+            536 STORE_FAST               4 (tokens)
+
+277         538 LOAD_GLOBAL             39 (NULL + QVBoxLayout)
+            548 LOAD_DEREF               0 (self)
+            550 CALL                     1
+            558 STORE_FAST               5 (layout)
+
+278         560 LOAD_FAST                5 (layout)
+            562 LOAD_ATTR               41 (NULL|self + setContentsMargins)
+            582 LOAD_CONST               7 (16)
+            584 LOAD_CONST               8 (14)
+            586 LOAD_CONST               7 (16)
+            588 LOAD_CONST               9 (12)
+            590 CALL                     4
+            598 POP_TOP
+
+279         600 LOAD_FAST                5 (layout)
+            602 LOAD_ATTR               43 (NULL|self + setSpacing)
+            622 LOAD_CONST              10 (10)
+            624 CALL                     1
+            632 POP_TOP
+
+282         634 LOAD_GLOBAL             45 (NULL + GlassFrame)
+            644 LOAD_CONST              11 ('bar')
+            646 LOAD_CONST               7 (16)
+            648 KW_NAMES                12 (('variant', 'radius'))
+            650 CALL                     2
+            658 STORE_FAST               6 (hud_frame)
+
+283         660 LOAD_GLOBAL             47 (NULL + QHBoxLayout)
+            670 LOAD_FAST                6 (hud_frame)
+            672 CALL                     1
+            680 STORE_FAST               7 (bar)
+
+284         682 LOAD_FAST                7 (bar)
+            684 LOAD_ATTR               41 (NULL|self + setContentsMargins)
+            704 LOAD_CONST               8 (14)
+            706 LOAD_CONST              13 (9)
+            708 LOAD_CONST               8 (14)
+            710 LOAD_CONST              13 (9)
+            712 CALL                     4
+            720 POP_TOP
+
+285         722 LOAD_FAST                7 (bar)
+            724 LOAD_ATTR               43 (NULL|self + setSpacing)
+            744 LOAD_CONST              14 (8)
+            746 CALL                     1
+            754 POP_TOP
+
+288         756 LOAD_GLOBAL             49 (NULL + QLabel)
+            766 LOAD_FAST                2 (session)
+            768 LOAD_ATTR               30 (label)
+            788 CALL                     1
+            796 STORE_FAST               8 (ws_title)
+
+289         798 LOAD_FAST                8 (ws_title)
+            800 LOAD_ATTR               51 (NULL|self + setStyleSheet)
+            820 LOAD_CONST              15 ('font-weight: 700; font-size: 13px;')
+            822 CALL                     1
+            830 POP_TOP
+
+290         832 LOAD_GLOBAL             49 (NULL + QLabel)
+            842 LOAD_FAST                2 (session)
+            844 LOAD_ATTR               32 (ip)
+            864 CALL                     1
+            872 STORE_FAST               9 (ws_ip)
+
+291         874 LOAD_FAST                9 (ws_ip)
+            876 LOAD_ATTR               53 (NULL|self + setObjectName)
+            896 LOAD_CONST              16 ('AccentBadge')
+            898 CALL                     1
+            906 POP_TOP
+
+292         908 LOAD_FAST                7 (bar)
+            910 LOAD_ATTR               55 (NULL|self + addWidget)
+            930 LOAD_FAST                8 (ws_title)
+            932 CALL                     1
+            940 POP_TOP
+
+293         942 LOAD_FAST                7 (bar)
+            944 LOAD_ATTR               55 (NULL|self + addWidget)
+            964 LOAD_FAST                9 (ws_ip)
+            966 CALL                     1
+            974 POP_TOP
+
+294         976 LOAD_FAST                7 (bar)
+            978 LOAD_ATTR               57 (NULL|self + addSpacing)
+            998 LOAD_CONST              17 (4)
+           1000 CALL                     1
+           1008 POP_TOP
+
+297        1010 LOAD_GLOBAL             59 (NULL + QPushButton)
+           1020 LOAD_CONST              18 ('Управление: ВЫКЛ')
+           1022 CALL                     1
+           1030 LOAD_DEREF               0 (self)
+           1032 STORE_ATTR              30 (control_btn)
+
+298        1042 LOAD_DEREF               0 (self)
+           1044 LOAD_ATTR               60 (control_btn)
+           1064 LOAD_ATTR               63 (NULL|self + setCheckable)
+           1084 LOAD_CONST              19 (True)
+           1086 CALL                     1
+           1094 POP_TOP
+
+299        1096 LOAD_DEREF               0 (self)
+           1098 LOAD_ATTR               60 (control_btn)
+           1118 LOAD_ATTR               65 (NULL|self + setIcon)
+           1138 LOAD_GLOBAL             67 (NULL + make_icon)
+           1148 LOAD_CONST              20 ('remote')
+           1150 LOAD_CONST              21 (15)
+           1152 KW_NAMES                22 (('size',))
+           1154 CALL                     2
+           1162 CALL                     1
+           1170 POP_TOP
+
+300        1172 LOAD_DEREF               0 (self)
+           1174 LOAD_ATTR               60 (control_btn)
+           1194 LOAD_ATTR               69 (NULL|self + setIconSize)
+           1214 LOAD_GLOBAL             71 (NULL + QSize)
+           1224 LOAD_CONST              21 (15)
+           1226 LOAD_CONST              21 (15)
+           1228 CALL                     2
+           1236 CALL                     1
+           1244 POP_TOP
+
+301        1246 LOAD_DEREF               0 (self)
+           1248 LOAD_ATTR               60 (control_btn)
+           1268 LOAD_ATTR               73 (NULL|self + setCursor)
+           1288 LOAD_GLOBAL             12 (Qt)
+           1298 LOAD_ATTR               74 (CursorShape)
+           1318 LOAD_ATTR               76 (PointingHandCursor)
+           1338 CALL                     1
+           1346 POP_TOP
+
+302        1348 LOAD_DEREF               0 (self)
+           1350 LOAD_ATTR               60 (control_btn)
+           1370 LOAD_ATTR               78 (toggled)
+           1390 LOAD_ATTR               81 (NULL|self + connect)
+           1410 LOAD_DEREF               0 (self)
+           1412 LOAD_ATTR               82 (_toggle_control)
+           1432 CALL                     1
+           1440 POP_TOP
+
+303        1442 LOAD_FAST                7 (bar)
+           1444 LOAD_ATTR               55 (NULL|self + addWidget)
+           1464 LOAD_DEREF               0 (self)
+           1466 LOAD_ATTR               60 (control_btn)
+           1486 CALL                     1
+           1494 POP_TOP
+
+306        1496 LOAD_GLOBAL             85 (NULL + QComboBox)
+           1506 CALL                     0
+           1514 LOAD_DEREF               0 (self)
+           1516 STORE_ATTR              43 (monitor_combo)
+
+307        1526 LOAD_DEREF               0 (self)
+           1528 LOAD_ATTR               86 (monitor_combo)
+           1548 LOAD_ATTR               89 (NULL|self + setMinimumWidth)
+           1568 LOAD_CONST              23 (165)
+           1570 CALL                     1
+           1578 POP_TOP
+
+308        1580 LOAD_DEREF               0 (self)
+           1582 LOAD_ATTR               86 (monitor_combo)
+           1602 LOAD_ATTR               91 (NULL|self + setToolTip)
+           1622 LOAD_CONST              24 ('Выбор монитора ученика')
+           1624 CALL                     1
+           1632 POP_TOP
+
+309        1634 LOAD_FAST                2 (session)
+           1636 LOAD_ATTR               92 (monitors)
+           1656 COPY                     1
+           1658 POP_JUMP_IF_TRUE        33 (to 1726)
+           1660 POP_TOP
+
+310        1662 LOAD_CONST              25 (1)
+           1664 LOAD_CONST              26 ('Монитор 1 (')
+           1666 LOAD_FAST                2 (session)
+           1668 LOAD_ATTR               94 (screen_width)
+           1688 FORMAT_VALUE             0
+           1690 LOAD_CONST              27 ('×')
+           1692 LOAD_FAST                2 (session)
+           1694 LOAD_ATTR               96 (screen_height)
+           1714 FORMAT_VALUE             0
+           1716 LOAD_CONST               4 (')')
+           1718 BUILD_STRING             5
+           1720 LOAD_CONST              28 (('index', 'name'))
+           1722 BUILD_CONST_KEY_MAP      2
+
+309        1724 BUILD_LIST               1
+        >> 1726 STORE_FAST              10 (monitors)
+
+312        1728 LOAD_GLOBAL             99 (NULL + len)
+           1738 LOAD_FAST               10 (monitors)
+           1740 CALL                     1
+           1748 LOAD_DEREF               0 (self)
+           1750 STORE_ATTR              50 (_monitor_count)
+
+313        1760 LOAD_FAST               10 (monitors)
+           1762 GET_ITER
+        >> 1764 FOR_ITER                90 (to 1948)
+           1768 STORE_FAST              11 (mon)
+
+314        1770 LOAD_GLOBAL            103 (NULL + int)
+           1780 LOAD_FAST               11 (mon)
+           1782 LOAD_ATTR              105 (NULL|self + get)
+           1802 LOAD_CONST              29 ('index')
+           1804 LOAD_CONST              25 (1)
+           1806 CALL                     2
+           1814 CALL                     1
+           1822 STORE_FAST              12 (idx)
+
+315        1824 LOAD_GLOBAL            107 (NULL + str)
+           1834 LOAD_FAST               11 (mon)
+           1836 LOAD_ATTR              105 (NULL|self + get)
+           1856 LOAD_CONST              30 ('name')
+           1858 CALL                     1
+           1866 COPY                     1
+           1868 POP_JUMP_IF_TRUE         5 (to 1880)
+           1870 POP_TOP
+           1872 LOAD_CONST              31 ('Монитор ')
+           1874 LOAD_FAST               12 (idx)
+           1876 FORMAT_VALUE             0
+           1878 BUILD_STRING             2
+        >> 1880 CALL                     1
+           1888 STORE_FAST              13 (name)
+
+316        1890 LOAD_DEREF               0 (self)
+           1892 LOAD_ATTR               86 (monitor_combo)
+           1912 LOAD_ATTR              109 (NULL|self + addItem)
+           1932 LOAD_FAST               13 (name)
+           1934 LOAD_FAST               12 (idx)
+           1936 CALL                     2
+           1944 POP_TOP
+           1946 JUMP_BACKWARD           92 (to 1764)
+
+313     >> 1948 END_FOR
+
+317        1950 LOAD_GLOBAL             99 (NULL + len)
+           1960 LOAD_FAST               10 (monitors)
+           1962 CALL                     1
+           1970 LOAD_CONST              25 (1)
+           1972 COMPARE_OP              68 (>)
+           1976 POP_JUMP_IF_FALSE       28 (to 2034)
+
+318        1978 LOAD_DEREF               0 (self)
+           1980 LOAD_ATTR               86 (monitor_combo)
+           2000 LOAD_ATTR              109 (NULL|self + addItem)
+           2020 LOAD_CONST              32 ('Все мониторы сразу')
+           2022 LOAD_CONST              33 (0)
+           2024 CALL                     2
+           2032 POP_TOP
+
+319     >> 2034 LOAD_DEREF               0 (self)
+           2036 LOAD_ATTR               86 (monitor_combo)
+           2056 LOAD_ATTR              111 (NULL|self + findData)
+           2076 LOAD_FAST                2 (session)
+           2078 LOAD_ATTR              112 (active_monitor)
+           2098 CALL                     1
+           2106 STORE_FAST              14 (cur_idx)
+
+320        2108 LOAD_FAST               14 (cur_idx)
+           2110 LOAD_CONST              33 (0)
+           2112 COMPARE_OP              92 (>=)
+           2116 POP_JUMP_IF_FALSE       27 (to 2172)
+
+321        2118 LOAD_DEREF               0 (self)
+           2120 LOAD_ATTR               86 (monitor_combo)
+           2140 LOAD_ATTR              115 (NULL|self + setCurrentIndex)
+           2160 LOAD_FAST               14 (cur_idx)
+           2162 CALL                     1
+           2170 POP_TOP
+
+322     >> 2172 LOAD_DEREF               0 (self)
+           2174 LOAD_ATTR               86 (monitor_combo)
+           2194 LOAD_ATTR              116 (currentIndexChanged)
+           2214 LOAD_ATTR               81 (NULL|self + connect)
+           2234 LOAD_DEREF               0 (self)
+           2236 LOAD_ATTR              118 (_apply_stream_settings)
+           2256 CALL                     1
+           2264 POP_TOP
+
+323        2266 LOAD_FAST                7 (bar)
+           2268 LOAD_ATTR               55 (NULL|self + addWidget)
+           2288 LOAD_DEREF               0 (self)
+           2290 LOAD_ATTR               86 (monitor_combo)
+           2310 CALL                     1
+           2318 POP_TOP
+
+326        2320 LOAD_GLOBAL             85 (NULL + QComboBox)
+           2330 CALL                     0
+           2338 LOAD_DEREF               0 (self)
+           2340 STORE_ATTR              60 (quality_combo)
+
+327        2350 LOAD_DEREF               0 (self)
+           2352 LOAD_ATTR              120 (quality_combo)
+           2372 LOAD_ATTR               89 (NULL|self + setMinimumWidth)
+           2392 LOAD_CONST              34 (175)
+           2394 CALL                     1
+           2402 POP_TOP
+
+328        2404 LOAD_DEREF               0 (self)
+           2406 LOAD_ATTR              120 (quality_combo)
+           2426 LOAD_ATTR               91 (NULL|self + setToolTip)
+           2446 LOAD_CONST              35 ('Качество и частота видеопотока')
+           2448 CALL                     1
+           2456 POP_TOP
+
+329        2458 LOAD_GLOBAL            122 (QUALITY_PRESETS)
+           2468 GET_ITER
+        >> 2470 FOR_ITER                38 (to 2550)
+           2474 UNPACK_SEQUENCE          4
+           2478 STORE_FAST              15 (label)
+           2480 STORE_FAST              16 (w)
+           2482 STORE_FAST              17 (q)
+           2484 STORE_FAST              18 (fps)
+
+330        2486 LOAD_DEREF               0 (self)
+           2488 LOAD_ATTR              120 (quality_combo)
+           2508 LOAD_ATTR              109 (NULL|self + addItem)
+           2528 LOAD_FAST               15 (label)
+           2530 LOAD_FAST               16 (w)
+           2532 LOAD_FAST               17 (q)
+           2534 LOAD_FAST               18 (fps)
+           2536 BUILD_TUPLE              3
+           2538 CALL                     2
+           2546 POP_TOP
+           2548 JUMP_BACKWARD           40 (to 2470)
+
+329     >> 2550 END_FOR
+
+331        2552 LOAD_DEREF               0 (self)
+           2554 LOAD_ATTR              120 (quality_combo)
+           2574 LOAD_ATTR              116 (currentIndexChanged)
+           2594 LOAD_ATTR               81 (NULL|self + connect)
+           2614 LOAD_DEREF               0 (self)
+           2616 LOAD_ATTR              118 (_apply_stream_settings)
+           2636 CALL                     1
+           2644 POP_TOP
+
+332        2646 LOAD_FAST                7 (bar)
+           2648 LOAD_ATTR               55 (NULL|self + addWidget)
+           2668 LOAD_DEREF               0 (self)
+           2670 LOAD_ATTR              120 (quality_combo)
+           2690 CALL                     1
+           2698 POP_TOP
+
+334        2700 LOAD_FAST                7 (bar)
+           2702 LOAD_ATTR              125 (NULL|self + addStretch)
+           2722 CALL                     0
+           2730 POP_TOP
+
+337        2732 LOAD_GLOBAL             59 (NULL + QPushButton)
+           2742 LOAD_CONST              36 ('Во весь экран')
+           2744 CALL                     1
+           2752 LOAD_DEREF               0 (self)
+           2754 STORE_ATTR              63 (fullscreen_btn)
+
+338        2764 LOAD_DEREF               0 (self)
+           2766 LOAD_ATTR              126 (fullscreen_btn)
+           2786 LOAD_ATTR               63 (NULL|self + setCheckable)
+           2806 LOAD_CONST              19 (True)
+           2808 CALL                     1
+           2816 POP_TOP
+
+339        2818 LOAD_DEREF               0 (self)
+           2820 LOAD_ATTR              126 (fullscreen_btn)
+           2840 LOAD_ATTR               65 (NULL|self + setIcon)
+           2860 LOAD_GLOBAL             67 (NULL + make_icon)
+           2870 LOAD_CONST              37 ('maximize')
+           2872 LOAD_CONST              21 (15)
+           2874 KW_NAMES                22 (('size',))
+           2876 CALL                     2
+           2884 CALL                     1
+           2892 POP_TOP
+
+340        2894 LOAD_DEREF               0 (self)
+           2896 LOAD_ATTR              126 (fullscreen_btn)
+           2916 LOAD_ATTR               69 (NULL|self + setIconSize)
+           2936 LOAD_GLOBAL             71 (NULL + QSize)
+           2946 LOAD_CONST              21 (15)
+           2948 LOAD_CONST              21 (15)
+           2950 CALL                     2
+           2958 CALL                     1
+           2966 POP_TOP
+
+341        2968 LOAD_DEREF               0 (self)
+           2970 LOAD_ATTR              126 (fullscreen_btn)
+           2990 LOAD_ATTR               73 (NULL|self + setCursor)
+           3010 LOAD_GLOBAL             12 (Qt)
+           3020 LOAD_ATTR               74 (CursorShape)
+           3040 LOAD_ATTR               76 (PointingHandCursor)
+           3060 CALL                     1
+           3068 POP_TOP
+
+342        3070 LOAD_DEREF               0 (self)
+           3072 LOAD_ATTR              126 (fullscreen_btn)
+           3092 LOAD_ATTR               78 (toggled)
+           3112 LOAD_ATTR               81 (NULL|self + connect)
+           3132 LOAD_DEREF               0 (self)
+           3134 LOAD_ATTR              128 (_toggle_fullscreen)
+           3154 CALL                     1
+           3162 POP_TOP
+
+344        3164 LOAD_GLOBAL             59 (NULL + QPushButton)
+           3174 LOAD_CONST              38 ('Блок экрана')
+           3176 CALL                     1
+           3184 STORE_FAST              19 (lock_btn)
+
+345        3186 LOAD_FAST               19 (lock_btn)
+           3188 LOAD_ATTR              131 (NULL|self + setProperty)
+           3208 LOAD_CONST              39 ('accent')
+           3210 LOAD_CONST              40 ('warning')
+           3212 CALL                     2
+           3220 POP_TOP
+
+346        3222 LOAD_FAST               19 (lock_btn)
+           3224 LOAD_ATTR               65 (NULL|self + setIcon)
+           3244 LOAD_GLOBAL             67 (NULL + make_icon)
+           3254 LOAD_CONST              41 ('lock')
+           3256 LOAD_FAST                4 (tokens)
+           3258 LOAD_ATTR              132 (danger)
+           3278 LOAD_CONST              21 (15)
+           3280 CALL                     3
+           3288 CALL                     1
+           3296 POP_TOP
+
+347        3298 LOAD_FAST               19 (lock_btn)
+           3300 LOAD_ATTR               69 (NULL|self + setIconSize)
+           3320 LOAD_GLOBAL             71 (NULL + QSize)
+           3330 LOAD_CONST              21 (15)
+           3332 LOAD_CONST              21 (15)
+           3334 CALL                     2
+           3342 CALL                     1
+           3350 POP_TOP
+
+348        3352 LOAD_FAST               19 (lock_btn)
+           3354 LOAD_ATTR               73 (NULL|self + setCursor)
+           3374 LOAD_GLOBAL             12 (Qt)
+           3384 LOAD_ATTR               74 (CursorShape)
+           3404 LOAD_ATTR               76 (PointingHandCursor)
+           3424 CALL                     1
+           3432 POP_TOP
+
+349        3434 LOAD_FAST               19 (lock_btn)
+           3436 LOAD_ATTR              134 (clicked)
+           3456 LOAD_ATTR               81 (NULL|self + connect)
+
+350        3476 LOAD_CLOSURE             0 (self)
+           3478 BUILD_TUPLE              1
+           3480 LOAD_CONST              42 (<code object <lambda>, file "teacher_app\ui\remote_view.py", line 350>)
+           3482 MAKE_FUNCTION            8 (closure)
+
+349        3484 CALL                     1
+           3492 POP_TOP
+
+353        3494 LOAD_GLOBAL             59 (NULL + QPushButton)
+           3504 LOAD_CONST              43 ('Разблок')
+           3506 CALL                     1
+           3514 STORE_FAST              20 (unlock_btn)
+
+354        3516 LOAD_FAST               20 (unlock_btn)
+           3518 LOAD_ATTR               65 (NULL|self + setIcon)
+           3538 LOAD_GLOBAL             67 (NULL + make_icon)
+           3548 LOAD_CONST              44 ('unlock')
+           3550 LOAD_CONST              21 (15)
+           3552 KW_NAMES                22 (('size',))
+           3554 CALL                     2
+           3562 CALL                     1
+           3570 POP_TOP
+
+355        3572 LOAD_FAST               20 (unlock_btn)
+           3574 LOAD_ATTR               69 (NULL|self + setIconSize)
+           3594 LOAD_GLOBAL             71 (NULL + QSize)
+           3604 LOAD_CONST              21 (15)
+           3606 LOAD_CONST              21 (15)
+           3608 CALL                     2
+           3616 CALL                     1
+           3624 POP_TOP
+
+356        3626 LOAD_FAST               20 (unlock_btn)
+           3628 LOAD_ATTR               73 (NULL|self + setCursor)
+           3648 LOAD_GLOBAL             12 (Qt)
+           3658 LOAD_ATTR               74 (CursorShape)
+           3678 LOAD_ATTR               76 (PointingHandCursor)
+           3698 CALL                     1
+           3706 POP_TOP
+
+357        3708 LOAD_FAST               20 (unlock_btn)
+           3710 LOAD_ATTR              134 (clicked)
+           3730 LOAD_ATTR               81 (NULL|self + connect)
+
+358        3750 LOAD_CLOSURE             0 (self)
+           3752 BUILD_TUPLE              1
+           3754 LOAD_CONST              45 (<code object <lambda>, file "teacher_app\ui\remote_view.py", line 358>)
+           3756 MAKE_FUNCTION            8 (closure)
+
+357        3758 CALL                     1
+           3766 POP_TOP
+
+361        3768 LOAD_GLOBAL             59 (NULL + QPushButton)
+           3778 LOAD_CONST              46 ('Питание ▾')
+           3780 CALL                     1
+           3788 STORE_FAST              21 (power_btn)
+
+362        3790 LOAD_FAST               21 (power_btn)
+           3792 LOAD_ATTR              131 (NULL|self + setProperty)
+           3812 LOAD_CONST              39 ('accent')
+           3814 LOAD_CONST              47 ('danger')
+           3816 CALL                     2
+           3824 POP_TOP
+
+363        3826 LOAD_FAST               21 (power_btn)
+           3828 LOAD_ATTR               65 (NULL|self + setIcon)
+           3848 LOAD_GLOBAL             67 (NULL + make_icon)
+           3858 LOAD_CONST              48 ('power')
+           3860 LOAD_CONST              49 ('#FFFFFF')
+           3862 LOAD_CONST              21 (15)
+           3864 CALL                     3
+           3872 CALL                     1
+           3880 POP_TOP
+
+364        3882 LOAD_FAST               21 (power_btn)
+           3884 LOAD_ATTR               69 (NULL|self + setIconSize)
+           3904 LOAD_GLOBAL             71 (NULL + QSize)
+           3914 LOAD_CONST              21 (15)
+           3916 LOAD_CONST              21 (15)
+           3918 CALL                     2
+           3926 CALL                     1
+           3934 POP_TOP
+
+365        3936 LOAD_FAST               21 (power_btn)
+           3938 LOAD_ATTR               73 (NULL|self + setCursor)
+           3958 LOAD_GLOBAL             12 (Qt)
+           3968 LOAD_ATTR               74 (CursorShape)
+           3988 LOAD_ATTR               76 (PointingHandCursor)
+           4008 CALL                     1
+           4016 POP_TOP
+
+366        4018 LOAD_FAST               21 (power_btn)
+           4020 LOAD_ATTR              137 (NULL|self + setMenu)
+           4040 LOAD_DEREF               0 (self)
+           4042 LOAD_ATTR              139 (NULL|self + _build_power_menu)
+           4062 CALL                     0
+           4070 CALL                     1
+           4078 POP_TOP
+
+368        4080 LOAD_FAST                7 (bar)
+           4082 LOAD_ATTR               55 (NULL|self + addWidget)
+           4102 LOAD_DEREF               0 (self)
+           4104 LOAD_ATTR              126 (fullscreen_btn)
+           4124 CALL                     1
+           4132 POP_TOP
+
+369        4134 LOAD_FAST                7 (bar)
+           4136 LOAD_ATTR               55 (NULL|self + addWidget)
+           4156 LOAD_FAST               19 (lock_btn)
+           4158 CALL                     1
+           4166 POP_TOP
+
+370        4168 LOAD_FAST                7 (bar)
+           4170 LOAD_ATTR               55 (NULL|self + addWidget)
+           4190 LOAD_FAST               20 (unlock_btn)
+           4192 CALL                     1
+           4200 POP_TOP
+
+371        4202 LOAD_FAST                7 (bar)
+           4204 LOAD_ATTR               55 (NULL|self + addWidget)
+           4224 LOAD_FAST               21 (power_btn)
+           4226 CALL                     1
+           4234 POP_TOP
+
+372        4236 LOAD_FAST                5 (layout)
+           4238 LOAD_ATTR               55 (NULL|self + addWidget)
+           4258 LOAD_FAST                6 (hud_frame)
+           4260 CALL                     1
+           4268 POP_TOP
+
+375        4270 LOAD_GLOBAL            141 (NULL + RemoteScreenCanvas)
+           4280 LOAD_DEREF               0 (self)
+           4282 LOAD_ATTR              142 (_send_input)
+           4302 CALL                     1
+           4310 LOAD_DEREF               0 (self)
+           4312 STORE_ATTR              72 (canvas)
+
+376        4322 LOAD_DEREF               0 (self)
+           4324 LOAD_ATTR              144 (canvas)
+           4344 LOAD_ATTR              147 (NULL|self + set_monitor_index)
+           4364 LOAD_GLOBAL            103 (NULL + int)
+           4374 LOAD_DEREF               0 (self)
+           4376 LOAD_ATTR               86 (monitor_combo)
+           4396 LOAD_ATTR              149 (NULL|self + currentData)
+           4416 CALL                     0
+           4424 COPY                     1
+           4426 POP_JUMP_IF_TRUE         2 (to 4432)
+           4428 POP_TOP
+           4430 LOAD_CONST              25 (1)
+        >> 4432 CALL                     1
+           4440 CALL                     1
+           4448 POP_TOP
+
+377        4450 LOAD_FAST                5 (layout)
+           4452 LOAD_ATTR               55 (NULL|self + addWidget)
+           4472 LOAD_DEREF               0 (self)
+           4474 LOAD_ATTR              144 (canvas)
+           4494 LOAD_CONST              25 (1)
+           4496 KW_NAMES                50 (('stretch',))
+           4498 CALL                     2
+           4506 POP_TOP
+
+380        4508 LOAD_GLOBAL             49 (NULL + QLabel)
+           4518 CALL                     0
+           4526 LOAD_DEREF               0 (self)
+           4528 STORE_ATTR              75 (info_label)
+
+381        4538 LOAD_DEREF               0 (self)
+           4540 LOAD_ATTR              150 (info_label)
+           4560 LOAD_ATTR               53 (NULL|self + setObjectName)
+           4580 LOAD_CONST              51 ('MutedLabel')
+           4582 CALL                     1
+           4590 POP_TOP
+
+382        4592 LOAD_DEREF               0 (self)
+           4594 LOAD_ATTR              153 (NULL|self + _update_footer_label)
+           4614 LOAD_CONST              52 (False)
+           4616 CALL                     1
+           4624 POP_TOP
+
+383        4626 LOAD_FAST                5 (layout)
+           4628 LOAD_ATTR               55 (NULL|self + addWidget)
+           4648 LOAD_DEREF               0 (self)
+           4650 LOAD_ATTR              150 (info_label)
+           4670 CALL                     1
+           4678 POP_TOP
+
+385        4680 LOAD_DEREF               0 (self)
+           4682 LOAD_ATTR              119 (NULL|self + _apply_stream_settings)
+           4702 CALL                     0
+           4710 POP_TOP
+           4712 RETURN_CONST             0 (None)
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\remote_view.py", line 350>:
+              0 COPY_FREE_VARS           1
+
+350           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + asyncio)
+             14 LOAD_ATTR                2 (create_task)
+             34 LOAD_DEREF               0 (self)
+             36 LOAD_ATTR                4 (server)
+             56 LOAD_ATTR                7 (NULL|self + lock_screen)
+             76 LOAD_DEREF               0 (self)
+             78 LOAD_ATTR                8 (client_id)
+             98 LOAD_CONST               1 ('срок бана: 1000 лет')
+            100 CALL                     2
+            108 CALL                     1
+            116 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\remote_view.py", line 358>:
+              0 COPY_FREE_VARS           1
+
+358           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + asyncio)
+             14 LOAD_ATTR                2 (create_task)
+             34 LOAD_DEREF               0 (self)
+             36 LOAD_ATTR                4 (server)
+             56 LOAD_ATTR                7 (NULL|self + unlock_screen)
+             76 LOAD_DEREF               0 (self)
+             78 LOAD_ATTR                8 (client_id)
+             98 CALL                     1
+            106 CALL                     1
+            114 RETURN_VALUE
+
+Disassembly of <code object _build_power_menu, file "teacher_app\ui\remote_view.py", line 387>:
+              0 MAKE_CELL                0 (self)
+
+387           2 RESUME                   0
+
+388           4 LOAD_GLOBAL              1 (NULL + QMenu)
+             14 LOAD_DEREF               0 (self)
+             16 CALL                     1
+             24 STORE_FAST               1 (menu)
+
+389          26 LOAD_GLOBAL              3 (NULL + QAction)
+             36 LOAD_GLOBAL              5 (NULL + make_icon)
+             46 LOAD_CONST               1 ('lock')
+             48 LOAD_CONST               2 (15)
+             50 KW_NAMES                 3 (('size',))
+             52 CALL                     2
+             60 LOAD_CONST               4 ('Заблокировать Windows')
+             62 LOAD_DEREF               0 (self)
+             64 CALL                     3
+             72 STORE_FAST               2 (act_lock)
+
+390          74 LOAD_FAST                2 (act_lock)
+             76 LOAD_ATTR                6 (triggered)
+             96 LOAD_ATTR                9 (NULL|self + connect)
+
+391         116 LOAD_CLOSURE             0 (self)
+            118 BUILD_TUPLE              1
+            120 LOAD_CONST               5 (<code object <lambda>, file "teacher_app\ui\remote_view.py", line 391>)
+            122 MAKE_FUNCTION            8 (closure)
+
+390         124 CALL                     1
+            132 POP_TOP
+
+394         134 LOAD_GLOBAL              3 (NULL + QAction)
+            144 LOAD_GLOBAL              5 (NULL + make_icon)
+            154 LOAD_CONST               6 ('refresh')
+            156 LOAD_CONST               2 (15)
+            158 KW_NAMES                 3 (('size',))
+            160 CALL                     2
+            168 LOAD_CONST               7 ('Перезагрузить ПК')
+            170 LOAD_DEREF               0 (self)
+            172 CALL                     3
+            180 STORE_FAST               3 (act_reboot)
+
+395         182 LOAD_FAST                3 (act_reboot)
+            184 LOAD_ATTR                6 (triggered)
+            204 LOAD_ATTR                9 (NULL|self + connect)
+
+396         224 LOAD_CLOSURE             0 (self)
+            226 BUILD_TUPLE              1
+            228 LOAD_CONST               8 (<code object <lambda>, file "teacher_app\ui\remote_view.py", line 396>)
+            230 MAKE_FUNCTION            8 (closure)
+
+395         232 CALL                     1
+            240 POP_TOP
+
+399         242 LOAD_GLOBAL              3 (NULL + QAction)
+            252 LOAD_GLOBAL              5 (NULL + make_icon)
+            262 LOAD_CONST               9 ('power')
+            264 LOAD_GLOBAL             11 (NULL + get_tokens)
+            274 CALL                     0
+            282 LOAD_ATTR               12 (danger)
+            302 LOAD_CONST               2 (15)
+            304 CALL                     3
+            312 LOAD_CONST              10 ('Выключить ПК')
+            314 LOAD_DEREF               0 (self)
+            316 CALL                     3
+            324 STORE_FAST               4 (act_shutdown)
+
+400         326 LOAD_FAST                4 (act_shutdown)
+            328 LOAD_ATTR                6 (triggered)
+            348 LOAD_ATTR                9 (NULL|self + connect)
+
+401         368 LOAD_CLOSURE             0 (self)
+            370 BUILD_TUPLE              1
+            372 LOAD_CONST              11 (<code object <lambda>, file "teacher_app\ui\remote_view.py", line 401>)
+            374 MAKE_FUNCTION            8 (closure)
+
+400         376 CALL                     1
+            384 POP_TOP
+
+404         386 LOAD_FAST                1 (menu)
+            388 LOAD_ATTR               15 (NULL|self + addAction)
+            408 LOAD_FAST                2 (act_lock)
+            410 CALL                     1
+            418 POP_TOP
+
+405         420 LOAD_FAST                1 (menu)
+            422 LOAD_ATTR               15 (NULL|self + addAction)
+            442 LOAD_FAST                3 (act_reboot)
+            444 CALL                     1
+            452 POP_TOP
+
+406         454 LOAD_FAST                1 (menu)
+            456 LOAD_ATTR               17 (NULL|self + addSeparator)
+            476 CALL                     0
+            484 POP_TOP
+
+407         486 LOAD_FAST                1 (menu)
+            488 LOAD_ATTR               15 (NULL|self + addAction)
+            508 LOAD_FAST                4 (act_shutdown)
+            510 CALL                     1
+            518 POP_TOP
+
+408         520 LOAD_FAST                1 (menu)
+            522 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\remote_view.py", line 391>:
+              0 COPY_FREE_VARS           1
+
+391           2 RESUME                   0
+              4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _confirm_power)
+             26 LOAD_CONST               1 ('lock_os')
+             28 LOAD_CONST               2 ('Заблокировать сеанс Windows на этом ПК?')
+             30 CALL                     2
+             38 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\remote_view.py", line 396>:
+              0 COPY_FREE_VARS           1
+
+396           2 RESUME                   0
+              4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _confirm_power)
+             26 LOAD_CONST               1 ('reboot')
+             28 LOAD_CONST               2 ('Перезагрузить этот компьютер?')
+             30 CALL                     2
+             38 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\remote_view.py", line 401>:
+              0 COPY_FREE_VARS           1
+
+401           2 RESUME                   0
+              4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _confirm_power)
+             26 LOAD_CONST               1 ('shutdown')
+             28 LOAD_CONST               2 ('Выключить этот компьютер?')
+             30 CALL                     2
+             38 RETURN_VALUE
+
+Disassembly of <code object _update_footer_label, file "teacher_app\ui\remote_view.py", line 410>:
+410           0 RESUME                   0
+
+413           2 LOAD_FAST                1 (control_active)
+              4 POP_JUMP_IF_FALSE        2 (to 10)
+
+412           6 LOAD_CONST               1 ('Ввод мыши и клавиатуры АКТИВЕН')
+              8 JUMP_FORWARD             1 (to 12)
+
+414     >>   10 LOAD_CONST               2 ('Режим наблюдения (включите «Управление», чтобы кликать и печатать)')
+
+411     >>   12 STORE_FAST               2 (mode_str)
+
+416          14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                0 (info_label)
+             36 LOAD_ATTR                3 (NULL|self + setText)
+
+417          56 LOAD_CONST               3 ('ПК: ')
+             58 LOAD_FAST                0 (self)
+             60 LOAD_ATTR                4 (_session)
+             80 LOAD_ATTR                6 (hostname)
+            100 FORMAT_VALUE             0
+            102 LOAD_CONST               4 ('  •  Пользователь: ')
+            104 LOAD_FAST                0 (self)
+            106 LOAD_ATTR                4 (_session)
+            126 LOAD_ATTR                8 (username)
+            146 FORMAT_VALUE             0
+            148 LOAD_CONST               5 ('  •  IP: ')
+
+418         150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR                4 (_session)
+            172 LOAD_ATTR               10 (ip)
+            192 FORMAT_VALUE             0
+            194 LOAD_CONST               6 ('  •  Мониторов: ')
+            196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               12 (_monitor_count)
+            218 FORMAT_VALUE             0
+            220 LOAD_CONST               7 ('  •  ')
+            222 LOAD_FAST                2 (mode_str)
+            224 FORMAT_VALUE             0
+
+417         226 BUILD_STRING            10
+
+416         228 CALL                     1
+            236 POP_TOP
+            238 RETURN_CONST             0 (None)
+
+Disassembly of <code object _apply_stream_settings, file "teacher_app\ui\remote_view.py", line 421>:
+421           0 RESUME                   0
+
+422           2 LOAD_GLOBAL              1 (NULL + int)
+
+423          12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (monitor_combo)
+             34 LOAD_ATTR                5 (NULL|self + currentData)
+             54 CALL                     0
+             62 POP_JUMP_IF_NONE        26 (to 116)
+             64 LOAD_FAST                0 (self)
+             66 LOAD_ATTR                2 (monitor_combo)
+             86 LOAD_ATTR                5 (NULL|self + currentData)
+            106 CALL                     0
+            114 JUMP_FORWARD             1 (to 118)
+        >>  116 LOAD_CONST               1 (1)
+
+422     >>  118 CALL                     1
+            126 STORE_FAST               1 (mon_idx)
+
+425         128 LOAD_FAST                0 (self)
+            130 LOAD_ATTR                6 (quality_combo)
+            150 LOAD_ATTR                5 (NULL|self + currentData)
+            170 CALL                     0
+            178 STORE_FAST               2 (preset)
+
+426         180 LOAD_FAST                2 (preset)
+            182 POP_JUMP_IF_FALSE        7 (to 198)
+
+427         184 LOAD_FAST                2 (preset)
+            186 UNPACK_SEQUENCE          3
+            190 STORE_FAST               3 (width)
+            192 STORE_FAST               4 (quality)
+            194 STORE_FAST               5 (fps)
+            196 JUMP_FORWARD            96 (to 390)
+
+429     >>  198 LOAD_FAST                0 (self)
+            200 LOAD_ATTR                8 (server)
+            220 LOAD_ATTR               10 (config)
+            240 LOAD_ATTR               12 (live_width)
+            260 STORE_FAST               3 (width)
+
+430         262 LOAD_FAST                0 (self)
+            264 LOAD_ATTR                8 (server)
+            284 LOAD_ATTR               10 (config)
+            304 LOAD_ATTR               14 (live_quality)
+            324 STORE_FAST               4 (quality)
+
+431         326 LOAD_FAST                0 (self)
+            328 LOAD_ATTR                8 (server)
+            348 LOAD_ATTR               10 (config)
+            368 LOAD_ATTR               16 (live_fps)
+            388 STORE_FAST               5 (fps)
+
+433     >>  390 LOAD_FAST                0 (self)
+            392 LOAD_ATTR               18 (canvas)
+            412 LOAD_ATTR               21 (NULL|self + set_monitor_index)
+            432 LOAD_FAST                1 (mon_idx)
+            434 CALL                     1
+            442 POP_TOP
+
+434         444 LOAD_GLOBAL             23 (NULL + asyncio)
+            454 LOAD_ATTR               24 (create_task)
+
+435         474 LOAD_FAST                0 (self)
+            476 LOAD_ATTR                8 (server)
+            496 LOAD_ATTR               27 (NULL|self + set_screen_mode)
+
+436         516 LOAD_FAST                0 (self)
+            518 LOAD_ATTR               28 (client_id)
+
+437         538 LOAD_GLOBAL             30 (ScreenMode)
+            548 LOAD_ATTR               32 (LIVE)
+
+438         568 LOAD_FAST                5 (fps)
+
+439         570 LOAD_FAST                3 (width)
+
+440         572 LOAD_FAST                4 (quality)
+
+441         574 LOAD_FAST                1 (mon_idx)
+
+435         576 KW_NAMES                 2 (('fps', 'width', 'quality', 'monitor'))
+            578 CALL                     6
+
+434         586 CALL                     1
+            594 POP_TOP
+            596 RETURN_CONST             0 (None)
+
+Disassembly of <code object _toggle_fullscreen, file "teacher_app\ui\remote_view.py", line 445>:
+445           0 RESUME                   0
+
+446           2 LOAD_FAST                1 (checked)
+              4 POP_JUMP_IF_FALSE       44 (to 94)
+
+447           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (fullscreen_btn)
+             28 LOAD_ATTR                3 (NULL|self + setText)
+             48 LOAD_CONST               1 ('Оконный режим')
+             50 CALL                     1
+             58 POP_TOP
+
+448          60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                5 (NULL|self + showFullScreen)
+             82 CALL                     0
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+450     >>   94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                0 (fullscreen_btn)
+            116 LOAD_ATTR                3 (NULL|self + setText)
+            136 LOAD_CONST               2 ('Во весь экран')
+            138 CALL                     1
+            146 POP_TOP
+
+451         148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR                7 (NULL|self + showMaximized)
+            170 CALL                     0
+            178 POP_TOP
+            180 RETURN_CONST             0 (None)
+
+Disassembly of <code object _toggle_control, file "teacher_app\ui\remote_view.py", line 453>:
+453           0 RESUME                   0
+
+454           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (canvas)
+             24 LOAD_ATTR                3 (NULL|self + set_control_enabled)
+             44 LOAD_FAST                1 (checked)
+             46 CALL                     1
+             54 POP_TOP
+
+455          56 LOAD_FAST                1 (checked)
+             58 POP_JUMP_IF_FALSE       94 (to 248)
+
+456          60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                4 (control_btn)
+             82 LOAD_ATTR                7 (NULL|self + setText)
+            102 LOAD_CONST               1 ('Управление: ВКЛ')
+            104 CALL                     1
+            112 POP_TOP
+
+457         114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                4 (control_btn)
+            136 LOAD_ATTR                9 (NULL|self + setProperty)
+            156 LOAD_CONST               2 ('accent')
+            158 LOAD_CONST               3 ('success')
+            160 CALL                     2
+            168 POP_TOP
+
+458         170 LOAD_FAST                0 (self)
+            172 LOAD_ATTR                4 (control_btn)
+            192 LOAD_ATTR               11 (NULL|self + setIcon)
+            212 LOAD_GLOBAL             13 (NULL + make_icon)
+            222 LOAD_CONST               4 ('remote')
+            224 LOAD_CONST               5 ('#FFFFFF')
+            226 LOAD_CONST               6 (15)
+            228 CALL                     3
+            236 CALL                     1
+            244 POP_TOP
+            246 JUMP_FORWARD            93 (to 434)
+
+460     >>  248 LOAD_FAST                0 (self)
+            250 LOAD_ATTR                4 (control_btn)
+            270 LOAD_ATTR                7 (NULL|self + setText)
+            290 LOAD_CONST               7 ('Управление: ВЫКЛ')
+            292 CALL                     1
+            300 POP_TOP
+
+461         302 LOAD_FAST                0 (self)
+            304 LOAD_ATTR                4 (control_btn)
+            324 LOAD_ATTR                9 (NULL|self + setProperty)
+            344 LOAD_CONST               2 ('accent')
+            346 LOAD_CONST               8 ('')
+            348 CALL                     2
+            356 POP_TOP
+
+462         358 LOAD_FAST                0 (self)
+            360 LOAD_ATTR                4 (control_btn)
+            380 LOAD_ATTR               11 (NULL|self + setIcon)
+            400 LOAD_GLOBAL             13 (NULL + make_icon)
+            410 LOAD_CONST               4 ('remote')
+            412 LOAD_CONST               6 (15)
+            414 KW_NAMES                 9 (('size',))
+            416 CALL                     2
+            424 CALL                     1
+            432 POP_TOP
+
+463     >>  434 LOAD_FAST                0 (self)
+            436 LOAD_ATTR                4 (control_btn)
+            456 LOAD_ATTR               15 (NULL|self + style)
+            476 CALL                     0
+            484 LOAD_ATTR               17 (NULL|self + unpolish)
+            504 LOAD_FAST                0 (self)
+            506 LOAD_ATTR                4 (control_btn)
+            526 CALL                     1
+            534 POP_TOP
+
+464         536 LOAD_FAST                0 (self)
+            538 LOAD_ATTR                4 (control_btn)
+            558 LOAD_ATTR               15 (NULL|self + style)
+            578 CALL                     0
+            586 LOAD_ATTR               19 (NULL|self + polish)
+            606 LOAD_FAST                0 (self)
+            608 LOAD_ATTR                4 (control_btn)
+            628 CALL                     1
+            636 POP_TOP
+
+465         638 LOAD_FAST                0 (self)
+            640 LOAD_ATTR               21 (NULL|self + _update_footer_label)
+            660 LOAD_FAST                1 (checked)
+            662 CALL                     1
+            670 POP_TOP
+            672 RETURN_CONST             0 (None)
+
+Disassembly of <code object _send_input, file "teacher_app\ui\remote_view.py", line 467>:
+467           0 RESUME                   0
+
+468           2 LOAD_GLOBAL              1 (NULL + asyncio)
+             12 LOAD_ATTR                2 (create_task)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                4 (server)
+             54 LOAD_ATTR                7 (NULL|self + send_remote_input)
+             74 LOAD_FAST                0 (self)
+             76 LOAD_ATTR                8 (client_id)
+             96 LOAD_FAST                1 (payload)
+             98 CALL                     2
+            106 CALL                     1
+            114 POP_TOP
+            116 RETURN_CONST             0 (None)
+
+Disassembly of <code object _confirm_power, file "teacher_app\ui\remote_view.py", line 470>:
+470           0 RESUME                   0
+
+471           2 LOAD_GLOBAL              1 (NULL + QMessageBox)
+             12 LOAD_ATTR                2 (question)
+
+472          32 LOAD_FAST                0 (self)
+
+473          34 LOAD_CONST               1 ('Подтверждение действия')
+
+474          36 LOAD_FAST                2 (question)
+
+475          38 LOAD_GLOBAL              0 (QMessageBox)
+             48 LOAD_ATTR                4 (StandardButton)
+             68 LOAD_ATTR                6 (Yes)
+             88 LOAD_GLOBAL              0 (QMessageBox)
+             98 LOAD_ATTR                4 (StandardButton)
+            118 LOAD_ATTR                8 (No)
+            138 BINARY_OP                7 (|)
+
+471         142 CALL                     4
+            150 STORE_FAST               3 (reply)
+
+477         152 LOAD_FAST                3 (reply)
+            154 LOAD_GLOBAL              0 (QMessageBox)
+            164 LOAD_ATTR                4 (StandardButton)
+            184 LOAD_ATTR                6 (Yes)
+            204 COMPARE_OP              40 (==)
+            208 POP_JUMP_IF_FALSE       58 (to 326)
+
+478         210 LOAD_GLOBAL             11 (NULL + asyncio)
+            220 LOAD_ATTR               12 (create_task)
+            240 LOAD_FAST                0 (self)
+            242 LOAD_ATTR               14 (server)
+            262 LOAD_ATTR               17 (NULL|self + power_action)
+            282 LOAD_FAST                0 (self)
+            284 LOAD_ATTR               18 (client_id)
+            304 LOAD_FAST                1 (action)
+            306 CALL                     2
+            314 CALL                     1
+            322 POP_TOP
+            324 RETURN_CONST             0 (None)
+
+477     >>  326 RETURN_CONST             0 (None)
+
+Disassembly of <code object on_frame, file "teacher_app\ui\remote_view.py", line 480>:
+480           0 RESUME                   0
+
+481           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (canvas)
+             24 LOAD_ATTR                3 (NULL|self + update_frame)
+             44 LOAD_FAST                1 (jpeg_bytes)
+             46 CALL                     1
+             54 POP_TOP
+             56 RETURN_CONST             0 (None)
+
+Disassembly of <code object closeEvent, file "teacher_app\ui\remote_view.py", line 483>:
+              0 COPY_FREE_VARS           1
+
+483           2 RESUME                   0
+
+484           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (server)
+             26 LOAD_ATTR                2 (config)
+             46 LOAD_ATTR                4 (thumb_fps)
+             66 LOAD_CONST               1 (0)
+             68 COMPARE_OP              68 (>)
+             72 POP_JUMP_IF_FALSE       16 (to 106)
+             74 LOAD_GLOBAL              6 (ScreenMode)
+             84 LOAD_ATTR                8 (THUMB)
+            104 JUMP_FORWARD            15 (to 136)
+        >>  106 LOAD_GLOBAL              6 (ScreenMode)
+            116 LOAD_ATTR               10 (OFF)
+        >>  136 STORE_FAST               2 (mode)
+
+485         138 LOAD_GLOBAL             13 (NULL + int)
+
+486         148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR               14 (monitor_combo)
+            170 LOAD_ATTR               17 (NULL|self + currentData)
+            190 CALL                     0
+            198 POP_JUMP_IF_NONE        26 (to 252)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               14 (monitor_combo)
+            222 LOAD_ATTR               17 (NULL|self + currentData)
+            242 CALL                     0
+            250 JUMP_FORWARD             1 (to 254)
+        >>  252 LOAD_CONST               2 (1)
+
+485     >>  254 CALL                     1
+            262 STORE_FAST               3 (mon_idx)
+
+488         264 LOAD_GLOBAL             19 (NULL + asyncio)
+            274 LOAD_ATTR               20 (create_task)
+
+489         294 LOAD_FAST                0 (self)
+            296 LOAD_ATTR                0 (server)
+            316 LOAD_ATTR               23 (NULL|self + set_screen_mode)
+
+490         336 LOAD_FAST                0 (self)
+            338 LOAD_ATTR               24 (client_id)
+
+491         358 LOAD_FAST                2 (mode)
+
+492         360 LOAD_GLOBAL             27 (NULL + max)
+            370 LOAD_CONST               3 (0.5)
+            372 LOAD_FAST                0 (self)
+            374 LOAD_ATTR                0 (server)
+            394 LOAD_ATTR                2 (config)
+            414 LOAD_ATTR                4 (thumb_fps)
+            434 CALL                     2
+
+493         442 LOAD_FAST                0 (self)
+            444 LOAD_ATTR                0 (server)
+            464 LOAD_ATTR                2 (config)
+            484 LOAD_ATTR               28 (thumb_width)
+
+494         504 LOAD_CONST               4 (72)
+
+495         506 LOAD_FAST                3 (mon_idx)
+
+489         508 KW_NAMES                 5 (('fps', 'width', 'quality', 'monitor'))
+            510 CALL                     6
+
+488         518 CALL                     1
+            526 POP_TOP
+
+498         528 LOAD_GLOBAL             30 (super)
+            538 LOAD_DEREF               4 (__class__)
+            540 LOAD_FAST                0 (self)
+            542 LOAD_SUPER_ATTR         65 (NULL|self + closeEvent)
+            546 LOAD_FAST                1 (event)
+            548 CALL                     1
+            556 POP_TOP
+            558 RETURN_CONST             0 (None)

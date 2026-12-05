@@ -1,0 +1,4039 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Teacher startup wizard, password login dialog, and settings dialog (Liquid Glass UI).')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('QSize', 'Qt'))
+             22 IMPORT_NAME              3 (PySide6.QtCore)
+             24 IMPORT_FROM              4 (QSize)
+             26 STORE_NAME               4 (QSize)
+             28 IMPORT_FROM              5 (Qt)
+             30 STORE_NAME               5 (Qt)
+             32 POP_TOP
+
+  6          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('QApplication', 'QCheckBox', 'QDoubleSpinBox', 'QFormLayout', 'QHBoxLayout', 'QLabel', 'QLineEdit', 'QMessageBox', 'QPushButton', 'QSpinBox', 'QVBoxLayout', 'QWidget'))
+             38 IMPORT_NAME              6 (PySide6.QtWidgets)
+             40 IMPORT_FROM              7 (QApplication)
+             42 STORE_NAME               7 (QApplication)
+             44 IMPORT_FROM              8 (QCheckBox)
+             46 STORE_NAME               8 (QCheckBox)
+             48 IMPORT_FROM              9 (QDoubleSpinBox)
+             50 STORE_NAME               9 (QDoubleSpinBox)
+             52 IMPORT_FROM             10 (QFormLayout)
+             54 STORE_NAME              10 (QFormLayout)
+             56 IMPORT_FROM             11 (QHBoxLayout)
+             58 STORE_NAME              11 (QHBoxLayout)
+             60 IMPORT_FROM             12 (QLabel)
+             62 STORE_NAME              12 (QLabel)
+             64 IMPORT_FROM             13 (QLineEdit)
+             66 STORE_NAME              13 (QLineEdit)
+             68 IMPORT_FROM             14 (QMessageBox)
+             70 STORE_NAME              14 (QMessageBox)
+             72 IMPORT_FROM             15 (QPushButton)
+             74 STORE_NAME              15 (QPushButton)
+             76 IMPORT_FROM             16 (QSpinBox)
+             78 STORE_NAME              16 (QSpinBox)
+             80 IMPORT_FROM             17 (QVBoxLayout)
+             82 STORE_NAME              17 (QVBoxLayout)
+             84 IMPORT_FROM             18 (QWidget)
+             86 STORE_NAME              18 (QWidget)
+             88 POP_TOP
+
+ 21          90 LOAD_CONST               1 (0)
+             92 LOAD_CONST               5 (('TeacherConfig',))
+             94 IMPORT_NAME             19 (shared.config)
+             96 IMPORT_FROM             20 (TeacherConfig)
+             98 STORE_NAME              20 (TeacherConfig)
+            100 POP_TOP
+
+ 22         102 LOAD_CONST               1 (0)
+            104 LOAD_CONST               6 (('generate_class_secret', 'hash_password', 'verify_password'))
+            106 IMPORT_NAME             21 (shared.security)
+            108 IMPORT_FROM             22 (generate_class_secret)
+            110 STORE_NAME              22 (generate_class_secret)
+            112 IMPORT_FROM             23 (hash_password)
+            114 STORE_NAME              23 (hash_password)
+            116 IMPORT_FROM             24 (verify_password)
+            118 STORE_NAME              24 (verify_password)
+            120 POP_TOP
+
+ 23         122 LOAD_CONST               1 (0)
+            124 LOAD_CONST               7 (('GlassFrame', 'LiquidDialog', 'get_tokens', 'make_app_icon', 'make_brand_pixmap', 'make_icon'))
+            126 IMPORT_NAME             25 (teacher_app.ui.theme)
+            128 IMPORT_FROM             26 (GlassFrame)
+            130 STORE_NAME              26 (GlassFrame)
+            132 IMPORT_FROM             27 (LiquidDialog)
+            134 STORE_NAME              27 (LiquidDialog)
+            136 IMPORT_FROM             28 (get_tokens)
+            138 STORE_NAME              28 (get_tokens)
+            140 IMPORT_FROM             29 (make_app_icon)
+            142 STORE_NAME              29 (make_app_icon)
+            144 IMPORT_FROM             30 (make_brand_pixmap)
+            146 STORE_NAME              30 (make_brand_pixmap)
+            148 IMPORT_FROM             31 (make_icon)
+            150 STORE_NAME              31 (make_icon)
+            152 POP_TOP
+
+ 33         154 LOAD_CONST              19 ((False,))
+            156 LOAD_CONST              20 (('icon_name', 'str', 'tooltip', 'str', 'checkable', 'bool', 'return', 'QPushButton'))
+            158 LOAD_CONST               8 (<code object _make_icon_pill, file "teacher_app\ui\dialogs.py", line 33>)
+            160 MAKE_FUNCTION            5 (defaults, annotations)
+            162 STORE_NAME              32 (_make_icon_pill)
+
+ 46         164 LOAD_CONST              21 (('',))
+            166 LOAD_CONST              22 (('icon_name', 'str', 'title_text', 'str', 'subtitle_text', 'str', 'return', 'QHBoxLayout'))
+            168 LOAD_CONST               9 (<code object _make_card_header, file "teacher_app\ui\dialogs.py", line 46>)
+            170 MAKE_FUNCTION            5 (defaults, annotations)
+            172 STORE_NAME              33 (_make_card_header)
+
+ 73         174 PUSH_NULL
+            176 LOAD_BUILD_CLASS
+            178 LOAD_CONST              10 (<code object TeacherSetupWizardDialog, file "teacher_app\ui\dialogs.py", line 73>)
+            180 MAKE_FUNCTION            0
+            182 LOAD_CONST              11 ('TeacherSetupWizardDialog')
+            184 LOAD_NAME               27 (LiquidDialog)
+            186 CALL                     3
+            194 STORE_NAME              34 (TeacherSetupWizardDialog)
+
+263         196 PUSH_NULL
+            198 LOAD_BUILD_CLASS
+            200 LOAD_CONST              12 (<code object TeacherLoginDialog, file "teacher_app\ui\dialogs.py", line 263>)
+            202 MAKE_FUNCTION            0
+            204 LOAD_CONST              13 ('TeacherLoginDialog')
+            206 LOAD_NAME               27 (LiquidDialog)
+            208 CALL                     3
+            216 STORE_NAME              35 (TeacherLoginDialog)
+
+383         218 PUSH_NULL
+            220 LOAD_BUILD_CLASS
+            222 LOAD_CONST              14 (<code object TeacherSettingsDialog, file "teacher_app\ui\dialogs.py", line 383>)
+            224 MAKE_FUNCTION            0
+            226 LOAD_CONST              15 ('TeacherSettingsDialog')
+            228 LOAD_NAME               27 (LiquidDialog)
+            230 CALL                     3
+            238 STORE_NAME              36 (TeacherSettingsDialog)
+
+636         240 PUSH_NULL
+            242 LOAD_BUILD_CLASS
+            244 LOAD_CONST              16 (<code object AddClassroomDialog, file "teacher_app\ui\dialogs.py", line 636>)
+            246 MAKE_FUNCTION            0
+            248 LOAD_CONST              17 ('AddClassroomDialog')
+            250 LOAD_NAME               27 (LiquidDialog)
+            252 CALL                     3
+            260 STORE_NAME              37 (AddClassroomDialog)
+            262 RETURN_CONST            18 (None)
+
+Disassembly of <code object _make_icon_pill, file "teacher_app\ui\dialogs.py", line 33>:
+ 33           0 RESUME                   0
+
+ 35           2 LOAD_GLOBAL              1 (NULL + QPushButton)
+             12 CALL                     0
+             20 STORE_FAST               3 (btn)
+
+ 36          22 LOAD_FAST                3 (btn)
+             24 LOAD_ATTR                3 (NULL|self + setObjectName)
+             44 LOAD_CONST               1 ('IconPill')
+             46 CALL                     1
+             54 POP_TOP
+
+ 37          56 LOAD_FAST                3 (btn)
+             58 LOAD_ATTR                5 (NULL|self + setIcon)
+             78 LOAD_GLOBAL              7 (NULL + make_icon)
+             88 LOAD_FAST                0 (icon_name)
+             90 LOAD_CONST               2 (16)
+             92 KW_NAMES                 3 (('size',))
+             94 CALL                     2
+            102 CALL                     1
+            110 POP_TOP
+
+ 38         112 LOAD_FAST                3 (btn)
+            114 LOAD_ATTR                9 (NULL|self + setIconSize)
+            134 LOAD_GLOBAL             11 (NULL + QSize)
+            144 LOAD_CONST               2 (16)
+            146 LOAD_CONST               2 (16)
+            148 CALL                     2
+            156 CALL                     1
+            164 POP_TOP
+
+ 39         166 LOAD_FAST                3 (btn)
+            168 LOAD_ATTR               13 (NULL|self + setFixedSize)
+            188 LOAD_CONST               4 (36)
+            190 LOAD_CONST               4 (36)
+            192 CALL                     2
+            200 POP_TOP
+
+ 40         202 LOAD_FAST                3 (btn)
+            204 LOAD_ATTR               15 (NULL|self + setCheckable)
+            224 LOAD_FAST                2 (checkable)
+            226 CALL                     1
+            234 POP_TOP
+
+ 41         236 LOAD_FAST                3 (btn)
+            238 LOAD_ATTR               17 (NULL|self + setCursor)
+            258 LOAD_GLOBAL             18 (Qt)
+            268 LOAD_ATTR               20 (CursorShape)
+            288 LOAD_ATTR               22 (PointingHandCursor)
+            308 CALL                     1
+            316 POP_TOP
+
+ 42         318 LOAD_FAST                3 (btn)
+            320 LOAD_ATTR               25 (NULL|self + setToolTip)
+            340 LOAD_FAST                1 (tooltip)
+            342 CALL                     1
+            350 POP_TOP
+
+ 43         352 LOAD_FAST                3 (btn)
+            354 RETURN_VALUE
+
+Disassembly of <code object _make_card_header, file "teacher_app\ui\dialogs.py", line 46>:
+ 46           0 RESUME                   0
+
+ 48           2 LOAD_GLOBAL              1 (NULL + get_tokens)
+             12 CALL                     0
+             20 STORE_FAST               3 (tokens)
+
+ 49          22 LOAD_GLOBAL              3 (NULL + QHBoxLayout)
+             32 CALL                     0
+             40 STORE_FAST               4 (row)
+
+ 50          42 LOAD_FAST                4 (row)
+             44 LOAD_ATTR                5 (NULL|self + setContentsMargins)
+             64 LOAD_CONST               1 (0)
+             66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               1 (0)
+             70 LOAD_CONST               2 (2)
+             72 CALL                     4
+             80 POP_TOP
+
+ 51          82 LOAD_FAST                4 (row)
+             84 LOAD_ATTR                7 (NULL|self + setSpacing)
+            104 LOAD_CONST               3 (8)
+            106 CALL                     1
+            114 POP_TOP
+
+ 53         116 LOAD_GLOBAL              9 (NULL + QLabel)
+            126 CALL                     0
+            134 STORE_FAST               5 (icon_lbl)
+
+ 54         136 LOAD_FAST                5 (icon_lbl)
+            138 LOAD_ATTR               11 (NULL|self + setPixmap)
+            158 LOAD_GLOBAL             13 (NULL + make_icon)
+            168 LOAD_FAST                0 (icon_name)
+            170 LOAD_FAST                3 (tokens)
+            172 LOAD_ATTR               14 (accent)
+            192 LOAD_CONST               4 (18)
+            194 CALL                     3
+            202 LOAD_ATTR               17 (NULL|self + pixmap)
+            222 LOAD_CONST               4 (18)
+            224 LOAD_CONST               4 (18)
+            226 CALL                     2
+            234 CALL                     1
+            242 POP_TOP
+
+ 55         244 LOAD_FAST                5 (icon_lbl)
+            246 LOAD_ATTR               19 (NULL|self + setFixedSize)
+            266 LOAD_CONST               5 (20)
+            268 LOAD_CONST               5 (20)
+            270 CALL                     2
+            278 POP_TOP
+
+ 56         280 LOAD_FAST                5 (icon_lbl)
+            282 LOAD_ATTR               21 (NULL|self + setAlignment)
+            302 LOAD_GLOBAL             22 (Qt)
+            312 LOAD_ATTR               24 (AlignmentFlag)
+            332 LOAD_ATTR               26 (AlignCenter)
+            352 CALL                     1
+            360 POP_TOP
+
+ 57         362 LOAD_FAST                4 (row)
+            364 LOAD_ATTR               29 (NULL|self + addWidget)
+            384 LOAD_FAST                5 (icon_lbl)
+            386 CALL                     1
+            394 POP_TOP
+
+ 59         396 LOAD_GLOBAL              9 (NULL + QLabel)
+            406 LOAD_FAST                1 (title_text)
+            408 CALL                     1
+            416 STORE_FAST               6 (title_lbl)
+
+ 60         418 LOAD_FAST                6 (title_lbl)
+            420 LOAD_ATTR               31 (NULL|self + setObjectName)
+            440 LOAD_CONST               6 ('CardSectionTitle')
+            442 CALL                     1
+            450 POP_TOP
+
+ 61         452 LOAD_FAST                4 (row)
+            454 LOAD_ATTR               29 (NULL|self + addWidget)
+            474 LOAD_FAST                6 (title_lbl)
+            476 CALL                     1
+            484 POP_TOP
+
+ 63         486 LOAD_FAST                4 (row)
+            488 LOAD_ATTR               33 (NULL|self + addStretch)
+            508 CALL                     0
+            516 POP_TOP
+
+ 65         518 LOAD_FAST                2 (subtitle_text)
+            520 POP_JUMP_IF_FALSE       45 (to 612)
+
+ 66         522 LOAD_GLOBAL              9 (NULL + QLabel)
+            532 LOAD_FAST                2 (subtitle_text)
+            534 CALL                     1
+            542 STORE_FAST               7 (sub_lbl)
+
+ 67         544 LOAD_FAST                7 (sub_lbl)
+            546 LOAD_ATTR               31 (NULL|self + setObjectName)
+            566 LOAD_CONST               7 ('MutedLabel')
+            568 CALL                     1
+            576 POP_TOP
+
+ 68         578 LOAD_FAST                4 (row)
+            580 LOAD_ATTR               29 (NULL|self + addWidget)
+            600 LOAD_FAST                7 (sub_lbl)
+            602 CALL                     1
+            610 POP_TOP
+
+ 70     >>  612 LOAD_FAST                4 (row)
+            614 RETURN_VALUE
+
+Disassembly of <code object TeacherSetupWizardDialog, file "teacher_app\ui\dialogs.py", line 73>:
+              0 MAKE_CELL                0 (__class__)
+
+ 73           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('TeacherSetupWizardDialog')
+             10 STORE_NAME               2 (__qualname__)
+
+ 74          12 LOAD_CONST               1 ('First-run onboarding wizard to configure Teacher password, Classroom ID, PSK, and LAN ports.')
+             14 STORE_NAME               3 (__doc__)
+
+ 76          16 LOAD_CONST               5 ((None,))
+             18 LOAD_CONST               6 (('config', 'TeacherConfig', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\dialogs.py", line 76>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+228          30 LOAD_CONST               7 (('visible', 'bool', 'btn', 'QPushButton', 'return', 'None'))
+             32 LOAD_CONST               3 (<code object _toggle_wizard_passwords, file "teacher_app\ui\dialogs.py", line 228>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (_toggle_wizard_passwords)
+
+234          38 LOAD_CONST               8 (('return', 'None'))
+             40 LOAD_CONST               4 (<code object _on_save, file "teacher_app\ui\dialogs.py", line 234>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (_on_save)
+             46 LOAD_CLOSURE             0 (__class__)
+             48 COPY                     1
+             50 STORE_NAME               7 (__classcell__)
+             52 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\dialogs.py", line 76>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                0 (self)
+              4 MAKE_CELL               22 (pwd_eye_btn)
+
+ 76           6 RESUME                   0
+
+ 77           8 LOAD_GLOBAL              0 (super)
+             18 LOAD_DEREF              23 (__class__)
+             20 LOAD_DEREF               0 (self)
+             22 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             26 LOAD_FAST                2 (parent)
+             28 CALL                     1
+             36 POP_TOP
+
+ 78          38 LOAD_FAST                1 (config)
+             40 LOAD_DEREF               0 (self)
+             42 STORE_ATTR               2 (config)
+
+ 79          52 LOAD_DEREF               0 (self)
+             54 LOAD_ATTR                7 (NULL|self + setWindowTitle)
+             74 LOAD_CONST               1 ('Первичная настройка — Панель учителя')
+             76 CALL                     1
+             84 POP_TOP
+
+ 80          86 LOAD_DEREF               0 (self)
+             88 LOAD_ATTR                9 (NULL|self + setWindowIcon)
+            108 LOAD_GLOBAL             11 (NULL + make_app_icon)
+            118 LOAD_CONST               2 ('teacher')
+            120 CALL                     1
+            128 CALL                     1
+            136 POP_TOP
+
+ 81         138 LOAD_DEREF               0 (self)
+            140 LOAD_ATTR               13 (NULL|self + setMinimumWidth)
+            160 LOAD_CONST               3 (540)
+            162 CALL                     1
+            170 POP_TOP
+
+ 82         172 LOAD_DEREF               0 (self)
+            174 LOAD_ATTR               15 (NULL|self + setModal)
+            194 LOAD_CONST               4 (True)
+            196 CALL                     1
+            204 POP_TOP
+
+ 84         206 LOAD_GLOBAL             17 (NULL + QVBoxLayout)
+            216 LOAD_DEREF               0 (self)
+            218 CALL                     1
+            226 STORE_FAST               3 (layout)
+
+ 85         228 LOAD_FAST                3 (layout)
+            230 LOAD_ATTR               19 (NULL|self + setContentsMargins)
+            250 LOAD_CONST               5 (26)
+            252 LOAD_CONST               6 (24)
+            254 LOAD_CONST               5 (26)
+            256 LOAD_CONST               7 (22)
+            258 CALL                     4
+            266 POP_TOP
+
+ 86         268 LOAD_FAST                3 (layout)
+            270 LOAD_ATTR               21 (NULL|self + setSpacing)
+            290 LOAD_CONST               8 (16)
+            292 CALL                     1
+            300 POP_TOP
+
+ 89         302 LOAD_GLOBAL             23 (NULL + QHBoxLayout)
+            312 CALL                     0
+            320 STORE_FAST               4 (hero_row)
+
+ 90         322 LOAD_FAST                4 (hero_row)
+            324 LOAD_ATTR               21 (NULL|self + setSpacing)
+            344 LOAD_CONST               9 (14)
+            346 CALL                     1
+            354 POP_TOP
+
+ 92         356 LOAD_GLOBAL             25 (NULL + QLabel)
+            366 CALL                     0
+            374 STORE_FAST               5 (brand_lbl)
+
+ 93         376 LOAD_FAST                5 (brand_lbl)
+            378 LOAD_ATTR               27 (NULL|self + setPixmap)
+            398 LOAD_GLOBAL             29 (NULL + make_brand_pixmap)
+            408 LOAD_CONST              10 (44)
+            410 CALL                     1
+            418 CALL                     1
+            426 POP_TOP
+
+ 94         428 LOAD_FAST                5 (brand_lbl)
+            430 LOAD_ATTR               31 (NULL|self + setFixedSize)
+            450 LOAD_CONST              11 (48)
+            452 LOAD_CONST              11 (48)
+            454 CALL                     2
+            462 POP_TOP
+
+ 95         464 LOAD_FAST                5 (brand_lbl)
+            466 LOAD_ATTR               33 (NULL|self + setAlignment)
+            486 LOAD_GLOBAL             34 (Qt)
+            496 LOAD_ATTR               36 (AlignmentFlag)
+            516 LOAD_ATTR               38 (AlignCenter)
+            536 CALL                     1
+            544 POP_TOP
+
+ 96         546 LOAD_FAST                4 (hero_row)
+            548 LOAD_ATTR               41 (NULL|self + addWidget)
+            568 LOAD_FAST                5 (brand_lbl)
+            570 LOAD_GLOBAL             34 (Qt)
+            580 LOAD_ATTR               36 (AlignmentFlag)
+            600 LOAD_ATTR               42 (AlignTop)
+            620 KW_NAMES                12 (('alignment',))
+            622 CALL                     2
+            630 POP_TOP
+
+ 98         632 LOAD_GLOBAL             17 (NULL + QVBoxLayout)
+            642 CALL                     0
+            650 STORE_FAST               6 (hero_text)
+
+ 99         652 LOAD_FAST                6 (hero_text)
+            654 LOAD_ATTR               21 (NULL|self + setSpacing)
+            674 LOAD_CONST              13 (4)
+            676 CALL                     1
+            684 POP_TOP
+
+100         686 LOAD_GLOBAL             25 (NULL + QLabel)
+            696 LOAD_CONST              14 ('Добро пожаловать в Classroom')
+            698 CALL                     1
+            706 STORE_FAST               7 (title)
+
+101         708 LOAD_FAST                7 (title)
+            710 LOAD_ATTR               45 (NULL|self + setObjectName)
+            730 LOAD_CONST              15 ('DialogTitle')
+            732 CALL                     1
+            740 POP_TOP
+
+102         742 LOAD_GLOBAL             25 (NULL + QLabel)
+
+103         752 LOAD_CONST              16 ('Задайте пароль учителя и единый ключ класса. Эти параметры нужно указать на компьютерах учеников для защищённого подключения.')
+
+102         754 CALL                     1
+            762 STORE_FAST               8 (subtitle)
+
+106         764 LOAD_FAST                8 (subtitle)
+            766 LOAD_ATTR               45 (NULL|self + setObjectName)
+            786 LOAD_CONST              17 ('MutedLabel')
+            788 CALL                     1
+            796 POP_TOP
+
+107         798 LOAD_FAST                8 (subtitle)
+            800 LOAD_ATTR               47 (NULL|self + setWordWrap)
+            820 LOAD_CONST               4 (True)
+            822 CALL                     1
+            830 POP_TOP
+
+108         832 LOAD_FAST                6 (hero_text)
+            834 LOAD_ATTR               41 (NULL|self + addWidget)
+            854 LOAD_FAST                7 (title)
+            856 CALL                     1
+            864 POP_TOP
+
+109         866 LOAD_FAST                6 (hero_text)
+            868 LOAD_ATTR               41 (NULL|self + addWidget)
+            888 LOAD_FAST                8 (subtitle)
+            890 CALL                     1
+            898 POP_TOP
+
+110         900 LOAD_FAST                4 (hero_row)
+            902 LOAD_ATTR               49 (NULL|self + addLayout)
+            922 LOAD_FAST                6 (hero_text)
+            924 LOAD_CONST              18 (1)
+            926 KW_NAMES                19 (('stretch',))
+            928 CALL                     2
+            936 POP_TOP
+
+111         938 LOAD_FAST                3 (layout)
+            940 LOAD_ATTR               49 (NULL|self + addLayout)
+            960 LOAD_FAST                4 (hero_row)
+            962 CALL                     1
+            970 POP_TOP
+
+114         972 LOAD_GLOBAL             51 (NULL + GlassFrame)
+            982 LOAD_CONST              20 ('card')
+            984 LOAD_CONST               8 (16)
+            986 KW_NAMES                21 (('variant', 'radius'))
+            988 CALL                     2
+            996 STORE_FAST               9 (sec_card)
+
+115         998 LOAD_GLOBAL             17 (NULL + QVBoxLayout)
+           1008 LOAD_FAST                9 (sec_card)
+           1010 CALL                     1
+           1018 STORE_FAST              10 (sec_v)
+
+116        1020 LOAD_FAST               10 (sec_v)
+           1022 LOAD_ATTR               19 (NULL|self + setContentsMargins)
+           1042 LOAD_CONST              22 (18)
+           1044 LOAD_CONST               8 (16)
+           1046 LOAD_CONST              22 (18)
+           1048 LOAD_CONST              22 (18)
+           1050 CALL                     4
+           1058 POP_TOP
+
+117        1060 LOAD_FAST               10 (sec_v)
+           1062 LOAD_ATTR               21 (NULL|self + setSpacing)
+           1082 LOAD_CONST              23 (12)
+           1084 CALL                     1
+           1092 POP_TOP
+
+118        1094 LOAD_FAST               10 (sec_v)
+           1096 LOAD_ATTR               49 (NULL|self + addLayout)
+           1116 LOAD_GLOBAL             53 (NULL + _make_card_header)
+           1126 LOAD_CONST              24 ('shield')
+           1128 LOAD_CONST              25 ('Защита и идентификация класса')
+           1130 CALL                     2
+           1138 CALL                     1
+           1146 POP_TOP
+
+120        1148 LOAD_GLOBAL             55 (NULL + QFormLayout)
+           1158 CALL                     0
+           1166 STORE_FAST              11 (sec_form)
+
+121        1168 LOAD_FAST               11 (sec_form)
+           1170 LOAD_ATTR               57 (NULL|self + setHorizontalSpacing)
+           1190 LOAD_CONST               9 (14)
+           1192 CALL                     1
+           1200 POP_TOP
+
+122        1202 LOAD_FAST               11 (sec_form)
+           1204 LOAD_ATTR               59 (NULL|self + setVerticalSpacing)
+           1224 LOAD_CONST              26 (10)
+           1226 CALL                     1
+           1234 POP_TOP
+
+123        1236 LOAD_FAST               11 (sec_form)
+           1238 LOAD_ATTR               61 (NULL|self + setLabelAlignment)
+           1258 LOAD_GLOBAL             34 (Qt)
+           1268 LOAD_ATTR               36 (AlignmentFlag)
+           1288 LOAD_ATTR               62 (AlignLeft)
+           1308 LOAD_GLOBAL             34 (Qt)
+           1318 LOAD_ATTR               36 (AlignmentFlag)
+           1338 LOAD_ATTR               64 (AlignVCenter)
+           1358 BINARY_OP                7 (|)
+           1362 CALL                     1
+           1370 POP_TOP
+
+125        1372 LOAD_GLOBAL             23 (NULL + QHBoxLayout)
+           1382 CALL                     0
+           1390 STORE_FAST              12 (pwd_row)
+
+126        1392 LOAD_FAST               12 (pwd_row)
+           1394 LOAD_ATTR               21 (NULL|self + setSpacing)
+           1414 LOAD_CONST              27 (8)
+           1416 CALL                     1
+           1424 POP_TOP
+
+127        1426 LOAD_GLOBAL             67 (NULL + QLineEdit)
+           1436 CALL                     0
+           1444 LOAD_DEREF               0 (self)
+           1446 STORE_ATTR              34 (password_edit)
+
+128        1456 LOAD_DEREF               0 (self)
+           1458 LOAD_ATTR               68 (password_edit)
+           1478 LOAD_ATTR               71 (NULL|self + setEchoMode)
+           1498 LOAD_GLOBAL             66 (QLineEdit)
+           1508 LOAD_ATTR               72 (EchoMode)
+           1528 LOAD_ATTR               74 (Password)
+           1548 CALL                     1
+           1556 POP_TOP
+
+129        1558 LOAD_DEREF               0 (self)
+           1560 LOAD_ATTR               68 (password_edit)
+           1580 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           1600 LOAD_CONST              28 ('Минимум 4 символа')
+           1602 CALL                     1
+           1610 POP_TOP
+
+131        1612 LOAD_GLOBAL             67 (NULL + QLineEdit)
+           1622 CALL                     0
+           1630 LOAD_DEREF               0 (self)
+           1632 STORE_ATTR              39 (password_confirm)
+
+132        1642 LOAD_DEREF               0 (self)
+           1644 LOAD_ATTR               78 (password_confirm)
+           1664 LOAD_ATTR               71 (NULL|self + setEchoMode)
+           1684 LOAD_GLOBAL             66 (QLineEdit)
+           1694 LOAD_ATTR               72 (EchoMode)
+           1714 LOAD_ATTR               74 (Password)
+           1734 CALL                     1
+           1742 POP_TOP
+
+133        1744 LOAD_DEREF               0 (self)
+           1746 LOAD_ATTR               78 (password_confirm)
+           1766 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           1786 LOAD_CONST              29 ('Повторите пароль')
+           1788 CALL                     1
+           1796 POP_TOP
+
+135        1798 LOAD_GLOBAL             81 (NULL + _make_icon_pill)
+           1808 LOAD_CONST              30 ('eye')
+           1810 LOAD_CONST              31 ('Показать или скрыть пароль')
+           1812 LOAD_CONST               4 (True)
+           1814 KW_NAMES                32 (('checkable',))
+           1816 CALL                     3
+           1824 STORE_DEREF             22 (pwd_eye_btn)
+
+136        1826 LOAD_DEREF              22 (pwd_eye_btn)
+           1828 LOAD_ATTR               82 (toggled)
+           1848 LOAD_ATTR               85 (NULL|self + connect)
+
+137        1868 LOAD_CLOSURE            22 (pwd_eye_btn)
+           1870 LOAD_CLOSURE             0 (self)
+           1872 BUILD_TUPLE              2
+           1874 LOAD_CONST              33 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 137>)
+           1876 MAKE_FUNCTION            8 (closure)
+
+136        1878 CALL                     1
+           1886 POP_TOP
+
+139        1888 LOAD_FAST               12 (pwd_row)
+           1890 LOAD_ATTR               41 (NULL|self + addWidget)
+           1910 LOAD_DEREF               0 (self)
+           1912 LOAD_ATTR               68 (password_edit)
+           1932 LOAD_CONST              18 (1)
+           1934 KW_NAMES                19 (('stretch',))
+           1936 CALL                     2
+           1944 POP_TOP
+
+140        1946 LOAD_FAST               12 (pwd_row)
+           1948 LOAD_ATTR               41 (NULL|self + addWidget)
+           1968 LOAD_DEREF              22 (pwd_eye_btn)
+           1970 CALL                     1
+           1978 POP_TOP
+
+142        1980 LOAD_GLOBAL             67 (NULL + QLineEdit)
+           1990 LOAD_FAST                1 (config)
+           1992 LOAD_ATTR               86 (classroom_id)
+           2012 COPY                     1
+           2014 POP_JUMP_IF_TRUE         2 (to 2020)
+           2016 POP_TOP
+           2018 LOAD_CONST              34 ('Cab-101')
+        >> 2020 CALL                     1
+           2028 LOAD_DEREF               0 (self)
+           2030 STORE_ATTR              44 (room_edit)
+
+143        2040 LOAD_DEREF               0 (self)
+           2042 LOAD_ATTR               88 (room_edit)
+           2062 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           2082 LOAD_CONST              35 ('Например: Cab-101')
+           2084 CALL                     1
+           2092 POP_TOP
+
+145        2094 LOAD_GLOBAL             23 (NULL + QHBoxLayout)
+           2104 CALL                     0
+           2112 STORE_FAST              13 (secret_row)
+
+146        2114 LOAD_FAST               13 (secret_row)
+           2116 LOAD_ATTR               21 (NULL|self + setSpacing)
+           2136 LOAD_CONST              27 (8)
+           2138 CALL                     1
+           2146 POP_TOP
+
+147        2148 LOAD_GLOBAL             67 (NULL + QLineEdit)
+           2158 LOAD_FAST                1 (config)
+           2160 LOAD_ATTR               90 (class_secret)
+           2180 COPY                     1
+           2182 POP_JUMP_IF_TRUE        10 (to 2204)
+           2184 POP_TOP
+           2186 LOAD_GLOBAL             93 (NULL + generate_class_secret)
+           2196 CALL                     0
+        >> 2204 CALL                     1
+           2212 LOAD_DEREF               0 (self)
+           2214 STORE_ATTR              47 (secret_edit)
+
+148        2224 LOAD_DEREF               0 (self)
+           2226 LOAD_ATTR               94 (secret_edit)
+           2246 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           2266 LOAD_CONST              36 ('Секретный ключ класса')
+           2268 CALL                     1
+           2276 POP_TOP
+
+150        2278 LOAD_GLOBAL             97 (NULL + QPushButton)
+           2288 LOAD_CONST              37 ('Сгенерировать')
+           2290 CALL                     1
+           2298 STORE_FAST              14 (gen_btn)
+
+151        2300 LOAD_FAST               14 (gen_btn)
+           2302 LOAD_ATTR               99 (NULL|self + setIcon)
+           2322 LOAD_GLOBAL            101 (NULL + make_icon)
+           2332 LOAD_CONST              38 ('refresh')
+           2334 LOAD_CONST              39 (15)
+           2336 KW_NAMES                40 (('size',))
+           2338 CALL                     2
+           2346 CALL                     1
+           2354 POP_TOP
+
+152        2356 LOAD_FAST               14 (gen_btn)
+           2358 LOAD_ATTR              103 (NULL|self + setIconSize)
+           2378 LOAD_GLOBAL            105 (NULL + QSize)
+           2388 LOAD_CONST              39 (15)
+           2390 LOAD_CONST              39 (15)
+           2392 CALL                     2
+           2400 CALL                     1
+           2408 POP_TOP
+
+153        2410 LOAD_FAST               14 (gen_btn)
+           2412 LOAD_ATTR              107 (NULL|self + setCursor)
+           2432 LOAD_GLOBAL             34 (Qt)
+           2442 LOAD_ATTR              108 (CursorShape)
+           2462 LOAD_ATTR              110 (PointingHandCursor)
+           2482 CALL                     1
+           2490 POP_TOP
+
+154        2492 LOAD_FAST               14 (gen_btn)
+           2494 LOAD_ATTR              113 (NULL|self + setToolTip)
+           2514 LOAD_CONST              41 ('Создать новый случайный ключ класса')
+           2516 CALL                     1
+           2524 POP_TOP
+
+155        2526 LOAD_FAST               14 (gen_btn)
+           2528 LOAD_ATTR              114 (clicked)
+           2548 LOAD_ATTR               85 (NULL|self + connect)
+           2568 LOAD_CLOSURE             0 (self)
+           2570 BUILD_TUPLE              1
+           2572 LOAD_CONST              42 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 155>)
+           2574 MAKE_FUNCTION            8 (closure)
+           2576 CALL                     1
+           2584 POP_TOP
+
+157        2586 LOAD_GLOBAL             97 (NULL + QPushButton)
+           2596 LOAD_CONST              43 ('Копировать')
+           2598 CALL                     1
+           2606 STORE_FAST              15 (copy_btn)
+
+158        2608 LOAD_FAST               15 (copy_btn)
+           2610 LOAD_ATTR               99 (NULL|self + setIcon)
+           2630 LOAD_GLOBAL            101 (NULL + make_icon)
+           2640 LOAD_CONST              44 ('copy')
+           2642 LOAD_CONST              39 (15)
+           2644 KW_NAMES                40 (('size',))
+           2646 CALL                     2
+           2654 CALL                     1
+           2662 POP_TOP
+
+159        2664 LOAD_FAST               15 (copy_btn)
+           2666 LOAD_ATTR              103 (NULL|self + setIconSize)
+           2686 LOAD_GLOBAL            105 (NULL + QSize)
+           2696 LOAD_CONST              39 (15)
+           2698 LOAD_CONST              39 (15)
+           2700 CALL                     2
+           2708 CALL                     1
+           2716 POP_TOP
+
+160        2718 LOAD_FAST               15 (copy_btn)
+           2720 LOAD_ATTR              107 (NULL|self + setCursor)
+           2740 LOAD_GLOBAL             34 (Qt)
+           2750 LOAD_ATTR              108 (CursorShape)
+           2770 LOAD_ATTR              110 (PointingHandCursor)
+           2790 CALL                     1
+           2798 POP_TOP
+
+161        2800 LOAD_FAST               15 (copy_btn)
+           2802 LOAD_ATTR              113 (NULL|self + setToolTip)
+           2822 LOAD_CONST              45 ('Скопировать ключ класса в буфер обмена')
+           2824 CALL                     1
+           2832 POP_TOP
+
+162        2834 LOAD_FAST               15 (copy_btn)
+           2836 LOAD_ATTR              114 (clicked)
+           2856 LOAD_ATTR               85 (NULL|self + connect)
+
+163        2876 LOAD_CLOSURE             0 (self)
+           2878 BUILD_TUPLE              1
+           2880 LOAD_CONST              46 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 163>)
+           2882 MAKE_FUNCTION            8 (closure)
+
+162        2884 CALL                     1
+           2892 POP_TOP
+
+166        2894 LOAD_FAST               13 (secret_row)
+           2896 LOAD_ATTR               41 (NULL|self + addWidget)
+           2916 LOAD_DEREF               0 (self)
+           2918 LOAD_ATTR               94 (secret_edit)
+           2938 LOAD_CONST              18 (1)
+           2940 KW_NAMES                19 (('stretch',))
+           2942 CALL                     2
+           2950 POP_TOP
+
+167        2952 LOAD_FAST               13 (secret_row)
+           2954 LOAD_ATTR               41 (NULL|self + addWidget)
+           2974 LOAD_FAST               14 (gen_btn)
+           2976 CALL                     1
+           2984 POP_TOP
+
+168        2986 LOAD_FAST               13 (secret_row)
+           2988 LOAD_ATTR               41 (NULL|self + addWidget)
+           3008 LOAD_FAST               15 (copy_btn)
+           3010 CALL                     1
+           3018 POP_TOP
+
+170        3020 LOAD_FAST               11 (sec_form)
+           3022 LOAD_ATTR              117 (NULL|self + addRow)
+           3042 LOAD_CONST              47 ('Пароль учителя:')
+           3044 LOAD_FAST               12 (pwd_row)
+           3046 CALL                     2
+           3054 POP_TOP
+
+171        3056 LOAD_FAST               11 (sec_form)
+           3058 LOAD_ATTR              117 (NULL|self + addRow)
+           3078 LOAD_CONST              48 ('Подтверждение:')
+           3080 LOAD_DEREF               0 (self)
+           3082 LOAD_ATTR               78 (password_confirm)
+           3102 CALL                     2
+           3110 POP_TOP
+
+172        3112 LOAD_FAST               11 (sec_form)
+           3114 LOAD_ATTR              117 (NULL|self + addRow)
+           3134 LOAD_CONST              49 ('ID кабинета:')
+           3136 LOAD_DEREF               0 (self)
+           3138 LOAD_ATTR               88 (room_edit)
+           3158 CALL                     2
+           3166 POP_TOP
+
+173        3168 LOAD_FAST               11 (sec_form)
+           3170 LOAD_ATTR              117 (NULL|self + addRow)
+           3190 LOAD_CONST              50 ('Ключ класса (PSK):')
+           3192 LOAD_FAST               13 (secret_row)
+           3194 CALL                     2
+           3202 POP_TOP
+
+174        3204 LOAD_FAST               10 (sec_v)
+           3206 LOAD_ATTR               49 (NULL|self + addLayout)
+           3226 LOAD_FAST               11 (sec_form)
+           3228 CALL                     1
+           3236 POP_TOP
+
+175        3238 LOAD_FAST                3 (layout)
+           3240 LOAD_ATTR               41 (NULL|self + addWidget)
+           3260 LOAD_FAST                9 (sec_card)
+           3262 CALL                     1
+           3270 POP_TOP
+
+178        3272 LOAD_GLOBAL             51 (NULL + GlassFrame)
+           3282 LOAD_CONST              20 ('card')
+           3284 LOAD_CONST               8 (16)
+           3286 KW_NAMES                21 (('variant', 'radius'))
+           3288 CALL                     2
+           3296 STORE_FAST              16 (net_card)
+
+179        3298 LOAD_GLOBAL             17 (NULL + QVBoxLayout)
+           3308 LOAD_FAST               16 (net_card)
+           3310 CALL                     1
+           3318 STORE_FAST              17 (net_v)
+
+180        3320 LOAD_FAST               17 (net_v)
+           3322 LOAD_ATTR               19 (NULL|self + setContentsMargins)
+           3342 LOAD_CONST              22 (18)
+           3344 LOAD_CONST               8 (16)
+           3346 LOAD_CONST              22 (18)
+           3348 LOAD_CONST               8 (16)
+           3350 CALL                     4
+           3358 POP_TOP
+
+181        3360 LOAD_FAST               17 (net_v)
+           3362 LOAD_ATTR               21 (NULL|self + setSpacing)
+           3382 LOAD_CONST              23 (12)
+           3384 CALL                     1
+           3392 POP_TOP
+
+182        3394 LOAD_FAST               17 (net_v)
+           3396 LOAD_ATTR               49 (NULL|self + addLayout)
+           3416 LOAD_GLOBAL             53 (NULL + _make_card_header)
+           3426 LOAD_CONST              51 ('bolt')
+           3428 LOAD_CONST              52 ('Сетевые параметры LAN')
+           3430 CALL                     2
+           3438 CALL                     1
+           3446 POP_TOP
+
+184        3448 LOAD_GLOBAL             23 (NULL + QHBoxLayout)
+           3458 CALL                     0
+           3466 STORE_FAST              18 (ports_row)
+
+185        3468 LOAD_FAST               18 (ports_row)
+           3470 LOAD_ATTR               21 (NULL|self + setSpacing)
+           3490 LOAD_CONST              23 (12)
+           3492 CALL                     1
+           3500 POP_TOP
+
+187        3502 LOAD_GLOBAL            119 (NULL + QSpinBox)
+           3512 CALL                     0
+           3520 LOAD_DEREF               0 (self)
+           3522 STORE_ATTR              60 (tcp_port_spin)
+
+188        3532 LOAD_DEREF               0 (self)
+           3534 LOAD_ATTR              120 (tcp_port_spin)
+           3554 LOAD_ATTR              123 (NULL|self + setRange)
+           3574 LOAD_CONST              53 (1024)
+           3576 LOAD_CONST              54 (65535)
+           3578 CALL                     2
+           3586 POP_TOP
+
+189        3588 LOAD_DEREF               0 (self)
+           3590 LOAD_ATTR              120 (tcp_port_spin)
+           3610 LOAD_ATTR              125 (NULL|self + setValue)
+           3630 LOAD_FAST                1 (config)
+           3632 LOAD_ATTR              126 (tcp_port)
+           3652 CALL                     1
+           3660 POP_TOP
+
+191        3662 LOAD_GLOBAL            119 (NULL + QSpinBox)
+           3672 CALL                     0
+           3680 LOAD_DEREF               0 (self)
+           3682 STORE_ATTR              64 (disc_port_spin)
+
+192        3692 LOAD_DEREF               0 (self)
+           3694 LOAD_ATTR              128 (disc_port_spin)
+           3714 LOAD_ATTR              123 (NULL|self + setRange)
+           3734 LOAD_CONST              53 (1024)
+           3736 LOAD_CONST              54 (65535)
+           3738 CALL                     2
+           3746 POP_TOP
+
+193        3748 LOAD_DEREF               0 (self)
+           3750 LOAD_ATTR              128 (disc_port_spin)
+           3770 LOAD_ATTR              125 (NULL|self + setValue)
+           3790 LOAD_FAST                1 (config)
+           3792 LOAD_ATTR              130 (discovery_port)
+           3812 CALL                     1
+           3820 POP_TOP
+
+195        3822 LOAD_FAST               18 (ports_row)
+           3824 LOAD_ATTR               41 (NULL|self + addWidget)
+           3844 LOAD_GLOBAL             25 (NULL + QLabel)
+           3854 LOAD_CONST              55 ('TLS TCP-порт:')
+           3856 CALL                     1
+           3864 CALL                     1
+           3872 POP_TOP
+
+196        3874 LOAD_FAST               18 (ports_row)
+           3876 LOAD_ATTR               41 (NULL|self + addWidget)
+           3896 LOAD_DEREF               0 (self)
+           3898 LOAD_ATTR              120 (tcp_port_spin)
+           3918 LOAD_CONST              18 (1)
+           3920 KW_NAMES                19 (('stretch',))
+           3922 CALL                     2
+           3930 POP_TOP
+
+197        3932 LOAD_FAST               18 (ports_row)
+           3934 LOAD_ATTR              133 (NULL|self + addSpacing)
+           3954 LOAD_CONST              27 (8)
+           3956 CALL                     1
+           3964 POP_TOP
+
+198        3966 LOAD_FAST               18 (ports_row)
+           3968 LOAD_ATTR               41 (NULL|self + addWidget)
+           3988 LOAD_GLOBAL             25 (NULL + QLabel)
+           3998 LOAD_CONST              56 ('UDP-порт поиска:')
+           4000 CALL                     1
+           4008 CALL                     1
+           4016 POP_TOP
+
+199        4018 LOAD_FAST               18 (ports_row)
+           4020 LOAD_ATTR               41 (NULL|self + addWidget)
+           4040 LOAD_DEREF               0 (self)
+           4042 LOAD_ATTR              128 (disc_port_spin)
+           4062 LOAD_CONST              18 (1)
+           4064 KW_NAMES                19 (('stretch',))
+           4066 CALL                     2
+           4074 POP_TOP
+
+200        4076 LOAD_FAST               17 (net_v)
+           4078 LOAD_ATTR               49 (NULL|self + addLayout)
+           4098 LOAD_FAST               18 (ports_row)
+           4100 CALL                     1
+           4108 POP_TOP
+
+202        4110 LOAD_GLOBAL            135 (NULL + QCheckBox)
+           4120 LOAD_CONST              57 ('Автопоиск в локальной сети (без настройки статических IP)')
+           4122 CALL                     1
+           4130 LOAD_DEREF               0 (self)
+           4132 STORE_ATTR              68 (disc_check)
+
+203        4142 LOAD_DEREF               0 (self)
+           4144 LOAD_ATTR              136 (disc_check)
+           4164 LOAD_ATTR              139 (NULL|self + setChecked)
+           4184 LOAD_FAST                1 (config)
+           4186 LOAD_ATTR              140 (discovery_enabled)
+           4206 CALL                     1
+           4214 POP_TOP
+
+204        4216 LOAD_FAST               17 (net_v)
+           4218 LOAD_ATTR               41 (NULL|self + addWidget)
+           4238 LOAD_DEREF               0 (self)
+           4240 LOAD_ATTR              136 (disc_check)
+           4260 CALL                     1
+           4268 POP_TOP
+
+205        4270 LOAD_FAST                3 (layout)
+           4272 LOAD_ATTR               41 (NULL|self + addWidget)
+           4292 LOAD_FAST               16 (net_card)
+           4294 CALL                     1
+           4302 POP_TOP
+
+208        4304 LOAD_GLOBAL             23 (NULL + QHBoxLayout)
+           4314 CALL                     0
+           4322 STORE_FAST              19 (btn_row)
+
+209        4324 LOAD_FAST               19 (btn_row)
+           4326 LOAD_ATTR               21 (NULL|self + setSpacing)
+           4346 LOAD_CONST              26 (10)
+           4348 CALL                     1
+           4356 POP_TOP
+
+210        4358 LOAD_FAST               19 (btn_row)
+           4360 LOAD_ATTR              143 (NULL|self + addStretch)
+           4380 CALL                     0
+           4388 POP_TOP
+
+212        4390 LOAD_GLOBAL             97 (NULL + QPushButton)
+           4400 LOAD_CONST              58 ('Отмена')
+           4402 CALL                     1
+           4410 STORE_FAST              20 (cancel_btn)
+
+213        4412 LOAD_FAST               20 (cancel_btn)
+           4414 LOAD_ATTR              107 (NULL|self + setCursor)
+           4434 LOAD_GLOBAL             34 (Qt)
+           4444 LOAD_ATTR              108 (CursorShape)
+           4464 LOAD_ATTR              110 (PointingHandCursor)
+           4484 CALL                     1
+           4492 POP_TOP
+
+214        4494 LOAD_FAST               20 (cancel_btn)
+           4496 LOAD_ATTR              114 (clicked)
+           4516 LOAD_ATTR               85 (NULL|self + connect)
+           4536 LOAD_DEREF               0 (self)
+           4538 LOAD_ATTR              144 (reject)
+           4558 CALL                     1
+           4566 POP_TOP
+
+216        4568 LOAD_GLOBAL             97 (NULL + QPushButton)
+           4578 LOAD_CONST              59 ('Сохранить и запустить')
+           4580 CALL                     1
+           4588 STORE_FAST              21 (save_btn)
+
+217        4590 LOAD_FAST               21 (save_btn)
+           4592 LOAD_ATTR              147 (NULL|self + setProperty)
+           4612 LOAD_CONST              60 ('accent')
+           4614 LOAD_CONST              61 ('primary')
+           4616 CALL                     2
+           4624 POP_TOP
+
+218        4626 LOAD_FAST               21 (save_btn)
+           4628 LOAD_ATTR               99 (NULL|self + setIcon)
+           4648 LOAD_GLOBAL            101 (NULL + make_icon)
+           4658 LOAD_CONST              62 ('play')
+           4660 LOAD_CONST              63 ('#FFFFFF')
+           4662 LOAD_CONST              39 (15)
+           4664 CALL                     3
+           4672 CALL                     1
+           4680 POP_TOP
+
+219        4682 LOAD_FAST               21 (save_btn)
+           4684 LOAD_ATTR              103 (NULL|self + setIconSize)
+           4704 LOAD_GLOBAL            105 (NULL + QSize)
+           4714 LOAD_CONST              39 (15)
+           4716 LOAD_CONST              39 (15)
+           4718 CALL                     2
+           4726 CALL                     1
+           4734 POP_TOP
+
+220        4736 LOAD_FAST               21 (save_btn)
+           4738 LOAD_ATTR              107 (NULL|self + setCursor)
+           4758 LOAD_GLOBAL             34 (Qt)
+           4768 LOAD_ATTR              108 (CursorShape)
+           4788 LOAD_ATTR              110 (PointingHandCursor)
+           4808 CALL                     1
+           4816 POP_TOP
+
+221        4818 LOAD_FAST               21 (save_btn)
+           4820 LOAD_ATTR              149 (NULL|self + setDefault)
+           4840 LOAD_CONST               4 (True)
+           4842 CALL                     1
+           4850 POP_TOP
+
+222        4852 LOAD_FAST               21 (save_btn)
+           4854 LOAD_ATTR              114 (clicked)
+           4874 LOAD_ATTR               85 (NULL|self + connect)
+           4894 LOAD_DEREF               0 (self)
+           4896 LOAD_ATTR              150 (_on_save)
+           4916 CALL                     1
+           4924 POP_TOP
+
+224        4926 LOAD_FAST               19 (btn_row)
+           4928 LOAD_ATTR               41 (NULL|self + addWidget)
+           4948 LOAD_FAST               20 (cancel_btn)
+           4950 CALL                     1
+           4958 POP_TOP
+
+225        4960 LOAD_FAST               19 (btn_row)
+           4962 LOAD_ATTR               41 (NULL|self + addWidget)
+           4982 LOAD_FAST               21 (save_btn)
+           4984 CALL                     1
+           4992 POP_TOP
+
+226        4994 LOAD_FAST                3 (layout)
+           4996 LOAD_ATTR               49 (NULL|self + addLayout)
+           5016 LOAD_FAST               19 (btn_row)
+           5018 CALL                     1
+           5026 POP_TOP
+           5028 RETURN_CONST             0 (None)
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 137>:
+              0 COPY_FREE_VARS           2
+
+137           2 RESUME                   0
+              4 LOAD_DEREF               2 (self)
+              6 LOAD_ATTR                1 (NULL|self + _toggle_wizard_passwords)
+             26 LOAD_FAST                0 (checked)
+             28 LOAD_DEREF               1 (pwd_eye_btn)
+             30 CALL                     2
+             38 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 155>:
+              0 COPY_FREE_VARS           1
+
+155           2 RESUME                   0
+              4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (secret_edit)
+             26 LOAD_ATTR                3 (NULL|self + setText)
+             46 LOAD_GLOBAL              5 (NULL + generate_class_secret)
+             56 CALL                     0
+             64 CALL                     1
+             72 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 163>:
+              0 COPY_FREE_VARS           1
+
+163           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + QApplication)
+             14 LOAD_ATTR                2 (clipboard)
+             34 CALL                     0
+             42 LOAD_ATTR                5 (NULL|self + setText)
+             62 LOAD_DEREF               0 (self)
+             64 LOAD_ATTR                6 (secret_edit)
+             84 LOAD_ATTR                9 (NULL|self + text)
+            104 CALL                     0
+            112 LOAD_ATTR               11 (NULL|self + strip)
+            132 CALL                     0
+            140 CALL                     1
+            148 RETURN_VALUE
+
+Disassembly of <code object _toggle_wizard_passwords, file "teacher_app\ui\dialogs.py", line 228>:
+228           0 RESUME                   0
+
+229           2 LOAD_FAST                1 (visible)
+              4 POP_JUMP_IF_FALSE       26 (to 58)
+              6 LOAD_GLOBAL              0 (QLineEdit)
+             16 LOAD_ATTR                2 (EchoMode)
+             36 LOAD_ATTR                4 (Normal)
+             56 JUMP_FORWARD            25 (to 108)
+        >>   58 LOAD_GLOBAL              0 (QLineEdit)
+             68 LOAD_ATTR                2 (EchoMode)
+             88 LOAD_ATTR                6 (Password)
+        >>  108 STORE_FAST               3 (mode)
+
+230         110 LOAD_FAST                0 (self)
+            112 LOAD_ATTR                8 (password_edit)
+            132 LOAD_ATTR               11 (NULL|self + setEchoMode)
+            152 LOAD_FAST                3 (mode)
+            154 CALL                     1
+            162 POP_TOP
+
+231         164 LOAD_FAST                0 (self)
+            166 LOAD_ATTR               12 (password_confirm)
+            186 LOAD_ATTR               11 (NULL|self + setEchoMode)
+            206 LOAD_FAST                3 (mode)
+            208 CALL                     1
+            216 POP_TOP
+
+232         218 LOAD_FAST                2 (btn)
+            220 LOAD_ATTR               15 (NULL|self + setIcon)
+            240 LOAD_GLOBAL             17 (NULL + make_icon)
+            250 LOAD_FAST                1 (visible)
+            252 POP_JUMP_IF_FALSE        2 (to 258)
+            254 LOAD_CONST               1 ('eye_off')
+            256 JUMP_FORWARD             1 (to 260)
+        >>  258 LOAD_CONST               2 ('eye')
+        >>  260 LOAD_CONST               3 (16)
+            262 KW_NAMES                 4 (('size',))
+            264 CALL                     2
+            272 CALL                     1
+            280 POP_TOP
+            282 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_save, file "teacher_app\ui\dialogs.py", line 234>:
+234           0 RESUME                   0
+
+235           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (password_edit)
+             24 LOAD_ATTR                3 (NULL|self + text)
+             44 CALL                     0
+             52 STORE_FAST               1 (pwd)
+
+236          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (password_confirm)
+             76 LOAD_ATTR                3 (NULL|self + text)
+             96 CALL                     0
+            104 STORE_FAST               2 (confirm)
+
+237         106 LOAD_FAST                0 (self)
+            108 LOAD_ATTR                6 (room_edit)
+            128 LOAD_ATTR                3 (NULL|self + text)
+            148 CALL                     0
+            156 LOAD_ATTR                9 (NULL|self + strip)
+            176 CALL                     0
+            184 STORE_FAST               3 (room)
+
+238         186 LOAD_FAST                0 (self)
+            188 LOAD_ATTR               10 (secret_edit)
+            208 LOAD_ATTR                3 (NULL|self + text)
+            228 CALL                     0
+            236 LOAD_ATTR                9 (NULL|self + strip)
+            256 CALL                     0
+            264 STORE_FAST               4 (secret)
+
+240         266 LOAD_GLOBAL             13 (NULL + len)
+            276 LOAD_FAST                1 (pwd)
+            278 CALL                     1
+            286 LOAD_CONST               1 (4)
+            288 COMPARE_OP               2 (<)
+            292 POP_JUMP_IF_FALSE       24 (to 342)
+
+241         294 LOAD_GLOBAL             15 (NULL + QMessageBox)
+            304 LOAD_ATTR               16 (warning)
+            324 LOAD_FAST                0 (self)
+            326 LOAD_CONST               2 ('Ошибка')
+            328 LOAD_CONST               3 ('Пароль учителя должен содержать минимум 4 символа.')
+            330 CALL                     3
+            338 POP_TOP
+
+242         340 RETURN_CONST             0 (None)
+
+243     >>  342 LOAD_FAST                1 (pwd)
+            344 LOAD_FAST                2 (confirm)
+            346 COMPARE_OP              55 (!=)
+            350 POP_JUMP_IF_FALSE       24 (to 400)
+
+244         352 LOAD_GLOBAL             15 (NULL + QMessageBox)
+            362 LOAD_ATTR               16 (warning)
+            382 LOAD_FAST                0 (self)
+            384 LOAD_CONST               2 ('Ошибка')
+            386 LOAD_CONST               4 ('Пароли не совпадают.')
+            388 CALL                     3
+            396 POP_TOP
+
+245         398 RETURN_CONST             0 (None)
+
+246     >>  400 LOAD_FAST                3 (room)
+            402 POP_JUMP_IF_TRUE        24 (to 452)
+
+247         404 LOAD_GLOBAL             15 (NULL + QMessageBox)
+            414 LOAD_ATTR               16 (warning)
+            434 LOAD_FAST                0 (self)
+            436 LOAD_CONST               2 ('Ошибка')
+            438 LOAD_CONST               5 ('Укажите ID кабинета (например, Cab-101).')
+            440 CALL                     3
+            448 POP_TOP
+
+248         450 RETURN_CONST             0 (None)
+
+249     >>  452 LOAD_GLOBAL             13 (NULL + len)
+            462 LOAD_FAST                4 (secret)
+            464 CALL                     1
+            472 LOAD_CONST               6 (6)
+            474 COMPARE_OP               2 (<)
+            478 POP_JUMP_IF_FALSE       24 (to 528)
+
+250         480 LOAD_GLOBAL             15 (NULL + QMessageBox)
+            490 LOAD_ATTR               16 (warning)
+            510 LOAD_FAST                0 (self)
+            512 LOAD_CONST               2 ('Ошибка')
+            514 LOAD_CONST               7 ('Ключ класса должен быть не короче 6 символов.')
+            516 CALL                     3
+            524 POP_TOP
+
+251         526 RETURN_CONST             0 (None)
+
+253     >>  528 LOAD_GLOBAL             19 (NULL + hash_password)
+            538 LOAD_FAST                1 (pwd)
+            540 CALL                     1
+            548 LOAD_FAST                0 (self)
+            550 LOAD_ATTR               20 (config)
+            570 STORE_ATTR              11 (password_hash)
+
+254         580 LOAD_FAST                3 (room)
+            582 LOAD_FAST                0 (self)
+            584 LOAD_ATTR               20 (config)
+            604 STORE_ATTR              12 (classroom_id)
+
+255         614 LOAD_FAST                4 (secret)
+            616 LOAD_FAST                0 (self)
+            618 LOAD_ATTR               20 (config)
+            638 STORE_ATTR              13 (class_secret)
+
+256         648 LOAD_FAST                0 (self)
+            650 LOAD_ATTR               28 (tcp_port_spin)
+            670 LOAD_ATTR               31 (NULL|self + value)
+            690 CALL                     0
+            698 LOAD_FAST                0 (self)
+            700 LOAD_ATTR               20 (config)
+            720 STORE_ATTR              16 (tcp_port)
+
+257         730 LOAD_FAST                0 (self)
+            732 LOAD_ATTR               34 (disc_port_spin)
+            752 LOAD_ATTR               31 (NULL|self + value)
+            772 CALL                     0
+            780 LOAD_FAST                0 (self)
+            782 LOAD_ATTR               20 (config)
+            802 STORE_ATTR              18 (discovery_port)
+
+258         812 LOAD_FAST                0 (self)
+            814 LOAD_ATTR               38 (disc_check)
+            834 LOAD_ATTR               41 (NULL|self + isChecked)
+            854 CALL                     0
+            862 LOAD_FAST                0 (self)
+            864 LOAD_ATTR               20 (config)
+            884 STORE_ATTR              21 (discovery_enabled)
+
+259         894 LOAD_CONST               8 (True)
+            896 LOAD_FAST                0 (self)
+            898 LOAD_ATTR               20 (config)
+            918 STORE_ATTR              22 (initialized)
+
+260         928 LOAD_FAST                0 (self)
+            930 LOAD_ATTR               47 (NULL|self + accept)
+            950 CALL                     0
+            958 POP_TOP
+            960 RETURN_CONST             0 (None)
+
+Disassembly of <code object TeacherLoginDialog, file "teacher_app\ui\dialogs.py", line 263>:
+              0 MAKE_CELL                0 (__class__)
+
+263           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('TeacherLoginDialog')
+             10 STORE_NAME               2 (__qualname__)
+
+264          12 LOAD_CONST               1 ('Password authentication prompt shown every time TeacherApp starts.')
+             14 STORE_NAME               3 (__doc__)
+
+266          16 LOAD_CONST               5 ((None,))
+             18 LOAD_CONST               6 (('password_hash', 'str', 'classroom_id', 'str', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\dialogs.py", line 266>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+368          30 LOAD_CONST               7 (('return', 'None'))
+             32 LOAD_CONST               3 (<code object _clear_error, file "teacher_app\ui\dialogs.py", line 368>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (_clear_error)
+
+373          38 LOAD_CONST               7 (('return', 'None'))
+             40 LOAD_CONST               4 (<code object _check_password, file "teacher_app\ui\dialogs.py", line 373>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (_check_password)
+             46 LOAD_CLOSURE             0 (__class__)
+             48 COPY                     1
+             50 STORE_NAME               7 (__classcell__)
+             52 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\dialogs.py", line 266>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                0 (self)
+              4 MAKE_CELL               16 (eye_btn)
+
+266           6 RESUME                   0
+
+267           8 LOAD_GLOBAL              0 (super)
+             18 LOAD_DEREF              17 (__class__)
+             20 LOAD_DEREF               0 (self)
+             22 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             26 LOAD_FAST                3 (parent)
+             28 CALL                     1
+             36 POP_TOP
+
+268          38 LOAD_FAST                1 (password_hash)
+             40 LOAD_DEREF               0 (self)
+             42 STORE_ATTR               2 (_password_hash)
+
+269          52 LOAD_DEREF               0 (self)
+             54 LOAD_ATTR                7 (NULL|self + setWindowTitle)
+             74 LOAD_CONST               1 ('Авторизация — Панель учителя')
+             76 CALL                     1
+             84 POP_TOP
+
+270          86 LOAD_DEREF               0 (self)
+             88 LOAD_ATTR                9 (NULL|self + setWindowIcon)
+            108 LOAD_GLOBAL             11 (NULL + make_app_icon)
+            118 LOAD_CONST               2 ('teacher')
+            120 CALL                     1
+            128 CALL                     1
+            136 POP_TOP
+
+271         138 LOAD_DEREF               0 (self)
+            140 LOAD_ATTR               13 (NULL|self + setFixedWidth)
+            160 LOAD_CONST               3 (420)
+            162 CALL                     1
+            170 POP_TOP
+
+272         172 LOAD_DEREF               0 (self)
+            174 LOAD_ATTR               15 (NULL|self + setModal)
+            194 LOAD_CONST               4 (True)
+            196 CALL                     1
+            204 POP_TOP
+
+274         206 LOAD_GLOBAL             17 (NULL + QVBoxLayout)
+            216 LOAD_DEREF               0 (self)
+            218 CALL                     1
+            226 STORE_FAST               4 (layout)
+
+275         228 LOAD_FAST                4 (layout)
+            230 LOAD_ATTR               19 (NULL|self + setContentsMargins)
+            250 LOAD_CONST               5 (28)
+            252 LOAD_CONST               5 (28)
+            254 LOAD_CONST               5 (28)
+            256 LOAD_CONST               6 (24)
+            258 CALL                     4
+            266 POP_TOP
+
+276         268 LOAD_FAST                4 (layout)
+            270 LOAD_ATTR               21 (NULL|self + setSpacing)
+            290 LOAD_CONST               7 (12)
+            292 CALL                     1
+            300 POP_TOP
+
+279         302 LOAD_GLOBAL             23 (NULL + QLabel)
+            312 CALL                     0
+            320 STORE_FAST               5 (emblem)
+
+280         322 LOAD_FAST                5 (emblem)
+            324 LOAD_ATTR               25 (NULL|self + setPixmap)
+            344 LOAD_GLOBAL             27 (NULL + make_brand_pixmap)
+            354 LOAD_CONST               8 (48)
+            356 CALL                     1
+            364 CALL                     1
+            372 POP_TOP
+
+281         374 LOAD_FAST                5 (emblem)
+            376 LOAD_ATTR               29 (NULL|self + setAlignment)
+            396 LOAD_GLOBAL             30 (Qt)
+            406 LOAD_ATTR               32 (AlignmentFlag)
+            426 LOAD_ATTR               34 (AlignCenter)
+            446 CALL                     1
+            454 POP_TOP
+
+282         456 LOAD_FAST                4 (layout)
+            458 LOAD_ATTR               37 (NULL|self + addWidget)
+            478 LOAD_FAST                5 (emblem)
+            480 CALL                     1
+            488 POP_TOP
+
+285         490 LOAD_GLOBAL             23 (NULL + QLabel)
+            500 LOAD_CONST               9 ('Вход в панель учителя')
+            502 CALL                     1
+            510 STORE_FAST               6 (title)
+
+286         512 LOAD_FAST                6 (title)
+            514 LOAD_ATTR               39 (NULL|self + setObjectName)
+            534 LOAD_CONST              10 ('DialogTitle')
+            536 CALL                     1
+            544 POP_TOP
+
+287         546 LOAD_FAST                6 (title)
+            548 LOAD_ATTR               29 (NULL|self + setAlignment)
+            568 LOAD_GLOBAL             30 (Qt)
+            578 LOAD_ATTR               32 (AlignmentFlag)
+            598 LOAD_ATTR               34 (AlignCenter)
+            618 CALL                     1
+            626 POP_TOP
+
+288         628 LOAD_FAST                4 (layout)
+            630 LOAD_ATTR               37 (NULL|self + addWidget)
+            650 LOAD_FAST                6 (title)
+            652 CALL                     1
+            660 POP_TOP
+
+291         662 LOAD_GLOBAL             41 (NULL + QHBoxLayout)
+            672 CALL                     0
+            680 STORE_FAST               7 (badge_row)
+
+292         682 LOAD_FAST                7 (badge_row)
+            684 LOAD_ATTR               43 (NULL|self + addStretch)
+            704 CALL                     0
+            712 POP_TOP
+
+293         714 LOAD_GLOBAL             23 (NULL + QLabel)
+            724 LOAD_CONST              11 ('Кабинет ')
+            726 LOAD_FAST                2 (classroom_id)
+            728 FORMAT_VALUE             0
+            730 BUILD_STRING             2
+            732 CALL                     1
+            740 STORE_FAST               8 (room_badge)
+
+294         742 LOAD_FAST                8 (room_badge)
+            744 LOAD_ATTR               39 (NULL|self + setObjectName)
+            764 LOAD_CONST              12 ('AccentBadge')
+            766 CALL                     1
+            774 POP_TOP
+
+295         776 LOAD_FAST                8 (room_badge)
+            778 LOAD_ATTR               29 (NULL|self + setAlignment)
+            798 LOAD_GLOBAL             30 (Qt)
+            808 LOAD_ATTR               32 (AlignmentFlag)
+            828 LOAD_ATTR               34 (AlignCenter)
+            848 CALL                     1
+            856 POP_TOP
+
+296         858 LOAD_FAST                7 (badge_row)
+            860 LOAD_ATTR               37 (NULL|self + addWidget)
+            880 LOAD_FAST                8 (room_badge)
+            882 CALL                     1
+            890 POP_TOP
+
+297         892 LOAD_FAST                7 (badge_row)
+            894 LOAD_ATTR               43 (NULL|self + addStretch)
+            914 CALL                     0
+            922 POP_TOP
+
+298         924 LOAD_FAST                4 (layout)
+            926 LOAD_ATTR               45 (NULL|self + addLayout)
+            946 LOAD_FAST                7 (badge_row)
+            948 CALL                     1
+            956 POP_TOP
+
+300         958 LOAD_FAST                4 (layout)
+            960 LOAD_ATTR               47 (NULL|self + addSpacing)
+            980 LOAD_CONST              13 (4)
+            982 CALL                     1
+            990 POP_TOP
+
+303         992 LOAD_GLOBAL             49 (NULL + GlassFrame)
+           1002 LOAD_CONST              14 ('card')
+           1004 LOAD_CONST              15 (18)
+           1006 KW_NAMES                16 (('variant', 'radius'))
+           1008 CALL                     2
+           1016 STORE_FAST               9 (card)
+
+304        1018 LOAD_GLOBAL             17 (NULL + QVBoxLayout)
+           1028 LOAD_FAST                9 (card)
+           1030 CALL                     1
+           1038 STORE_FAST              10 (card_v)
+
+305        1040 LOAD_FAST               10 (card_v)
+           1042 LOAD_ATTR               19 (NULL|self + setContentsMargins)
+           1062 LOAD_CONST              15 (18)
+           1064 LOAD_CONST              17 (16)
+           1066 LOAD_CONST              15 (18)
+           1068 LOAD_CONST              17 (16)
+           1070 CALL                     4
+           1078 POP_TOP
+
+306        1080 LOAD_FAST               10 (card_v)
+           1082 LOAD_ATTR               21 (NULL|self + setSpacing)
+           1102 LOAD_CONST              18 (8)
+           1104 CALL                     1
+           1112 POP_TOP
+
+308        1114 LOAD_GLOBAL             23 (NULL + QLabel)
+           1124 LOAD_CONST              19 ('Пароль учителя')
+           1126 CALL                     1
+           1134 STORE_FAST              11 (field_lbl)
+
+309        1136 LOAD_FAST               11 (field_lbl)
+           1138 LOAD_ATTR               39 (NULL|self + setObjectName)
+           1158 LOAD_CONST              20 ('MutedLabel')
+           1160 CALL                     1
+           1168 POP_TOP
+
+310        1170 LOAD_FAST               10 (card_v)
+           1172 LOAD_ATTR               37 (NULL|self + addWidget)
+           1192 LOAD_FAST               11 (field_lbl)
+           1194 CALL                     1
+           1202 POP_TOP
+
+312        1204 LOAD_GLOBAL             41 (NULL + QHBoxLayout)
+           1214 CALL                     0
+           1222 STORE_FAST              12 (input_row)
+
+313        1224 LOAD_FAST               12 (input_row)
+           1226 LOAD_ATTR               21 (NULL|self + setSpacing)
+           1246 LOAD_CONST              18 (8)
+           1248 CALL                     1
+           1256 POP_TOP
+
+315        1258 LOAD_GLOBAL             51 (NULL + QLineEdit)
+           1268 CALL                     0
+           1276 LOAD_DEREF               0 (self)
+           1278 STORE_ATTR              26 (password_edit)
+
+316        1288 LOAD_DEREF               0 (self)
+           1290 LOAD_ATTR               52 (password_edit)
+           1310 LOAD_ATTR               55 (NULL|self + setEchoMode)
+           1330 LOAD_GLOBAL             50 (QLineEdit)
+           1340 LOAD_ATTR               56 (EchoMode)
+           1360 LOAD_ATTR               58 (Password)
+           1380 CALL                     1
+           1388 POP_TOP
+
+317        1390 LOAD_DEREF               0 (self)
+           1392 LOAD_ATTR               52 (password_edit)
+           1412 LOAD_ATTR               61 (NULL|self + setPlaceholderText)
+           1432 LOAD_CONST              21 ('Введите пароль для разблокировки')
+           1434 CALL                     1
+           1442 POP_TOP
+
+318        1444 LOAD_DEREF               0 (self)
+           1446 LOAD_ATTR               52 (password_edit)
+           1466 LOAD_ATTR               62 (returnPressed)
+           1486 LOAD_ATTR               65 (NULL|self + connect)
+           1506 LOAD_DEREF               0 (self)
+           1508 LOAD_ATTR               66 (_check_password)
+           1528 CALL                     1
+           1536 POP_TOP
+
+319        1538 LOAD_DEREF               0 (self)
+           1540 LOAD_ATTR               52 (password_edit)
+           1560 LOAD_ATTR               68 (textChanged)
+           1580 LOAD_ATTR               65 (NULL|self + connect)
+           1600 LOAD_DEREF               0 (self)
+           1602 LOAD_ATTR               70 (_clear_error)
+           1622 CALL                     1
+           1630 POP_TOP
+
+321        1632 LOAD_GLOBAL             73 (NULL + _make_icon_pill)
+           1642 LOAD_CONST              22 ('eye')
+           1644 LOAD_CONST              23 ('Показать или скрыть пароль')
+           1646 LOAD_CONST               4 (True)
+           1648 KW_NAMES                24 (('checkable',))
+           1650 CALL                     3
+           1658 STORE_DEREF             16 (eye_btn)
+
+322        1660 LOAD_DEREF              16 (eye_btn)
+           1662 LOAD_ATTR               74 (toggled)
+           1682 LOAD_ATTR               65 (NULL|self + connect)
+
+323        1702 LOAD_CLOSURE            16 (eye_btn)
+           1704 LOAD_CLOSURE             0 (self)
+           1706 BUILD_TUPLE              2
+           1708 LOAD_CONST              25 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 323>)
+           1710 MAKE_FUNCTION            8 (closure)
+
+322        1712 CALL                     1
+           1720 POP_TOP
+
+331        1722 LOAD_FAST               12 (input_row)
+           1724 LOAD_ATTR               37 (NULL|self + addWidget)
+           1744 LOAD_DEREF               0 (self)
+           1746 LOAD_ATTR               52 (password_edit)
+           1766 LOAD_CONST              26 (1)
+           1768 KW_NAMES                27 (('stretch',))
+           1770 CALL                     2
+           1778 POP_TOP
+
+332        1780 LOAD_FAST               12 (input_row)
+           1782 LOAD_ATTR               37 (NULL|self + addWidget)
+           1802 LOAD_DEREF              16 (eye_btn)
+           1804 CALL                     1
+           1812 POP_TOP
+
+333        1814 LOAD_FAST               10 (card_v)
+           1816 LOAD_ATTR               45 (NULL|self + addLayout)
+           1836 LOAD_FAST               12 (input_row)
+           1838 CALL                     1
+           1846 POP_TOP
+
+335        1848 LOAD_GLOBAL             23 (NULL + QLabel)
+           1858 LOAD_CONST              28 ('')
+           1860 CALL                     1
+           1868 LOAD_DEREF               0 (self)
+           1870 STORE_ATTR              38 (error_label)
+
+336        1880 LOAD_DEREF               0 (self)
+           1882 LOAD_ATTR               76 (error_label)
+           1902 LOAD_ATTR               79 (NULL|self + setStyleSheet)
+           1922 LOAD_CONST              29 ('color: #FF453A; font-size: 12px; font-weight: 600;')
+           1924 CALL                     1
+           1932 POP_TOP
+
+337        1934 LOAD_DEREF               0 (self)
+           1936 LOAD_ATTR               76 (error_label)
+           1956 LOAD_ATTR               81 (NULL|self + setWordWrap)
+           1976 LOAD_CONST               4 (True)
+           1978 CALL                     1
+           1986 POP_TOP
+
+338        1988 LOAD_DEREF               0 (self)
+           1990 LOAD_ATTR               76 (error_label)
+           2010 LOAD_ATTR               83 (NULL|self + setVisible)
+           2030 LOAD_CONST              30 (False)
+           2032 CALL                     1
+           2040 POP_TOP
+
+339        2042 LOAD_FAST               10 (card_v)
+           2044 LOAD_ATTR               37 (NULL|self + addWidget)
+           2064 LOAD_DEREF               0 (self)
+           2066 LOAD_ATTR               76 (error_label)
+           2086 CALL                     1
+           2094 POP_TOP
+
+341        2096 LOAD_FAST                4 (layout)
+           2098 LOAD_ATTR               37 (NULL|self + addWidget)
+           2118 LOAD_FAST                9 (card)
+           2120 CALL                     1
+           2128 POP_TOP
+
+342        2130 LOAD_FAST                4 (layout)
+           2132 LOAD_ATTR               47 (NULL|self + addSpacing)
+           2152 LOAD_CONST              13 (4)
+           2154 CALL                     1
+           2162 POP_TOP
+
+345        2164 LOAD_GLOBAL             41 (NULL + QHBoxLayout)
+           2174 CALL                     0
+           2182 STORE_FAST              13 (btn_row)
+
+346        2184 LOAD_FAST               13 (btn_row)
+           2186 LOAD_ATTR               21 (NULL|self + setSpacing)
+           2206 LOAD_CONST              31 (10)
+           2208 CALL                     1
+           2216 POP_TOP
+
+348        2218 LOAD_GLOBAL             85 (NULL + QPushButton)
+           2228 LOAD_CONST              32 ('Выход')
+           2230 CALL                     1
+           2238 STORE_FAST              14 (exit_btn)
+
+349        2240 LOAD_FAST               14 (exit_btn)
+           2242 LOAD_ATTR               87 (NULL|self + setMinimumHeight)
+           2262 LOAD_CONST              33 (34)
+           2264 CALL                     1
+           2272 POP_TOP
+
+350        2274 LOAD_FAST               14 (exit_btn)
+           2276 LOAD_ATTR               89 (NULL|self + setCursor)
+           2296 LOAD_GLOBAL             30 (Qt)
+           2306 LOAD_ATTR               90 (CursorShape)
+           2326 LOAD_ATTR               92 (PointingHandCursor)
+           2346 CALL                     1
+           2354 POP_TOP
+
+351        2356 LOAD_FAST               14 (exit_btn)
+           2358 LOAD_ATTR               94 (clicked)
+           2378 LOAD_ATTR               65 (NULL|self + connect)
+           2398 LOAD_DEREF               0 (self)
+           2400 LOAD_ATTR               96 (reject)
+           2420 CALL                     1
+           2428 POP_TOP
+
+353        2430 LOAD_GLOBAL             85 (NULL + QPushButton)
+           2440 LOAD_CONST              34 ('Войти')
+           2442 CALL                     1
+           2450 STORE_FAST              15 (login_btn)
+
+354        2452 LOAD_FAST               15 (login_btn)
+           2454 LOAD_ATTR               99 (NULL|self + setProperty)
+           2474 LOAD_CONST              35 ('accent')
+           2476 LOAD_CONST              36 ('primary')
+           2478 CALL                     2
+           2486 POP_TOP
+
+355        2488 LOAD_FAST               15 (login_btn)
+           2490 LOAD_ATTR              101 (NULL|self + setIcon)
+           2510 LOAD_GLOBAL            103 (NULL + make_icon)
+           2520 LOAD_CONST              37 ('unlock')
+           2522 LOAD_CONST              38 ('#FFFFFF')
+           2524 LOAD_CONST              17 (16)
+           2526 CALL                     3
+           2534 CALL                     1
+           2542 POP_TOP
+
+356        2544 LOAD_FAST               15 (login_btn)
+           2546 LOAD_ATTR              105 (NULL|self + setIconSize)
+           2566 LOAD_GLOBAL            107 (NULL + QSize)
+           2576 LOAD_CONST              17 (16)
+           2578 LOAD_CONST              17 (16)
+           2580 CALL                     2
+           2588 CALL                     1
+           2596 POP_TOP
+
+357        2598 LOAD_FAST               15 (login_btn)
+           2600 LOAD_ATTR               87 (NULL|self + setMinimumHeight)
+           2620 LOAD_CONST              33 (34)
+           2622 CALL                     1
+           2630 POP_TOP
+
+358        2632 LOAD_FAST               15 (login_btn)
+           2634 LOAD_ATTR               89 (NULL|self + setCursor)
+           2654 LOAD_GLOBAL             30 (Qt)
+           2664 LOAD_ATTR               90 (CursorShape)
+           2684 LOAD_ATTR               92 (PointingHandCursor)
+           2704 CALL                     1
+           2712 POP_TOP
+
+359        2714 LOAD_FAST               15 (login_btn)
+           2716 LOAD_ATTR              109 (NULL|self + setDefault)
+           2736 LOAD_CONST               4 (True)
+           2738 CALL                     1
+           2746 POP_TOP
+
+360        2748 LOAD_FAST               15 (login_btn)
+           2750 LOAD_ATTR               94 (clicked)
+           2770 LOAD_ATTR               65 (NULL|self + connect)
+           2790 LOAD_DEREF               0 (self)
+           2792 LOAD_ATTR               66 (_check_password)
+           2812 CALL                     1
+           2820 POP_TOP
+
+362        2822 LOAD_FAST               13 (btn_row)
+           2824 LOAD_ATTR               37 (NULL|self + addWidget)
+           2844 LOAD_FAST               14 (exit_btn)
+           2846 LOAD_CONST              26 (1)
+           2848 KW_NAMES                27 (('stretch',))
+           2850 CALL                     2
+           2858 POP_TOP
+
+363        2860 LOAD_FAST               13 (btn_row)
+           2862 LOAD_ATTR               37 (NULL|self + addWidget)
+           2882 LOAD_FAST               15 (login_btn)
+           2884 LOAD_CONST              39 (2)
+           2886 KW_NAMES                27 (('stretch',))
+           2888 CALL                     2
+           2896 POP_TOP
+
+364        2898 LOAD_FAST                4 (layout)
+           2900 LOAD_ATTR               45 (NULL|self + addLayout)
+           2920 LOAD_FAST               13 (btn_row)
+           2922 CALL                     1
+           2930 POP_TOP
+
+366        2932 LOAD_DEREF               0 (self)
+           2934 LOAD_ATTR               52 (password_edit)
+           2954 LOAD_ATTR              111 (NULL|self + setFocus)
+           2974 CALL                     0
+           2982 POP_TOP
+           2984 RETURN_CONST             0 (None)
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 323>:
+              0 COPY_FREE_VARS           2
+
+323           2 RESUME                   0
+
+324           4 LOAD_DEREF               2 (self)
+              6 LOAD_ATTR                0 (password_edit)
+             26 LOAD_ATTR                3 (NULL|self + setEchoMode)
+
+325          46 LOAD_FAST                0 (checked)
+             48 POP_JUMP_IF_FALSE       26 (to 102)
+             50 LOAD_GLOBAL              4 (QLineEdit)
+             60 LOAD_ATTR                6 (EchoMode)
+             80 LOAD_ATTR                8 (Normal)
+            100 JUMP_FORWARD            25 (to 152)
+        >>  102 LOAD_GLOBAL              4 (QLineEdit)
+            112 LOAD_ATTR                6 (EchoMode)
+            132 LOAD_ATTR               10 (Password)
+
+324     >>  152 CALL                     1
+
+327         160 LOAD_DEREF               1 (eye_btn)
+            162 LOAD_ATTR               13 (NULL|self + setIcon)
+            182 LOAD_GLOBAL             15 (NULL + make_icon)
+            192 LOAD_FAST                0 (checked)
+            194 POP_JUMP_IF_FALSE        2 (to 200)
+            196 LOAD_CONST               1 ('eye_off')
+            198 JUMP_FORWARD             1 (to 202)
+        >>  200 LOAD_CONST               2 ('eye')
+        >>  202 LOAD_CONST               3 (16)
+            204 KW_NAMES                 4 (('size',))
+            206 CALL                     2
+            214 CALL                     1
+
+323         222 BUILD_TUPLE              2
+            224 RETURN_VALUE
+
+Disassembly of <code object _clear_error, file "teacher_app\ui\dialogs.py", line 368>:
+368           0 RESUME                   0
+
+369           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (error_label)
+             24 LOAD_ATTR                3 (NULL|self + text)
+             44 CALL                     0
+             52 POP_JUMP_IF_FALSE       55 (to 164)
+
+370          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                0 (error_label)
+             76 LOAD_ATTR                5 (NULL|self + setText)
+             96 LOAD_CONST               1 ('')
+             98 CALL                     1
+            106 POP_TOP
+
+371         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                0 (error_label)
+            130 LOAD_ATTR                7 (NULL|self + setVisible)
+            150 LOAD_CONST               2 (False)
+            152 CALL                     1
+            160 POP_TOP
+            162 RETURN_CONST             0 (None)
+
+369     >>  164 RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_password, file "teacher_app\ui\dialogs.py", line 373>:
+373           0 RESUME                   0
+
+374           2 LOAD_GLOBAL              1 (NULL + verify_password)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (password_edit)
+             34 LOAD_ATTR                5 (NULL|self + text)
+             54 CALL                     0
+             62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                6 (_password_hash)
+             84 CALL                     2
+             92 POP_JUMP_IF_FALSE       17 (to 128)
+
+375          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                9 (NULL|self + accept)
+            116 CALL                     0
+            124 POP_TOP
+            126 RETURN_CONST             0 (None)
+
+377     >>  128 LOAD_FAST                0 (self)
+            130 LOAD_ATTR               10 (error_label)
+            150 LOAD_ATTR               13 (NULL|self + setText)
+            170 LOAD_CONST               1 ('Неверный пароль. Проверьте раскладку и попробуйте снова.')
+            172 CALL                     1
+            180 POP_TOP
+
+378         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               10 (error_label)
+            204 LOAD_ATTR               15 (NULL|self + setVisible)
+            224 LOAD_CONST               2 (True)
+            226 CALL                     1
+            234 POP_TOP
+
+379         236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR                2 (password_edit)
+            258 LOAD_ATTR               17 (NULL|self + selectAll)
+            278 CALL                     0
+            286 POP_TOP
+
+380         288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR                2 (password_edit)
+            310 LOAD_ATTR               19 (NULL|self + setFocus)
+            330 CALL                     0
+            338 POP_TOP
+            340 RETURN_CONST             0 (None)
+
+Disassembly of <code object TeacherSettingsDialog, file "teacher_app\ui\dialogs.py", line 383>:
+              0 MAKE_CELL                0 (__class__)
+
+383           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('TeacherSettingsDialog')
+             10 STORE_NAME               2 (__qualname__)
+
+384          12 LOAD_CONST               1 ('Settings editor for Teacher network, classroom secret, streaming quality, and password.')
+             14 STORE_NAME               3 (__doc__)
+
+386          16 LOAD_CONST               5 ((None,))
+             18 LOAD_CONST               6 (('config', 'TeacherConfig', 'cert_fingerprint', 'str', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\dialogs.py", line 386>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+586          30 LOAD_CONST               7 (('visible', 'bool', 'btn', 'QPushButton', 'return', 'None'))
+             32 LOAD_CONST               3 (<code object _toggle_pwd_fields, file "teacher_app\ui\dialogs.py", line 586>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (_toggle_pwd_fields)
+
+593          38 LOAD_CONST               8 (('return', 'None'))
+             40 LOAD_CONST               4 (<code object _on_save, file "teacher_app\ui\dialogs.py", line 593>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (_on_save)
+             46 LOAD_CLOSURE             0 (__class__)
+             48 COPY                     1
+             50 STORE_NAME               7 (__classcell__)
+             52 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\dialogs.py", line 386>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                0 (self)
+              4 MAKE_CELL                2 (cert_fingerprint)
+              6 MAKE_CELL               32 (pwd_eye)
+              8 MAKE_CELL               33 (toggle_btn)
+
+386          10 RESUME                   0
+
+387          12 LOAD_GLOBAL              0 (super)
+             22 LOAD_DEREF              34 (__class__)
+             24 LOAD_DEREF               0 (self)
+             26 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             30 LOAD_FAST                3 (parent)
+             32 CALL                     1
+             40 POP_TOP
+
+388          42 LOAD_FAST                1 (config)
+             44 LOAD_DEREF               0 (self)
+             46 STORE_ATTR               2 (config)
+
+389          56 LOAD_CONST               1 (False)
+             58 LOAD_DEREF               0 (self)
+             60 STORE_ATTR               3 (network_restart_needed)
+
+390          70 LOAD_DEREF               0 (self)
+             72 LOAD_ATTR                9 (NULL|self + setWindowTitle)
+             92 LOAD_CONST               2 ('Настройки класса — Панель учителя')
+             94 CALL                     1
+            102 POP_TOP
+
+391         104 LOAD_DEREF               0 (self)
+            106 LOAD_ATTR               11 (NULL|self + setWindowIcon)
+            126 LOAD_GLOBAL             13 (NULL + make_app_icon)
+            136 LOAD_CONST               3 ('teacher')
+            138 CALL                     1
+            146 CALL                     1
+            154 POP_TOP
+
+392         156 LOAD_DEREF               0 (self)
+            158 LOAD_ATTR               15 (NULL|self + setMinimumWidth)
+            178 LOAD_CONST               4 (580)
+            180 CALL                     1
+            188 POP_TOP
+
+393         190 LOAD_DEREF               0 (self)
+            192 LOAD_ATTR               17 (NULL|self + setModal)
+            212 LOAD_CONST               5 (True)
+            214 CALL                     1
+            222 POP_TOP
+
+395         224 LOAD_GLOBAL             19 (NULL + get_tokens)
+            234 CALL                     0
+            242 STORE_FAST               4 (tokens)
+
+396         244 LOAD_GLOBAL             21 (NULL + QVBoxLayout)
+            254 LOAD_DEREF               0 (self)
+            256 CALL                     1
+            264 STORE_FAST               5 (layout)
+
+397         266 LOAD_FAST                5 (layout)
+            268 LOAD_ATTR               23 (NULL|self + setContentsMargins)
+            288 LOAD_CONST               6 (24)
+            290 LOAD_CONST               7 (22)
+            292 LOAD_CONST               6 (24)
+            294 LOAD_CONST               8 (20)
+            296 CALL                     4
+            304 POP_TOP
+
+398         306 LOAD_FAST                5 (layout)
+            308 LOAD_ATTR               25 (NULL|self + setSpacing)
+            328 LOAD_CONST               9 (14)
+            330 CALL                     1
+            338 POP_TOP
+
+401         340 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+            350 CALL                     0
+            358 STORE_FAST               6 (hdr)
+
+402         360 LOAD_FAST                6 (hdr)
+            362 LOAD_ATTR               25 (NULL|self + setSpacing)
+            382 LOAD_CONST              10 (12)
+            384 CALL                     1
+            392 POP_TOP
+
+404         394 LOAD_GLOBAL             29 (NULL + GlassFrame)
+            404 LOAD_CONST              11 ('accent')
+            406 LOAD_CONST              10 (12)
+            408 KW_NAMES                12 (('variant', 'radius'))
+            410 CALL                     2
+            418 STORE_FAST               7 (badge)
+
+405         420 LOAD_FAST                7 (badge)
+            422 LOAD_ATTR               31 (NULL|self + setFixedSize)
+            442 LOAD_CONST              13 (40)
+            444 LOAD_CONST              13 (40)
+            446 CALL                     2
+            454 POP_TOP
+
+406         456 LOAD_GLOBAL             21 (NULL + QVBoxLayout)
+            466 LOAD_FAST                7 (badge)
+            468 CALL                     1
+            476 STORE_FAST               8 (b_lay)
+
+407         478 LOAD_FAST                8 (b_lay)
+            480 LOAD_ATTR               23 (NULL|self + setContentsMargins)
+            500 LOAD_CONST              14 (0)
+            502 LOAD_CONST              14 (0)
+            504 LOAD_CONST              14 (0)
+            506 LOAD_CONST              14 (0)
+            508 CALL                     4
+            516 POP_TOP
+
+408         518 LOAD_GLOBAL             33 (NULL + QLabel)
+            528 CALL                     0
+            536 STORE_FAST               9 (b_ico)
+
+409         538 LOAD_FAST                9 (b_ico)
+            540 LOAD_ATTR               35 (NULL|self + setPixmap)
+            560 LOAD_GLOBAL             37 (NULL + make_icon)
+            570 LOAD_CONST              15 ('settings')
+            572 LOAD_FAST                4 (tokens)
+            574 LOAD_ATTR               38 (accent)
+            594 LOAD_CONST               8 (20)
+            596 CALL                     3
+            604 LOAD_ATTR               41 (NULL|self + pixmap)
+            624 LOAD_CONST               8 (20)
+            626 LOAD_CONST               8 (20)
+            628 CALL                     2
+            636 CALL                     1
+            644 POP_TOP
+
+410         646 LOAD_FAST                9 (b_ico)
+            648 LOAD_ATTR               43 (NULL|self + setAlignment)
+            668 LOAD_GLOBAL             44 (Qt)
+            678 LOAD_ATTR               46 (AlignmentFlag)
+            698 LOAD_ATTR               48 (AlignCenter)
+            718 CALL                     1
+            726 POP_TOP
+
+411         728 LOAD_FAST                8 (b_lay)
+            730 LOAD_ATTR               51 (NULL|self + addWidget)
+            750 LOAD_FAST                9 (b_ico)
+            752 CALL                     1
+            760 POP_TOP
+
+412         762 LOAD_FAST                6 (hdr)
+            764 LOAD_ATTR               51 (NULL|self + addWidget)
+            784 LOAD_FAST                7 (badge)
+            786 CALL                     1
+            794 POP_TOP
+
+414         796 LOAD_GLOBAL             21 (NULL + QVBoxLayout)
+            806 CALL                     0
+            814 STORE_FAST              10 (hdr_text)
+
+415         816 LOAD_FAST               10 (hdr_text)
+            818 LOAD_ATTR               25 (NULL|self + setSpacing)
+            838 LOAD_CONST              16 (2)
+            840 CALL                     1
+            848 POP_TOP
+
+416         850 LOAD_GLOBAL             33 (NULL + QLabel)
+            860 LOAD_CONST              17 ('Настройки класса')
+            862 CALL                     1
+            870 STORE_FAST              11 (title_lbl)
+
+417         872 LOAD_FAST               11 (title_lbl)
+            874 LOAD_ATTR               53 (NULL|self + setObjectName)
+            894 LOAD_CONST              18 ('DialogTitle')
+            896 CALL                     1
+            904 POP_TOP
+
+418         906 LOAD_GLOBAL             33 (NULL + QLabel)
+            916 LOAD_CONST              19 ('Управление сетью, ключом доступа, частотой кадров и паролем')
+            918 CALL                     1
+            926 STORE_FAST              12 (sub_lbl)
+
+419         928 LOAD_FAST               12 (sub_lbl)
+            930 LOAD_ATTR               53 (NULL|self + setObjectName)
+            950 LOAD_CONST              20 ('MutedLabel')
+            952 CALL                     1
+            960 POP_TOP
+
+420         962 LOAD_FAST               10 (hdr_text)
+            964 LOAD_ATTR               51 (NULL|self + addWidget)
+            984 LOAD_FAST               11 (title_lbl)
+            986 CALL                     1
+            994 POP_TOP
+
+421         996 LOAD_FAST               10 (hdr_text)
+            998 LOAD_ATTR               51 (NULL|self + addWidget)
+           1018 LOAD_FAST               12 (sub_lbl)
+           1020 CALL                     1
+           1028 POP_TOP
+
+422        1030 LOAD_FAST                6 (hdr)
+           1032 LOAD_ATTR               55 (NULL|self + addLayout)
+           1052 LOAD_FAST               10 (hdr_text)
+           1054 LOAD_CONST              21 (1)
+           1056 KW_NAMES                22 (('stretch',))
+           1058 CALL                     2
+           1066 POP_TOP
+
+423        1068 LOAD_FAST                5 (layout)
+           1070 LOAD_ATTR               55 (NULL|self + addLayout)
+           1090 LOAD_FAST                6 (hdr)
+           1092 CALL                     1
+           1100 POP_TOP
+
+426        1102 LOAD_GLOBAL             29 (NULL + GlassFrame)
+           1112 LOAD_CONST              23 ('card')
+           1114 LOAD_CONST              24 (16)
+           1116 KW_NAMES                12 (('variant', 'radius'))
+           1118 CALL                     2
+           1126 STORE_FAST              13 (net_card)
+
+427        1128 LOAD_GLOBAL             21 (NULL + QVBoxLayout)
+           1138 LOAD_FAST               13 (net_card)
+           1140 CALL                     1
+           1148 STORE_FAST              14 (net_v)
+
+428        1150 LOAD_FAST               14 (net_v)
+           1152 LOAD_ATTR               23 (NULL|self + setContentsMargins)
+           1172 LOAD_CONST              25 (18)
+           1174 LOAD_CONST              26 (15)
+           1176 LOAD_CONST              25 (18)
+           1178 LOAD_CONST              24 (16)
+           1180 CALL                     4
+           1188 POP_TOP
+
+429        1190 LOAD_FAST               14 (net_v)
+           1192 LOAD_ATTR               25 (NULL|self + setSpacing)
+           1212 LOAD_CONST              27 (10)
+           1214 CALL                     1
+           1222 POP_TOP
+
+430        1224 LOAD_FAST               14 (net_v)
+           1226 LOAD_ATTR               55 (NULL|self + addLayout)
+           1246 LOAD_GLOBAL             57 (NULL + _make_card_header)
+           1256 LOAD_CONST              28 ('key')
+           1258 LOAD_CONST              29 ('Сеть и ключ подключения')
+           1260 CALL                     2
+           1268 CALL                     1
+           1276 POP_TOP
+
+432        1278 LOAD_GLOBAL             59 (NULL + QFormLayout)
+           1288 CALL                     0
+           1296 STORE_FAST              15 (net_form)
+
+433        1298 LOAD_FAST               15 (net_form)
+           1300 LOAD_ATTR               61 (NULL|self + setHorizontalSpacing)
+           1320 LOAD_CONST               9 (14)
+           1322 CALL                     1
+           1330 POP_TOP
+
+434        1332 LOAD_FAST               15 (net_form)
+           1334 LOAD_ATTR               63 (NULL|self + setVerticalSpacing)
+           1354 LOAD_CONST              30 (9)
+           1356 CALL                     1
+           1364 POP_TOP
+
+435        1366 LOAD_FAST               15 (net_form)
+           1368 LOAD_ATTR               65 (NULL|self + setLabelAlignment)
+           1388 LOAD_GLOBAL             44 (Qt)
+           1398 LOAD_ATTR               46 (AlignmentFlag)
+           1418 LOAD_ATTR               66 (AlignLeft)
+           1438 LOAD_GLOBAL             44 (Qt)
+           1448 LOAD_ATTR               46 (AlignmentFlag)
+           1468 LOAD_ATTR               68 (AlignVCenter)
+           1488 BINARY_OP                7 (|)
+           1492 CALL                     1
+           1500 POP_TOP
+
+437        1502 LOAD_GLOBAL             71 (NULL + QLineEdit)
+           1512 LOAD_FAST                1 (config)
+           1514 LOAD_ATTR               72 (classroom_id)
+           1534 CALL                     1
+           1542 LOAD_DEREF               0 (self)
+           1544 STORE_ATTR              37 (room_edit)
+
+438        1554 LOAD_DEREF               0 (self)
+           1556 LOAD_ATTR               74 (room_edit)
+           1576 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           1596 LOAD_CONST              31 ('Например: Cab-101')
+           1598 CALL                     1
+           1606 POP_TOP
+
+440        1608 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+           1618 CALL                     0
+           1626 STORE_FAST              16 (secret_row)
+
+441        1628 LOAD_FAST               16 (secret_row)
+           1630 LOAD_ATTR               25 (NULL|self + setSpacing)
+           1650 LOAD_CONST              32 (6)
+           1652 CALL                     1
+           1660 POP_TOP
+
+442        1662 LOAD_GLOBAL             71 (NULL + QLineEdit)
+           1672 LOAD_FAST                1 (config)
+           1674 LOAD_ATTR               78 (class_secret)
+           1694 CALL                     1
+           1702 LOAD_DEREF               0 (self)
+           1704 STORE_ATTR              40 (secret_edit)
+
+443        1714 LOAD_DEREF               0 (self)
+           1716 LOAD_ATTR               80 (secret_edit)
+           1736 LOAD_ATTR               83 (NULL|self + setEchoMode)
+           1756 LOAD_GLOBAL             70 (QLineEdit)
+           1766 LOAD_ATTR               84 (EchoMode)
+           1786 LOAD_ATTR               86 (Password)
+           1806 CALL                     1
+           1814 POP_TOP
+
+445        1816 LOAD_GLOBAL             89 (NULL + _make_icon_pill)
+           1826 LOAD_CONST              33 ('eye')
+           1828 LOAD_CONST              34 ('Показать или скрыть ключ класса')
+           1830 LOAD_CONST               5 (True)
+           1832 KW_NAMES                35 (('checkable',))
+           1834 CALL                     3
+           1842 STORE_DEREF             33 (toggle_btn)
+
+446        1844 LOAD_DEREF              33 (toggle_btn)
+           1846 LOAD_ATTR               90 (toggled)
+           1866 LOAD_ATTR               93 (NULL|self + connect)
+
+447        1886 LOAD_CLOSURE             0 (self)
+           1888 LOAD_CLOSURE            33 (toggle_btn)
+           1890 BUILD_TUPLE              2
+           1892 LOAD_CONST              36 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 447>)
+           1894 MAKE_FUNCTION            8 (closure)
+
+446        1896 CALL                     1
+           1904 POP_TOP
+
+455        1906 LOAD_GLOBAL             89 (NULL + _make_icon_pill)
+           1916 LOAD_CONST              37 ('copy')
+           1918 LOAD_CONST              38 ('Скопировать ключ класса')
+           1920 CALL                     2
+           1928 STORE_FAST              17 (copy_secret_btn)
+
+456        1930 LOAD_FAST               17 (copy_secret_btn)
+           1932 LOAD_ATTR               94 (clicked)
+           1952 LOAD_ATTR               93 (NULL|self + connect)
+
+457        1972 LOAD_CLOSURE             0 (self)
+           1974 BUILD_TUPLE              1
+           1976 LOAD_CONST              39 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 457>)
+           1978 MAKE_FUNCTION            8 (closure)
+
+456        1980 CALL                     1
+           1988 POP_TOP
+
+460        1990 LOAD_FAST               16 (secret_row)
+           1992 LOAD_ATTR               51 (NULL|self + addWidget)
+           2012 LOAD_DEREF               0 (self)
+           2014 LOAD_ATTR               80 (secret_edit)
+           2034 LOAD_CONST              21 (1)
+           2036 KW_NAMES                22 (('stretch',))
+           2038 CALL                     2
+           2046 POP_TOP
+
+461        2048 LOAD_FAST               16 (secret_row)
+           2050 LOAD_ATTR               51 (NULL|self + addWidget)
+           2070 LOAD_DEREF              33 (toggle_btn)
+           2072 CALL                     1
+           2080 POP_TOP
+
+462        2082 LOAD_FAST               16 (secret_row)
+           2084 LOAD_ATTR               51 (NULL|self + addWidget)
+           2104 LOAD_FAST               17 (copy_secret_btn)
+           2106 CALL                     1
+           2114 POP_TOP
+
+464        2116 LOAD_GLOBAL             97 (NULL + QWidget)
+           2126 CALL                     0
+           2134 STORE_FAST              18 (ports_widget)
+
+465        2136 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+           2146 LOAD_FAST               18 (ports_widget)
+           2148 CALL                     1
+           2156 STORE_FAST              19 (ports_row)
+
+466        2158 LOAD_FAST               19 (ports_row)
+           2160 LOAD_ATTR               23 (NULL|self + setContentsMargins)
+           2180 LOAD_CONST              14 (0)
+           2182 LOAD_CONST              14 (0)
+           2184 LOAD_CONST              14 (0)
+           2186 LOAD_CONST              14 (0)
+           2188 CALL                     4
+           2196 POP_TOP
+
+467        2198 LOAD_FAST               19 (ports_row)
+           2200 LOAD_ATTR               25 (NULL|self + setSpacing)
+           2220 LOAD_CONST              27 (10)
+           2222 CALL                     1
+           2230 POP_TOP
+
+469        2232 LOAD_GLOBAL             99 (NULL + QSpinBox)
+           2242 CALL                     0
+           2250 LOAD_DEREF               0 (self)
+           2252 STORE_ATTR              50 (tcp_spin)
+
+470        2262 LOAD_DEREF               0 (self)
+           2264 LOAD_ATTR              100 (tcp_spin)
+           2284 LOAD_ATTR              103 (NULL|self + setRange)
+           2304 LOAD_CONST              40 (1024)
+           2306 LOAD_CONST              41 (65535)
+           2308 CALL                     2
+           2316 POP_TOP
+
+471        2318 LOAD_DEREF               0 (self)
+           2320 LOAD_ATTR              100 (tcp_spin)
+           2340 LOAD_ATTR              105 (NULL|self + setValue)
+           2360 LOAD_FAST                1 (config)
+           2362 LOAD_ATTR              106 (tcp_port)
+           2382 CALL                     1
+           2390 POP_TOP
+
+473        2392 LOAD_GLOBAL             99 (NULL + QSpinBox)
+           2402 CALL                     0
+           2410 LOAD_DEREF               0 (self)
+           2412 STORE_ATTR              54 (disc_spin)
+
+474        2422 LOAD_DEREF               0 (self)
+           2424 LOAD_ATTR              108 (disc_spin)
+           2444 LOAD_ATTR              103 (NULL|self + setRange)
+           2464 LOAD_CONST              40 (1024)
+           2466 LOAD_CONST              41 (65535)
+           2468 CALL                     2
+           2476 POP_TOP
+
+475        2478 LOAD_DEREF               0 (self)
+           2480 LOAD_ATTR              108 (disc_spin)
+           2500 LOAD_ATTR              105 (NULL|self + setValue)
+           2520 LOAD_FAST                1 (config)
+           2522 LOAD_ATTR              110 (discovery_port)
+           2542 CALL                     1
+           2550 POP_TOP
+
+477        2552 LOAD_FAST               19 (ports_row)
+           2554 LOAD_ATTR               51 (NULL|self + addWidget)
+           2574 LOAD_DEREF               0 (self)
+           2576 LOAD_ATTR              100 (tcp_spin)
+           2596 LOAD_CONST              21 (1)
+           2598 KW_NAMES                22 (('stretch',))
+           2600 CALL                     2
+           2608 POP_TOP
+
+478        2610 LOAD_GLOBAL             33 (NULL + QLabel)
+           2620 LOAD_CONST              42 ('UDP автопоиск:')
+           2622 CALL                     1
+           2630 STORE_FAST              20 (udp_lbl)
+
+479        2632 LOAD_FAST               20 (udp_lbl)
+           2634 LOAD_ATTR               53 (NULL|self + setObjectName)
+           2654 LOAD_CONST              20 ('MutedLabel')
+           2656 CALL                     1
+           2664 POP_TOP
+
+480        2666 LOAD_FAST               19 (ports_row)
+           2668 LOAD_ATTR               51 (NULL|self + addWidget)
+           2688 LOAD_FAST               20 (udp_lbl)
+           2690 CALL                     1
+           2698 POP_TOP
+
+481        2700 LOAD_FAST               19 (ports_row)
+           2702 LOAD_ATTR               51 (NULL|self + addWidget)
+           2722 LOAD_DEREF               0 (self)
+           2724 LOAD_ATTR              108 (disc_spin)
+           2744 LOAD_CONST              21 (1)
+           2746 KW_NAMES                22 (('stretch',))
+           2748 CALL                     2
+           2756 POP_TOP
+
+483        2758 LOAD_GLOBAL            113 (NULL + QCheckBox)
+           2768 LOAD_CONST              43 ('Отвечать на автопоиск учеников (UDP Broadcast)')
+           2770 CALL                     1
+           2778 LOAD_DEREF               0 (self)
+           2780 STORE_ATTR              57 (disc_check)
+
+484        2790 LOAD_DEREF               0 (self)
+           2792 LOAD_ATTR              114 (disc_check)
+           2812 LOAD_ATTR              117 (NULL|self + setChecked)
+           2832 LOAD_FAST                1 (config)
+           2834 LOAD_ATTR              118 (discovery_enabled)
+           2854 CALL                     1
+           2862 POP_TOP
+
+486        2864 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+           2874 CALL                     0
+           2882 STORE_FAST              21 (fp_row)
+
+487        2884 LOAD_FAST               21 (fp_row)
+           2886 LOAD_ATTR               25 (NULL|self + setSpacing)
+           2906 LOAD_CONST              32 (6)
+           2908 CALL                     1
+           2916 POP_TOP
+
+488        2918 LOAD_GLOBAL             71 (NULL + QLineEdit)
+           2928 LOAD_DEREF               2 (cert_fingerprint)
+           2930 CALL                     1
+           2938 LOAD_DEREF               0 (self)
+           2940 STORE_ATTR              60 (fp_edit)
+
+489        2950 LOAD_DEREF               0 (self)
+           2952 LOAD_ATTR              120 (fp_edit)
+           2972 LOAD_ATTR              123 (NULL|self + setReadOnly)
+           2992 LOAD_CONST               5 (True)
+           2994 CALL                     1
+           3002 POP_TOP
+
+490        3004 LOAD_DEREF               0 (self)
+           3006 LOAD_ATTR              120 (fp_edit)
+           3026 LOAD_ATTR              125 (NULL|self + setStyleSheet)
+           3046 LOAD_CONST              44 ('font-family: "Cascadia Mono", "Consolas", monospace; font-size: 11px;')
+           3048 CALL                     1
+           3056 POP_TOP
+
+491        3058 LOAD_GLOBAL             89 (NULL + _make_icon_pill)
+           3068 LOAD_CONST              37 ('copy')
+           3070 LOAD_CONST              45 ('Скопировать SHA-256 отпечаток сертификата')
+           3072 CALL                     2
+           3080 STORE_FAST              22 (copy_fp_btn)
+
+492        3082 LOAD_FAST               22 (copy_fp_btn)
+           3084 LOAD_ATTR               94 (clicked)
+           3104 LOAD_ATTR               93 (NULL|self + connect)
+           3124 LOAD_CLOSURE             2 (cert_fingerprint)
+           3126 BUILD_TUPLE              1
+           3128 LOAD_CONST              46 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 492>)
+           3130 MAKE_FUNCTION            8 (closure)
+           3132 CALL                     1
+           3140 POP_TOP
+
+493        3142 LOAD_FAST               21 (fp_row)
+           3144 LOAD_ATTR               51 (NULL|self + addWidget)
+           3164 LOAD_DEREF               0 (self)
+           3166 LOAD_ATTR              120 (fp_edit)
+           3186 LOAD_CONST              21 (1)
+           3188 KW_NAMES                22 (('stretch',))
+           3190 CALL                     2
+           3198 POP_TOP
+
+494        3200 LOAD_FAST               21 (fp_row)
+           3202 LOAD_ATTR               51 (NULL|self + addWidget)
+           3222 LOAD_FAST               22 (copy_fp_btn)
+           3224 CALL                     1
+           3232 POP_TOP
+
+496        3234 LOAD_FAST               15 (net_form)
+           3236 LOAD_ATTR              127 (NULL|self + addRow)
+           3256 LOAD_CONST              47 ('ID кабинета:')
+           3258 LOAD_DEREF               0 (self)
+           3260 LOAD_ATTR               74 (room_edit)
+           3280 CALL                     2
+           3288 POP_TOP
+
+497        3290 LOAD_FAST               15 (net_form)
+           3292 LOAD_ATTR              127 (NULL|self + addRow)
+           3312 LOAD_CONST              48 ('Ключ класса (PSK):')
+           3314 LOAD_FAST               16 (secret_row)
+           3316 CALL                     2
+           3324 POP_TOP
+
+498        3326 LOAD_FAST               15 (net_form)
+           3328 LOAD_ATTR              127 (NULL|self + addRow)
+           3348 LOAD_CONST              49 ('TLS TCP-порт:')
+           3350 LOAD_FAST               18 (ports_widget)
+           3352 CALL                     2
+           3360 POP_TOP
+
+499        3362 LOAD_FAST               15 (net_form)
+           3364 LOAD_ATTR              127 (NULL|self + addRow)
+           3384 LOAD_CONST              50 ('')
+           3386 LOAD_DEREF               0 (self)
+           3388 LOAD_ATTR              114 (disc_check)
+           3408 CALL                     2
+           3416 POP_TOP
+
+500        3418 LOAD_FAST               15 (net_form)
+           3420 LOAD_ATTR              127 (NULL|self + addRow)
+           3440 LOAD_CONST              51 ('TLS SHA-256:')
+           3442 LOAD_FAST               21 (fp_row)
+           3444 CALL                     2
+           3452 POP_TOP
+
+501        3454 LOAD_FAST               14 (net_v)
+           3456 LOAD_ATTR               55 (NULL|self + addLayout)
+           3476 LOAD_FAST               15 (net_form)
+           3478 CALL                     1
+           3486 POP_TOP
+
+502        3488 LOAD_FAST                5 (layout)
+           3490 LOAD_ATTR               51 (NULL|self + addWidget)
+           3510 LOAD_FAST               13 (net_card)
+           3512 CALL                     1
+           3520 POP_TOP
+
+505        3522 LOAD_GLOBAL             29 (NULL + GlassFrame)
+           3532 LOAD_CONST              23 ('card')
+           3534 LOAD_CONST              24 (16)
+           3536 KW_NAMES                12 (('variant', 'radius'))
+           3538 CALL                     2
+           3546 STORE_FAST              23 (stream_card)
+
+506        3548 LOAD_GLOBAL             21 (NULL + QVBoxLayout)
+           3558 LOAD_FAST               23 (stream_card)
+           3560 CALL                     1
+           3568 STORE_FAST              24 (stream_v)
+
+507        3570 LOAD_FAST               24 (stream_v)
+           3572 LOAD_ATTR               23 (NULL|self + setContentsMargins)
+           3592 LOAD_CONST              25 (18)
+           3594 LOAD_CONST              26 (15)
+           3596 LOAD_CONST              25 (18)
+           3598 LOAD_CONST              24 (16)
+           3600 CALL                     4
+           3608 POP_TOP
+
+508        3610 LOAD_FAST               24 (stream_v)
+           3612 LOAD_ATTR               25 (NULL|self + setSpacing)
+           3632 LOAD_CONST              27 (10)
+           3634 CALL                     1
+           3642 POP_TOP
+
+509        3644 LOAD_FAST               24 (stream_v)
+           3646 LOAD_ATTR               55 (NULL|self + addLayout)
+           3666 LOAD_GLOBAL             57 (NULL + _make_card_header)
+           3676 LOAD_CONST              52 ('cast')
+           3678 LOAD_CONST              53 ('Качество трансляции экранов')
+           3680 CALL                     2
+           3688 CALL                     1
+           3696 POP_TOP
+
+511        3698 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+           3708 CALL                     0
+           3716 STORE_FAST              25 (stream_row)
+
+512        3718 LOAD_FAST               25 (stream_row)
+           3720 LOAD_ATTR               25 (NULL|self + setSpacing)
+           3740 LOAD_CONST              10 (12)
+           3742 CALL                     1
+           3750 POP_TOP
+
+514        3752 LOAD_GLOBAL            129 (NULL + QDoubleSpinBox)
+           3762 CALL                     0
+           3770 LOAD_DEREF               0 (self)
+           3772 STORE_ATTR              65 (thumb_fps_spin)
+
+515        3782 LOAD_DEREF               0 (self)
+           3784 LOAD_ATTR              130 (thumb_fps_spin)
+           3804 LOAD_ATTR              103 (NULL|self + setRange)
+           3824 LOAD_CONST              54 (0.0)
+           3826 LOAD_CONST              55 (5.0)
+           3828 CALL                     2
+           3836 POP_TOP
+
+516        3838 LOAD_DEREF               0 (self)
+           3840 LOAD_ATTR              130 (thumb_fps_spin)
+           3860 LOAD_ATTR              133 (NULL|self + setSingleStep)
+           3880 LOAD_CONST              56 (0.5)
+           3882 CALL                     1
+           3890 POP_TOP
+
+517        3892 LOAD_DEREF               0 (self)
+           3894 LOAD_ATTR              130 (thumb_fps_spin)
+           3914 LOAD_ATTR              135 (NULL|self + setSuffix)
+           3934 LOAD_CONST              57 (' кадр/с')
+           3936 CALL                     1
+           3944 POP_TOP
+
+518        3946 LOAD_DEREF               0 (self)
+           3948 LOAD_ATTR              130 (thumb_fps_spin)
+           3968 LOAD_ATTR              105 (NULL|self + setValue)
+           3988 LOAD_FAST                1 (config)
+           3990 LOAD_ATTR              136 (thumb_fps)
+           4010 CALL                     1
+           4018 POP_TOP
+
+520        4020 LOAD_GLOBAL            129 (NULL + QDoubleSpinBox)
+           4030 CALL                     0
+           4038 LOAD_DEREF               0 (self)
+           4040 STORE_ATTR              69 (live_fps_spin)
+
+521        4050 LOAD_DEREF               0 (self)
+           4052 LOAD_ATTR              138 (live_fps_spin)
+           4072 LOAD_ATTR              103 (NULL|self + setRange)
+           4092 LOAD_CONST              58 (1.0)
+           4094 LOAD_CONST              59 (20.0)
+           4096 CALL                     2
+           4104 POP_TOP
+
+522        4106 LOAD_DEREF               0 (self)
+           4108 LOAD_ATTR              138 (live_fps_spin)
+           4128 LOAD_ATTR              133 (NULL|self + setSingleStep)
+           4148 LOAD_CONST              58 (1.0)
+           4150 CALL                     1
+           4158 POP_TOP
+
+523        4160 LOAD_DEREF               0 (self)
+           4162 LOAD_ATTR              138 (live_fps_spin)
+           4182 LOAD_ATTR              135 (NULL|self + setSuffix)
+           4202 LOAD_CONST              57 (' кадр/с')
+           4204 CALL                     1
+           4212 POP_TOP
+
+524        4214 LOAD_DEREF               0 (self)
+           4216 LOAD_ATTR              138 (live_fps_spin)
+           4236 LOAD_ATTR              105 (NULL|self + setValue)
+           4256 LOAD_FAST                1 (config)
+           4258 LOAD_ATTR              140 (live_fps)
+           4278 CALL                     1
+           4286 POP_TOP
+
+526        4288 LOAD_FAST               25 (stream_row)
+           4290 LOAD_ATTR               51 (NULL|self + addWidget)
+           4310 LOAD_GLOBAL             33 (NULL + QLabel)
+           4320 LOAD_CONST              60 ('Сетка миниатюр (0 = выкл):')
+           4322 CALL                     1
+           4330 CALL                     1
+           4338 POP_TOP
+
+527        4340 LOAD_FAST               25 (stream_row)
+           4342 LOAD_ATTR               51 (NULL|self + addWidget)
+           4362 LOAD_DEREF               0 (self)
+           4364 LOAD_ATTR              130 (thumb_fps_spin)
+           4384 LOAD_CONST              21 (1)
+           4386 KW_NAMES                22 (('stretch',))
+           4388 CALL                     2
+           4396 POP_TOP
+
+528        4398 LOAD_FAST               25 (stream_row)
+           4400 LOAD_ATTR              143 (NULL|self + addSpacing)
+           4420 LOAD_CONST              32 (6)
+           4422 CALL                     1
+           4430 POP_TOP
+
+529        4432 LOAD_FAST               25 (stream_row)
+           4434 LOAD_ATTR               51 (NULL|self + addWidget)
+           4454 LOAD_GLOBAL             33 (NULL + QLabel)
+           4464 LOAD_CONST              61 ('Live-управление:')
+           4466 CALL                     1
+           4474 CALL                     1
+           4482 POP_TOP
+
+530        4484 LOAD_FAST               25 (stream_row)
+           4486 LOAD_ATTR               51 (NULL|self + addWidget)
+           4506 LOAD_DEREF               0 (self)
+           4508 LOAD_ATTR              138 (live_fps_spin)
+           4528 LOAD_CONST              21 (1)
+           4530 KW_NAMES                22 (('stretch',))
+           4532 CALL                     2
+           4540 POP_TOP
+
+531        4542 LOAD_FAST               24 (stream_v)
+           4544 LOAD_ATTR               55 (NULL|self + addLayout)
+           4564 LOAD_FAST               25 (stream_row)
+           4566 CALL                     1
+           4574 POP_TOP
+
+532        4576 LOAD_FAST                5 (layout)
+           4578 LOAD_ATTR               51 (NULL|self + addWidget)
+           4598 LOAD_FAST               23 (stream_card)
+           4600 CALL                     1
+           4608 POP_TOP
+
+535        4610 LOAD_GLOBAL             29 (NULL + GlassFrame)
+           4620 LOAD_CONST              23 ('card')
+           4622 LOAD_CONST              24 (16)
+           4624 KW_NAMES                12 (('variant', 'radius'))
+           4626 CALL                     2
+           4634 STORE_FAST              26 (pwd_card)
+
+536        4636 LOAD_GLOBAL             21 (NULL + QVBoxLayout)
+           4646 LOAD_FAST               26 (pwd_card)
+           4648 CALL                     1
+           4656 STORE_FAST              27 (pwd_v)
+
+537        4658 LOAD_FAST               27 (pwd_v)
+           4660 LOAD_ATTR               23 (NULL|self + setContentsMargins)
+           4680 LOAD_CONST              25 (18)
+           4682 LOAD_CONST              26 (15)
+           4684 LOAD_CONST              25 (18)
+           4686 LOAD_CONST              24 (16)
+           4688 CALL                     4
+           4696 POP_TOP
+
+538        4698 LOAD_FAST               27 (pwd_v)
+           4700 LOAD_ATTR               25 (NULL|self + setSpacing)
+           4720 LOAD_CONST              27 (10)
+           4722 CALL                     1
+           4730 POP_TOP
+
+539        4732 LOAD_FAST               27 (pwd_v)
+           4734 LOAD_ATTR               55 (NULL|self + addLayout)
+           4754 LOAD_GLOBAL             57 (NULL + _make_card_header)
+           4764 LOAD_CONST              62 ('lock')
+           4766 LOAD_CONST              63 ('Смена пароля учителя')
+           4768 LOAD_CONST              64 ('Необязательно')
+           4770 CALL                     3
+           4778 CALL                     1
+           4786 POP_TOP
+
+541        4788 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+           4798 CALL                     0
+           4806 STORE_FAST              28 (pwd_grid_top)
+
+542        4808 LOAD_FAST               28 (pwd_grid_top)
+           4810 LOAD_ATTR               25 (NULL|self + setSpacing)
+           4830 LOAD_CONST              65 (8)
+           4832 CALL                     1
+           4840 POP_TOP
+
+543        4842 LOAD_GLOBAL             71 (NULL + QLineEdit)
+           4852 CALL                     0
+           4860 LOAD_DEREF               0 (self)
+           4862 STORE_ATTR              72 (cur_pwd)
+
+544        4872 LOAD_DEREF               0 (self)
+           4874 LOAD_ATTR              144 (cur_pwd)
+           4894 LOAD_ATTR               83 (NULL|self + setEchoMode)
+           4914 LOAD_GLOBAL             70 (QLineEdit)
+           4924 LOAD_ATTR               84 (EchoMode)
+           4944 LOAD_ATTR               86 (Password)
+           4964 CALL                     1
+           4972 POP_TOP
+
+545        4974 LOAD_DEREF               0 (self)
+           4976 LOAD_ATTR              144 (cur_pwd)
+           4996 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           5016 LOAD_CONST              66 ('Текущий пароль')
+           5018 CALL                     1
+           5026 POP_TOP
+
+547        5028 LOAD_GLOBAL             71 (NULL + QLineEdit)
+           5038 CALL                     0
+           5046 LOAD_DEREF               0 (self)
+           5048 STORE_ATTR              73 (new_pwd)
+
+548        5058 LOAD_DEREF               0 (self)
+           5060 LOAD_ATTR              146 (new_pwd)
+           5080 LOAD_ATTR               83 (NULL|self + setEchoMode)
+           5100 LOAD_GLOBAL             70 (QLineEdit)
+           5110 LOAD_ATTR               84 (EchoMode)
+           5130 LOAD_ATTR               86 (Password)
+           5150 CALL                     1
+           5158 POP_TOP
+
+549        5160 LOAD_DEREF               0 (self)
+           5162 LOAD_ATTR              146 (new_pwd)
+           5182 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           5202 LOAD_CONST              67 ('Новый пароль (от 4 симв.)')
+           5204 CALL                     1
+           5212 POP_TOP
+
+551        5214 LOAD_GLOBAL             71 (NULL + QLineEdit)
+           5224 CALL                     0
+           5232 LOAD_DEREF               0 (self)
+           5234 STORE_ATTR              74 (confirm_pwd)
+
+552        5244 LOAD_DEREF               0 (self)
+           5246 LOAD_ATTR              148 (confirm_pwd)
+           5266 LOAD_ATTR               83 (NULL|self + setEchoMode)
+           5286 LOAD_GLOBAL             70 (QLineEdit)
+           5296 LOAD_ATTR               84 (EchoMode)
+           5316 LOAD_ATTR               86 (Password)
+           5336 CALL                     1
+           5344 POP_TOP
+
+553        5346 LOAD_DEREF               0 (self)
+           5348 LOAD_ATTR              148 (confirm_pwd)
+           5368 LOAD_ATTR               77 (NULL|self + setPlaceholderText)
+           5388 LOAD_CONST              68 ('Повтор нового')
+           5390 CALL                     1
+           5398 POP_TOP
+
+555        5400 LOAD_GLOBAL             89 (NULL + _make_icon_pill)
+           5410 LOAD_CONST              33 ('eye')
+           5412 LOAD_CONST              69 ('Показать или скрыть вводимые пароли')
+           5414 LOAD_CONST               5 (True)
+           5416 KW_NAMES                35 (('checkable',))
+           5418 CALL                     3
+           5426 STORE_DEREF             32 (pwd_eye)
+
+556        5428 LOAD_DEREF              32 (pwd_eye)
+           5430 LOAD_ATTR               90 (toggled)
+           5450 LOAD_ATTR               93 (NULL|self + connect)
+
+557        5470 LOAD_CLOSURE            32 (pwd_eye)
+           5472 LOAD_CLOSURE             0 (self)
+           5474 BUILD_TUPLE              2
+           5476 LOAD_CONST              70 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 557>)
+           5478 MAKE_FUNCTION            8 (closure)
+
+556        5480 CALL                     1
+           5488 POP_TOP
+
+560        5490 LOAD_FAST               28 (pwd_grid_top)
+           5492 LOAD_ATTR               51 (NULL|self + addWidget)
+           5512 LOAD_DEREF               0 (self)
+           5514 LOAD_ATTR              144 (cur_pwd)
+           5534 LOAD_CONST              21 (1)
+           5536 KW_NAMES                22 (('stretch',))
+           5538 CALL                     2
+           5546 POP_TOP
+
+561        5548 LOAD_FAST               28 (pwd_grid_top)
+           5550 LOAD_ATTR               51 (NULL|self + addWidget)
+           5570 LOAD_DEREF               0 (self)
+           5572 LOAD_ATTR              146 (new_pwd)
+           5592 LOAD_CONST              21 (1)
+           5594 KW_NAMES                22 (('stretch',))
+           5596 CALL                     2
+           5604 POP_TOP
+
+562        5606 LOAD_FAST               28 (pwd_grid_top)
+           5608 LOAD_ATTR               51 (NULL|self + addWidget)
+           5628 LOAD_DEREF               0 (self)
+           5630 LOAD_ATTR              148 (confirm_pwd)
+           5650 LOAD_CONST              21 (1)
+           5652 KW_NAMES                22 (('stretch',))
+           5654 CALL                     2
+           5662 POP_TOP
+
+563        5664 LOAD_FAST               28 (pwd_grid_top)
+           5666 LOAD_ATTR               51 (NULL|self + addWidget)
+           5686 LOAD_DEREF              32 (pwd_eye)
+           5688 CALL                     1
+           5696 POP_TOP
+
+564        5698 LOAD_FAST               27 (pwd_v)
+           5700 LOAD_ATTR               55 (NULL|self + addLayout)
+           5720 LOAD_FAST               28 (pwd_grid_top)
+           5722 CALL                     1
+           5730 POP_TOP
+
+565        5732 LOAD_FAST                5 (layout)
+           5734 LOAD_ATTR               51 (NULL|self + addWidget)
+           5754 LOAD_FAST               26 (pwd_card)
+           5756 CALL                     1
+           5764 POP_TOP
+
+568        5766 LOAD_GLOBAL             27 (NULL + QHBoxLayout)
+           5776 CALL                     0
+           5784 STORE_FAST              29 (btn_row)
+
+569        5786 LOAD_FAST               29 (btn_row)
+           5788 LOAD_ATTR               25 (NULL|self + setSpacing)
+           5808 LOAD_CONST              27 (10)
+           5810 CALL                     1
+           5818 POP_TOP
+
+570        5820 LOAD_FAST               29 (btn_row)
+           5822 LOAD_ATTR              151 (NULL|self + addStretch)
+           5842 CALL                     0
+           5850 POP_TOP
+
+572        5852 LOAD_GLOBAL            153 (NULL + QPushButton)
+           5862 LOAD_CONST              71 ('Отмена')
+           5864 CALL                     1
+           5872 STORE_FAST              30 (cancel_btn)
+
+573        5874 LOAD_FAST               30 (cancel_btn)
+           5876 LOAD_ATTR              155 (NULL|self + setCursor)
+           5896 LOAD_GLOBAL             44 (Qt)
+           5906 LOAD_ATTR              156 (CursorShape)
+           5926 LOAD_ATTR              158 (PointingHandCursor)
+           5946 CALL                     1
+           5954 POP_TOP
+
+574        5956 LOAD_FAST               30 (cancel_btn)
+           5958 LOAD_ATTR               94 (clicked)
+           5978 LOAD_ATTR               93 (NULL|self + connect)
+           5998 LOAD_DEREF               0 (self)
+           6000 LOAD_ATTR              160 (reject)
+           6020 CALL                     1
+           6028 POP_TOP
+
+576        6030 LOAD_GLOBAL            153 (NULL + QPushButton)
+           6040 LOAD_CONST              72 ('Сохранить')
+           6042 CALL                     1
+           6050 STORE_FAST              31 (save_btn)
+
+577        6052 LOAD_FAST               31 (save_btn)
+           6054 LOAD_ATTR              163 (NULL|self + setProperty)
+           6074 LOAD_CONST              11 ('accent')
+           6076 LOAD_CONST              73 ('primary')
+           6078 CALL                     2
+           6086 POP_TOP
+
+578        6088 LOAD_FAST               31 (save_btn)
+           6090 LOAD_ATTR              155 (NULL|self + setCursor)
+           6110 LOAD_GLOBAL             44 (Qt)
+           6120 LOAD_ATTR              156 (CursorShape)
+           6140 LOAD_ATTR              158 (PointingHandCursor)
+           6160 CALL                     1
+           6168 POP_TOP
+
+579        6170 LOAD_FAST               31 (save_btn)
+           6172 LOAD_ATTR              165 (NULL|self + setDefault)
+           6192 LOAD_CONST               5 (True)
+           6194 CALL                     1
+           6202 POP_TOP
+
+580        6204 LOAD_FAST               31 (save_btn)
+           6206 LOAD_ATTR               94 (clicked)
+           6226 LOAD_ATTR               93 (NULL|self + connect)
+           6246 LOAD_DEREF               0 (self)
+           6248 LOAD_ATTR              166 (_on_save)
+           6268 CALL                     1
+           6276 POP_TOP
+
+582        6278 LOAD_FAST               29 (btn_row)
+           6280 LOAD_ATTR               51 (NULL|self + addWidget)
+           6300 LOAD_FAST               30 (cancel_btn)
+           6302 CALL                     1
+           6310 POP_TOP
+
+583        6312 LOAD_FAST               29 (btn_row)
+           6314 LOAD_ATTR               51 (NULL|self + addWidget)
+           6334 LOAD_FAST               31 (save_btn)
+           6336 CALL                     1
+           6344 POP_TOP
+
+584        6346 LOAD_FAST                5 (layout)
+           6348 LOAD_ATTR               55 (NULL|self + addLayout)
+           6368 LOAD_FAST               29 (btn_row)
+           6370 CALL                     1
+           6378 POP_TOP
+           6380 RETURN_CONST             0 (None)
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 447>:
+              0 COPY_FREE_VARS           2
+
+447           2 RESUME                   0
+
+448           4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                0 (secret_edit)
+             26 LOAD_ATTR                3 (NULL|self + setEchoMode)
+
+449          46 LOAD_FAST                0 (checked)
+             48 POP_JUMP_IF_FALSE       26 (to 102)
+             50 LOAD_GLOBAL              4 (QLineEdit)
+             60 LOAD_ATTR                6 (EchoMode)
+             80 LOAD_ATTR                8 (Normal)
+            100 JUMP_FORWARD            25 (to 152)
+        >>  102 LOAD_GLOBAL              4 (QLineEdit)
+            112 LOAD_ATTR                6 (EchoMode)
+            132 LOAD_ATTR               10 (Password)
+
+448     >>  152 CALL                     1
+
+451         160 LOAD_DEREF               2 (toggle_btn)
+            162 LOAD_ATTR               13 (NULL|self + setIcon)
+            182 LOAD_GLOBAL             15 (NULL + make_icon)
+            192 LOAD_FAST                0 (checked)
+            194 POP_JUMP_IF_FALSE        2 (to 200)
+            196 LOAD_CONST               1 ('eye_off')
+            198 JUMP_FORWARD             1 (to 202)
+        >>  200 LOAD_CONST               2 ('eye')
+        >>  202 LOAD_CONST               3 (16)
+            204 KW_NAMES                 4 (('size',))
+            206 CALL                     2
+            214 CALL                     1
+
+447         222 BUILD_TUPLE              2
+            224 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 457>:
+              0 COPY_FREE_VARS           1
+
+457           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + QApplication)
+             14 LOAD_ATTR                2 (clipboard)
+             34 CALL                     0
+             42 LOAD_ATTR                5 (NULL|self + setText)
+             62 LOAD_DEREF               0 (self)
+             64 LOAD_ATTR                6 (secret_edit)
+             84 LOAD_ATTR                9 (NULL|self + text)
+            104 CALL                     0
+            112 CALL                     1
+            120 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 492>:
+              0 COPY_FREE_VARS           1
+
+492           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + QApplication)
+             14 LOAD_ATTR                2 (clipboard)
+             34 CALL                     0
+             42 LOAD_ATTR                5 (NULL|self + setText)
+             62 LOAD_DEREF               0 (cert_fingerprint)
+             64 CALL                     1
+             72 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 557>:
+              0 COPY_FREE_VARS           2
+
+557           2 RESUME                   0
+              4 LOAD_DEREF               2 (self)
+              6 LOAD_ATTR                1 (NULL|self + _toggle_pwd_fields)
+             26 LOAD_FAST                0 (checked)
+             28 LOAD_DEREF               1 (pwd_eye)
+             30 CALL                     2
+             38 RETURN_VALUE
+
+Disassembly of <code object _toggle_pwd_fields, file "teacher_app\ui\dialogs.py", line 586>:
+586           0 RESUME                   0
+
+587           2 LOAD_FAST                1 (visible)
+              4 POP_JUMP_IF_FALSE       26 (to 58)
+              6 LOAD_GLOBAL              0 (QLineEdit)
+             16 LOAD_ATTR                2 (EchoMode)
+             36 LOAD_ATTR                4 (Normal)
+             56 JUMP_FORWARD            25 (to 108)
+        >>   58 LOAD_GLOBAL              0 (QLineEdit)
+             68 LOAD_ATTR                2 (EchoMode)
+             88 LOAD_ATTR                6 (Password)
+        >>  108 STORE_FAST               3 (mode)
+
+588         110 LOAD_FAST                0 (self)
+            112 LOAD_ATTR                8 (cur_pwd)
+            132 LOAD_ATTR               11 (NULL|self + setEchoMode)
+            152 LOAD_FAST                3 (mode)
+            154 CALL                     1
+            162 POP_TOP
+
+589         164 LOAD_FAST                0 (self)
+            166 LOAD_ATTR               12 (new_pwd)
+            186 LOAD_ATTR               11 (NULL|self + setEchoMode)
+            206 LOAD_FAST                3 (mode)
+            208 CALL                     1
+            216 POP_TOP
+
+590         218 LOAD_FAST                0 (self)
+            220 LOAD_ATTR               14 (confirm_pwd)
+            240 LOAD_ATTR               11 (NULL|self + setEchoMode)
+            260 LOAD_FAST                3 (mode)
+            262 CALL                     1
+            270 POP_TOP
+
+591         272 LOAD_FAST                2 (btn)
+            274 LOAD_ATTR               17 (NULL|self + setIcon)
+            294 LOAD_GLOBAL             19 (NULL + make_icon)
+            304 LOAD_FAST                1 (visible)
+            306 POP_JUMP_IF_FALSE        2 (to 312)
+            308 LOAD_CONST               1 ('eye_off')
+            310 JUMP_FORWARD             1 (to 314)
+        >>  312 LOAD_CONST               2 ('eye')
+        >>  314 LOAD_CONST               3 (16)
+            316 KW_NAMES                 4 (('size',))
+            318 CALL                     2
+            326 CALL                     1
+            334 POP_TOP
+            336 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_save, file "teacher_app\ui\dialogs.py", line 593>:
+593           0 RESUME                   0
+
+594           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (room_edit)
+             24 LOAD_ATTR                3 (NULL|self + text)
+             44 CALL                     0
+             52 LOAD_ATTR                5 (NULL|self + strip)
+             72 CALL                     0
+             80 STORE_FAST               1 (room)
+
+595          82 LOAD_FAST                0 (self)
+             84 LOAD_ATTR                6 (secret_edit)
+            104 LOAD_ATTR                3 (NULL|self + text)
+            124 CALL                     0
+            132 LOAD_ATTR                5 (NULL|self + strip)
+            152 CALL                     0
+            160 STORE_FAST               2 (secret)
+
+596         162 LOAD_FAST                1 (room)
+            164 POP_JUMP_IF_FALSE       14 (to 194)
+            166 LOAD_GLOBAL              9 (NULL + len)
+            176 LOAD_FAST                2 (secret)
+            178 CALL                     1
+            186 LOAD_CONST               1 (6)
+            188 COMPARE_OP               2 (<)
+            192 POP_JUMP_IF_FALSE       24 (to 242)
+
+597     >>  194 LOAD_GLOBAL             11 (NULL + QMessageBox)
+            204 LOAD_ATTR               12 (warning)
+            224 LOAD_FAST                0 (self)
+            226 LOAD_CONST               2 ('Ошибка')
+            228 LOAD_CONST               3 ('Укажите ID кабинета и ключ класса (от 6 символов).')
+            230 CALL                     3
+            238 POP_TOP
+
+598         240 RETURN_CONST             0 (None)
+
+600     >>  242 LOAD_FAST                0 (self)
+            244 LOAD_ATTR               14 (new_pwd)
+            264 LOAD_ATTR                3 (NULL|self + text)
+            284 CALL                     0
+            292 POP_JUMP_IF_TRUE        27 (to 348)
+            294 LOAD_FAST                0 (self)
+            296 LOAD_ATTR               16 (confirm_pwd)
+            316 LOAD_ATTR                3 (NULL|self + text)
+            336 CALL                     0
+            344 EXTENDED_ARG             1
+            346 POP_JUMP_IF_FALSE      269 (to 886)
+
+601     >>  348 LOAD_GLOBAL             19 (NULL + verify_password)
+            358 LOAD_FAST                0 (self)
+            360 LOAD_ATTR               20 (cur_pwd)
+            380 LOAD_ATTR                3 (NULL|self + text)
+            400 CALL                     0
+            408 LOAD_FAST                0 (self)
+            410 LOAD_ATTR               22 (config)
+            430 LOAD_ATTR               24 (password_hash)
+            450 CALL                     2
+            458 POP_JUMP_IF_TRUE        24 (to 508)
+
+602         460 LOAD_GLOBAL             11 (NULL + QMessageBox)
+            470 LOAD_ATTR               12 (warning)
+            490 LOAD_FAST                0 (self)
+            492 LOAD_CONST               2 ('Ошибка')
+            494 LOAD_CONST               4 ('Неверный текущий пароль.')
+            496 CALL                     3
+            504 POP_TOP
+
+603         506 RETURN_CONST             0 (None)
+
+604     >>  508 LOAD_GLOBAL              9 (NULL + len)
+            518 LOAD_FAST                0 (self)
+            520 LOAD_ATTR               14 (new_pwd)
+            540 LOAD_ATTR                3 (NULL|self + text)
+            560 CALL                     0
+            568 CALL                     1
+            576 LOAD_CONST               5 (4)
+            578 COMPARE_OP               2 (<)
+            582 POP_JUMP_IF_FALSE       24 (to 632)
+
+605         584 LOAD_GLOBAL             11 (NULL + QMessageBox)
+            594 LOAD_ATTR               12 (warning)
+            614 LOAD_FAST                0 (self)
+            616 LOAD_CONST               2 ('Ошибка')
+            618 LOAD_CONST               6 ('Новый пароль должен быть не короче 4 символов.')
+            620 CALL                     3
+            628 POP_TOP
+
+606         630 RETURN_CONST             0 (None)
+
+607     >>  632 LOAD_FAST                0 (self)
+            634 LOAD_ATTR               14 (new_pwd)
+            654 LOAD_ATTR                3 (NULL|self + text)
+            674 CALL                     0
+            682 LOAD_FAST                0 (self)
+            684 LOAD_ATTR               16 (confirm_pwd)
+            704 LOAD_ATTR                3 (NULL|self + text)
+            724 CALL                     0
+            732 COMPARE_OP              55 (!=)
+            736 POP_JUMP_IF_FALSE       24 (to 786)
+
+608         738 LOAD_GLOBAL             11 (NULL + QMessageBox)
+            748 LOAD_ATTR               12 (warning)
+            768 LOAD_FAST                0 (self)
+            770 LOAD_CONST               2 ('Ошибка')
+            772 LOAD_CONST               7 ('Новые пароли не совпадают.')
+            774 CALL                     3
+            782 POP_TOP
+
+609         784 RETURN_CONST             0 (None)
+
+610     >>  786 LOAD_GLOBAL             27 (NULL + hash_password)
+            796 LOAD_FAST                0 (self)
+            798 LOAD_ATTR               14 (new_pwd)
+            818 LOAD_ATTR                3 (NULL|self + text)
+            838 CALL                     0
+            846 CALL                     1
+            854 LOAD_FAST                0 (self)
+            856 LOAD_ATTR               22 (config)
+            876 STORE_ATTR              12 (password_hash)
+
+613     >>  886 LOAD_FAST                0 (self)
+            888 LOAD_ATTR               22 (config)
+            908 LOAD_ATTR               28 (tcp_port)
+
+614         928 LOAD_FAST                0 (self)
+            930 LOAD_ATTR               22 (config)
+            950 LOAD_ATTR               30 (discovery_port)
+
+615         970 LOAD_FAST                0 (self)
+            972 LOAD_ATTR               22 (config)
+            992 LOAD_ATTR               32 (discovery_enabled)
+
+612        1012 BUILD_TUPLE              3
+           1014 STORE_FAST               3 (old_net)
+
+618        1016 LOAD_FAST                0 (self)
+           1018 LOAD_ATTR               34 (tcp_spin)
+           1038 LOAD_ATTR               37 (NULL|self + value)
+           1058 CALL                     0
+
+619        1066 LOAD_FAST                0 (self)
+           1068 LOAD_ATTR               38 (disc_spin)
+           1088 LOAD_ATTR               37 (NULL|self + value)
+           1108 CALL                     0
+
+620        1116 LOAD_FAST                0 (self)
+           1118 LOAD_ATTR               40 (disc_check)
+           1138 LOAD_ATTR               43 (NULL|self + isChecked)
+           1158 CALL                     0
+
+617        1166 BUILD_TUPLE              3
+           1168 STORE_FAST               4 (new_net)
+
+622        1170 LOAD_FAST                3 (old_net)
+           1172 LOAD_FAST                4 (new_net)
+           1174 COMPARE_OP              55 (!=)
+           1178 LOAD_FAST                0 (self)
+           1180 STORE_ATTR              22 (network_restart_needed)
+
+624        1190 LOAD_FAST                1 (room)
+           1192 LOAD_FAST                0 (self)
+           1194 LOAD_ATTR               22 (config)
+           1214 STORE_ATTR              23 (classroom_id)
+
+625        1224 LOAD_FAST                2 (secret)
+           1226 LOAD_FAST                0 (self)
+           1228 LOAD_ATTR               22 (config)
+           1248 STORE_ATTR              24 (class_secret)
+
+626        1258 LOAD_FAST                0 (self)
+           1260 LOAD_ATTR               22 (config)
+           1280 LOAD_ATTR               51 (NULL|self + add_or_update_classroom)
+           1300 LOAD_FAST                1 (room)
+           1302 LOAD_FAST                2 (secret)
+           1304 CALL                     2
+           1312 POP_TOP
+
+627        1314 LOAD_FAST                0 (self)
+           1316 LOAD_ATTR               22 (config)
+           1336 LOAD_ATTR               53 (NULL|self + set_active_classroom)
+           1356 LOAD_FAST                1 (room)
+           1358 CALL                     1
+           1366 POP_TOP
+
+628        1368 LOAD_FAST                0 (self)
+           1370 LOAD_ATTR               34 (tcp_spin)
+           1390 LOAD_ATTR               37 (NULL|self + value)
+           1410 CALL                     0
+           1418 LOAD_FAST                0 (self)
+           1420 LOAD_ATTR               22 (config)
+           1440 STORE_ATTR              14 (tcp_port)
+
+629        1450 LOAD_FAST                0 (self)
+           1452 LOAD_ATTR               38 (disc_spin)
+           1472 LOAD_ATTR               37 (NULL|self + value)
+           1492 CALL                     0
+           1500 LOAD_FAST                0 (self)
+           1502 LOAD_ATTR               22 (config)
+           1522 STORE_ATTR              15 (discovery_port)
+
+630        1532 LOAD_FAST                0 (self)
+           1534 LOAD_ATTR               40 (disc_check)
+           1554 LOAD_ATTR               43 (NULL|self + isChecked)
+           1574 CALL                     0
+           1582 LOAD_FAST                0 (self)
+           1584 LOAD_ATTR               22 (config)
+           1604 STORE_ATTR              16 (discovery_enabled)
+
+631        1614 LOAD_FAST                0 (self)
+           1616 LOAD_ATTR               54 (thumb_fps_spin)
+           1636 LOAD_ATTR               37 (NULL|self + value)
+           1656 CALL                     0
+           1664 LOAD_FAST                0 (self)
+           1666 LOAD_ATTR               22 (config)
+           1686 STORE_ATTR              28 (thumb_fps)
+
+632        1696 LOAD_FAST                0 (self)
+           1698 LOAD_ATTR               58 (live_fps_spin)
+           1718 LOAD_ATTR               37 (NULL|self + value)
+           1738 CALL                     0
+           1746 LOAD_FAST                0 (self)
+           1748 LOAD_ATTR               22 (config)
+           1768 STORE_ATTR              30 (live_fps)
+
+633        1778 LOAD_FAST                0 (self)
+           1780 LOAD_ATTR               63 (NULL|self + accept)
+           1800 CALL                     0
+           1808 POP_TOP
+           1810 RETURN_CONST             0 (None)
+
+Disassembly of <code object AddClassroomDialog, file "teacher_app\ui\dialogs.py", line 636>:
+              0 MAKE_CELL                0 (__class__)
+
+636           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('AddClassroomDialog')
+             10 STORE_NAME               2 (__qualname__)
+
+637          12 LOAD_CONST               1 ('Liquid Glass dialog for creating a new classroom with its own ID and PSK secret.')
+             14 STORE_NAME               3 (__doc__)
+
+639          16 LOAD_CONST               4 ((None,))
+             18 LOAD_CONST               5 (('existing_ids', 'list[str]', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\dialogs.py", line 639>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+727          30 LOAD_CONST               6 (('return', 'None'))
+             32 LOAD_CONST               3 (<code object _on_create, file "teacher_app\ui\dialogs.py", line 727>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (_on_create)
+             38 LOAD_CLOSURE             0 (__class__)
+             40 COPY                     1
+             42 STORE_NAME               6 (__classcell__)
+             44 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\dialogs.py", line 639>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                0 (self)
+
+639           4 RESUME                   0
+
+640           6 LOAD_GLOBAL              0 (super)
+             16 LOAD_DEREF              19 (__class__)
+             18 LOAD_DEREF               0 (self)
+             20 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             24 LOAD_FAST                2 (parent)
+             26 CALL                     1
+             34 POP_TOP
+
+641          36 LOAD_FAST                1 (existing_ids)
+             38 GET_ITER
+             40 LOAD_FAST_AND_CLEAR      3 (rid)
+             42 SWAP                     2
+             44 BUILD_SET                0
+             46 SWAP                     2
+        >>   48 FOR_ITER                49 (to 150)
+             52 STORE_FAST               3 (rid)
+             54 LOAD_FAST                3 (rid)
+             56 LOAD_ATTR                5 (NULL|self + strip)
+             76 CALL                     0
+             84 POP_JUMP_IF_TRUE         1 (to 88)
+             86 JUMP_BACKWARD           20 (to 48)
+        >>   88 LOAD_FAST                3 (rid)
+             90 LOAD_ATTR                5 (NULL|self + strip)
+            110 CALL                     0
+            118 LOAD_ATTR                7 (NULL|self + lower)
+            138 CALL                     0
+            146 SET_ADD                  2
+            148 JUMP_BACKWARD           51 (to 48)
+        >>  150 END_FOR
+            152 SWAP                     2
+            154 STORE_FAST               3 (rid)
+            156 LOAD_DEREF               0 (self)
+            158 STORE_ATTR               4 (_existing_lower)
+
+642         168 LOAD_CONST               1 ('')
+            170 LOAD_DEREF               0 (self)
+            172 STORE_ATTR               5 (created_room_id)
+
+643         182 LOAD_CONST               1 ('')
+            184 LOAD_DEREF               0 (self)
+            186 STORE_ATTR               6 (created_secret)
+
+645         196 LOAD_DEREF               0 (self)
+            198 LOAD_ATTR               15 (NULL|self + setWindowTitle)
+            218 LOAD_CONST               2 ('Новый кабинет — Classroom Manager')
+            220 CALL                     1
+            228 POP_TOP
+
+646         230 LOAD_DEREF               0 (self)
+            232 LOAD_ATTR               17 (NULL|self + setWindowIcon)
+            252 LOAD_GLOBAL             19 (NULL + make_app_icon)
+            262 LOAD_CONST               3 ('teacher')
+            264 CALL                     1
+            272 CALL                     1
+            280 POP_TOP
+
+647         282 LOAD_DEREF               0 (self)
+            284 LOAD_ATTR               21 (NULL|self + setFixedWidth)
+            304 LOAD_CONST               4 (460)
+            306 CALL                     1
+            314 POP_TOP
+
+648         316 LOAD_DEREF               0 (self)
+            318 LOAD_ATTR               23 (NULL|self + setModal)
+            338 LOAD_CONST               5 (True)
+            340 CALL                     1
+            348 POP_TOP
+
+650         350 LOAD_GLOBAL             25 (NULL + QVBoxLayout)
+            360 LOAD_DEREF               0 (self)
+            362 CALL                     1
+            370 STORE_FAST               4 (layout)
+
+651         372 LOAD_FAST                4 (layout)
+            374 LOAD_ATTR               27 (NULL|self + setContentsMargins)
+            394 LOAD_CONST               6 (24)
+            396 LOAD_CONST               7 (22)
+            398 LOAD_CONST               6 (24)
+            400 LOAD_CONST               7 (22)
+            402 CALL                     4
+            410 POP_TOP
+
+652         412 LOAD_FAST                4 (layout)
+            414 LOAD_ATTR               29 (NULL|self + setSpacing)
+            434 LOAD_CONST               8 (14)
+            436 CALL                     1
+            444 POP_TOP
+
+654         446 LOAD_GLOBAL             31 (NULL + QHBoxLayout)
+            456 CALL                     0
+            464 STORE_FAST               5 (hdr)
+
+655         466 LOAD_FAST                5 (hdr)
+            468 LOAD_ATTR               29 (NULL|self + setSpacing)
+            488 LOAD_CONST               9 (12)
+            490 CALL                     1
+            498 POP_TOP
+
+656         500 LOAD_GLOBAL             33 (NULL + QLabel)
+            510 CALL                     0
+            518 STORE_FAST               6 (logo)
+
+657         520 LOAD_FAST                6 (logo)
+            522 LOAD_ATTR               35 (NULL|self + setPixmap)
+            542 LOAD_GLOBAL             37 (NULL + make_brand_pixmap)
+            552 LOAD_CONST              10 (40)
+            554 CALL                     1
+            562 CALL                     1
+            570 POP_TOP
+
+658         572 LOAD_FAST                6 (logo)
+            574 LOAD_ATTR               39 (NULL|self + setFixedSize)
+            594 LOAD_CONST              10 (40)
+            596 LOAD_CONST              10 (40)
+            598 CALL                     2
+            606 POP_TOP
+
+659         608 LOAD_FAST                5 (hdr)
+            610 LOAD_ATTR               41 (NULL|self + addWidget)
+            630 LOAD_FAST                6 (logo)
+            632 CALL                     1
+            640 POP_TOP
+
+661         642 LOAD_GLOBAL             25 (NULL + QVBoxLayout)
+            652 CALL                     0
+            660 STORE_FAST               7 (hdr_text)
+
+662         662 LOAD_FAST                7 (hdr_text)
+            664 LOAD_ATTR               29 (NULL|self + setSpacing)
+            684 LOAD_CONST              11 (2)
+            686 CALL                     1
+            694 POP_TOP
+
+663         696 LOAD_GLOBAL             33 (NULL + QLabel)
+            706 LOAD_CONST              12 ('Добавить кабинет')
+            708 CALL                     1
+            716 STORE_FAST               8 (title)
+
+664         718 LOAD_FAST                8 (title)
+            720 LOAD_ATTR               43 (NULL|self + setObjectName)
+            740 LOAD_CONST              13 ('DialogTitle')
+            742 CALL                     1
+            750 POP_TOP
+
+665         752 LOAD_GLOBAL             33 (NULL + QLabel)
+            762 LOAD_CONST              14 ('Каждый кабинет получает свой ID и отдельный ключ доступа (PSK)')
+            764 CALL                     1
+            772 STORE_FAST               9 (sub)
+
+666         774 LOAD_FAST                9 (sub)
+            776 LOAD_ATTR               43 (NULL|self + setObjectName)
+            796 LOAD_CONST              15 ('MutedLabel')
+            798 CALL                     1
+            806 POP_TOP
+
+667         808 LOAD_FAST                9 (sub)
+            810 LOAD_ATTR               45 (NULL|self + setWordWrap)
+            830 LOAD_CONST               5 (True)
+            832 CALL                     1
+            840 POP_TOP
+
+668         842 LOAD_FAST                7 (hdr_text)
+            844 LOAD_ATTR               41 (NULL|self + addWidget)
+            864 LOAD_FAST                8 (title)
+            866 CALL                     1
+            874 POP_TOP
+
+669         876 LOAD_FAST                7 (hdr_text)
+            878 LOAD_ATTR               41 (NULL|self + addWidget)
+            898 LOAD_FAST                9 (sub)
+            900 CALL                     1
+            908 POP_TOP
+
+670         910 LOAD_FAST                5 (hdr)
+            912 LOAD_ATTR               47 (NULL|self + addLayout)
+            932 LOAD_FAST                7 (hdr_text)
+            934 LOAD_CONST              16 (1)
+            936 KW_NAMES                17 (('stretch',))
+            938 CALL                     2
+            946 POP_TOP
+
+671         948 LOAD_FAST                4 (layout)
+            950 LOAD_ATTR               47 (NULL|self + addLayout)
+            970 LOAD_FAST                5 (hdr)
+            972 CALL                     1
+            980 POP_TOP
+
+673         982 LOAD_GLOBAL             49 (NULL + GlassFrame)
+            992 LOAD_CONST              18 ('card')
+            994 LOAD_CONST              19 (16)
+            996 KW_NAMES                20 (('variant', 'radius'))
+            998 CALL                     2
+           1006 STORE_FAST              10 (card)
+
+674        1008 LOAD_GLOBAL             25 (NULL + QVBoxLayout)
+           1018 LOAD_FAST               10 (card)
+           1020 CALL                     1
+           1028 STORE_FAST              11 (cv)
+
+675        1030 LOAD_FAST               11 (cv)
+           1032 LOAD_ATTR               27 (NULL|self + setContentsMargins)
+           1052 LOAD_CONST              21 (18)
+           1054 LOAD_CONST              19 (16)
+           1056 LOAD_CONST              21 (18)
+           1058 LOAD_CONST              19 (16)
+           1060 CALL                     4
+           1068 POP_TOP
+
+676        1070 LOAD_FAST               11 (cv)
+           1072 LOAD_ATTR               29 (NULL|self + setSpacing)
+           1092 LOAD_CONST               9 (12)
+           1094 CALL                     1
+           1102 POP_TOP
+
+678        1104 LOAD_GLOBAL             51 (NULL + QFormLayout)
+           1114 CALL                     0
+           1122 STORE_FAST              12 (form)
+
+679        1124 LOAD_FAST               12 (form)
+           1126 LOAD_ATTR               29 (NULL|self + setSpacing)
+           1146 LOAD_CONST              22 (10)
+           1148 CALL                     1
+           1156 POP_TOP
+
+680        1158 LOAD_FAST               12 (form)
+           1160 LOAD_ATTR               53 (NULL|self + setLabelAlignment)
+           1180 LOAD_GLOBAL             54 (Qt)
+           1190 LOAD_ATTR               56 (AlignmentFlag)
+           1210 LOAD_ATTR               58 (AlignRight)
+           1230 LOAD_GLOBAL             54 (Qt)
+           1240 LOAD_ATTR               56 (AlignmentFlag)
+           1260 LOAD_ATTR               60 (AlignVCenter)
+           1280 BINARY_OP                7 (|)
+           1284 CALL                     1
+           1292 POP_TOP
+
+682        1294 LOAD_GLOBAL             63 (NULL + QLineEdit)
+           1304 CALL                     0
+           1312 LOAD_DEREF               0 (self)
+           1314 STORE_ATTR              32 (room_edit)
+
+683        1324 LOAD_DEREF               0 (self)
+           1326 LOAD_ATTR               64 (room_edit)
+           1346 LOAD_ATTR               67 (NULL|self + setPlaceholderText)
+           1366 LOAD_CONST              23 ('Например: Cab-204 или Lab-IT')
+           1368 CALL                     1
+           1376 POP_TOP
+
+685        1378 LOAD_GLOBAL             31 (NULL + QHBoxLayout)
+           1388 CALL                     0
+           1396 STORE_FAST              13 (secret_row)
+
+686        1398 LOAD_FAST               13 (secret_row)
+           1400 LOAD_ATTR               29 (NULL|self + setSpacing)
+           1420 LOAD_CONST              24 (6)
+           1422 CALL                     1
+           1430 POP_TOP
+
+687        1432 LOAD_GLOBAL             63 (NULL + QLineEdit)
+           1442 LOAD_GLOBAL             69 (NULL + generate_class_secret)
+           1452 CALL                     0
+           1460 CALL                     1
+           1468 LOAD_DEREF               0 (self)
+           1470 STORE_ATTR              35 (secret_edit)
+
+688        1480 LOAD_DEREF               0 (self)
+           1482 LOAD_ATTR               70 (secret_edit)
+           1502 LOAD_ATTR               67 (NULL|self + setPlaceholderText)
+           1522 LOAD_CONST              25 ('Минимум 6 символов')
+           1524 CALL                     1
+           1532 POP_TOP
+
+690        1534 LOAD_GLOBAL             73 (NULL + _make_icon_pill)
+           1544 LOAD_CONST              26 ('refresh')
+           1546 LOAD_CONST              27 ('Сгенерировать новый ключ класса')
+           1548 CALL                     2
+           1556 STORE_FAST              14 (gen_btn)
+
+691        1558 LOAD_FAST               14 (gen_btn)
+           1560 LOAD_ATTR               74 (clicked)
+           1580 LOAD_ATTR               77 (NULL|self + connect)
+           1600 LOAD_CLOSURE             0 (self)
+           1602 BUILD_TUPLE              1
+           1604 LOAD_CONST              28 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 691>)
+           1606 MAKE_FUNCTION            8 (closure)
+           1608 CALL                     1
+           1616 POP_TOP
+
+693        1618 LOAD_GLOBAL             73 (NULL + _make_icon_pill)
+           1628 LOAD_CONST              29 ('copy')
+           1630 LOAD_CONST              30 ('Скопировать ключ класса')
+           1632 CALL                     2
+           1640 STORE_FAST              15 (copy_btn)
+
+694        1642 LOAD_FAST               15 (copy_btn)
+           1644 LOAD_ATTR               74 (clicked)
+           1664 LOAD_ATTR               77 (NULL|self + connect)
+           1684 LOAD_CLOSURE             0 (self)
+           1686 BUILD_TUPLE              1
+           1688 LOAD_CONST              31 (<code object <lambda>, file "teacher_app\ui\dialogs.py", line 694>)
+           1690 MAKE_FUNCTION            8 (closure)
+           1692 CALL                     1
+           1700 POP_TOP
+
+696        1702 LOAD_FAST               13 (secret_row)
+           1704 LOAD_ATTR               41 (NULL|self + addWidget)
+           1724 LOAD_DEREF               0 (self)
+           1726 LOAD_ATTR               70 (secret_edit)
+           1746 LOAD_CONST              16 (1)
+           1748 KW_NAMES                17 (('stretch',))
+           1750 CALL                     2
+           1758 POP_TOP
+
+697        1760 LOAD_FAST               13 (secret_row)
+           1762 LOAD_ATTR               41 (NULL|self + addWidget)
+           1782 LOAD_FAST               14 (gen_btn)
+           1784 CALL                     1
+           1792 POP_TOP
+
+698        1794 LOAD_FAST               13 (secret_row)
+           1796 LOAD_ATTR               41 (NULL|self + addWidget)
+           1816 LOAD_FAST               15 (copy_btn)
+           1818 CALL                     1
+           1826 POP_TOP
+
+700        1828 LOAD_FAST               12 (form)
+           1830 LOAD_ATTR               79 (NULL|self + addRow)
+           1850 LOAD_CONST              32 ('ID кабинета:')
+           1852 LOAD_DEREF               0 (self)
+           1854 LOAD_ATTR               64 (room_edit)
+           1874 CALL                     2
+           1882 POP_TOP
+
+701        1884 LOAD_FAST               12 (form)
+           1886 LOAD_ATTR               79 (NULL|self + addRow)
+           1906 LOAD_CONST              33 ('Ключ класса (PSK):')
+           1908 LOAD_FAST               13 (secret_row)
+           1910 CALL                     2
+           1918 POP_TOP
+
+702        1920 LOAD_FAST               11 (cv)
+           1922 LOAD_ATTR               47 (NULL|self + addLayout)
+           1942 LOAD_FAST               12 (form)
+           1944 CALL                     1
+           1952 POP_TOP
+
+703        1954 LOAD_FAST                4 (layout)
+           1956 LOAD_ATTR               41 (NULL|self + addWidget)
+           1976 LOAD_FAST               10 (card)
+           1978 CALL                     1
+           1986 POP_TOP
+
+705        1988 LOAD_GLOBAL             31 (NULL + QHBoxLayout)
+           1998 CALL                     0
+           2006 STORE_FAST              16 (btn_row)
+
+706        2008 LOAD_FAST               16 (btn_row)
+           2010 LOAD_ATTR               29 (NULL|self + setSpacing)
+           2030 LOAD_CONST              22 (10)
+           2032 CALL                     1
+           2040 POP_TOP
+
+707        2042 LOAD_FAST               16 (btn_row)
+           2044 LOAD_ATTR               81 (NULL|self + addStretch)
+           2064 CALL                     0
+           2072 POP_TOP
+
+709        2074 LOAD_GLOBAL             83 (NULL + QPushButton)
+           2084 LOAD_CONST              34 ('Отмена')
+           2086 CALL                     1
+           2094 STORE_FAST              17 (cancel_btn)
+
+710        2096 LOAD_FAST               17 (cancel_btn)
+           2098 LOAD_ATTR               85 (NULL|self + setCursor)
+           2118 LOAD_GLOBAL             54 (Qt)
+           2128 LOAD_ATTR               86 (CursorShape)
+           2148 LOAD_ATTR               88 (PointingHandCursor)
+           2168 CALL                     1
+           2176 POP_TOP
+
+711        2178 LOAD_FAST               17 (cancel_btn)
+           2180 LOAD_ATTR               74 (clicked)
+           2200 LOAD_ATTR               77 (NULL|self + connect)
+           2220 LOAD_DEREF               0 (self)
+           2222 LOAD_ATTR               90 (reject)
+           2242 CALL                     1
+           2250 POP_TOP
+
+713        2252 LOAD_GLOBAL             83 (NULL + QPushButton)
+           2262 LOAD_CONST              35 ('Создать кабинет')
+           2264 CALL                     1
+           2272 STORE_FAST              18 (create_btn)
+
+714        2274 LOAD_FAST               18 (create_btn)
+           2276 LOAD_ATTR               93 (NULL|self + setProperty)
+           2296 LOAD_CONST              36 ('accent')
+           2298 LOAD_CONST              37 ('primary')
+           2300 CALL                     2
+           2308 POP_TOP
+
+715        2310 LOAD_FAST               18 (create_btn)
+           2312 LOAD_ATTR               95 (NULL|self + setIcon)
+           2332 LOAD_GLOBAL             97 (NULL + make_icon)
+           2342 LOAD_CONST              38 ('plus')
+           2344 LOAD_CONST              39 ('#FFFFFF')
+           2346 LOAD_CONST              40 (15)
+           2348 CALL                     3
+           2356 CALL                     1
+           2364 POP_TOP
+
+716        2366 LOAD_FAST               18 (create_btn)
+           2368 LOAD_ATTR               99 (NULL|self + setIconSize)
+           2388 LOAD_GLOBAL            101 (NULL + QSize)
+           2398 LOAD_CONST              40 (15)
+           2400 LOAD_CONST              40 (15)
+           2402 CALL                     2
+           2410 CALL                     1
+           2418 POP_TOP
+
+717        2420 LOAD_FAST               18 (create_btn)
+           2422 LOAD_ATTR               85 (NULL|self + setCursor)
+           2442 LOAD_GLOBAL             54 (Qt)
+           2452 LOAD_ATTR               86 (CursorShape)
+           2472 LOAD_ATTR               88 (PointingHandCursor)
+           2492 CALL                     1
+           2500 POP_TOP
+
+718        2502 LOAD_FAST               18 (create_btn)
+           2504 LOAD_ATTR              103 (NULL|self + setDefault)
+           2524 LOAD_CONST               5 (True)
+           2526 CALL                     1
+           2534 POP_TOP
+
+719        2536 LOAD_FAST               18 (create_btn)
+           2538 LOAD_ATTR               74 (clicked)
+           2558 LOAD_ATTR               77 (NULL|self + connect)
+           2578 LOAD_DEREF               0 (self)
+           2580 LOAD_ATTR              104 (_on_create)
+           2600 CALL                     1
+           2608 POP_TOP
+
+721        2610 LOAD_FAST               16 (btn_row)
+           2612 LOAD_ATTR               41 (NULL|self + addWidget)
+           2632 LOAD_FAST               17 (cancel_btn)
+           2634 CALL                     1
+           2642 POP_TOP
+
+722        2644 LOAD_FAST               16 (btn_row)
+           2646 LOAD_ATTR               41 (NULL|self + addWidget)
+           2666 LOAD_FAST               18 (create_btn)
+           2668 CALL                     1
+           2676 POP_TOP
+
+723        2678 LOAD_FAST                4 (layout)
+           2680 LOAD_ATTR               47 (NULL|self + addLayout)
+           2700 LOAD_FAST               16 (btn_row)
+           2702 CALL                     1
+           2710 POP_TOP
+
+725        2712 LOAD_DEREF               0 (self)
+           2714 LOAD_ATTR               64 (room_edit)
+           2734 LOAD_ATTR              107 (NULL|self + setFocus)
+           2754 CALL                     0
+           2762 POP_TOP
+           2764 RETURN_CONST             0 (None)
+        >> 2766 SWAP                     2
+           2768 POP_TOP
+
+641        2770 SWAP                     2
+           2772 STORE_FAST               3 (rid)
+           2774 RERAISE                  0
+ExceptionTable:
+  44 to 84 -> 2766 [2]
+  88 to 150 -> 2766 [2]
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 691>:
+              0 COPY_FREE_VARS           1
+
+691           2 RESUME                   0
+              4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (secret_edit)
+             26 LOAD_ATTR                3 (NULL|self + setText)
+             46 LOAD_GLOBAL              5 (NULL + generate_class_secret)
+             56 CALL                     0
+             64 CALL                     1
+             72 RETURN_VALUE
+
+Disassembly of <code object <lambda>, file "teacher_app\ui\dialogs.py", line 694>:
+              0 COPY_FREE_VARS           1
+
+694           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + QApplication)
+             14 LOAD_ATTR                2 (clipboard)
+             34 CALL                     0
+             42 LOAD_ATTR                5 (NULL|self + setText)
+             62 LOAD_DEREF               0 (self)
+             64 LOAD_ATTR                6 (secret_edit)
+             84 LOAD_ATTR                9 (NULL|self + text)
+            104 CALL                     0
+            112 CALL                     1
+            120 RETURN_VALUE
+
+Disassembly of <code object _on_create, file "teacher_app\ui\dialogs.py", line 727>:
+727           0 RESUME                   0
+
+728           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (room_edit)
+             24 LOAD_ATTR                3 (NULL|self + text)
+             44 CALL                     0
+             52 LOAD_ATTR                5 (NULL|self + strip)
+             72 CALL                     0
+             80 STORE_FAST               1 (rid)
+
+729          82 LOAD_FAST                0 (self)
+             84 LOAD_ATTR                6 (secret_edit)
+            104 LOAD_ATTR                3 (NULL|self + text)
+            124 CALL                     0
+            132 LOAD_ATTR                5 (NULL|self + strip)
+            152 CALL                     0
+            160 STORE_FAST               2 (sec)
+
+730         162 LOAD_FAST                1 (rid)
+            164 POP_JUMP_IF_TRUE        24 (to 214)
+
+731         166 LOAD_GLOBAL              9 (NULL + QMessageBox)
+            176 LOAD_ATTR               10 (warning)
+            196 LOAD_FAST                0 (self)
+            198 LOAD_CONST               1 ('Ошибка')
+            200 LOAD_CONST               2 ('Укажите ID нового кабинета (например, Cab-204).')
+            202 CALL                     3
+            210 POP_TOP
+
+732         212 RETURN_CONST             0 (None)
+
+733     >>  214 LOAD_FAST                1 (rid)
+            216 LOAD_ATTR               13 (NULL|self + lower)
+            236 CALL                     0
+            244 LOAD_FAST                0 (self)
+            246 LOAD_ATTR               14 (_existing_lower)
+            266 CONTAINS_OP              0
+            268 POP_JUMP_IF_FALSE       28 (to 326)
+
+734         270 LOAD_GLOBAL              9 (NULL + QMessageBox)
+            280 LOAD_ATTR               10 (warning)
+            300 LOAD_FAST                0 (self)
+            302 LOAD_CONST               1 ('Ошибка')
+            304 LOAD_CONST               3 ('Кабинет «')
+            306 LOAD_FAST                1 (rid)
+            308 FORMAT_VALUE             0
+            310 LOAD_CONST               4 ('» уже существует.')
+            312 BUILD_STRING             3
+            314 CALL                     3
+            322 POP_TOP
+
+735         324 RETURN_CONST             0 (None)
+
+736     >>  326 LOAD_GLOBAL             17 (NULL + len)
+            336 LOAD_FAST                2 (sec)
+            338 CALL                     1
+            346 LOAD_CONST               5 (6)
+            348 COMPARE_OP               2 (<)
+            352 POP_JUMP_IF_FALSE       24 (to 402)
+
+737         354 LOAD_GLOBAL              9 (NULL + QMessageBox)
+            364 LOAD_ATTR               10 (warning)
+            384 LOAD_FAST                0 (self)
+            386 LOAD_CONST               1 ('Ошибка')
+            388 LOAD_CONST               6 ('Ключ класса должен содержать минимум 6 символов.')
+            390 CALL                     3
+            398 POP_TOP
+
+738         400 RETURN_CONST             0 (None)
+
+739     >>  402 LOAD_FAST                1 (rid)
+            404 LOAD_FAST                0 (self)
+            406 STORE_ATTR               9 (created_room_id)
+
+740         416 LOAD_FAST                2 (sec)
+            418 LOAD_FAST                0 (self)
+            420 STORE_ATTR              10 (created_secret)
+
+741         430 LOAD_FAST                0 (self)
+            432 LOAD_ATTR               23 (NULL|self + accept)
+            452 CALL                     0
+            460 POP_TOP
+            462 RETURN_CONST             0 (None)

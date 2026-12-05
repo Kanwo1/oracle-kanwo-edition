@@ -1,0 +1,1085 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Configuration persistence for Teacher and Student desktop applications.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (json)
+             24 STORE_NAME               3 (json)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (os)
+             32 STORE_NAME               4 (os)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('asdict', 'dataclass', 'field'))
+             38 IMPORT_NAME              5 (dataclasses)
+             40 IMPORT_FROM              6 (asdict)
+             42 STORE_NAME               6 (asdict)
+             44 IMPORT_FROM              7 (dataclass)
+             46 STORE_NAME               7 (dataclass)
+             48 IMPORT_FROM              8 (field)
+             50 STORE_NAME               8 (field)
+             52 POP_TOP
+
+  8          54 LOAD_CONST               1 (0)
+             56 LOAD_CONST               5 (('Path',))
+             58 IMPORT_NAME              9 (pathlib)
+             60 IMPORT_FROM             10 (Path)
+             62 STORE_NAME              10 (Path)
+             64 POP_TOP
+
+  9          66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               6 (('TypeVar',))
+             70 IMPORT_NAME             11 (typing)
+             72 IMPORT_FROM             12 (TypeVar)
+             74 STORE_NAME              12 (TypeVar)
+             76 POP_TOP
+
+ 11          78 PUSH_NULL
+             80 LOAD_NAME               12 (TypeVar)
+             82 LOAD_CONST               7 ('T')
+             84 LOAD_CONST               8 ('TeacherConfig')
+             86 LOAD_CONST               9 ('StudentConfig')
+             88 CALL                     3
+             96 STORE_NAME              13 (T)
+
+ 14          98 LOAD_CONST              15 (('role', 'str', 'return', 'Path'))
+            100 LOAD_CONST              10 (<code object get_app_data_dir, file "shared\config.py", line 14>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              14 (get_app_data_dir)
+
+ 27         106 LOAD_NAME                7 (dataclass)
+
+ 28         108 PUSH_NULL
+            110 LOAD_BUILD_CLASS
+            112 LOAD_CONST              11 (<code object TeacherConfig, file "shared\config.py", line 27>)
+            114 MAKE_FUNCTION            0
+            116 LOAD_CONST               8 ('TeacherConfig')
+            118 CALL                     2
+
+ 27         126 CALL                     0
+
+ 28         134 STORE_NAME              15 (TeacherConfig)
+
+144         136 LOAD_NAME                7 (dataclass)
+
+145         138 PUSH_NULL
+            140 LOAD_BUILD_CLASS
+            142 LOAD_CONST              12 (<code object StudentConfig, file "shared\config.py", line 144>)
+            144 MAKE_FUNCTION            0
+            146 LOAD_CONST               9 ('StudentConfig')
+            148 CALL                     2
+
+144         156 CALL                     0
+
+145         164 STORE_NAME              16 (StudentConfig)
+
+162         166 LOAD_CONST              16 (('path', 'Path', 'cls', 'type[T]', 'return', 'T'))
+            168 LOAD_CONST              13 (<code object load_config, file "shared\config.py", line 162>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              17 (load_config)
+
+176         174 LOAD_CONST              17 (('path', 'Path', 'cfg', 'TeacherConfig | StudentConfig', 'return', 'None'))
+            176 LOAD_CONST              14 (<code object save_config, file "shared\config.py", line 176>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              18 (save_config)
+            182 RETURN_CONST             3 (None)
+
+Disassembly of <code object get_app_data_dir, file "shared\config.py", line 14>:
+ 14           0 RESUME                   0
+
+ 16           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('CLASSROOM_DATA_DIR')
+             54 CALL                     1
+             62 STORE_FAST               1 (override)
+
+ 17          64 LOAD_FAST                1 (override)
+             66 POP_JUMP_IF_FALSE       12 (to 92)
+
+ 18          68 LOAD_GLOBAL              7 (NULL + Path)
+             78 LOAD_FAST                1 (override)
+             80 CALL                     1
+             88 STORE_FAST               2 (base)
+             90 JUMP_FORWARD            76 (to 244)
+
+ 20     >>   92 LOAD_GLOBAL              0 (os)
+            102 LOAD_ATTR                2 (environ)
+            122 LOAD_ATTR                5 (NULL|self + get)
+            142 LOAD_CONST               2 ('LOCALAPPDATA')
+            144 CALL                     1
+            152 COPY                     1
+            154 POP_JUMP_IF_TRUE        29 (to 214)
+            156 POP_TOP
+            158 LOAD_GLOBAL              9 (NULL + str)
+            168 LOAD_GLOBAL              7 (NULL + Path)
+            178 LOAD_ATTR               10 (home)
+            198 CALL                     0
+            206 CALL                     1
+        >>  214 STORE_FAST               3 (local_app_data)
+
+ 21         216 LOAD_GLOBAL              7 (NULL + Path)
+            226 LOAD_FAST                3 (local_app_data)
+            228 CALL                     1
+            236 LOAD_CONST               3 ('ClassroomManager')
+            238 BINARY_OP               11 (/)
+            242 STORE_FAST               2 (base)
+
+ 22     >>  244 LOAD_FAST                2 (base)
+            246 LOAD_FAST                0 (role)
+            248 BINARY_OP               11 (/)
+            252 STORE_FAST               4 (target)
+
+ 23         254 LOAD_FAST                4 (target)
+            256 LOAD_ATTR               13 (NULL|self + mkdir)
+            276 LOAD_CONST               4 (True)
+            278 LOAD_CONST               4 (True)
+            280 KW_NAMES                 5 (('parents', 'exist_ok'))
+            282 CALL                     2
+            290 POP_TOP
+
+ 24         292 LOAD_FAST                4 (target)
+            294 RETURN_VALUE
+
+Disassembly of <code object TeacherConfig, file "shared\config.py", line 27>:
+ 27           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('TeacherConfig')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 29          12 LOAD_CONST               1 (False)
+             14 STORE_NAME               3 (initialized)
+             16 LOAD_CONST               2 ('bool')
+             18 LOAD_NAME                4 (__annotations__)
+             20 LOAD_CONST               3 ('initialized')
+             22 STORE_SUBSCR
+
+ 30          26 LOAD_CONST               4 ('')
+             28 STORE_NAME               5 (password_hash)
+             30 LOAD_CONST               5 ('str')
+             32 LOAD_NAME                4 (__annotations__)
+             34 LOAD_CONST               6 ('password_hash')
+             36 STORE_SUBSCR
+
+ 31          40 LOAD_CONST               7 ('Cab-101')
+             42 STORE_NAME               6 (classroom_id)
+             44 LOAD_CONST               5 ('str')
+             46 LOAD_NAME                4 (__annotations__)
+             48 LOAD_CONST               8 ('classroom_id')
+             50 STORE_SUBSCR
+
+ 32          54 LOAD_CONST               4 ('')
+             56 STORE_NAME               7 (class_secret)
+             58 LOAD_CONST               5 ('str')
+             60 LOAD_NAME                4 (__annotations__)
+             62 LOAD_CONST               9 ('class_secret')
+             64 STORE_SUBSCR
+
+ 33          68 PUSH_NULL
+             70 LOAD_NAME                8 (field)
+             72 LOAD_NAME                9 (list)
+             74 KW_NAMES                10 (('default_factory',))
+             76 CALL                     1
+             84 STORE_NAME              10 (classrooms)
+             86 LOAD_CONST              11 ('list[dict[str, str]]')
+             88 LOAD_NAME                4 (__annotations__)
+             90 LOAD_CONST              12 ('classrooms')
+             92 STORE_SUBSCR
+
+ 34          96 LOAD_CONST              13 ('0.0.0.0')
+             98 STORE_NAME              11 (bind_host)
+            100 LOAD_CONST               5 ('str')
+            102 LOAD_NAME                4 (__annotations__)
+            104 LOAD_CONST              14 ('bind_host')
+            106 STORE_SUBSCR
+
+ 35         110 LOAD_CONST              15 (45455)
+            112 STORE_NAME              12 (tcp_port)
+            114 LOAD_CONST              16 ('int')
+            116 LOAD_NAME                4 (__annotations__)
+            118 LOAD_CONST              17 ('tcp_port')
+            120 STORE_SUBSCR
+
+ 36         124 LOAD_CONST              18 (45454)
+            126 STORE_NAME              13 (discovery_port)
+            128 LOAD_CONST              16 ('int')
+            130 LOAD_NAME                4 (__annotations__)
+            132 LOAD_CONST              19 ('discovery_port')
+            134 STORE_SUBSCR
+
+ 37         138 LOAD_CONST              20 (True)
+            140 STORE_NAME              14 (discovery_enabled)
+            142 LOAD_CONST               2 ('bool')
+            144 LOAD_NAME                4 (__annotations__)
+            146 LOAD_CONST              21 ('discovery_enabled')
+            148 STORE_SUBSCR
+
+ 38         152 LOAD_CONST               1 (False)
+            154 STORE_NAME              15 (mcp_enabled)
+            156 LOAD_CONST               2 ('bool')
+            158 LOAD_NAME                4 (__annotations__)
+            160 LOAD_CONST              22 ('mcp_enabled')
+            162 STORE_SUBSCR
+
+ 39         166 LOAD_CONST              23 (45460)
+            168 STORE_NAME              16 (mcp_port)
+            170 LOAD_CONST              16 ('int')
+            172 LOAD_NAME                4 (__annotations__)
+            174 LOAD_CONST              24 ('mcp_port')
+            176 STORE_SUBSCR
+
+ 40         180 LOAD_CONST               4 ('')
+            182 STORE_NAME              17 (mcp_token)
+            184 LOAD_CONST               5 ('str')
+            186 LOAD_NAME                4 (__annotations__)
+            188 LOAD_CONST              25 ('mcp_token')
+            190 STORE_SUBSCR
+
+ 41         194 LOAD_CONST              26 ('dark')
+            196 STORE_NAME              18 (theme)
+            198 LOAD_CONST               5 ('str')
+            200 LOAD_NAME                4 (__annotations__)
+            202 LOAD_CONST              27 ('theme')
+            204 STORE_SUBSCR
+
+ 42         208 LOAD_CONST              28 ('natural_asc')
+            210 STORE_NAME              19 (grid_sort_mode)
+            212 LOAD_CONST               5 ('str')
+            214 LOAD_NAME                4 (__annotations__)
+            216 LOAD_CONST              29 ('grid_sort_mode')
+            218 STORE_SUBSCR
+
+ 43         222 LOAD_CONST              30 (326)
+            224 STORE_NAME              20 (grid_card_width)
+            226 LOAD_CONST              16 ('int')
+            228 LOAD_NAME                4 (__annotations__)
+            230 LOAD_CONST              31 ('grid_card_width')
+            232 STORE_SUBSCR
+
+ 44         236 PUSH_NULL
+            238 LOAD_NAME                8 (field)
+            240 LOAD_NAME               21 (dict)
+            242 KW_NAMES                10 (('default_factory',))
+            244 CALL                     1
+            252 STORE_NAME              22 (grid_custom_order)
+            254 LOAD_CONST              32 ('dict[str, list[str]]')
+            256 LOAD_NAME                4 (__annotations__)
+            258 LOAD_CONST              33 ('grid_custom_order')
+            260 STORE_SUBSCR
+
+ 45         264 LOAD_CONST              34 (1.0)
+            266 STORE_NAME              23 (thumb_fps)
+            268 LOAD_CONST              35 ('float')
+            270 LOAD_NAME                4 (__annotations__)
+            272 LOAD_CONST              36 ('thumb_fps')
+            274 STORE_SUBSCR
+
+ 46         278 LOAD_CONST              37 (12.0)
+            280 STORE_NAME              24 (live_fps)
+            282 LOAD_CONST              35 ('float')
+            284 LOAD_NAME                4 (__annotations__)
+            286 LOAD_CONST              38 ('live_fps')
+            288 STORE_SUBSCR
+
+ 47         292 LOAD_CONST              39 (480)
+            294 STORE_NAME              25 (thumb_width)
+            296 LOAD_CONST              16 ('int')
+            298 LOAD_NAME                4 (__annotations__)
+            300 LOAD_CONST              40 ('thumb_width')
+            302 STORE_SUBSCR
+
+ 48         306 LOAD_CONST              41 (1920)
+            308 STORE_NAME              26 (live_width)
+            310 LOAD_CONST              16 ('int')
+            312 LOAD_NAME                4 (__annotations__)
+            314 LOAD_CONST              42 ('live_width')
+            316 STORE_SUBSCR
+
+ 49         320 LOAD_CONST              43 (88)
+            322 STORE_NAME              27 (live_quality)
+            324 LOAD_CONST              16 ('int')
+            326 LOAD_NAME                4 (__annotations__)
+            328 LOAD_CONST              44 ('live_quality')
+            330 STORE_SUBSCR
+
+ 50         334 LOAD_CONST              45 (10.0)
+            336 STORE_NAME              28 (demo_fps)
+            338 LOAD_CONST              35 ('float')
+            340 LOAD_NAME                4 (__annotations__)
+            342 LOAD_CONST              46 ('demo_fps')
+            344 STORE_SUBSCR
+
+ 51         348 LOAD_CONST              41 (1920)
+            350 STORE_NAME              29 (demo_width)
+            352 LOAD_CONST              16 ('int')
+            354 LOAD_NAME                4 (__annotations__)
+            356 LOAD_CONST              47 ('demo_width')
+            358 STORE_SUBSCR
+
+ 52         362 LOAD_CONST              43 (88)
+            364 STORE_NAME              30 (demo_quality)
+            366 LOAD_CONST              16 ('int')
+            368 LOAD_NAME                4 (__annotations__)
+            370 LOAD_CONST              48 ('demo_quality')
+            372 STORE_SUBSCR
+
+ 53         376 PUSH_NULL
+            378 LOAD_NAME                8 (field)
+
+ 54         380 LOAD_CONST              49 (<code object <lambda>, file "shared\config.py", line 54>)
+            382 MAKE_FUNCTION            0
+
+ 53         384 KW_NAMES                10 (('default_factory',))
+            386 CALL                     1
+            394 STORE_NAME              31 (saved_commands)
+            396 LOAD_CONST              11 ('list[dict[str, str]]')
+            398 LOAD_NAME                4 (__annotations__)
+            400 LOAD_CONST              50 ('saved_commands')
+            402 STORE_SUBSCR
+
+ 74         406 LOAD_CONST              56 (('return', 'list[dict[str, str]]'))
+            408 LOAD_CONST              51 (<code object ensure_classrooms, file "shared\config.py", line 74>)
+            410 MAKE_FUNCTION            4 (annotations)
+            412 STORE_NAME              32 (ensure_classrooms)
+
+103         414 LOAD_CONST              57 (('room_id', 'str', 'secret', 'str', 'return', 'None'))
+            416 LOAD_CONST              52 (<code object add_or_update_classroom, file "shared\config.py", line 103>)
+            418 MAKE_FUNCTION            4 (annotations)
+            420 STORE_NAME              33 (add_or_update_classroom)
+
+119         422 LOAD_CONST              58 (('room_id', 'str', 'return', 'bool'))
+            424 LOAD_CONST              53 (<code object set_active_classroom, file "shared\config.py", line 119>)
+            426 MAKE_FUNCTION            4 (annotations)
+            428 STORE_NAME              34 (set_active_classroom)
+
+129         430 LOAD_CONST              58 (('room_id', 'str', 'return', 'bool'))
+            432 LOAD_CONST              54 (<code object remove_classroom, file "shared\config.py", line 129>)
+            434 MAKE_FUNCTION            4 (annotations)
+            436 STORE_NAME              35 (remove_classroom)
+            438 RETURN_CONST            55 (None)
+
+Disassembly of <code object <lambda>, file "shared\config.py", line 54>:
+ 54           0 RESUME                   0
+
+ 56           2 LOAD_CONST               1 ('Имя ПК, пользователь и IP')
+
+ 57           4 LOAD_CONST               2 ("hostname; whoami; (Get-NetIPAddress -AddressFamily IPv4 | Where-Object {$_.IPAddress -notlike '127.*'}).IPAddress")
+
+ 55           6 LOAD_CONST               3 (('name', 'script'))
+              8 BUILD_CONST_KEY_MAP      2
+
+ 60          10 LOAD_CONST               4 ('Топ-10 процессов по памяти')
+
+ 61          12 LOAD_CONST               5 ("Get-Process | Sort-Object WS -Descending | Select-Object -First 10 Name, Id, @{N='MB';E={[math]::Round($_.WS/1MB,1)}} | Format-Table -AutoSize")
+
+ 59          14 LOAD_CONST               3 (('name', 'script'))
+             16 BUILD_CONST_KEY_MAP      2
+
+ 64          18 LOAD_CONST               6 ('Закрыть браузеры (Chrome/Edge)')
+
+ 65          20 LOAD_CONST               7 ("Stop-Process -Name chrome,msedge -Force -ErrorAction SilentlyContinue; 'Готово'")
+
+ 63          22 LOAD_CONST               3 (('name', 'script'))
+             24 BUILD_CONST_KEY_MAP      2
+
+ 68          26 LOAD_CONST               8 ('Открыть сайт в браузере')
+
+ 69          28 LOAD_CONST               9 ("Start-Process 'https://docs.python.org/3/'")
+
+ 67          30 LOAD_CONST               3 (('name', 'script'))
+             32 BUILD_CONST_KEY_MAP      2
+
+ 54          34 BUILD_LIST               4
+             36 RETURN_VALUE
+
+Disassembly of <code object ensure_classrooms, file "shared\config.py", line 74>:
+ 74           0 RESUME                   0
+
+ 76           2 BUILD_LIST               0
+              4 STORE_FAST               1 (cleaned)
+
+ 77           6 LOAD_GLOBAL              1 (NULL + set)
+             16 CALL                     0
+             24 STORE_FAST               2 (seen)
+
+ 78          26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (classrooms)
+             48 GET_ITER
+        >>   50 FOR_ITER               174 (to 402)
+             54 STORE_FAST               3 (entry)
+
+ 79          56 LOAD_GLOBAL              5 (NULL + isinstance)
+             66 LOAD_FAST                3 (entry)
+             68 LOAD_GLOBAL              6 (dict)
+             78 CALL                     2
+             86 POP_JUMP_IF_TRUE         1 (to 90)
+
+ 80          88 JUMP_BACKWARD           20 (to 50)
+
+ 81     >>   90 LOAD_GLOBAL              9 (NULL + str)
+            100 LOAD_FAST                3 (entry)
+            102 LOAD_ATTR               11 (NULL|self + get)
+            122 LOAD_CONST               1 ('id')
+            124 LOAD_CONST               2 ('')
+            126 CALL                     2
+            134 CALL                     1
+            142 LOAD_ATTR               13 (NULL|self + strip)
+            162 CALL                     0
+            170 STORE_FAST               4 (rid)
+
+ 82         172 LOAD_GLOBAL              9 (NULL + str)
+            182 LOAD_FAST                3 (entry)
+            184 LOAD_ATTR               11 (NULL|self + get)
+            204 LOAD_CONST               3 ('secret')
+            206 LOAD_CONST               2 ('')
+            208 CALL                     2
+            216 CALL                     1
+            224 LOAD_ATTR               13 (NULL|self + strip)
+            244 CALL                     0
+            252 STORE_FAST               5 (sec)
+
+ 83         254 LOAD_FAST                4 (rid)
+            256 POP_JUMP_IF_TRUE         1 (to 260)
+            258 JUMP_BACKWARD          105 (to 50)
+        >>  260 LOAD_FAST                4 (rid)
+            262 LOAD_ATTR               15 (NULL|self + lower)
+            282 CALL                     0
+            290 LOAD_FAST                2 (seen)
+            292 CONTAINS_OP              1
+            294 POP_JUMP_IF_TRUE         1 (to 298)
+            296 JUMP_BACKWARD          124 (to 50)
+
+ 84     >>  298 LOAD_FAST                1 (cleaned)
+            300 LOAD_ATTR               17 (NULL|self + append)
+            320 LOAD_FAST                4 (rid)
+            322 LOAD_FAST                5 (sec)
+            324 LOAD_CONST               4 (('id', 'secret'))
+            326 BUILD_CONST_KEY_MAP      2
+            328 CALL                     1
+            336 POP_TOP
+
+ 85         338 LOAD_FAST                2 (seen)
+            340 LOAD_ATTR               19 (NULL|self + add)
+            360 LOAD_FAST                4 (rid)
+            362 LOAD_ATTR               15 (NULL|self + lower)
+            382 CALL                     0
+            390 CALL                     1
+            398 POP_TOP
+            400 JUMP_BACKWARD          176 (to 50)
+
+ 78     >>  402 END_FOR
+
+ 87         404 LOAD_FAST                0 (self)
+            406 LOAD_ATTR               20 (classroom_id)
+            426 COPY                     1
+            428 POP_JUMP_IF_TRUE         2 (to 434)
+            430 POP_TOP
+            432 LOAD_CONST               5 ('Cab-101')
+        >>  434 LOAD_ATTR               13 (NULL|self + strip)
+            454 CALL                     0
+            462 STORE_FAST               6 (cur_id)
+
+ 88         464 LOAD_FAST                0 (self)
+            466 LOAD_ATTR               22 (class_secret)
+            486 COPY                     1
+            488 POP_JUMP_IF_TRUE         2 (to 494)
+            490 POP_TOP
+            492 LOAD_CONST               2 ('')
+        >>  494 LOAD_ATTR               13 (NULL|self + strip)
+            514 CALL                     0
+            522 STORE_FAST               7 (cur_sec)
+
+ 89         524 LOAD_FAST                6 (cur_id)
+            526 LOAD_ATTR               15 (NULL|self + lower)
+            546 CALL                     0
+            554 LOAD_FAST                2 (seen)
+            556 CONTAINS_OP              1
+            558 POP_JUMP_IF_FALSE       22 (to 604)
+
+ 90         560 LOAD_FAST                1 (cleaned)
+            562 LOAD_ATTR               25 (NULL|self + insert)
+            582 LOAD_CONST               6 (0)
+            584 LOAD_FAST                6 (cur_id)
+            586 LOAD_FAST                7 (cur_sec)
+            588 LOAD_CONST               4 (('id', 'secret'))
+            590 BUILD_CONST_KEY_MAP      2
+            592 CALL                     2
+            600 POP_TOP
+            602 JUMP_FORWARD            88 (to 780)
+
+ 92     >>  604 LOAD_FAST                1 (cleaned)
+            606 GET_ITER
+        >>  608 FOR_ITER                83 (to 778)
+            612 STORE_FAST               8 (item)
+
+ 93         614 LOAD_FAST                8 (item)
+            616 LOAD_CONST               1 ('id')
+            618 BINARY_SUBSCR
+            622 LOAD_ATTR               15 (NULL|self + lower)
+            642 CALL                     0
+            650 LOAD_FAST                6 (cur_id)
+            652 LOAD_ATTR               15 (NULL|self + lower)
+            672 CALL                     0
+            680 COMPARE_OP              40 (==)
+            684 POP_JUMP_IF_TRUE         1 (to 688)
+            686 JUMP_BACKWARD           40 (to 608)
+
+ 94     >>  688 LOAD_FAST                7 (cur_sec)
+            690 POP_JUMP_IF_FALSE       14 (to 720)
+            692 LOAD_FAST                8 (item)
+            694 LOAD_CONST               3 ('secret')
+            696 BINARY_SUBSCR
+            700 LOAD_FAST                7 (cur_sec)
+            702 COMPARE_OP              55 (!=)
+            706 POP_JUMP_IF_FALSE        6 (to 720)
+
+ 95         708 LOAD_FAST                7 (cur_sec)
+            710 LOAD_FAST                8 (item)
+            712 LOAD_CONST               3 ('secret')
+            714 STORE_SUBSCR
+            718 JUMP_FORWARD            17 (to 754)
+
+ 96     >>  720 LOAD_FAST                7 (cur_sec)
+            722 POP_JUMP_IF_TRUE        15 (to 754)
+            724 LOAD_FAST                8 (item)
+            726 LOAD_CONST               3 ('secret')
+            728 BINARY_SUBSCR
+            732 POP_JUMP_IF_FALSE       10 (to 754)
+
+ 97         734 LOAD_FAST                8 (item)
+            736 LOAD_CONST               3 ('secret')
+            738 BINARY_SUBSCR
+            742 LOAD_FAST                0 (self)
+            744 STORE_ATTR              11 (class_secret)
+
+ 98     >>  754 LOAD_FAST                8 (item)
+            756 LOAD_CONST               1 ('id')
+            758 BINARY_SUBSCR
+            762 LOAD_FAST                0 (self)
+            764 STORE_ATTR              10 (classroom_id)
+
+ 99         774 POP_TOP
+            776 JUMP_FORWARD             1 (to 780)
+
+ 92     >>  778 END_FOR
+
+100     >>  780 LOAD_FAST                1 (cleaned)
+            782 LOAD_FAST                0 (self)
+            784 STORE_ATTR               1 (classrooms)
+
+101         794 LOAD_FAST                0 (self)
+            796 LOAD_ATTR                2 (classrooms)
+            816 RETURN_VALUE
+
+Disassembly of <code object add_or_update_classroom, file "shared\config.py", line 103>:
+103           0 RESUME                   0
+
+104           2 LOAD_FAST                1 (room_id)
+              4 LOAD_ATTR                1 (NULL|self + strip)
+             24 CALL                     0
+             32 STORE_FAST               3 (rid)
+
+105          34 LOAD_FAST                2 (secret)
+             36 LOAD_ATTR                1 (NULL|self + strip)
+             56 CALL                     0
+             64 STORE_FAST               4 (sec)
+
+106          66 LOAD_FAST                3 (rid)
+             68 POP_JUMP_IF_TRUE         1 (to 72)
+
+107          70 RETURN_CONST             0 (None)
+
+108     >>   72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                3 (NULL|self + ensure_classrooms)
+             94 CALL                     0
+            102 POP_TOP
+
+109         104 LOAD_FAST                0 (self)
+            106 LOAD_ATTR                4 (classrooms)
+            126 GET_ITER
+        >>  128 FOR_ITER               121 (to 374)
+            132 STORE_FAST               5 (item)
+
+110         134 LOAD_FAST                5 (item)
+            136 LOAD_CONST               1 ('id')
+            138 BINARY_SUBSCR
+            142 LOAD_ATTR                7 (NULL|self + lower)
+            162 CALL                     0
+            170 LOAD_FAST                3 (rid)
+            172 LOAD_ATTR                7 (NULL|self + lower)
+            192 CALL                     0
+            200 COMPARE_OP              40 (==)
+            204 POP_JUMP_IF_TRUE         1 (to 208)
+            206 JUMP_BACKWARD           40 (to 128)
+
+111     >>  208 LOAD_FAST                3 (rid)
+            210 LOAD_FAST                5 (item)
+            212 LOAD_CONST               1 ('id')
+            214 STORE_SUBSCR
+
+112         218 LOAD_FAST                4 (sec)
+            220 LOAD_FAST                5 (item)
+            222 LOAD_CONST               2 ('secret')
+            224 STORE_SUBSCR
+
+113         228 LOAD_FAST                0 (self)
+            230 LOAD_ATTR                8 (classroom_id)
+            250 LOAD_ATTR                1 (NULL|self + strip)
+            270 CALL                     0
+            278 LOAD_ATTR                7 (NULL|self + lower)
+            298 CALL                     0
+            306 LOAD_FAST                3 (rid)
+            308 LOAD_ATTR                7 (NULL|self + lower)
+            328 CALL                     0
+            336 COMPARE_OP              40 (==)
+            340 POP_JUMP_IF_FALSE       14 (to 370)
+
+114         342 LOAD_FAST                3 (rid)
+            344 LOAD_FAST                0 (self)
+            346 STORE_ATTR               4 (classroom_id)
+
+115         356 LOAD_FAST                4 (sec)
+            358 LOAD_FAST                0 (self)
+            360 STORE_ATTR               5 (class_secret)
+
+116     >>  370 POP_TOP
+            372 RETURN_CONST             0 (None)
+
+109     >>  374 END_FOR
+
+117         376 LOAD_FAST                0 (self)
+            378 LOAD_ATTR                4 (classrooms)
+            398 LOAD_ATTR               13 (NULL|self + append)
+            418 LOAD_FAST                3 (rid)
+            420 LOAD_FAST                4 (sec)
+            422 LOAD_CONST               3 (('id', 'secret'))
+            424 BUILD_CONST_KEY_MAP      2
+            426 CALL                     1
+            434 POP_TOP
+            436 RETURN_CONST             0 (None)
+
+Disassembly of <code object set_active_classroom, file "shared\config.py", line 119>:
+119           0 RESUME                   0
+
+120           2 LOAD_FAST                1 (room_id)
+              4 LOAD_ATTR                1 (NULL|self + strip)
+             24 CALL                     0
+             32 LOAD_ATTR                3 (NULL|self + lower)
+             52 CALL                     0
+             60 STORE_FAST               2 (rid)
+
+121          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + ensure_classrooms)
+             84 CALL                     0
+             92 POP_TOP
+
+122          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                6 (classrooms)
+            116 GET_ITER
+        >>  118 FOR_ITER                46 (to 214)
+            122 STORE_FAST               3 (item)
+
+123         124 LOAD_FAST                3 (item)
+            126 LOAD_CONST               1 ('id')
+            128 BINARY_SUBSCR
+            132 LOAD_ATTR                3 (NULL|self + lower)
+            152 CALL                     0
+            160 LOAD_FAST                2 (rid)
+            162 COMPARE_OP              40 (==)
+            166 POP_JUMP_IF_TRUE         1 (to 170)
+            168 JUMP_BACKWARD           26 (to 118)
+
+124     >>  170 LOAD_FAST                3 (item)
+            172 LOAD_CONST               1 ('id')
+            174 BINARY_SUBSCR
+            178 LOAD_FAST                0 (self)
+            180 STORE_ATTR               4 (classroom_id)
+
+125         190 LOAD_FAST                3 (item)
+            192 LOAD_CONST               2 ('secret')
+            194 BINARY_SUBSCR
+            198 LOAD_FAST                0 (self)
+            200 STORE_ATTR               5 (class_secret)
+
+126         210 POP_TOP
+            212 RETURN_CONST             3 (True)
+
+122     >>  214 END_FOR
+
+127         216 RETURN_CONST             4 (False)
+
+Disassembly of <code object remove_classroom, file "shared\config.py", line 129>:
+129           0 RESUME                   0
+
+130           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + ensure_classrooms)
+             24 CALL                     0
+             32 POP_TOP
+
+131          34 LOAD_GLOBAL              3 (NULL + len)
+             44 LOAD_FAST                0 (self)
+             46 LOAD_ATTR                4 (classrooms)
+             66 CALL                     1
+             74 LOAD_CONST               1 (1)
+             76 COMPARE_OP              26 (<=)
+             80 POP_JUMP_IF_FALSE        1 (to 84)
+
+132          82 RETURN_CONST             2 (False)
+
+133     >>   84 LOAD_FAST                1 (room_id)
+             86 LOAD_ATTR                7 (NULL|self + strip)
+            106 CALL                     0
+            114 LOAD_ATTR                9 (NULL|self + lower)
+            134 CALL                     0
+            142 STORE_FAST               2 (rid)
+
+134         144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                4 (classrooms)
+            166 GET_ITER
+            168 LOAD_FAST_AND_CLEAR      3 (item)
+            170 SWAP                     2
+            172 BUILD_LIST               0
+            174 SWAP                     2
+        >>  176 FOR_ITER                27 (to 234)
+            180 STORE_FAST               3 (item)
+            182 LOAD_FAST                3 (item)
+            184 LOAD_CONST               3 ('id')
+            186 BINARY_SUBSCR
+            190 LOAD_ATTR                9 (NULL|self + lower)
+            210 CALL                     0
+            218 LOAD_FAST                2 (rid)
+            220 COMPARE_OP              55 (!=)
+            224 POP_JUMP_IF_TRUE         1 (to 228)
+            226 JUMP_BACKWARD           26 (to 176)
+        >>  228 LOAD_FAST                3 (item)
+            230 LIST_APPEND              2
+            232 JUMP_BACKWARD           29 (to 176)
+        >>  234 END_FOR
+            236 STORE_FAST               4 (remaining)
+            238 STORE_FAST               3 (item)
+
+135         240 LOAD_GLOBAL              3 (NULL + len)
+            250 LOAD_FAST                4 (remaining)
+            252 CALL                     1
+            260 LOAD_GLOBAL              3 (NULL + len)
+            270 LOAD_FAST                0 (self)
+            272 LOAD_ATTR                4 (classrooms)
+            292 CALL                     1
+            300 COMPARE_OP              40 (==)
+            304 POP_JUMP_IF_FALSE        1 (to 308)
+
+136         306 RETURN_CONST             2 (False)
+
+137     >>  308 LOAD_FAST                4 (remaining)
+            310 LOAD_FAST                0 (self)
+            312 STORE_ATTR               2 (classrooms)
+
+138         322 LOAD_FAST                0 (self)
+            324 LOAD_ATTR               10 (classroom_id)
+            344 LOAD_ATTR                7 (NULL|self + strip)
+            364 CALL                     0
+            372 LOAD_ATTR                9 (NULL|self + lower)
+            392 CALL                     0
+            400 LOAD_FAST                2 (rid)
+            402 COMPARE_OP              40 (==)
+            406 POP_JUMP_IF_FALSE       46 (to 500)
+
+139         408 LOAD_FAST                0 (self)
+            410 LOAD_ATTR                4 (classrooms)
+            430 LOAD_CONST               4 (0)
+            432 BINARY_SUBSCR
+            436 LOAD_CONST               3 ('id')
+            438 BINARY_SUBSCR
+            442 LOAD_FAST                0 (self)
+            444 STORE_ATTR               5 (classroom_id)
+
+140         454 LOAD_FAST                0 (self)
+            456 LOAD_ATTR                4 (classrooms)
+            476 LOAD_CONST               4 (0)
+            478 BINARY_SUBSCR
+            482 LOAD_CONST               5 ('secret')
+            484 BINARY_SUBSCR
+            488 LOAD_FAST                0 (self)
+            490 STORE_ATTR               6 (class_secret)
+
+141     >>  500 RETURN_CONST             6 (True)
+        >>  502 SWAP                     2
+            504 POP_TOP
+
+134         506 SWAP                     2
+            508 STORE_FAST               3 (item)
+            510 RERAISE                  0
+ExceptionTable:
+  172 to 224 -> 502 [2]
+  228 to 234 -> 502 [2]
+
+Disassembly of <code object StudentConfig, file "shared\config.py", line 144>:
+144           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('StudentConfig')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+146          12 LOAD_CONST               1 (False)
+             14 STORE_NAME               3 (initialized)
+             16 LOAD_CONST               2 ('bool')
+             18 LOAD_NAME                4 (__annotations__)
+             20 LOAD_CONST               3 ('initialized')
+             22 STORE_SUBSCR
+
+147          26 LOAD_CONST               4 ('')
+             28 STORE_NAME               5 (admin_password_hash)
+             30 LOAD_CONST               5 ('str')
+             32 LOAD_NAME                4 (__annotations__)
+             34 LOAD_CONST               6 ('admin_password_hash')
+             36 STORE_SUBSCR
+
+148          40 LOAD_CONST               7 ('Cab-101')
+             42 STORE_NAME               6 (classroom_id)
+             44 LOAD_CONST               5 ('str')
+             46 LOAD_NAME                4 (__annotations__)
+             48 LOAD_CONST               8 ('classroom_id')
+             50 STORE_SUBSCR
+
+149          54 LOAD_CONST               4 ('')
+             56 STORE_NAME               7 (class_secret)
+             58 LOAD_CONST               5 ('str')
+             60 LOAD_NAME                4 (__annotations__)
+             62 LOAD_CONST               9 ('class_secret')
+             64 STORE_SUBSCR
+
+150          68 LOAD_CONST              10 (True)
+             70 STORE_NAME               8 (discovery_enabled)
+             72 LOAD_CONST               2 ('bool')
+             74 LOAD_NAME                4 (__annotations__)
+             76 LOAD_CONST              11 ('discovery_enabled')
+             78 STORE_SUBSCR
+
+151          82 LOAD_CONST              12 (45454)
+             84 STORE_NAME               9 (discovery_port)
+             86 LOAD_CONST              13 ('int')
+             88 LOAD_NAME                4 (__annotations__)
+             90 LOAD_CONST              14 ('discovery_port')
+             92 STORE_SUBSCR
+
+152          96 LOAD_CONST               4 ('')
+             98 STORE_NAME              10 (manual_host)
+            100 LOAD_CONST               5 ('str')
+            102 LOAD_NAME                4 (__annotations__)
+            104 LOAD_CONST              15 ('manual_host')
+            106 STORE_SUBSCR
+
+153         110 LOAD_CONST              16 (45455)
+            112 STORE_NAME              11 (manual_port)
+            114 LOAD_CONST              13 ('int')
+            116 LOAD_NAME                4 (__annotations__)
+            118 LOAD_CONST              17 ('manual_port')
+            120 STORE_SUBSCR
+
+154         124 LOAD_CONST               4 ('')
+            126 STORE_NAME              12 (last_server_host)
+            128 LOAD_CONST               5 ('str')
+            130 LOAD_NAME                4 (__annotations__)
+            132 LOAD_CONST              18 ('last_server_host')
+            134 STORE_SUBSCR
+
+155         138 LOAD_CONST               4 ('')
+            140 STORE_NAME              13 (last_server_name)
+            142 LOAD_CONST               5 ('str')
+            144 LOAD_NAME                4 (__annotations__)
+            146 LOAD_CONST              19 ('last_server_name')
+            148 STORE_SUBSCR
+
+156         152 LOAD_CONST              16 (45455)
+            154 STORE_NAME              14 (last_server_port)
+            156 LOAD_CONST              13 ('int')
+            158 LOAD_NAME                4 (__annotations__)
+            160 LOAD_CONST              20 ('last_server_port')
+            162 STORE_SUBSCR
+
+157         166 LOAD_CONST               4 ('')
+            168 STORE_NAME              15 (pinned_fingerprint)
+            170 LOAD_CONST               5 ('str')
+            172 LOAD_NAME                4 (__annotations__)
+            174 LOAD_CONST              21 ('pinned_fingerprint')
+            176 STORE_SUBSCR
+
+158         180 LOAD_CONST              22 ('Ctrl+Alt+Shift+M')
+            182 STORE_NAME              16 (hotkey)
+            184 LOAD_CONST               5 ('str')
+            186 LOAD_NAME                4 (__annotations__)
+            188 LOAD_CONST              23 ('hotkey')
+            190 STORE_SUBSCR
+
+159         194 LOAD_CONST               4 ('')
+            196 STORE_NAME              17 (display_name)
+            198 LOAD_CONST               5 ('str')
+            200 LOAD_NAME                4 (__annotations__)
+            202 LOAD_CONST              24 ('display_name')
+            204 STORE_SUBSCR
+            208 RETURN_CONST            25 (None)
+
+Disassembly of <code object load_config, file "shared\config.py", line 162>:
+162           0 RESUME                   0
+
+164           2 LOAD_FAST                0 (path)
+              4 LOAD_ATTR                1 (NULL|self + exists)
+             24 CALL                     0
+             32 POP_JUMP_IF_TRUE         7 (to 48)
+
+165          34 PUSH_NULL
+             36 LOAD_FAST                1 (cls)
+             38 CALL                     0
+             46 RETURN_VALUE
+
+166     >>   48 NOP
+
+167          50 LOAD_GLOBAL              3 (NULL + json)
+             60 LOAD_ATTR                4 (loads)
+             80 LOAD_FAST                0 (path)
+             82 LOAD_ATTR                7 (NULL|self + read_text)
+            102 LOAD_CONST               1 ('utf-8')
+            104 KW_NAMES                 2 (('encoding',))
+            106 CALL                     1
+            114 CALL                     1
+            122 STORE_FAST               2 (raw)
+
+170         124 LOAD_GLOBAL             13 (NULL + isinstance)
+            134 LOAD_FAST                2 (raw)
+            136 LOAD_GLOBAL             14 (dict)
+            146 CALL                     2
+            154 POP_JUMP_IF_TRUE         7 (to 170)
+
+171         156 PUSH_NULL
+            158 LOAD_FAST                1 (cls)
+            160 CALL                     0
+            168 RETURN_VALUE
+
+172     >>  170 LOAD_FAST                2 (raw)
+            172 LOAD_ATTR               17 (NULL|self + items)
+            192 CALL                     0
+            200 GET_ITER
+            202 LOAD_FAST_AND_CLEAR      3 (k)
+            204 LOAD_FAST_AND_CLEAR      4 (v)
+            206 SWAP                     3
+            208 BUILD_MAP                0
+            210 SWAP                     2
+        >>  212 FOR_ITER                23 (to 262)
+            216 UNPACK_SEQUENCE          2
+            220 STORE_FAST               3 (k)
+            222 STORE_FAST               4 (v)
+            224 LOAD_FAST                3 (k)
+            226 LOAD_FAST                1 (cls)
+            228 LOAD_ATTR               18 (__dataclass_fields__)
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_TRUE         1 (to 254)
+            252 JUMP_BACKWARD           21 (to 212)
+        >>  254 LOAD_FAST                3 (k)
+            256 LOAD_FAST                4 (v)
+            258 MAP_ADD                  2
+            260 JUMP_BACKWARD           25 (to 212)
+        >>  262 END_FOR
+            264 STORE_FAST               5 (allowed)
+            266 STORE_FAST               3 (k)
+            268 STORE_FAST               4 (v)
+
+173         270 PUSH_NULL
+            272 LOAD_FAST                1 (cls)
+            274 LOAD_CONST               3 (())
+            276 BUILD_MAP                0
+            278 LOAD_FAST                5 (allowed)
+            280 DICT_MERGE               1
+            282 CALL_FUNCTION_EX         1
+            284 RETURN_VALUE
+        >>  286 PUSH_EXC_INFO
+
+168         288 LOAD_GLOBAL              8 (OSError)
+            298 LOAD_GLOBAL              2 (json)
+            308 LOAD_ATTR               10 (JSONDecodeError)
+            328 BUILD_TUPLE              2
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE       10 (to 354)
+            334 POP_TOP
+
+169         336 PUSH_NULL
+            338 LOAD_FAST                1 (cls)
+            340 CALL                     0
+            348 SWAP                     2
+            350 POP_EXCEPT
+            352 RETURN_VALUE
+
+168     >>  354 RERAISE                  0
+        >>  356 COPY                     3
+            358 POP_EXCEPT
+            360 RERAISE                  1
+        >>  362 SWAP                     2
+            364 POP_TOP
+
+172         366 SWAP                     3
+            368 STORE_FAST               4 (v)
+            370 STORE_FAST               3 (k)
+            372 RERAISE                  0
+ExceptionTable:
+  50 to 122 -> 286 [0]
+  208 to 250 -> 362 [3]
+  254 to 262 -> 362 [3]
+  286 to 348 -> 356 [1] lasti
+  354 to 354 -> 356 [1] lasti
+
+Disassembly of <code object save_config, file "shared\config.py", line 176>:
+176           0 RESUME                   0
+
+178           2 LOAD_FAST                0 (path)
+              4 LOAD_ATTR                0 (parent)
+             24 LOAD_ATTR                3 (NULL|self + mkdir)
+             44 LOAD_CONST               1 (True)
+             46 LOAD_CONST               1 (True)
+             48 KW_NAMES                 2 (('parents', 'exist_ok'))
+             50 CALL                     2
+             58 POP_TOP
+
+179          60 LOAD_FAST                0 (path)
+             62 LOAD_ATTR                5 (NULL|self + with_suffix)
+             82 LOAD_CONST               3 ('.tmp')
+             84 CALL                     1
+             92 STORE_FAST               2 (tmp_path)
+
+180          94 LOAD_FAST                2 (tmp_path)
+             96 LOAD_ATTR                7 (NULL|self + write_text)
+
+181         116 LOAD_GLOBAL              9 (NULL + json)
+            126 LOAD_ATTR               10 (dumps)
+            146 LOAD_GLOBAL             13 (NULL + asdict)
+            156 LOAD_FAST                1 (cfg)
+            158 CALL                     1
+            166 LOAD_CONST               4 (False)
+            168 LOAD_CONST               5 (2)
+            170 KW_NAMES                 6 (('ensure_ascii', 'indent'))
+            172 CALL                     3
+
+182         180 LOAD_CONST               7 ('utf-8')
+
+180         182 KW_NAMES                 8 (('encoding',))
+            184 CALL                     2
+            192 POP_TOP
+
+184         194 LOAD_FAST                2 (tmp_path)
+            196 LOAD_ATTR               15 (NULL|self + replace)
+            216 LOAD_FAST                0 (path)
+            218 CALL                     1
+            226 POP_TOP
+            228 RETURN_CONST             9 (None)

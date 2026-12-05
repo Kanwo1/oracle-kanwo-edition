@@ -1,0 +1,1199 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('System tray controller for the Student background agent.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Path',))
+             30 IMPORT_NAME              4 (pathlib)
+             32 IMPORT_FROM              5 (Path)
+             34 STORE_NAME               5 (Path)
+             36 POP_TOP
+
+  8          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               5 (('QObject', 'Qt', 'Signal'))
+             42 IMPORT_NAME              6 (PySide6.QtCore)
+             44 IMPORT_FROM              7 (QObject)
+             46 STORE_NAME               7 (QObject)
+             48 IMPORT_FROM              8 (Qt)
+             50 STORE_NAME               8 (Qt)
+             52 IMPORT_FROM              9 (Signal)
+             54 STORE_NAME               9 (Signal)
+             56 POP_TOP
+
+  9          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               6 (('QAction',))
+             62 IMPORT_NAME             10 (PySide6.QtGui)
+             64 IMPORT_FROM             11 (QAction)
+             66 STORE_NAME              11 (QAction)
+             68 POP_TOP
+
+ 10          70 LOAD_CONST               1 (0)
+             72 LOAD_CONST               7 (('QApplication', 'QMenu', 'QMessageBox', 'QSystemTrayIcon'))
+             74 IMPORT_NAME             12 (PySide6.QtWidgets)
+             76 IMPORT_FROM             13 (QApplication)
+             78 STORE_NAME              13 (QApplication)
+             80 IMPORT_FROM             14 (QMenu)
+             82 STORE_NAME              14 (QMenu)
+             84 IMPORT_FROM             15 (QMessageBox)
+             86 STORE_NAME              15 (QMessageBox)
+             88 IMPORT_FROM             16 (QSystemTrayIcon)
+             90 STORE_NAME              16 (QSystemTrayIcon)
+             92 POP_TOP
+
+ 12          94 LOAD_CONST               1 (0)
+             96 LOAD_CONST               8 (('StudentConfig', 'save_config'))
+             98 IMPORT_NAME             17 (shared.config)
+            100 IMPORT_FROM             18 (StudentConfig)
+            102 STORE_NAME              18 (StudentConfig)
+            104 IMPORT_FROM             19 (save_config)
+            106 STORE_NAME              19 (save_config)
+            108 POP_TOP
+
+ 13         110 LOAD_CONST               1 (0)
+            112 LOAD_CONST               9 (('CommandRouter',))
+            114 IMPORT_NAME             20 (student_app.handlers.router)
+            116 IMPORT_FROM             21 (CommandRouter)
+            118 STORE_NAME              21 (CommandRouter)
+            120 POP_TOP
+
+ 14         122 LOAD_CONST               1 (0)
+            124 LOAD_CONST              10 (('StudentClient',))
+            126 IMPORT_NAME             22 (student_app.network.client)
+            128 IMPORT_FROM             23 (StudentClient)
+            130 STORE_NAME              23 (StudentClient)
+            132 POP_TOP
+
+ 15         134 LOAD_CONST               1 (0)
+            136 LOAD_CONST              11 (('DemoViewerOverlay',))
+            138 IMPORT_NAME             24 (student_app.ui.demo_overlay)
+            140 IMPORT_FROM             25 (DemoViewerOverlay)
+            142 STORE_NAME              25 (DemoViewerOverlay)
+            144 POP_TOP
+
+ 16         146 LOAD_CONST               1 (0)
+            148 LOAD_CONST              12 (('StudentPasswordPrompt', 'StudentSettingsDialog'))
+            150 IMPORT_NAME             26 (student_app.ui.dialogs)
+            152 IMPORT_FROM             27 (StudentPasswordPrompt)
+            154 STORE_NAME              27 (StudentPasswordPrompt)
+            156 IMPORT_FROM             28 (StudentSettingsDialog)
+            158 STORE_NAME              28 (StudentSettingsDialog)
+            160 POP_TOP
+
+ 17         162 LOAD_CONST               1 (0)
+            164 LOAD_CONST              13 (('Win32GlobalHotkey',))
+            166 IMPORT_NAME             29 (student_app.ui.hotkey)
+            168 IMPORT_FROM             30 (Win32GlobalHotkey)
+            170 STORE_NAME              30 (Win32GlobalHotkey)
+            172 POP_TOP
+
+ 18         174 LOAD_CONST               1 (0)
+            176 LOAD_CONST              14 (('ScreenLockOverlay',))
+            178 IMPORT_NAME             31 (student_app.ui.lock_overlay)
+            180 IMPORT_FROM             32 (ScreenLockOverlay)
+            182 STORE_NAME              32 (ScreenLockOverlay)
+            184 POP_TOP
+
+ 19         186 LOAD_CONST               1 (0)
+            188 LOAD_CONST              15 (('apply_window_chrome', 'make_app_icon', 'make_icon', 'make_status_icon'))
+            190 IMPORT_NAME             33 (teacher_app.ui.theme)
+            192 IMPORT_FROM             34 (apply_window_chrome)
+            194 STORE_NAME              34 (apply_window_chrome)
+            196 IMPORT_FROM             35 (make_app_icon)
+            198 STORE_NAME              35 (make_app_icon)
+            200 IMPORT_FROM             36 (make_icon)
+            202 STORE_NAME              36 (make_icon)
+            204 IMPORT_FROM             37 (make_status_icon)
+            206 STORE_NAME              37 (make_status_icon)
+            208 POP_TOP
+
+ 27         210 PUSH_NULL
+            212 LOAD_BUILD_CLASS
+            214 LOAD_CONST              16 (<code object StudentSignals, file "student_app\ui\tray_agent.py", line 27>)
+            216 MAKE_FUNCTION            0
+            218 LOAD_CONST              17 ('StudentSignals')
+            220 LOAD_NAME                7 (QObject)
+            222 CALL                     3
+            230 STORE_NAME              38 (StudentSignals)
+
+ 37         232 PUSH_NULL
+            234 LOAD_BUILD_CLASS
+            236 LOAD_CONST              18 (<code object StudentTrayAgent, file "student_app\ui\tray_agent.py", line 37>)
+            238 MAKE_FUNCTION            0
+            240 LOAD_CONST              19 ('StudentTrayAgent')
+            242 LOAD_NAME                7 (QObject)
+            244 CALL                     3
+            252 STORE_NAME              39 (StudentTrayAgent)
+            254 RETURN_CONST             3 (None)
+
+Disassembly of <code object StudentSignals, file "student_app\ui\tray_agent.py", line 27>:
+ 27           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('StudentSignals')
+              8 STORE_NAME               2 (__qualname__)
+
+ 28          10 PUSH_NULL
+             12 LOAD_NAME                3 (Signal)
+             14 LOAD_NAME                4 (str)
+             16 LOAD_NAME                4 (str)
+             18 CALL                     2
+             26 STORE_NAME               5 (state_changed)
+
+ 29          28 PUSH_NULL
+             30 LOAD_NAME                3 (Signal)
+             32 LOAD_NAME                4 (str)
+             34 CALL                     1
+             42 STORE_NAME               6 (lock_screen)
+
+ 30          44 PUSH_NULL
+             46 LOAD_NAME                3 (Signal)
+             48 CALL                     0
+             56 STORE_NAME               7 (unlock_screen)
+
+ 31          58 PUSH_NULL
+             60 LOAD_NAME                3 (Signal)
+             62 LOAD_NAME                4 (str)
+             64 LOAD_NAME                4 (str)
+             66 CALL                     2
+             74 STORE_NAME               8 (show_message)
+
+ 32          76 PUSH_NULL
+             78 LOAD_NAME                3 (Signal)
+             80 LOAD_NAME                9 (bool)
+             82 LOAD_NAME                4 (str)
+             84 LOAD_NAME                9 (bool)
+             86 CALL                     3
+             94 STORE_NAME              10 (demo_control)
+
+ 33          96 PUSH_NULL
+             98 LOAD_NAME                3 (Signal)
+            100 LOAD_NAME               11 (bytes)
+            102 CALL                     1
+            110 STORE_NAME              12 (demo_frame)
+
+ 34         112 PUSH_NULL
+            114 LOAD_NAME                3 (Signal)
+            116 CALL                     0
+            124 STORE_NAME              13 (hotkey_triggered)
+            126 RETURN_CONST             1 (None)
+
+Disassembly of <code object StudentTrayAgent, file "student_app\ui\tray_agent.py", line 37>:
+              0 MAKE_CELL                0 (__class__)
+
+ 37           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('StudentTrayAgent')
+             10 STORE_NAME               2 (__qualname__)
+
+ 38          12 LOAD_CONST               1 ('Background tray agent with global hotkey, password protection, and lock overlay.')
+             14 STORE_NAME               3 (__doc__)
+
+ 45          16 NOP
+
+ 40          18 LOAD_CONST              15 ((None,))
+
+ 42          20 NOP
+
+ 40          22 NOP
+
+ 43          24 NOP
+
+ 40          26 NOP
+
+ 44          28 NOP
+
+ 40          30 NOP
+
+ 45          32 NOP
+
+ 40          34 NOP
+
+ 46          36 NOP
+
+ 40          38 LOAD_CONST              16 (('app', 'QApplication', 'config', 'StudentConfig', 'config_path', 'Path', 'loop', 'asyncio.AbstractEventLoop | None', 'return', 'None'))
+             40 LOAD_CLOSURE             0 (__class__)
+             42 BUILD_TUPLE              1
+             44 LOAD_CONST               2 (<code object __init__, file "student_app\ui\tray_agent.py", line 40>)
+             46 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             48 STORE_NAME               4 (__init__)
+
+108          50 LOAD_CONST              17 (('return', 'None'))
+             52 LOAD_CONST               3 (<code object start, file "student_app\ui\tray_agent.py", line 108>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               5 (start)
+
+111          58 LOAD_CONST              18 (('reason', 'QSystemTrayIcon.ActivationReason', 'return', 'None'))
+             60 LOAD_CONST               4 (<code object _on_tray_activated, file "student_app\ui\tray_agent.py", line 111>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME               6 (_on_tray_activated)
+
+115          66 LOAD_CONST              19 (('state', 'str', 'detail', 'str', 'return', 'None'))
+             68 LOAD_CONST               5 (<code object _on_state_changed, file "student_app\ui\tray_agent.py", line 115>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME               7 (_on_state_changed)
+
+131          74 LOAD_CONST              20 (('message', 'str', 'return', 'None'))
+             76 LOAD_CONST               6 (<code object _on_lock_screen, file "student_app\ui\tray_agent.py", line 131>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME               8 (_on_lock_screen)
+
+135          82 LOAD_CONST              17 (('return', 'None'))
+             84 LOAD_CONST               7 (<code object _on_unlock_screen, file "student_app\ui\tray_agent.py", line 135>)
+             86 MAKE_FUNCTION            4 (annotations)
+             88 STORE_NAME               9 (_on_unlock_screen)
+
+138          90 LOAD_CONST              21 (('active', 'bool', 'title', 'str', 'fullscreen', 'bool', 'return', 'None'))
+             92 LOAD_CONST               8 (<code object _on_demo_control, file "student_app\ui\tray_agent.py", line 138>)
+             94 MAKE_FUNCTION            4 (annotations)
+             96 STORE_NAME              10 (_on_demo_control)
+
+145          98 LOAD_CONST              22 (('jpeg_bytes', 'bytes', 'return', 'None'))
+            100 LOAD_CONST               9 (<code object _on_demo_frame, file "student_app\ui\tray_agent.py", line 145>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              11 (_on_demo_frame)
+
+148         106 LOAD_CONST              23 (('title', 'str', 'text', 'str', 'return', 'None'))
+            108 LOAD_CONST              10 (<code object _on_show_message, file "student_app\ui\tray_agent.py", line 148>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              12 (_on_show_message)
+
+158         114 LOAD_CONST              17 (('return', 'None'))
+            116 LOAD_CONST              11 (<code object _open_protected_settings, file "student_app\ui\tray_agent.py", line 158>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              13 (_open_protected_settings)
+
+197         122 LOAD_CONST              17 (('return', 'None'))
+            124 LOAD_CONST              12 (<code object _schedule, file "student_app\ui\tray_agent.py", line 197>)
+            126 MAKE_FUNCTION            4 (annotations)
+            128 STORE_NAME              14 (_schedule)
+
+201         130 LOAD_CONST              17 (('return', 'None'))
+            132 LOAD_CONST              13 (<code object _request_protected_exit, file "student_app\ui\tray_agent.py", line 201>)
+            134 MAKE_FUNCTION            4 (annotations)
+            136 STORE_NAME              15 (_request_protected_exit)
+
+215         138 LOAD_CONST              17 (('return', 'None'))
+            140 LOAD_CONST              14 (<code object _shutdown, file "student_app\ui\tray_agent.py", line 215>)
+            142 MAKE_FUNCTION            4 (annotations)
+            144 STORE_NAME              16 (_shutdown)
+            146 LOAD_CLOSURE             0 (__class__)
+            148 COPY                     1
+            150 STORE_NAME              17 (__classcell__)
+            152 RETURN_VALUE
+
+Disassembly of <code object __init__, file "student_app\ui\tray_agent.py", line 40>:
+              0 COPY_FREE_VARS           1
+
+ 40           2 RESUME                   0
+
+ 47           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               8 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 CALL                     0
+             30 POP_TOP
+
+ 48          32 LOAD_FAST                1 (app)
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (app)
+
+ 49          46 LOAD_FAST                2 (config)
+             48 LOAD_FAST                0 (self)
+             50 STORE_ATTR               3 (config)
+
+ 50          60 LOAD_FAST                3 (config_path)
+             62 LOAD_FAST                0 (self)
+             64 STORE_ATTR               4 (config_path)
+
+ 51          74 LOAD_FAST                4 (loop)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               5 (_loop)
+
+ 52          88 LOAD_CONST               1 (False)
+             90 LOAD_FAST                0 (self)
+             92 STORE_ATTR               6 (_dialog_open)
+
+ 54         102 LOAD_GLOBAL             15 (NULL + StudentSignals)
+            112 CALL                     0
+            120 LOAD_FAST                0 (self)
+            122 STORE_ATTR               8 (signals)
+
+ 55         132 LOAD_FAST                0 (self)
+            134 LOAD_ATTR               16 (signals)
+            154 LOAD_ATTR               18 (state_changed)
+            174 LOAD_ATTR               21 (NULL|self + connect)
+            194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               22 (_on_state_changed)
+            216 CALL                     1
+            224 POP_TOP
+
+ 56         226 LOAD_FAST                0 (self)
+            228 LOAD_ATTR               16 (signals)
+            248 LOAD_ATTR               24 (lock_screen)
+            268 LOAD_ATTR               21 (NULL|self + connect)
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               26 (_on_lock_screen)
+            310 CALL                     1
+            318 POP_TOP
+
+ 57         320 LOAD_FAST                0 (self)
+            322 LOAD_ATTR               16 (signals)
+            342 LOAD_ATTR               28 (unlock_screen)
+            362 LOAD_ATTR               21 (NULL|self + connect)
+            382 LOAD_FAST                0 (self)
+            384 LOAD_ATTR               30 (_on_unlock_screen)
+            404 CALL                     1
+            412 POP_TOP
+
+ 58         414 LOAD_FAST                0 (self)
+            416 LOAD_ATTR               16 (signals)
+            436 LOAD_ATTR               32 (show_message)
+            456 LOAD_ATTR               21 (NULL|self + connect)
+            476 LOAD_FAST                0 (self)
+            478 LOAD_ATTR               34 (_on_show_message)
+            498 CALL                     1
+            506 POP_TOP
+
+ 59         508 LOAD_FAST                0 (self)
+            510 LOAD_ATTR               16 (signals)
+            530 LOAD_ATTR               36 (demo_control)
+            550 LOAD_ATTR               21 (NULL|self + connect)
+            570 LOAD_FAST                0 (self)
+            572 LOAD_ATTR               38 (_on_demo_control)
+            592 CALL                     1
+            600 POP_TOP
+
+ 60         602 LOAD_FAST                0 (self)
+            604 LOAD_ATTR               16 (signals)
+            624 LOAD_ATTR               40 (demo_frame)
+            644 LOAD_ATTR               21 (NULL|self + connect)
+            664 LOAD_FAST                0 (self)
+            666 LOAD_ATTR               42 (_on_demo_frame)
+            686 CALL                     1
+            694 POP_TOP
+
+ 61         696 LOAD_FAST                0 (self)
+            698 LOAD_ATTR               16 (signals)
+            718 LOAD_ATTR               44 (hotkey_triggered)
+            738 LOAD_ATTR               21 (NULL|self + connect)
+            758 LOAD_FAST                0 (self)
+            760 LOAD_ATTR               46 (_open_protected_settings)
+            780 CALL                     1
+            788 POP_TOP
+
+ 63         790 LOAD_GLOBAL             49 (NULL + ScreenLockOverlay)
+            800 LOAD_FAST                2 (config)
+            802 LOAD_ATTR               50 (hotkey)
+            822 COPY                     1
+            824 POP_JUMP_IF_TRUE         2 (to 830)
+            826 POP_TOP
+            828 LOAD_CONST               2 ('Ctrl+Alt+Shift+M')
+        >>  830 CALL                     1
+            838 LOAD_FAST                0 (self)
+            840 STORE_ATTR              26 (lock_overlay)
+
+ 64         850 LOAD_GLOBAL             55 (NULL + DemoViewerOverlay)
+            860 LOAD_FAST                2 (config)
+            862 LOAD_ATTR               50 (hotkey)
+            882 COPY                     1
+            884 POP_JUMP_IF_TRUE         2 (to 890)
+            886 POP_TOP
+            888 LOAD_CONST               2 ('Ctrl+Alt+Shift+M')
+        >>  890 CALL                     1
+            898 LOAD_FAST                0 (self)
+            900 STORE_ATTR              28 (demo_overlay)
+
+ 66         910 LOAD_GLOBAL             59 (NULL + CommandRouter)
+
+ 67         920 LOAD_FAST                0 (self)
+            922 LOAD_ATTR               16 (signals)
+            942 LOAD_ATTR               24 (lock_screen)
+            962 LOAD_ATTR               60 (emit)
+
+ 68         982 LOAD_FAST                0 (self)
+            984 LOAD_ATTR               16 (signals)
+           1004 LOAD_ATTR               28 (unlock_screen)
+           1024 LOAD_ATTR               60 (emit)
+
+ 69        1044 LOAD_FAST                0 (self)
+           1046 LOAD_ATTR               16 (signals)
+           1066 LOAD_ATTR               32 (show_message)
+           1086 LOAD_ATTR               60 (emit)
+
+ 66        1106 KW_NAMES                 3 (('on_lock_screen', 'on_unlock_screen', 'on_show_message'))
+           1108 CALL                     3
+           1116 LOAD_FAST                0 (self)
+           1118 STORE_ATTR              31 (router)
+
+ 71        1128 LOAD_GLOBAL             65 (NULL + StudentClient)
+
+ 72        1138 LOAD_FAST                2 (config)
+
+ 73        1140 LOAD_FAST                3 (config_path)
+
+ 74        1142 LOAD_FAST                0 (self)
+           1144 LOAD_ATTR               62 (router)
+
+ 75        1164 LOAD_FAST                0 (self)
+           1166 LOAD_ATTR               16 (signals)
+           1186 LOAD_ATTR               18 (state_changed)
+           1206 LOAD_ATTR               60 (emit)
+
+ 76        1226 LOAD_FAST                0 (self)
+           1228 LOAD_ATTR               16 (signals)
+           1248 LOAD_ATTR               36 (demo_control)
+           1268 LOAD_ATTR               60 (emit)
+
+ 77        1288 LOAD_FAST                0 (self)
+           1290 LOAD_ATTR               16 (signals)
+           1310 LOAD_ATTR               40 (demo_frame)
+           1330 LOAD_ATTR               60 (emit)
+
+ 78        1350 LOAD_FAST                0 (self)
+           1352 LOAD_ATTR               10 (_loop)
+
+ 71        1372 KW_NAMES                 4 (('config', 'config_path', 'router', 'on_state_changed', 'on_demo_control', 'on_demo_frame', 'loop'))
+           1374 CALL                     7
+           1382 LOAD_FAST                0 (self)
+           1384 STORE_ATTR              33 (client)
+
+ 82        1394 LOAD_GLOBAL             69 (NULL + QSystemTrayIcon)
+           1404 LOAD_GLOBAL             71 (NULL + make_status_icon)
+           1414 LOAD_CONST               5 ('#FF9F0A')
+           1416 CALL                     1
+           1424 LOAD_FAST                0 (self)
+           1426 CALL                     2
+           1434 LOAD_FAST                0 (self)
+           1436 STORE_ATTR              36 (tray)
+
+ 83        1446 LOAD_FAST                0 (self)
+           1448 LOAD_ATTR               72 (tray)
+           1468 LOAD_ATTR               75 (NULL|self + setToolTip)
+           1488 LOAD_CONST               6 ('Classroom Student — запуск...')
+           1490 CALL                     1
+           1498 POP_TOP
+
+ 85        1500 LOAD_GLOBAL             77 (NULL + QMenu)
+           1510 CALL                     0
+           1518 STORE_FAST               5 (menu)
+
+ 86        1520 LOAD_GLOBAL             79 (NULL + QAction)
+           1530 LOAD_CONST               7 ('Статус: запуск...')
+           1532 LOAD_FAST                5 (menu)
+           1534 CALL                     2
+           1542 LOAD_FAST                0 (self)
+           1544 STORE_ATTR              40 (status_action)
+
+ 87        1554 LOAD_FAST                0 (self)
+           1556 LOAD_ATTR               80 (status_action)
+           1576 LOAD_ATTR               83 (NULL|self + setEnabled)
+           1596 LOAD_CONST               1 (False)
+           1598 CALL                     1
+           1606 POP_TOP
+
+ 88        1608 LOAD_FAST                5 (menu)
+           1610 LOAD_ATTR               85 (NULL|self + addAction)
+           1630 LOAD_FAST                0 (self)
+           1632 LOAD_ATTR               80 (status_action)
+           1652 CALL                     1
+           1660 POP_TOP
+
+ 89        1662 LOAD_FAST                5 (menu)
+           1664 LOAD_ATTR               87 (NULL|self + addSeparator)
+           1684 CALL                     0
+           1692 POP_TOP
+
+ 91        1694 LOAD_GLOBAL             79 (NULL + QAction)
+           1704 LOAD_GLOBAL             89 (NULL + make_icon)
+           1714 LOAD_CONST               8 ('settings')
+           1716 CALL                     1
+           1724 LOAD_CONST               9 ('Настройки (по паролю)...')
+           1726 LOAD_FAST                5 (menu)
+           1728 CALL                     3
+           1736 STORE_FAST               6 (settings_action)
+
+ 92        1738 LOAD_FAST                6 (settings_action)
+           1740 LOAD_ATTR               90 (triggered)
+           1760 LOAD_ATTR               21 (NULL|self + connect)
+           1780 LOAD_FAST                0 (self)
+           1782 LOAD_ATTR               46 (_open_protected_settings)
+           1802 CALL                     1
+           1810 POP_TOP
+
+ 93        1812 LOAD_FAST                5 (menu)
+           1814 LOAD_ATTR               85 (NULL|self + addAction)
+           1834 LOAD_FAST                6 (settings_action)
+           1836 CALL                     1
+           1844 POP_TOP
+
+ 95        1846 LOAD_GLOBAL             79 (NULL + QAction)
+           1856 LOAD_GLOBAL             89 (NULL + make_icon)
+           1866 LOAD_CONST              10 ('power')
+           1868 LOAD_CONST              11 ('#FF453A')
+           1870 CALL                     2
+           1878 LOAD_CONST              12 ('Выход (по паролю)...')
+           1880 LOAD_FAST                5 (menu)
+           1882 CALL                     3
+           1890 STORE_FAST               7 (exit_action)
+
+ 96        1892 LOAD_FAST                7 (exit_action)
+           1894 LOAD_ATTR               90 (triggered)
+           1914 LOAD_ATTR               21 (NULL|self + connect)
+           1934 LOAD_FAST                0 (self)
+           1936 LOAD_ATTR               92 (_request_protected_exit)
+           1956 CALL                     1
+           1964 POP_TOP
+
+ 97        1966 LOAD_FAST                5 (menu)
+           1968 LOAD_ATTR               85 (NULL|self + addAction)
+           1988 LOAD_FAST                7 (exit_action)
+           1990 CALL                     1
+           1998 POP_TOP
+
+ 99        2000 LOAD_FAST                0 (self)
+           2002 LOAD_ATTR               72 (tray)
+           2022 LOAD_ATTR               95 (NULL|self + setContextMenu)
+           2042 LOAD_FAST                5 (menu)
+           2044 CALL                     1
+           2052 POP_TOP
+
+100        2054 LOAD_FAST                0 (self)
+           2056 LOAD_ATTR               72 (tray)
+           2076 LOAD_ATTR               96 (activated)
+           2096 LOAD_ATTR               21 (NULL|self + connect)
+           2116 LOAD_FAST                0 (self)
+           2118 LOAD_ATTR               98 (_on_tray_activated)
+           2138 CALL                     1
+           2146 POP_TOP
+
+101        2148 LOAD_FAST                0 (self)
+           2150 LOAD_ATTR               72 (tray)
+           2170 LOAD_ATTR              101 (NULL|self + show)
+           2190 CALL                     0
+           2198 POP_TOP
+
+104        2200 LOAD_GLOBAL            103 (NULL + Win32GlobalHotkey)
+           2210 LOAD_CONST              13 (1)
+           2212 LOAD_FAST                0 (self)
+           2214 LOAD_ATTR               16 (signals)
+           2234 LOAD_ATTR               44 (hotkey_triggered)
+           2254 LOAD_ATTR               60 (emit)
+           2274 CALL                     2
+           2282 LOAD_FAST                0 (self)
+           2284 STORE_ATTR              25 (hotkey)
+
+105        2294 LOAD_FAST                0 (self)
+           2296 LOAD_ATTR                4 (app)
+           2316 LOAD_ATTR              105 (NULL|self + installNativeEventFilter)
+           2336 LOAD_FAST                0 (self)
+           2338 LOAD_ATTR               50 (hotkey)
+           2358 CALL                     1
+           2366 POP_TOP
+
+106        2368 LOAD_FAST                0 (self)
+           2370 LOAD_ATTR               50 (hotkey)
+           2390 LOAD_ATTR              107 (NULL|self + register)
+           2410 LOAD_FAST                0 (self)
+           2412 LOAD_ATTR                6 (config)
+           2432 LOAD_ATTR               50 (hotkey)
+           2452 COPY                     1
+           2454 POP_JUMP_IF_TRUE         2 (to 2460)
+           2456 POP_TOP
+           2458 LOAD_CONST               2 ('Ctrl+Alt+Shift+M')
+        >> 2460 CALL                     1
+           2468 POP_TOP
+           2470 RETURN_CONST             0 (None)
+
+Disassembly of <code object start, file "student_app\ui\tray_agent.py", line 108>:
+108           0 RESUME                   0
+
+109           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (client)
+             24 LOAD_ATTR                3 (NULL|self + start)
+             44 CALL                     0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_tray_activated, file "student_app\ui\tray_agent.py", line 111>:
+111           0 RESUME                   0
+
+112           2 LOAD_FAST                1 (reason)
+              4 LOAD_GLOBAL              0 (QSystemTrayIcon)
+             14 LOAD_ATTR                2 (ActivationReason)
+             34 LOAD_ATTR                4 (DoubleClick)
+             54 COMPARE_OP              40 (==)
+             58 POP_JUMP_IF_FALSE       17 (to 94)
+
+113          60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                7 (NULL|self + _open_protected_settings)
+             82 CALL                     0
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+112     >>   94 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_state_changed, file "student_app\ui\tray_agent.py", line 115>:
+115           0 RESUME                   0
+
+117           2 LOAD_CONST               1 ('#30D158')
+
+118           4 LOAD_CONST               2 ('#FF9F0A')
+
+119           6 LOAD_CONST               2 ('#FF9F0A')
+
+120           8 LOAD_CONST               3 ('#0A84FF')
+
+121          10 LOAD_CONST               2 ('#FF9F0A')
+
+122          12 LOAD_CONST               4 ('#FF453A')
+
+123          14 LOAD_CONST               4 ('#FF453A')
+
+124          16 LOAD_CONST               5 ('#64748B')
+
+116          18 LOAD_CONST               6 (('CONNECTED', 'DISCOVERING', 'CONNECTING', 'AUTHENTICATING', 'RECONNECTING', 'AUTH_ERROR', 'UNCONFIGURED', 'STOPPED'))
+             20 BUILD_CONST_KEY_MAP      8
+             22 STORE_FAST               3 (colors)
+
+126          24 LOAD_FAST                0 (self)
+             26 LOAD_ATTR                0 (tray)
+             46 LOAD_ATTR                3 (NULL|self + setIcon)
+             66 LOAD_GLOBAL              5 (NULL + make_status_icon)
+             76 LOAD_FAST                3 (colors)
+             78 LOAD_ATTR                7 (NULL|self + get)
+             98 LOAD_FAST                1 (state)
+            100 LOAD_CONST               5 ('#64748B')
+            102 CALL                     2
+            110 CALL                     1
+            118 CALL                     1
+            126 POP_TOP
+
+127         128 LOAD_FAST                2 (detail)
+            130 COPY                     1
+            132 POP_JUMP_IF_TRUE         2 (to 138)
+            134 POP_TOP
+            136 LOAD_FAST                1 (state)
+        >>  138 FORMAT_VALUE             0
+            140 LOAD_CONST               7 (' (')
+            142 LOAD_FAST                0 (self)
+            144 LOAD_ATTR                8 (config)
+            164 LOAD_ATTR               10 (classroom_id)
+            184 FORMAT_VALUE             0
+            186 LOAD_CONST               8 (')')
+            188 BUILD_STRING             4
+            190 STORE_FAST               4 (label)
+
+128         192 LOAD_FAST                0 (self)
+            194 LOAD_ATTR               12 (status_action)
+            214 LOAD_ATTR               15 (NULL|self + setText)
+            234 LOAD_FAST                4 (label)
+            236 CALL                     1
+            244 POP_TOP
+
+129         246 LOAD_FAST                0 (self)
+            248 LOAD_ATTR                0 (tray)
+            268 LOAD_ATTR               17 (NULL|self + setToolTip)
+            288 LOAD_CONST               9 ('Classroom Student — ')
+            290 LOAD_FAST                4 (label)
+            292 FORMAT_VALUE             0
+            294 BUILD_STRING             2
+            296 CALL                     1
+            304 POP_TOP
+            306 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_lock_screen, file "student_app\ui\tray_agent.py", line 131>:
+131           0 RESUME                   0
+
+132           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (lock_overlay)
+             24 LOAD_ATTR                3 (NULL|self + set_hotkey_hint)
+             44 LOAD_FAST                0 (self)
+             46 LOAD_ATTR                4 (config)
+             66 LOAD_ATTR                6 (hotkey)
+             86 COPY                     1
+             88 POP_JUMP_IF_TRUE         2 (to 94)
+             90 POP_TOP
+             92 LOAD_CONST               1 ('Ctrl+Alt+Shift+M')
+        >>   94 CALL                     1
+            102 POP_TOP
+
+133         104 LOAD_FAST                0 (self)
+            106 LOAD_ATTR                0 (lock_overlay)
+            126 LOAD_ATTR                9 (NULL|self + lock)
+            146 LOAD_FAST                1 (message)
+            148 CALL                     1
+            156 POP_TOP
+            158 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_unlock_screen, file "student_app\ui\tray_agent.py", line 135>:
+135           0 RESUME                   0
+
+136           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (lock_overlay)
+             24 LOAD_ATTR                3 (NULL|self + unlock)
+             44 CALL                     0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_demo_control, file "student_app\ui\tray_agent.py", line 138>:
+138           0 RESUME                   0
+
+139           2 LOAD_FAST                1 (active)
+              4 POP_JUMP_IF_FALSE       81 (to 168)
+
+140           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (demo_overlay)
+             28 LOAD_ATTR                3 (NULL|self + set_hotkey_hint)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (config)
+             70 LOAD_ATTR                6 (hotkey)
+             90 COPY                     1
+             92 POP_JUMP_IF_TRUE         2 (to 98)
+             94 POP_TOP
+             96 LOAD_CONST               1 ('Ctrl+Alt+Shift+M')
+        >>   98 CALL                     1
+            106 POP_TOP
+
+141         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                0 (demo_overlay)
+            130 LOAD_ATTR                9 (NULL|self + start_demo)
+            150 LOAD_FAST                2 (title)
+            152 LOAD_FAST                3 (fullscreen)
+            154 KW_NAMES                 2 (('title', 'fullscreen'))
+            156 CALL                     2
+            164 POP_TOP
+            166 RETURN_CONST             0 (None)
+
+143     >>  168 LOAD_FAST                0 (self)
+            170 LOAD_ATTR                0 (demo_overlay)
+            190 LOAD_ATTR               11 (NULL|self + stop_demo)
+            210 CALL                     0
+            218 POP_TOP
+            220 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_demo_frame, file "student_app\ui\tray_agent.py", line 145>:
+145           0 RESUME                   0
+
+146           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (demo_overlay)
+             24 LOAD_ATTR                3 (NULL|self + update_frame)
+             44 LOAD_FAST                1 (jpeg_bytes)
+             46 CALL                     1
+             54 POP_TOP
+             56 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_show_message, file "student_app\ui\tray_agent.py", line 148>:
+148           0 RESUME                   0
+
+149           2 LOAD_GLOBAL              1 (NULL + QMessageBox)
+             12 CALL                     0
+             20 STORE_FAST               3 (box)
+
+150          22 LOAD_FAST                3 (box)
+             24 LOAD_ATTR                3 (NULL|self + setWindowTitle)
+             44 LOAD_FAST                1 (title)
+             46 CALL                     1
+             54 POP_TOP
+
+151          56 LOAD_FAST                3 (box)
+             58 LOAD_ATTR                5 (NULL|self + setWindowIcon)
+             78 LOAD_GLOBAL              7 (NULL + make_app_icon)
+             88 LOAD_CONST               1 ('student')
+             90 CALL                     1
+             98 CALL                     1
+            106 POP_TOP
+
+152         108 LOAD_FAST                3 (box)
+            110 LOAD_ATTR                9 (NULL|self + setText)
+            130 LOAD_FAST                2 (text)
+            132 CALL                     1
+            140 POP_TOP
+
+153         142 LOAD_FAST                3 (box)
+            144 LOAD_ATTR               11 (NULL|self + setIcon)
+            164 LOAD_GLOBAL              0 (QMessageBox)
+            174 LOAD_ATTR               12 (Icon)
+            194 LOAD_ATTR               14 (Information)
+            214 CALL                     1
+            222 POP_TOP
+
+154         224 LOAD_FAST                3 (box)
+            226 LOAD_ATTR               17 (NULL|self + setWindowFlags)
+            246 LOAD_FAST                3 (box)
+            248 LOAD_ATTR               19 (NULL|self + windowFlags)
+            268 CALL                     0
+            276 LOAD_GLOBAL             20 (Qt)
+            286 LOAD_ATTR               22 (WindowType)
+            306 LOAD_ATTR               24 (WindowStaysOnTopHint)
+            326 BINARY_OP                7 (|)
+            330 CALL                     1
+            338 POP_TOP
+
+155         340 LOAD_GLOBAL             27 (NULL + apply_window_chrome)
+            350 LOAD_FAST                3 (box)
+            352 CALL                     1
+            360 POP_TOP
+
+156         362 LOAD_FAST                3 (box)
+            364 LOAD_ATTR               29 (NULL|self + exec)
+            384 CALL                     0
+            392 POP_TOP
+            394 RETURN_CONST             0 (None)
+
+Disassembly of <code object _open_protected_settings, file "student_app\ui\tray_agent.py", line 158>:
+158           0 RESUME                   0
+
+159           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_dialog_open)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+160          26 RETURN_CONST             0 (None)
+
+161     >>   28 LOAD_CONST               1 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (_dialog_open)
+
+162          42 NOP
+
+163          44 LOAD_GLOBAL              3 (NULL + StudentPasswordPrompt)
+
+164          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (config)
+             76 LOAD_ATTR                6 (admin_password_hash)
+
+165          96 LOAD_CONST               2 ('Открыть настройки рабочего места')
+
+163          98 CALL                     2
+            106 STORE_FAST               1 (prompt)
+
+167         108 LOAD_FAST                1 (prompt)
+            110 LOAD_ATTR                9 (NULL|self + exec)
+            130 CALL                     0
+            138 LOAD_GLOBAL              2 (StudentPasswordPrompt)
+            148 LOAD_ATTR               10 (DialogCode)
+            168 LOAD_ATTR               12 (Accepted)
+            188 COMPARE_OP              55 (!=)
+            192 POP_JUMP_IF_FALSE        9 (to 212)
+
+168         194 NOP
+
+195         196 LOAD_CONST               3 (False)
+            198 LOAD_FAST                0 (self)
+            200 STORE_ATTR               0 (_dialog_open)
+            210 RETURN_CONST             0 (None)
+
+172     >>  212 LOAD_FAST                0 (self)
+            214 LOAD_ATTR               14 (client)
+            234 LOAD_ATTR               16 (state_detail)
+            254 POP_JUMP_IF_FALSE       47 (to 350)
+
+171         256 LOAD_FAST                0 (self)
+            258 LOAD_ATTR               14 (client)
+            278 LOAD_ATTR               18 (state)
+            298 FORMAT_VALUE             0
+            300 LOAD_CONST               4 (' — ')
+            302 LOAD_FAST                0 (self)
+            304 LOAD_ATTR               14 (client)
+            324 LOAD_ATTR               16 (state_detail)
+            344 FORMAT_VALUE             0
+            346 BUILD_STRING             3
+            348 JUMP_FORWARD            21 (to 392)
+
+173     >>  350 LOAD_FAST                0 (self)
+            352 LOAD_ATTR               14 (client)
+            372 LOAD_ATTR               18 (state)
+
+170     >>  392 STORE_FAST               2 (status_str)
+
+175         394 LOAD_GLOBAL             21 (NULL + StudentSettingsDialog)
+
+176         404 LOAD_FAST                0 (self)
+            406 LOAD_ATTR                4 (config)
+
+177         426 LOAD_CONST               3 (False)
+
+178         428 LOAD_FAST                2 (status_str)
+
+175         430 KW_NAMES                 5 (('first_run', 'status_text'))
+            432 CALL                     3
+            440 STORE_FAST               3 (dlg)
+
+180         442 LOAD_FAST                3 (dlg)
+            444 LOAD_ATTR                9 (NULL|self + exec)
+            464 CALL                     0
+            472 LOAD_GLOBAL             20 (StudentSettingsDialog)
+            482 LOAD_ATTR               10 (DialogCode)
+            502 LOAD_ATTR               12 (Accepted)
+            522 COMPARE_OP              40 (==)
+            526 EXTENDED_ARG             1
+            528 POP_JUMP_IF_FALSE      353 (to 1236)
+
+181         530 LOAD_FAST                3 (dlg)
+            532 LOAD_ATTR               22 (exit_requested)
+            552 POP_JUMP_IF_FALSE       40 (to 634)
+
+182         554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               25 (NULL|self + _schedule)
+            576 LOAD_FAST                0 (self)
+            578 LOAD_ATTR               27 (NULL|self + _shutdown)
+            598 CALL                     0
+            606 CALL                     1
+            614 POP_TOP
+
+183         616 NOP
+
+195         618 LOAD_CONST               3 (False)
+            620 LOAD_FAST                0 (self)
+            622 STORE_ATTR               0 (_dialog_open)
+            632 RETURN_CONST             0 (None)
+
+184     >>  634 LOAD_FAST                3 (dlg)
+            636 LOAD_ATTR               28 (unlock_requested)
+            656 POP_JUMP_IF_FALSE       78 (to 814)
+
+185         658 LOAD_CONST               3 (False)
+            660 LOAD_FAST                0 (self)
+            662 LOAD_ATTR               30 (router)
+            682 STORE_ATTR              16 (screen_locked)
+
+186         692 LOAD_FAST                0 (self)
+            694 LOAD_ATTR               34 (lock_overlay)
+            714 LOAD_ATTR               37 (NULL|self + unlock)
+            734 CALL                     0
+            742 POP_TOP
+
+187         744 LOAD_FAST                0 (self)
+            746 LOAD_ATTR               38 (demo_overlay)
+            766 LOAD_ATTR               41 (NULL|self + stop_demo)
+            786 CALL                     0
+            794 POP_TOP
+
+188         796 NOP
+
+195         798 LOAD_CONST               3 (False)
+            800 LOAD_FAST                0 (self)
+            802 STORE_ATTR               0 (_dialog_open)
+            812 RETURN_CONST             0 (None)
+
+189     >>  814 LOAD_GLOBAL             43 (NULL + save_config)
+            824 LOAD_FAST                0 (self)
+            826 LOAD_ATTR               44 (config_path)
+            846 LOAD_FAST                0 (self)
+            848 LOAD_ATTR                4 (config)
+            868 CALL                     2
+            876 POP_TOP
+
+190         878 LOAD_FAST                0 (self)
+            880 LOAD_ATTR               46 (hotkey)
+            900 LOAD_ATTR               49 (NULL|self + register)
+            920 LOAD_FAST                0 (self)
+            922 LOAD_ATTR                4 (config)
+            942 LOAD_ATTR               46 (hotkey)
+            962 COPY                     1
+            964 POP_JUMP_IF_TRUE         2 (to 970)
+            966 POP_TOP
+            968 LOAD_CONST               6 ('Ctrl+Alt+Shift+M')
+        >>  970 CALL                     1
+            978 POP_TOP
+
+191         980 LOAD_FAST                0 (self)
+            982 LOAD_ATTR               34 (lock_overlay)
+           1002 LOAD_ATTR               51 (NULL|self + set_hotkey_hint)
+           1022 LOAD_FAST                0 (self)
+           1024 LOAD_ATTR                4 (config)
+           1044 LOAD_ATTR               46 (hotkey)
+           1064 COPY                     1
+           1066 POP_JUMP_IF_TRUE         2 (to 1072)
+           1068 POP_TOP
+           1070 LOAD_CONST               6 ('Ctrl+Alt+Shift+M')
+        >> 1072 CALL                     1
+           1080 POP_TOP
+
+192        1082 LOAD_FAST                0 (self)
+           1084 LOAD_ATTR               38 (demo_overlay)
+           1104 LOAD_ATTR               51 (NULL|self + set_hotkey_hint)
+           1124 LOAD_FAST                0 (self)
+           1126 LOAD_ATTR                4 (config)
+           1146 LOAD_ATTR               46 (hotkey)
+           1166 COPY                     1
+           1168 POP_JUMP_IF_TRUE         2 (to 1174)
+           1170 POP_TOP
+           1172 LOAD_CONST               6 ('Ctrl+Alt+Shift+M')
+        >> 1174 CALL                     1
+           1182 POP_TOP
+
+193        1184 LOAD_FAST                0 (self)
+           1186 LOAD_ATTR               14 (client)
+           1206 LOAD_ATTR               53 (NULL|self + trigger_reconnect)
+           1226 CALL                     0
+           1234 POP_TOP
+
+195     >> 1236 LOAD_CONST               3 (False)
+           1238 LOAD_FAST                0 (self)
+           1240 STORE_ATTR               0 (_dialog_open)
+           1250 RETURN_CONST             0 (None)
+        >> 1252 PUSH_EXC_INFO
+           1254 LOAD_CONST               3 (False)
+           1256 LOAD_FAST                0 (self)
+           1258 STORE_ATTR               0 (_dialog_open)
+           1268 RERAISE                  0
+        >> 1270 COPY                     3
+           1272 POP_EXCEPT
+           1274 RERAISE                  1
+ExceptionTable:
+  44 to 192 -> 1252 [0]
+  212 to 614 -> 1252 [0]
+  634 to 794 -> 1252 [0]
+  814 to 1234 -> 1252 [0]
+  1252 to 1268 -> 1270 [1] lasti
+
+Disassembly of <code object _schedule, file "student_app\ui\tray_agent.py", line 197>:
+197           0 RESUME                   0
+
+198           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_loop)
+             24 COPY                     1
+             26 POP_JUMP_IF_TRUE        20 (to 68)
+             28 POP_TOP
+             30 LOAD_GLOBAL              3 (NULL + asyncio)
+             40 LOAD_ATTR                4 (get_event_loop)
+             60 CALL                     0
+        >>   68 STORE_FAST               2 (loop)
+
+199          70 LOAD_FAST                2 (loop)
+             72 LOAD_ATTR                7 (NULL|self + create_task)
+             92 LOAD_FAST                1 (coro)
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+Disassembly of <code object _request_protected_exit, file "student_app\ui\tray_agent.py", line 201>:
+201           0 RESUME                   0
+
+202           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_dialog_open)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+203          26 RETURN_CONST             0 (None)
+
+204     >>   28 LOAD_CONST               1 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (_dialog_open)
+
+205          42 NOP
+
+206          44 LOAD_GLOBAL              3 (NULL + StudentPasswordPrompt)
+
+207          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (config)
+             76 LOAD_ATTR                6 (admin_password_hash)
+
+208          96 LOAD_CONST               2 ('Остановить и закрыть агент ученика')
+
+206          98 CALL                     2
+            106 STORE_FAST               1 (prompt)
+
+210         108 LOAD_FAST                1 (prompt)
+            110 LOAD_ATTR                9 (NULL|self + exec)
+            130 CALL                     0
+            138 LOAD_GLOBAL              2 (StudentPasswordPrompt)
+            148 LOAD_ATTR               10 (DialogCode)
+            168 LOAD_ATTR               12 (Accepted)
+            188 COMPARE_OP              40 (==)
+            192 POP_JUMP_IF_FALSE       31 (to 256)
+
+211         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               15 (NULL|self + _schedule)
+            216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR               17 (NULL|self + _shutdown)
+            238 CALL                     0
+            246 CALL                     1
+            254 POP_TOP
+
+213     >>  256 LOAD_CONST               3 (False)
+            258 LOAD_FAST                0 (self)
+            260 STORE_ATTR               0 (_dialog_open)
+            270 RETURN_CONST             0 (None)
+        >>  272 PUSH_EXC_INFO
+            274 LOAD_CONST               3 (False)
+            276 LOAD_FAST                0 (self)
+            278 STORE_ATTR               0 (_dialog_open)
+            288 RERAISE                  0
+        >>  290 COPY                     3
+            292 POP_EXCEPT
+            294 RERAISE                  1
+ExceptionTable:
+  44 to 254 -> 272 [0]
+  272 to 288 -> 290 [1] lasti
+
+Disassembly of <code object _shutdown, file "student_app\ui\tray_agent.py", line 215>:
+215           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+216           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (lock_overlay)
+             28 LOAD_ATTR                3 (NULL|self + unlock)
+             48 CALL                     0
+             56 POP_TOP
+
+217          58 LOAD_FAST                0 (self)
+             60 LOAD_ATTR                4 (demo_overlay)
+             80 LOAD_ATTR                7 (NULL|self + stop_demo)
+            100 CALL                     0
+            108 POP_TOP
+
+218         110 LOAD_FAST                0 (self)
+            112 LOAD_ATTR                8 (hotkey)
+            132 LOAD_ATTR               11 (NULL|self + unregister)
+            152 CALL                     0
+            160 POP_TOP
+
+219         162 LOAD_FAST                0 (self)
+            164 LOAD_ATTR               12 (client)
+            184 LOAD_ATTR               15 (NULL|self + stop)
+            204 CALL                     0
+            212 GET_AWAITABLE            0
+            214 LOAD_CONST               0 (None)
+        >>  216 SEND                     3 (to 226)
+            220 YIELD_VALUE              2
+            222 RESUME                   3
+            224 JUMP_BACKWARD_NO_INTERRUPT     5 (to 216)
+        >>  226 END_SEND
+            228 POP_TOP
+
+220         230 LOAD_FAST                0 (self)
+            232 LOAD_ATTR               16 (tray)
+            252 LOAD_ATTR               19 (NULL|self + hide)
+            272 CALL                     0
+            280 POP_TOP
+
+221         282 LOAD_FAST                0 (self)
+            284 LOAD_ATTR               20 (app)
+            304 LOAD_ATTR               23 (NULL|self + quit)
+            324 CALL                     0
+            332 POP_TOP
+            334 RETURN_CONST             0 (None)
+
+219     >>  336 CLEANUP_THROW
+            338 JUMP_BACKWARD           57 (to 226)
+        >>  340 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            342 RERAISE                  1
+ExceptionTable:
+  4 to 218 -> 340 [0] lasti
+  220 to 220 -> 336 [2]
+  222 to 336 -> 340 [0] lasti

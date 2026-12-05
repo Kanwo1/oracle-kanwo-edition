@@ -1,0 +1,3078 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Asyncio TLS client for the Student agent with auto-discovery and reconnect.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (contextlib)
+             32 STORE_NAME               4 (contextlib)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (getpass)
+             40 STORE_NAME               5 (getpass)
+
+  8          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (logging)
+             48 STORE_NAME               6 (logging)
+
+  9          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               3 (None)
+             54 IMPORT_NAME              7 (platform)
+             56 STORE_NAME               7 (platform)
+
+ 10          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               3 (None)
+             62 IMPORT_NAME              8 (socket)
+             64 STORE_NAME               8 (socket)
+
+ 11          66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               3 (None)
+             70 IMPORT_NAME              9 (time)
+             72 STORE_NAME               9 (time)
+
+ 12          74 LOAD_CONST               1 (0)
+             76 LOAD_CONST               3 (None)
+             78 IMPORT_NAME             10 (uuid)
+             80 STORE_NAME              10 (uuid)
+
+ 13          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               4 (('Path',))
+             86 IMPORT_NAME             11 (pathlib)
+             88 IMPORT_FROM             12 (Path)
+             90 STORE_NAME              12 (Path)
+             92 POP_TOP
+
+ 14          94 LOAD_CONST               1 (0)
+             96 LOAD_CONST               5 (('Callable',))
+             98 IMPORT_NAME             13 (typing)
+            100 IMPORT_FROM             14 (Callable)
+            102 STORE_NAME              14 (Callable)
+            104 POP_TOP
+
+ 16         106 LOAD_CONST               1 (0)
+            108 LOAD_CONST               6 (('StudentConfig', 'save_config'))
+            110 IMPORT_NAME             15 (shared.config)
+            112 IMPORT_FROM             16 (StudentConfig)
+            114 STORE_NAME              16 (StudentConfig)
+            116 IMPORT_FROM             17 (save_config)
+            118 STORE_NAME              17 (save_config)
+            120 POP_TOP
+
+ 17         122 LOAD_CONST               1 (0)
+            124 LOAD_CONST               7 (('MessageType', 'ProtocolError', 'ScreenMode', 'decode_json', 'pack_screen_frame', 'read_frame', 'send_json', 'send_raw', 'unpack_file_chunk'))
+            126 IMPORT_NAME             18 (shared.protocol)
+            128 IMPORT_FROM             19 (MessageType)
+            130 STORE_NAME              19 (MessageType)
+            132 IMPORT_FROM             20 (ProtocolError)
+            134 STORE_NAME              20 (ProtocolError)
+            136 IMPORT_FROM             21 (ScreenMode)
+            138 STORE_NAME              21 (ScreenMode)
+            140 IMPORT_FROM             22 (decode_json)
+            142 STORE_NAME              22 (decode_json)
+            144 IMPORT_FROM             23 (pack_screen_frame)
+            146 STORE_NAME              23 (pack_screen_frame)
+            148 IMPORT_FROM             24 (read_frame)
+            150 STORE_NAME              24 (read_frame)
+            152 IMPORT_FROM             25 (send_json)
+            154 STORE_NAME              25 (send_json)
+            156 IMPORT_FROM             26 (send_raw)
+            158 STORE_NAME              26 (send_raw)
+            160 IMPORT_FROM             27 (unpack_file_chunk)
+            162 STORE_NAME              27 (unpack_file_chunk)
+            164 POP_TOP
+
+ 28         166 LOAD_CONST               1 (0)
+            168 LOAD_CONST               8 (('compute_session_hmac', 'create_client_ssl_context', 'get_peer_cert_fingerprint'))
+            170 IMPORT_NAME             28 (shared.security)
+            172 IMPORT_FROM             29 (compute_session_hmac)
+            174 STORE_NAME              29 (compute_session_hmac)
+            176 IMPORT_FROM             30 (create_client_ssl_context)
+            178 STORE_NAME              30 (create_client_ssl_context)
+            180 IMPORT_FROM             31 (get_peer_cert_fingerprint)
+            182 STORE_NAME              31 (get_peer_cert_fingerprint)
+            184 POP_TOP
+
+ 33         186 LOAD_CONST               1 (0)
+            188 LOAD_CONST               9 (('FileTransferReceiver',))
+            190 IMPORT_NAME             32 (student_app.handlers.file_transfer)
+            192 IMPORT_FROM             33 (FileTransferReceiver)
+            194 STORE_NAME              33 (FileTransferReceiver)
+            196 POP_TOP
+
+ 34         198 LOAD_CONST               1 (0)
+            200 LOAD_CONST              10 (('handle_remote_input',))
+            202 IMPORT_NAME             34 (student_app.handlers.remote_input)
+            204 IMPORT_FROM             35 (handle_remote_input)
+            206 STORE_NAME              35 (handle_remote_input)
+            208 POP_TOP
+
+ 35         210 LOAD_CONST               1 (0)
+            212 LOAD_CONST              11 (('CommandRouter',))
+            214 IMPORT_NAME             36 (student_app.handlers.router)
+            216 IMPORT_FROM             37 (CommandRouter)
+            218 STORE_NAME              37 (CommandRouter)
+            220 POP_TOP
+
+ 36         222 LOAD_CONST               1 (0)
+            224 LOAD_CONST              12 (('capture_screen_jpeg', 'list_monitors'))
+            226 IMPORT_NAME             38 (student_app.handlers.screen_capture)
+            228 IMPORT_FROM             39 (capture_screen_jpeg)
+            230 STORE_NAME              39 (capture_screen_jpeg)
+            232 IMPORT_FROM             40 (list_monitors)
+            234 STORE_NAME              40 (list_monitors)
+            236 POP_TOP
+
+ 37         238 LOAD_CONST               1 (0)
+            240 LOAD_CONST              13 (('get_active_window_title', 'get_screen_resolution'))
+            242 IMPORT_NAME             41 (student_app.handlers.system_ops)
+            244 IMPORT_FROM             42 (get_active_window_title)
+            246 STORE_NAME              42 (get_active_window_title)
+            248 IMPORT_FROM             43 (get_screen_resolution)
+            250 STORE_NAME              43 (get_screen_resolution)
+            252 POP_TOP
+
+ 38         254 LOAD_CONST               1 (0)
+            256 LOAD_CONST              14 (('DiscoveredEndpoint', 'resolve_teacher_candidates'))
+            258 IMPORT_NAME             44 (student_app.network.discovery)
+            260 IMPORT_FROM             45 (DiscoveredEndpoint)
+            262 STORE_NAME              45 (DiscoveredEndpoint)
+            264 IMPORT_FROM             46 (resolve_teacher_candidates)
+            266 STORE_NAME              46 (resolve_teacher_candidates)
+            268 POP_TOP
+
+ 40         270 PUSH_NULL
+            272 LOAD_NAME                6 (logging)
+            274 LOAD_ATTR               94 (getLogger)
+            294 LOAD_CONST              15 ('classroom_manager.student.client')
+            296 CALL                     1
+            304 STORE_NAME              48 (logger)
+
+ 43         306 PUSH_NULL
+            308 LOAD_BUILD_CLASS
+            310 LOAD_CONST              16 (<code object StudentClient, file "student_app\network\client.py", line 43>)
+            312 MAKE_FUNCTION            0
+            314 LOAD_CONST              17 ('StudentClient')
+            316 CALL                     2
+            324 STORE_NAME              49 (StudentClient)
+            326 RETURN_CONST             3 (None)
+
+Disassembly of <code object StudentClient, file "student_app\network\client.py", line 43>:
+ 43           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('StudentClient')
+              8 STORE_NAME               2 (__qualname__)
+
+ 44          10 LOAD_CONST               1 ('Maintains an encrypted, auto-reconnecting link to the Teacher server.')
+             12 STORE_NAME               3 (__doc__)
+
+ 51          14 NOP
+
+ 52          16 NOP
+
+ 53          18 NOP
+
+ 54          20 NOP
+
+ 46          22 LOAD_CONST              15 ((None, None, None, None))
+
+ 48          24 NOP
+
+ 46          26 NOP
+
+ 49          28 NOP
+
+ 46          30 NOP
+
+ 50          32 NOP
+
+ 46          34 NOP
+
+ 51          36 NOP
+
+ 46          38 NOP
+
+ 52          40 NOP
+
+ 46          42 NOP
+
+ 53          44 NOP
+
+ 46          46 NOP
+
+ 54          48 NOP
+
+ 46          50 NOP
+
+ 55          52 NOP
+
+ 46          54 LOAD_CONST              16 (('config', 'StudentConfig', 'config_path', 'Path', 'router', 'CommandRouter', 'on_state_changed', 'Callable[[str, str], None] | None', 'on_demo_control', 'Callable[[bool, str, bool], None] | None', 'on_demo_frame', 'Callable[[bytes], None] | None', 'loop', 'asyncio.AbstractEventLoop | None', 'return', 'None'))
+             56 LOAD_CONST               3 (<code object __init__, file "student_app\network\client.py", line 46>)
+             58 MAKE_FUNCTION            5 (defaults, annotations)
+             60 STORE_NAME               4 (__init__)
+
+ 81          62 LOAD_NAME                5 (staticmethod)
+
+ 82          64 LOAD_CONST              17 (('path', 'Path', 'return', 'str'))
+             66 LOAD_CONST               4 (<code object _load_or_create_client_id, file "student_app\network\client.py", line 81>)
+             68 MAKE_FUNCTION            4 (annotations)
+
+ 81          70 CALL                     0
+
+ 82          78 STORE_NAME               6 (_load_or_create_client_id)
+
+ 92          80 LOAD_CONST              18 (('',))
+             82 LOAD_CONST              19 (('state', 'str', 'detail', 'str', 'return', 'None'))
+             84 LOAD_CONST               5 (<code object _set_state, file "student_app\network\client.py", line 92>)
+             86 MAKE_FUNCTION            5 (defaults, annotations)
+             88 STORE_NAME               7 (_set_state)
+
+ 98          90 LOAD_CONST              20 (('return', 'asyncio.AbstractEventLoop'))
+             92 LOAD_CONST               6 (<code object _get_loop, file "student_app\network\client.py", line 98>)
+             94 MAKE_FUNCTION            4 (annotations)
+             96 STORE_NAME               8 (_get_loop)
+
+106          98 LOAD_CONST              21 (('return', 'None'))
+            100 LOAD_CONST               7 (<code object start, file "student_app\network\client.py", line 106>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME               9 (start)
+
+113         106 LOAD_CONST              21 (('return', 'None'))
+            108 LOAD_CONST               8 (<code object stop, file "student_app\network\client.py", line 113>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              10 (stop)
+
+123         114 LOAD_CONST              21 (('return', 'None'))
+            116 LOAD_CONST               9 (<code object trigger_reconnect, file "student_app\network\client.py", line 123>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              11 (trigger_reconnect)
+
+129         122 LOAD_CONST              21 (('return', 'None'))
+            124 LOAD_CONST              10 (<code object _run_loop, file "student_app\network\client.py", line 129>)
+            126 MAKE_FUNCTION            4 (annotations)
+            128 STORE_NAME              12 (_run_loop)
+
+169         130 LOAD_CONST              22 (('ep', 'DiscoveredEndpoint', 'return', 'bool'))
+            132 LOAD_CONST              11 (<code object _connect_and_serve, file "student_app\network\client.py", line 169>)
+            134 MAKE_FUNCTION            4 (annotations)
+            136 STORE_NAME              13 (_connect_and_serve)
+
+316         138 NOP
+
+318         140 NOP
+
+316         142 NOP
+
+319         144 NOP
+
+316         146 NOP
+
+320         148 NOP
+
+316         150 NOP
+
+321         152 NOP
+
+316         154 LOAD_CONST              23 (('writer', 'asyncio.StreamWriter', 'write_lock', 'asyncio.Lock', 'req', 'dict', 'return', 'None'))
+            156 LOAD_CONST              12 (<code object _handle_cmd_request, file "student_app\network\client.py", line 316>)
+            158 MAKE_FUNCTION            4 (annotations)
+            160 STORE_NAME              14 (_handle_cmd_request)
+
+338         162 NOP
+
+340         164 NOP
+
+338         166 NOP
+
+341         168 NOP
+
+338         170 NOP
+
+342         172 NOP
+
+338         174 LOAD_CONST              24 (('writer', 'asyncio.StreamWriter', 'write_lock', 'asyncio.Lock', 'return', 'None'))
+            176 LOAD_CONST              13 (<code object _heartbeat_loop, file "student_app\network\client.py", line 338>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              15 (_heartbeat_loop)
+
+357         182 NOP
+
+359         184 NOP
+
+357         186 NOP
+
+360         188 NOP
+
+357         190 NOP
+
+361         192 NOP
+
+357         194 LOAD_CONST              24 (('writer', 'asyncio.StreamWriter', 'write_lock', 'asyncio.Lock', 'return', 'None'))
+            196 LOAD_CONST              14 (<code object _screen_stream_loop, file "student_app\network\client.py", line 357>)
+            198 MAKE_FUNCTION            4 (annotations)
+            200 STORE_NAME              16 (_screen_stream_loop)
+            202 RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__, file "student_app\network\client.py", line 46>:
+ 46           0 RESUME                   0
+
+ 56           2 LOAD_FAST                1 (config)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (config)
+
+ 57          16 LOAD_FAST                2 (config_path)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (config_path)
+
+ 58          30 LOAD_FAST                3 (router)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (router)
+
+ 59          44 LOAD_FAST                4 (on_state_changed)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (on_state_changed)
+
+ 60          58 LOAD_FAST                5 (on_demo_control)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (on_demo_control)
+
+ 61          72 LOAD_FAST                6 (on_demo_frame)
+             74 LOAD_FAST                0 (self)
+             76 STORE_ATTR               5 (on_demo_frame)
+
+ 62          86 LOAD_FAST                7 (loop)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (_loop)
+
+ 64         100 LOAD_FAST                0 (self)
+            102 LOAD_ATTR               15 (NULL|self + _load_or_create_client_id)
+            122 LOAD_FAST                2 (config_path)
+            124 LOAD_ATTR               16 (parent)
+            144 LOAD_CONST               1 ('client_id.txt')
+            146 BINARY_OP               11 (/)
+            150 CALL                     1
+            158 LOAD_FAST                0 (self)
+            160 STORE_ATTR               9 (client_id)
+
+ 65         170 LOAD_CONST               2 (False)
+            172 LOAD_FAST                0 (self)
+            174 STORE_ATTR              10 (_running)
+
+ 66         184 LOAD_CONST               0 (None)
+            186 LOAD_FAST                0 (self)
+            188 STORE_ATTR              11 (_main_task)
+
+ 67         198 LOAD_GLOBAL             25 (NULL + asyncio)
+            208 LOAD_ATTR               26 (Event)
+            228 CALL                     0
+            236 LOAD_FAST                0 (self)
+            238 STORE_ATTR              14 (_wakeup_event)
+
+ 70         248 LOAD_GLOBAL             30 (ScreenMode)
+            258 LOAD_ATTR               32 (OFF)
+            278 LOAD_FAST                0 (self)
+            280 STORE_ATTR              17 (_screen_mode)
+
+ 71         290 LOAD_CONST               3 (1.0)
+            292 LOAD_FAST                0 (self)
+            294 STORE_ATTR              18 (_screen_fps)
+
+ 72         304 LOAD_CONST               4 (480)
+            306 LOAD_FAST                0 (self)
+            308 STORE_ATTR              19 (_screen_width)
+
+ 73         318 LOAD_CONST               5 (72)
+            320 LOAD_FAST                0 (self)
+            322 STORE_ATTR              20 (_screen_quality)
+
+ 74         332 LOAD_CONST               6 (1)
+            334 LOAD_FAST                0 (self)
+            336 STORE_ATTR              21 (_screen_monitor)
+
+ 75         346 LOAD_GLOBAL             25 (NULL + asyncio)
+            356 LOAD_ATTR               26 (Event)
+            376 CALL                     0
+            384 LOAD_FAST                0 (self)
+            386 STORE_ATTR              22 (_screen_event)
+
+ 77         396 LOAD_CONST               7 ('STOPPED')
+            398 LOAD_FAST                0 (self)
+            400 STORE_ATTR              23 (state)
+
+ 78         410 LOAD_CONST               8 ('')
+            412 LOAD_FAST                0 (self)
+            414 STORE_ATTR              24 (state_detail)
+
+ 79         424 LOAD_CONST               8 ('')
+            426 LOAD_FAST                0 (self)
+            428 STORE_ATTR              25 (connected_server)
+            438 RETURN_CONST             0 (None)
+
+Disassembly of <code object _load_or_create_client_id, file "student_app\network\client.py", line 81>:
+ 81           0 RESUME                   0
+
+ 83           2 LOAD_FAST                0 (path)
+              4 LOAD_ATTR                1 (NULL|self + exists)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       36 (to 106)
+
+ 84          34 LOAD_FAST                0 (path)
+             36 LOAD_ATTR                3 (NULL|self + read_text)
+             56 LOAD_CONST               1 ('utf-8')
+             58 KW_NAMES                 2 (('encoding',))
+             60 CALL                     1
+             68 LOAD_ATTR                5 (NULL|self + strip)
+             88 CALL                     0
+             96 STORE_FAST               1 (val)
+
+ 85          98 LOAD_FAST                1 (val)
+            100 POP_JUMP_IF_FALSE        2 (to 106)
+
+ 86         102 LOAD_FAST                1 (val)
+            104 RETURN_VALUE
+
+ 87     >>  106 LOAD_GLOBAL              7 (NULL + socket)
+            116 LOAD_ATTR                8 (gethostname)
+            136 CALL                     0
+            144 FORMAT_VALUE             0
+            146 LOAD_CONST               3 ('-')
+            148 LOAD_GLOBAL             11 (NULL + uuid)
+            158 LOAD_ATTR               12 (uuid4)
+            178 CALL                     0
+            186 LOAD_ATTR               14 (hex)
+            206 LOAD_CONST               0 (None)
+            208 LOAD_CONST               4 (8)
+            210 BINARY_SLICE
+            212 FORMAT_VALUE             0
+            214 BUILD_STRING             3
+            216 STORE_FAST               1 (val)
+
+ 88         218 LOAD_FAST                0 (path)
+            220 LOAD_ATTR               16 (parent)
+            240 LOAD_ATTR               19 (NULL|self + mkdir)
+            260 LOAD_CONST               5 (True)
+            262 LOAD_CONST               5 (True)
+            264 KW_NAMES                 6 (('parents', 'exist_ok'))
+            266 CALL                     2
+            274 POP_TOP
+
+ 89         276 LOAD_FAST                0 (path)
+            278 LOAD_ATTR               21 (NULL|self + write_text)
+            298 LOAD_FAST                1 (val)
+            300 LOAD_CONST               1 ('utf-8')
+            302 KW_NAMES                 2 (('encoding',))
+            304 CALL                     2
+            312 POP_TOP
+
+ 90         314 LOAD_FAST                1 (val)
+            316 RETURN_VALUE
+
+Disassembly of <code object _set_state, file "student_app\network\client.py", line 92>:
+ 92           0 RESUME                   0
+
+ 93           2 LOAD_FAST                1 (state)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (state)
+
+ 94          16 LOAD_FAST                2 (detail)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (state_detail)
+
+ 95          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                4 (on_state_changed)
+             52 POP_JUMP_IF_FALSE       19 (to 92)
+
+ 96          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                5 (NULL|self + on_state_changed)
+             76 LOAD_FAST                1 (state)
+             78 LOAD_FAST                2 (detail)
+             80 CALL                     2
+             88 POP_TOP
+             90 RETURN_CONST             0 (None)
+
+ 95     >>   92 RETURN_CONST             0 (None)
+
+Disassembly of <code object _get_loop, file "student_app\network\client.py", line 98>:
+ 98           0 RESUME                   0
+
+ 99           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_loop)
+             24 POP_JUMP_IF_NONE        12 (to 50)
+
+100          26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                0 (_loop)
+             48 RETURN_VALUE
+
+101     >>   50 NOP
+
+102          52 LOAD_GLOBAL              3 (NULL + asyncio)
+             62 LOAD_ATTR                4 (get_running_loop)
+             82 CALL                     0
+             90 RETURN_VALUE
+        >>   92 PUSH_EXC_INFO
+
+103          94 LOAD_GLOBAL              6 (RuntimeError)
+            104 CHECK_EXC_MATCH
+            106 POP_JUMP_IF_FALSE       23 (to 154)
+            108 POP_TOP
+
+104         110 LOAD_GLOBAL              3 (NULL + asyncio)
+            120 LOAD_ATTR                8 (get_event_loop)
+            140 CALL                     0
+            148 SWAP                     2
+            150 POP_EXCEPT
+            152 RETURN_VALUE
+
+103     >>  154 RERAISE                  0
+        >>  156 COPY                     3
+            158 POP_EXCEPT
+            160 RERAISE                  1
+ExceptionTable:
+  52 to 88 -> 92 [0]
+  92 to 148 -> 156 [1] lasti
+  154 to 154 -> 156 [1] lasti
+
+Disassembly of <code object start, file "student_app\network\client.py", line 106>:
+106           0 RESUME                   0
+
+107           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_running)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+108          26 RETURN_CONST             0 (None)
+
+109     >>   28 LOAD_CONST               1 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (_running)
+
+110          42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                2 (_wakeup_event)
+             64 LOAD_ATTR                5 (NULL|self + clear)
+             84 CALL                     0
+             92 POP_TOP
+
+111          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                7 (NULL|self + _get_loop)
+            116 CALL                     0
+            124 LOAD_ATTR                9 (NULL|self + create_task)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR               11 (NULL|self + _run_loop)
+            166 CALL                     0
+            174 CALL                     1
+            182 LOAD_FAST                0 (self)
+            184 STORE_ATTR               6 (_main_task)
+            194 RETURN_CONST             0 (None)
+
+Disassembly of <code object stop, file "student_app\network\client.py", line 113>:
+113           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+114           6 LOAD_CONST               1 (False)
+              8 LOAD_FAST                0 (self)
+             10 STORE_ATTR               0 (_running)
+
+115          20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                2 (_wakeup_event)
+             42 LOAD_ATTR                5 (NULL|self + set)
+             62 CALL                     0
+             70 POP_TOP
+
+116          72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                6 (_main_task)
+             94 POP_JUMP_IF_FALSE       97 (to 290)
+
+117          96 LOAD_FAST                0 (self)
+             98 LOAD_ATTR                6 (_main_task)
+            118 LOAD_ATTR                9 (NULL|self + cancel)
+            138 CALL                     0
+            146 POP_TOP
+
+118         148 LOAD_GLOBAL             11 (NULL + contextlib)
+            158 LOAD_ATTR               12 (suppress)
+            178 LOAD_GLOBAL             14 (asyncio)
+            188 LOAD_ATTR               16 (CancelledError)
+            208 CALL                     1
+            216 BEFORE_WITH
+            218 POP_TOP
+
+119         220 LOAD_FAST                0 (self)
+            222 LOAD_ATTR                6 (_main_task)
+            242 GET_AWAITABLE            0
+            244 LOAD_CONST               0 (None)
+        >>  246 SEND                     3 (to 256)
+            250 YIELD_VALUE              3
+            252 RESUME                   3
+            254 JUMP_BACKWARD_NO_INTERRUPT     5 (to 246)
+        >>  256 END_SEND
+            258 POP_TOP
+
+118         260 LOAD_CONST               0 (None)
+            262 LOAD_CONST               0 (None)
+            264 LOAD_CONST               0 (None)
+            266 CALL                     2
+            274 POP_TOP
+
+120     >>  276 LOAD_CONST               0 (None)
+            278 LOAD_FAST                0 (self)
+            280 STORE_ATTR               3 (_main_task)
+
+121     >>  290 LOAD_FAST                0 (self)
+            292 LOAD_ATTR               19 (NULL|self + _set_state)
+            312 LOAD_CONST               2 ('STOPPED')
+            314 LOAD_CONST               3 ('Агент остановлен')
+            316 CALL                     2
+            324 POP_TOP
+            326 RETURN_CONST             0 (None)
+
+119     >>  328 CLEANUP_THROW
+            330 JUMP_BACKWARD           38 (to 256)
+
+118     >>  332 PUSH_EXC_INFO
+            334 WITH_EXCEPT_START
+            336 POP_JUMP_IF_TRUE         1 (to 340)
+            338 RERAISE                  2
+        >>  340 POP_TOP
+            342 POP_EXCEPT
+            344 POP_TOP
+            346 POP_TOP
+            348 JUMP_BACKWARD           37 (to 276)
+        >>  350 COPY                     3
+            352 POP_EXCEPT
+            354 RERAISE                  1
+        >>  356 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            358 RERAISE                  1
+ExceptionTable:
+  4 to 216 -> 356 [0] lasti
+  218 to 248 -> 332 [1] lasti
+  250 to 250 -> 328 [3]
+  252 to 258 -> 332 [1] lasti
+  260 to 326 -> 356 [0] lasti
+  328 to 328 -> 332 [1] lasti
+  332 to 340 -> 350 [3] lasti
+  342 to 354 -> 356 [0] lasti
+
+Disassembly of <code object trigger_reconnect, file "student_app\network\client.py", line 123>:
+123           0 RESUME                   0
+
+125           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_main_task)
+             24 POP_JUMP_IF_FALSE      104 (to 234)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                0 (_main_task)
+             48 LOAD_ATTR                3 (NULL|self + done)
+             68 CALL                     0
+             76 POP_JUMP_IF_TRUE        77 (to 232)
+
+126          78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                0 (_main_task)
+            100 LOAD_ATTR                5 (NULL|self + cancel)
+            120 CALL                     0
+            128 POP_TOP
+
+127         130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR                7 (NULL|self + _get_loop)
+            152 CALL                     0
+            160 LOAD_ATTR                9 (NULL|self + create_task)
+            180 LOAD_FAST                0 (self)
+            182 LOAD_ATTR               11 (NULL|self + _run_loop)
+            202 CALL                     0
+            210 CALL                     1
+            218 LOAD_FAST                0 (self)
+            220 STORE_ATTR               0 (_main_task)
+            230 RETURN_CONST             1 (None)
+
+125     >>  232 RETURN_CONST             1 (None)
+        >>  234 RETURN_CONST             1 (None)
+
+Disassembly of <code object _run_loop, file "student_app\network\client.py", line 129>:
+129           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+130           6 LOAD_CONST               1 (1.0)
+              8 STORE_FAST               1 (backoff)
+
+131     >>   10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                0 (_running)
+             32 EXTENDED_ARG             1
+             34 POP_JUMP_IF_FALSE      394 (to 824)
+
+132     >>   36 LOAD_FAST                0 (self)
+             38 LOAD_ATTR                2 (config)
+             58 LOAD_ATTR                4 (initialized)
+             78 POP_JUMP_IF_FALSE       22 (to 124)
+             80 LOAD_FAST                0 (self)
+             82 LOAD_ATTR                2 (config)
+            102 LOAD_ATTR                6 (class_secret)
+            122 POP_JUMP_IF_TRUE        48 (to 220)
+
+133     >>  124 LOAD_FAST                0 (self)
+            126 LOAD_ATTR                9 (NULL|self + _set_state)
+            146 LOAD_CONST               2 ('UNCONFIGURED')
+            148 LOAD_CONST               3 ('Требуется первичная настройка')
+            150 CALL                     2
+            158 POP_TOP
+
+134         160 LOAD_GLOBAL             11 (NULL + asyncio)
+            170 LOAD_ATTR               12 (sleep)
+            190 LOAD_CONST               4 (2.0)
+            192 CALL                     1
+            200 GET_AWAITABLE            0
+            202 LOAD_CONST               0 (None)
+        >>  204 SEND                     3 (to 214)
+            208 YIELD_VALUE              2
+            210 RESUME                   3
+            212 JUMP_BACKWARD_NO_INTERRUPT     5 (to 204)
+        >>  214 END_SEND
+            216 POP_TOP
+
+135         218 JUMP_BACKWARD          105 (to 10)
+
+137     >>  220 LOAD_FAST                0 (self)
+            222 LOAD_ATTR                9 (NULL|self + _set_state)
+            242 LOAD_CONST               5 ('DISCOVERING')
+            244 LOAD_CONST               6 ('Поиск учителя (')
+            246 LOAD_FAST                0 (self)
+            248 LOAD_ATTR                2 (config)
+            268 LOAD_ATTR               14 (classroom_id)
+            288 FORMAT_VALUE             0
+            290 LOAD_CONST               7 (')...')
+            292 BUILD_STRING             3
+            294 CALL                     2
+            302 POP_TOP
+
+138         304 LOAD_GLOBAL             17 (NULL + resolve_teacher_candidates)
+            314 LOAD_FAST                0 (self)
+            316 LOAD_ATTR                2 (config)
+            336 LOAD_CONST               4 (2.0)
+            338 KW_NAMES                 8 (('udp_timeout',))
+            340 CALL                     2
+            348 GET_AWAITABLE            0
+            350 LOAD_CONST               0 (None)
+        >>  352 SEND                     3 (to 362)
+            356 YIELD_VALUE              2
+            358 RESUME                   3
+            360 JUMP_BACKWARD_NO_INTERRUPT     5 (to 352)
+        >>  362 END_SEND
+            364 STORE_FAST               2 (candidates)
+
+140         366 LOAD_CONST               9 (False)
+            368 STORE_FAST               3 (connected_once)
+
+141         370 LOAD_FAST                2 (candidates)
+            372 GET_ITER
+        >>  374 FOR_ITER                48 (to 474)
+            378 STORE_FAST               4 (ep)
+
+142         380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR                0 (_running)
+            402 POP_JUMP_IF_TRUE         2 (to 408)
+
+143         404 POP_TOP
+            406 RETURN_CONST             0 (None)
+
+144     >>  408 NOP
+
+145         410 LOAD_FAST                0 (self)
+            412 LOAD_ATTR               19 (NULL|self + _connect_and_serve)
+            432 LOAD_FAST                4 (ep)
+            434 CALL                     1
+            442 GET_AWAITABLE            0
+            444 LOAD_CONST               0 (None)
+        >>  446 SEND                     3 (to 456)
+            450 YIELD_VALUE              3
+            452 RESUME                   3
+            454 JUMP_BACKWARD_NO_INTERRUPT     5 (to 446)
+        >>  456 END_SEND
+            458 STORE_FAST               3 (connected_once)
+
+146         460 LOAD_FAST                3 (connected_once)
+            462 POP_JUMP_IF_FALSE        4 (to 472)
+
+147         464 LOAD_CONST               1 (1.0)
+            466 STORE_FAST               1 (backoff)
+
+148         468 POP_TOP
+            470 JUMP_FORWARD             2 (to 476)
+
+146     >>  472 JUMP_BACKWARD           50 (to 374)
+
+141     >>  474 END_FOR
+
+154     >>  476 LOAD_FAST                0 (self)
+            478 LOAD_ATTR                0 (_running)
+            498 POP_JUMP_IF_TRUE         1 (to 502)
+
+155         500 RETURN_CONST             0 (None)
+
+157     >>  502 LOAD_FAST                3 (connected_once)
+            504 POP_JUMP_IF_TRUE        24 (to 554)
+
+158         506 LOAD_FAST                0 (self)
+            508 LOAD_ATTR                9 (NULL|self + _set_state)
+            528 LOAD_CONST              11 ('RECONNECTING')
+            530 LOAD_CONST              12 ('Учитель не найден, повтор через ')
+            532 LOAD_FAST                1 (backoff)
+            534 LOAD_CONST              13 ('.0f')
+            536 FORMAT_VALUE             4 (with format)
+            538 LOAD_CONST              14 (' с...')
+            540 BUILD_STRING             3
+            542 CALL                     2
+            550 POP_TOP
+            552 JUMP_FORWARD            23 (to 600)
+
+160     >>  554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR                9 (NULL|self + _set_state)
+            576 LOAD_CONST              11 ('RECONNECTING')
+            578 LOAD_CONST              15 ('Связь прервана, переподключение через ')
+            580 LOAD_FAST                1 (backoff)
+            582 LOAD_CONST              13 ('.0f')
+            584 FORMAT_VALUE             4 (with format)
+            586 LOAD_CONST              14 (' с...')
+            588 BUILD_STRING             3
+            590 CALL                     2
+            598 POP_TOP
+
+162     >>  600 NOP
+
+163         602 LOAD_GLOBAL             11 (NULL + asyncio)
+            612 LOAD_ATTR               34 (wait_for)
+            632 LOAD_FAST                0 (self)
+            634 LOAD_ATTR               36 (_wakeup_event)
+            654 LOAD_ATTR               39 (NULL|self + wait)
+            674 CALL                     0
+            682 LOAD_FAST                1 (backoff)
+            684 KW_NAMES                16 (('timeout',))
+            686 CALL                     2
+            694 GET_AWAITABLE            0
+            696 LOAD_CONST               0 (None)
+        >>  698 SEND                     3 (to 708)
+            702 YIELD_VALUE              3
+            704 RESUME                   3
+            706 JUMP_BACKWARD_NO_INTERRUPT     5 (to 698)
+        >>  708 END_SEND
+            710 POP_TOP
+
+164         712 LOAD_FAST                0 (self)
+            714 LOAD_ATTR               36 (_wakeup_event)
+            734 LOAD_ATTR               41 (NULL|self + clear)
+            754 CALL                     0
+            762 POP_TOP
+
+167     >>  764 LOAD_GLOBAL             45 (NULL + min)
+            774 LOAD_CONST              17 (10.0)
+            776 LOAD_FAST                1 (backoff)
+            778 LOAD_CONST              18 (1.7)
+            780 BINARY_OP                5 (*)
+            784 CALL                     2
+            792 STORE_FAST               1 (backoff)
+
+131         794 LOAD_FAST                0 (self)
+            796 LOAD_ATTR                0 (_running)
+            816 POP_JUMP_IF_FALSE        2 (to 822)
+            818 EXTENDED_ARG             1
+            820 JUMP_BACKWARD          393 (to 36)
+        >>  822 RETURN_CONST             0 (None)
+        >>  824 RETURN_CONST             0 (None)
+
+134     >>  826 CLEANUP_THROW
+            828 EXTENDED_ARG             1
+            830 JUMP_BACKWARD          309 (to 214)
+
+138     >>  832 CLEANUP_THROW
+            834 JUMP_BACKWARD          237 (to 362)
+
+145     >>  836 CLEANUP_THROW
+            838 JUMP_BACKWARD          192 (to 456)
+        >>  840 PUSH_EXC_INFO
+
+149         842 LOAD_GLOBAL             10 (asyncio)
+            852 LOAD_ATTR               20 (CancelledError)
+            872 CHECK_EXC_MATCH
+            874 POP_JUMP_IF_FALSE        2 (to 880)
+            876 POP_TOP
+
+150         878 RAISE_VARARGS            0
+
+151     >>  880 LOAD_GLOBAL             22 (Exception)
+            890 CHECK_EXC_MATCH
+            892 POP_JUMP_IF_FALSE       66 (to 1026)
+            894 STORE_FAST               5 (exc)
+
+152         896 LOAD_GLOBAL             24 (logger)
+            906 LOAD_ATTR               27 (NULL|self + debug)
+            926 LOAD_CONST              10 ('Candidate %s:%d (%s) failed: %s')
+            928 LOAD_FAST                4 (ep)
+            930 LOAD_ATTR               28 (host)
+            950 LOAD_FAST                4 (ep)
+            952 LOAD_ATTR               30 (port)
+            972 LOAD_FAST                4 (ep)
+            974 LOAD_ATTR               32 (source)
+            994 LOAD_FAST                5 (exc)
+            996 CALL                     5
+           1004 POP_TOP
+           1006 POP_EXCEPT
+           1008 LOAD_CONST               0 (None)
+           1010 STORE_FAST               5 (exc)
+           1012 DELETE_FAST              5 (exc)
+           1014 EXTENDED_ARG             1
+           1016 JUMP_BACKWARD          322 (to 374)
+        >> 1018 LOAD_CONST               0 (None)
+           1020 STORE_FAST               5 (exc)
+           1022 DELETE_FAST              5 (exc)
+           1024 RERAISE                  1
+
+151     >> 1026 RERAISE                  0
+        >> 1028 COPY                     3
+           1030 POP_EXCEPT
+           1032 RERAISE                  1
+
+163     >> 1034 CLEANUP_THROW
+           1036 JUMP_BACKWARD          165 (to 708)
+        >> 1038 PUSH_EXC_INFO
+
+165        1040 LOAD_GLOBAL             10 (asyncio)
+           1050 LOAD_ATTR               42 (TimeoutError)
+           1070 CHECK_EXC_MATCH
+           1072 POP_JUMP_IF_FALSE        3 (to 1080)
+           1074 POP_TOP
+
+166        1076 POP_EXCEPT
+           1078 JUMP_BACKWARD          158 (to 764)
+
+165     >> 1080 RERAISE                  0
+        >> 1082 COPY                     3
+           1084 POP_EXCEPT
+           1086 RERAISE                  1
+        >> 1088 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+           1090 RERAISE                  1
+ExceptionTable:
+  4 to 206 -> 1088 [0] lasti
+  208 to 208 -> 826 [2]
+  210 to 354 -> 1088 [0] lasti
+  356 to 356 -> 832 [2]
+  358 to 406 -> 1088 [0] lasti
+  410 to 448 -> 840 [1]
+  450 to 450 -> 836 [3]
+  452 to 466 -> 840 [1]
+  468 to 598 -> 1088 [0] lasti
+  602 to 700 -> 1038 [0]
+  702 to 702 -> 1034 [2]
+  704 to 762 -> 1038 [0]
+  764 to 816 -> 1088 [0] lasti
+  822 to 826 -> 1088 [0] lasti
+  832 to 832 -> 1088 [0] lasti
+  836 to 836 -> 840 [1]
+  840 to 894 -> 1028 [2] lasti
+  896 to 1004 -> 1018 [2] lasti
+  1006 to 1016 -> 1088 [0] lasti
+  1018 to 1026 -> 1028 [2] lasti
+  1028 to 1032 -> 1088 [0] lasti
+  1034 to 1034 -> 1038 [0]
+  1038 to 1074 -> 1082 [1] lasti
+  1076 to 1078 -> 1088 [0] lasti
+  1080 to 1080 -> 1082 [1] lasti
+  1082 to 1086 -> 1088 [0] lasti
+
+Disassembly of <code object _connect_and_serve, file "student_app\network\client.py", line 169>:
+169           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+170           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (NULL|self + _set_state)
+             28 LOAD_CONST               1 ('CONNECTING')
+             30 LOAD_CONST               2 ('Подключение к ')
+             32 LOAD_FAST                1 (ep)
+             34 LOAD_ATTR                2 (host)
+             54 FORMAT_VALUE             0
+             56 LOAD_CONST               3 (':')
+             58 LOAD_FAST                1 (ep)
+             60 LOAD_ATTR                4 (port)
+             80 FORMAT_VALUE             0
+             82 LOAD_CONST               4 ('...')
+             84 BUILD_STRING             5
+             86 CALL                     2
+             94 POP_TOP
+
+171          96 LOAD_GLOBAL              7 (NULL + create_client_ssl_context)
+            106 CALL                     0
+            114 STORE_FAST               2 (ssl_ctx)
+
+172         116 LOAD_GLOBAL              9 (NULL + asyncio)
+            126 LOAD_ATTR               10 (wait_for)
+
+173         146 LOAD_GLOBAL              9 (NULL + asyncio)
+            156 LOAD_ATTR               12 (open_connection)
+            176 LOAD_FAST                1 (ep)
+            178 LOAD_ATTR                2 (host)
+            198 LOAD_FAST                1 (ep)
+            200 LOAD_ATTR                4 (port)
+            220 LOAD_FAST                2 (ssl_ctx)
+            222 KW_NAMES                 5 (('ssl',))
+            224 CALL                     3
+
+174         232 LOAD_CONST               6 (5.0)
+
+172         234 KW_NAMES                 7 (('timeout',))
+            236 CALL                     2
+            244 GET_AWAITABLE            0
+            246 LOAD_CONST               0 (None)
+        >>  248 SEND                     3 (to 258)
+            252 YIELD_VALUE              2
+            254 RESUME                   3
+            256 JUMP_BACKWARD_NO_INTERRUPT     5 (to 248)
+        >>  258 END_SEND
+            260 UNPACK_SEQUENCE          2
+            264 STORE_FAST               3 (reader)
+            266 STORE_FAST               4 (writer)
+
+176         268 LOAD_GLOBAL              9 (NULL + asyncio)
+            278 LOAD_ATTR               14 (Lock)
+            298 CALL                     0
+            306 STORE_FAST               5 (write_lock)
+
+178         308 NOP
+
+180         310 LOAD_FAST                4 (writer)
+            312 LOAD_ATTR               17 (NULL|self + get_extra_info)
+            332 LOAD_CONST               8 ('ssl_object')
+            334 CALL                     1
+            342 STORE_FAST               6 (ssl_obj)
+
+181         344 LOAD_GLOBAL             19 (NULL + get_peer_cert_fingerprint)
+            354 LOAD_FAST                6 (ssl_obj)
+            356 CALL                     1
+            364 STORE_FAST               7 (peer_fp)
+
+182         366 LOAD_FAST                0 (self)
+            368 LOAD_ATTR               20 (config)
+            388 LOAD_ATTR               22 (pinned_fingerprint)
+            408 POP_JUMP_IF_FALSE      206 (to 822)
+            410 LOAD_FAST                7 (peer_fp)
+            412 POP_JUMP_IF_FALSE      204 (to 822)
+
+183         414 LOAD_FAST                7 (peer_fp)
+            416 LOAD_ATTR               25 (NULL|self + upper)
+            436 CALL                     0
+            444 LOAD_FAST                0 (self)
+            446 LOAD_ATTR               20 (config)
+            466 LOAD_ATTR               22 (pinned_fingerprint)
+            486 LOAD_ATTR               27 (NULL|self + strip)
+            506 CALL                     0
+            514 LOAD_ATTR               25 (NULL|self + upper)
+            534 CALL                     0
+            542 COMPARE_OP              55 (!=)
+            546 POP_JUMP_IF_FALSE      137 (to 822)
+
+184         548 LOAD_GLOBAL             28 (logger)
+            558 LOAD_ATTR               31 (NULL|self + error)
+            578 LOAD_CONST               9 ('TLS fingerprint mismatch! Expected %s, got %s')
+            580 LOAD_FAST                0 (self)
+            582 LOAD_ATTR               20 (config)
+            602 LOAD_ATTR               22 (pinned_fingerprint)
+            622 LOAD_FAST                7 (peer_fp)
+            624 CALL                     3
+            632 POP_TOP
+
+185         634 LOAD_FAST                0 (self)
+            636 LOAD_ATTR                1 (NULL|self + _set_state)
+            656 LOAD_CONST              10 ('AUTH_ERROR')
+            658 LOAD_CONST              11 ('Ошибка проверки TLS-сертификата')
+            660 CALL                     2
+            668 POP_TOP
+
+186         670 NOP
+
+312         672 LOAD_FAST                4 (writer)
+            674 LOAD_ATTR               33 (NULL|self + close)
+            694 CALL                     0
+            702 POP_TOP
+
+313         704 LOAD_GLOBAL             35 (NULL + contextlib)
+            714 LOAD_ATTR               36 (suppress)
+            734 LOAD_GLOBAL             38 (Exception)
+            744 CALL                     1
+            752 BEFORE_WITH
+            754 POP_TOP
+
+314         756 LOAD_FAST                4 (writer)
+            758 LOAD_ATTR               41 (NULL|self + wait_closed)
+            778 CALL                     0
+            786 GET_AWAITABLE            0
+            788 LOAD_CONST               0 (None)
+        >>  790 SEND                     3 (to 800)
+            794 YIELD_VALUE              3
+            796 RESUME                   3
+            798 JUMP_BACKWARD_NO_INTERRUPT     5 (to 790)
+        >>  800 END_SEND
+            802 POP_TOP
+
+313         804 LOAD_CONST               0 (None)
+            806 LOAD_CONST               0 (None)
+            808 LOAD_CONST               0 (None)
+            810 CALL                     2
+            818 POP_TOP
+            820 RETURN_CONST            12 (False)
+
+189     >>  822 LOAD_FAST                0 (self)
+            824 LOAD_ATTR                1 (NULL|self + _set_state)
+            844 LOAD_CONST              13 ('AUTHENTICATING')
+            846 LOAD_CONST              14 ('Авторизация на ')
+            848 LOAD_FAST                1 (ep)
+            850 LOAD_ATTR                2 (host)
+            870 FORMAT_VALUE             0
+            872 LOAD_CONST               4 ('...')
+            874 BUILD_STRING             3
+            876 CALL                     2
+            884 POP_TOP
+
+190         886 LOAD_GLOBAL              9 (NULL + asyncio)
+            896 LOAD_ATTR               10 (wait_for)
+            916 LOAD_GLOBAL             43 (NULL + read_frame)
+            926 LOAD_FAST                3 (reader)
+            928 CALL                     1
+            936 LOAD_CONST              15 (8.0)
+            938 KW_NAMES                 7 (('timeout',))
+            940 CALL                     2
+            948 GET_AWAITABLE            0
+            950 LOAD_CONST               0 (None)
+        >>  952 SEND                     3 (to 962)
+            956 YIELD_VALUE              3
+            958 RESUME                   3
+            960 JUMP_BACKWARD_NO_INTERRUPT     5 (to 952)
+        >>  962 END_SEND
+            964 UNPACK_SEQUENCE          2
+            968 STORE_FAST               8 (msg_type)
+            970 STORE_FAST               9 (payload)
+
+191         972 LOAD_FAST                8 (msg_type)
+            974 LOAD_GLOBAL             44 (MessageType)
+            984 LOAD_ATTR               46 (AUTH_CHALLENGE)
+           1004 COMPARE_OP              55 (!=)
+           1008 POP_JUMP_IF_FALSE       14 (to 1038)
+
+192        1010 LOAD_GLOBAL             49 (NULL + ProtocolError)
+           1020 LOAD_CONST              16 ('Expected AUTH_CHALLENGE, got ')
+           1022 LOAD_FAST                8 (msg_type)
+           1024 FORMAT_VALUE             0
+           1026 BUILD_STRING             2
+           1028 CALL                     1
+           1036 RAISE_VARARGS            1
+
+194     >> 1038 LOAD_GLOBAL             51 (NULL + decode_json)
+           1048 LOAD_FAST                9 (payload)
+           1050 CALL                     1
+           1058 STORE_FAST              10 (challenge)
+
+195        1060 LOAD_GLOBAL             53 (NULL + str)
+           1070 LOAD_FAST               10 (challenge)
+           1072 LOAD_ATTR               55 (NULL|self + get)
+           1092 LOAD_CONST              17 ('nonce')
+           1094 LOAD_CONST              18 ('')
+           1096 CALL                     2
+           1104 CALL                     1
+           1112 STORE_FAST              11 (nonce)
+
+196        1114 LOAD_GLOBAL             53 (NULL + str)
+           1124 LOAD_FAST               10 (challenge)
+           1126 LOAD_ATTR               55 (NULL|self + get)
+           1146 LOAD_CONST              19 ('server_name')
+           1148 LOAD_FAST                1 (ep)
+           1150 LOAD_ATTR               56 (server_name)
+           1170 CALL                     2
+           1178 CALL                     1
+           1186 STORE_FAST              12 (server_name)
+
+198        1188 LOAD_GLOBAL             59 (NULL + get_screen_resolution)
+           1198 CALL                     0
+           1206 UNPACK_SEQUENCE          2
+           1210 STORE_FAST              13 (screen_w)
+           1212 STORE_FAST              14 (screen_h)
+
+199        1214 LOAD_GLOBAL             61 (NULL + compute_session_hmac)
+
+200        1224 LOAD_FAST                0 (self)
+           1226 LOAD_ATTR               20 (config)
+           1246 LOAD_ATTR               62 (class_secret)
+
+201        1266 LOAD_FAST                0 (self)
+           1268 LOAD_ATTR               20 (config)
+           1288 LOAD_ATTR               64 (classroom_id)
+
+202        1308 LOAD_FAST               11 (nonce)
+
+199        1310 CALL                     3
+           1318 STORE_FAST              15 (response_hmac)
+
+204        1320 LOAD_GLOBAL             67 (NULL + send_json)
+
+205        1330 LOAD_FAST                4 (writer)
+
+206        1332 LOAD_GLOBAL             44 (MessageType)
+           1342 LOAD_ATTR               68 (AUTH_RESPONSE)
+
+208        1362 LOAD_FAST               15 (response_hmac)
+
+209        1364 LOAD_FAST                0 (self)
+           1366 LOAD_ATTR               20 (config)
+           1386 LOAD_ATTR               64 (classroom_id)
+
+210        1406 LOAD_FAST                0 (self)
+           1408 LOAD_ATTR               70 (client_id)
+
+211        1428 LOAD_GLOBAL             73 (NULL + socket)
+           1438 LOAD_ATTR               74 (gethostname)
+           1458 CALL                     0
+
+212        1466 LOAD_FAST                0 (self)
+           1468 LOAD_ATTR               20 (config)
+           1488 LOAD_ATTR               76 (display_name)
+
+213        1508 LOAD_GLOBAL             79 (NULL + getpass)
+           1518 LOAD_ATTR               80 (getuser)
+           1538 CALL                     0
+
+214        1546 LOAD_GLOBAL             83 (NULL + platform)
+           1556 LOAD_ATTR               84 (system)
+           1576 CALL                     0
+           1584 FORMAT_VALUE             0
+           1586 LOAD_CONST              20 (' ')
+           1588 LOAD_GLOBAL             83 (NULL + platform)
+           1598 LOAD_ATTR               86 (release)
+           1618 CALL                     0
+           1626 FORMAT_VALUE             0
+           1628 BUILD_STRING             3
+
+215        1630 LOAD_FAST               13 (screen_w)
+
+216        1632 LOAD_FAST               14 (screen_h)
+
+217        1634 LOAD_GLOBAL             89 (NULL + list_monitors)
+           1644 CALL                     0
+
+207        1652 LOAD_CONST              21 (('hmac', 'classroom_id', 'client_id', 'hostname', 'display_name', 'username', 'os_info', 'screen_width', 'screen_height', 'monitors'))
+           1654 BUILD_CONST_KEY_MAP     10
+
+204        1656 CALL                     3
+           1664 GET_AWAITABLE            0
+           1666 LOAD_CONST               0 (None)
+        >> 1668 SEND                     3 (to 1678)
+           1672 YIELD_VALUE              3
+           1674 RESUME                   3
+           1676 JUMP_BACKWARD_NO_INTERRUPT     5 (to 1668)
+        >> 1678 END_SEND
+           1680 POP_TOP
+
+221        1682 LOAD_GLOBAL              9 (NULL + asyncio)
+           1692 LOAD_ATTR               10 (wait_for)
+           1712 LOAD_GLOBAL             43 (NULL + read_frame)
+           1722 LOAD_FAST                3 (reader)
+           1724 CALL                     1
+           1732 LOAD_CONST              15 (8.0)
+           1734 KW_NAMES                 7 (('timeout',))
+           1736 CALL                     2
+           1744 GET_AWAITABLE            0
+           1746 LOAD_CONST               0 (None)
+        >> 1748 SEND                     3 (to 1758)
+           1752 YIELD_VALUE              3
+           1754 RESUME                   3
+           1756 JUMP_BACKWARD_NO_INTERRUPT     5 (to 1748)
+        >> 1758 END_SEND
+           1760 UNPACK_SEQUENCE          2
+           1764 STORE_FAST              16 (res_type)
+           1766 STORE_FAST              17 (res_payload)
+
+222        1768 LOAD_FAST               16 (res_type)
+           1770 LOAD_GLOBAL             44 (MessageType)
+           1780 LOAD_ATTR               90 (AUTH_RESULT)
+           1800 COMPARE_OP              55 (!=)
+           1804 POP_JUMP_IF_FALSE       14 (to 1834)
+
+223        1806 LOAD_GLOBAL             49 (NULL + ProtocolError)
+           1816 LOAD_CONST              22 ('Expected AUTH_RESULT, got ')
+           1818 LOAD_FAST               16 (res_type)
+           1820 FORMAT_VALUE             0
+           1822 BUILD_STRING             2
+           1824 CALL                     1
+           1832 RAISE_VARARGS            1
+
+225     >> 1834 LOAD_GLOBAL             51 (NULL + decode_json)
+           1844 LOAD_FAST               17 (res_payload)
+           1846 CALL                     1
+           1854 STORE_FAST              18 (auth_res)
+
+226        1856 LOAD_FAST               18 (auth_res)
+           1858 LOAD_ATTR               55 (NULL|self + get)
+           1878 LOAD_CONST              23 ('ok')
+           1880 CALL                     1
+           1888 POP_JUMP_IF_TRUE       172 (to 2234)
+
+227        1890 LOAD_GLOBAL             53 (NULL + str)
+           1900 LOAD_FAST               18 (auth_res)
+           1902 LOAD_ATTR               55 (NULL|self + get)
+           1922 LOAD_CONST              24 ('reason')
+           1924 LOAD_CONST              25 ('Доступ запрещён')
+           1926 CALL                     2
+           1934 CALL                     1
+           1942 STORE_FAST              19 (reason)
+
+228        1944 LOAD_GLOBAL             28 (logger)
+           1954 LOAD_ATTR               93 (NULL|self + warning)
+           1974 LOAD_CONST              26 ('Teacher rejected authentication: %s')
+           1976 LOAD_FAST               19 (reason)
+           1978 CALL                     2
+           1986 POP_TOP
+
+229        1988 LOAD_FAST                0 (self)
+           1990 LOAD_ATTR                1 (NULL|self + _set_state)
+           2010 LOAD_CONST              10 ('AUTH_ERROR')
+           2012 LOAD_FAST               19 (reason)
+           2014 CALL                     2
+           2022 POP_TOP
+
+230        2024 LOAD_GLOBAL              9 (NULL + asyncio)
+           2034 LOAD_ATTR               94 (sleep)
+           2054 LOAD_CONST              27 (3.0)
+           2056 CALL                     1
+           2064 GET_AWAITABLE            0
+           2066 LOAD_CONST               0 (None)
+        >> 2068 SEND                     3 (to 2078)
+           2072 YIELD_VALUE              3
+           2074 RESUME                   3
+           2076 JUMP_BACKWARD_NO_INTERRUPT     5 (to 2068)
+        >> 2078 END_SEND
+           2080 POP_TOP
+
+231        2082 NOP
+
+312        2084 LOAD_FAST                4 (writer)
+           2086 LOAD_ATTR               33 (NULL|self + close)
+           2106 CALL                     0
+           2114 POP_TOP
+
+313        2116 LOAD_GLOBAL             35 (NULL + contextlib)
+           2126 LOAD_ATTR               36 (suppress)
+           2146 LOAD_GLOBAL             38 (Exception)
+           2156 CALL                     1
+           2164 BEFORE_WITH
+           2166 POP_TOP
+
+314        2168 LOAD_FAST                4 (writer)
+           2170 LOAD_ATTR               41 (NULL|self + wait_closed)
+           2190 CALL                     0
+           2198 GET_AWAITABLE            0
+           2200 LOAD_CONST               0 (None)
+        >> 2202 SEND                     3 (to 2212)
+           2206 YIELD_VALUE              3
+           2208 RESUME                   3
+           2210 JUMP_BACKWARD_NO_INTERRUPT     5 (to 2202)
+        >> 2212 END_SEND
+           2214 POP_TOP
+
+313        2216 LOAD_CONST               0 (None)
+           2218 LOAD_CONST               0 (None)
+           2220 LOAD_CONST               0 (None)
+           2222 CALL                     2
+           2230 POP_TOP
+           2232 RETURN_CONST            12 (False)
+
+234     >> 2234 LOAD_CONST              12 (False)
+           2236 STORE_FAST              20 (changed)
+
+235        2238 LOAD_FAST                0 (self)
+           2240 LOAD_ATTR               20 (config)
+           2260 LOAD_ATTR               96 (last_server_host)
+           2280 LOAD_FAST                1 (ep)
+           2282 LOAD_ATTR                2 (host)
+           2302 COMPARE_OP              55 (!=)
+           2306 POP_JUMP_IF_FALSE       29 (to 2366)
+
+236        2308 LOAD_FAST                1 (ep)
+           2310 LOAD_ATTR                2 (host)
+           2330 LOAD_FAST                0 (self)
+           2332 LOAD_ATTR               20 (config)
+           2352 STORE_ATTR              48 (last_server_host)
+
+237        2362 LOAD_CONST              28 (True)
+           2364 STORE_FAST              20 (changed)
+
+238     >> 2366 LOAD_FAST               12 (server_name)
+           2368 POP_JUMP_IF_FALSE       44 (to 2458)
+           2370 LOAD_FAST                0 (self)
+           2372 LOAD_ATTR               20 (config)
+           2392 LOAD_ATTR               98 (last_server_name)
+           2412 LOAD_FAST               12 (server_name)
+           2414 COMPARE_OP              55 (!=)
+           2418 POP_JUMP_IF_FALSE       19 (to 2458)
+
+239        2420 LOAD_FAST               12 (server_name)
+           2422 LOAD_FAST                0 (self)
+           2424 LOAD_ATTR               20 (config)
+           2444 STORE_ATTR              49 (last_server_name)
+
+240        2454 LOAD_CONST              28 (True)
+           2456 STORE_FAST              20 (changed)
+
+241     >> 2458 LOAD_FAST                0 (self)
+           2460 LOAD_ATTR               20 (config)
+           2480 LOAD_ATTR              100 (last_server_port)
+           2500 LOAD_FAST                1 (ep)
+           2502 LOAD_ATTR                4 (port)
+           2522 COMPARE_OP              55 (!=)
+           2526 POP_JUMP_IF_FALSE       29 (to 2586)
+
+242        2528 LOAD_FAST                1 (ep)
+           2530 LOAD_ATTR                4 (port)
+           2550 LOAD_FAST                0 (self)
+           2552 LOAD_ATTR               20 (config)
+           2572 STORE_ATTR              50 (last_server_port)
+
+243        2582 LOAD_CONST              28 (True)
+           2584 STORE_FAST              20 (changed)
+
+244     >> 2586 LOAD_FAST               20 (changed)
+           2588 POP_JUMP_IF_FALSE       32 (to 2654)
+
+245        2590 LOAD_GLOBAL            103 (NULL + save_config)
+           2600 LOAD_FAST                0 (self)
+           2602 LOAD_ATTR              104 (config_path)
+           2622 LOAD_FAST                0 (self)
+           2624 LOAD_ATTR               20 (config)
+           2644 CALL                     2
+           2652 POP_TOP
+
+247     >> 2654 LOAD_FAST               12 (server_name)
+           2656 COPY                     1
+           2658 POP_JUMP_IF_TRUE        12 (to 2684)
+           2660 POP_TOP
+           2662 LOAD_FAST                1 (ep)
+           2664 LOAD_ATTR                2 (host)
+        >> 2684 FORMAT_VALUE             0
+           2686 LOAD_CONST              29 (' (')
+           2688 LOAD_FAST                1 (ep)
+           2690 LOAD_ATTR                2 (host)
+           2710 FORMAT_VALUE             0
+           2712 LOAD_CONST               3 (':')
+           2714 LOAD_FAST                1 (ep)
+           2716 LOAD_ATTR                4 (port)
+           2736 FORMAT_VALUE             0
+           2738 LOAD_CONST              30 (')')
+           2740 BUILD_STRING             6
+           2742 LOAD_FAST                0 (self)
+           2744 STORE_ATTR              53 (connected_server)
+
+248        2754 LOAD_FAST                0 (self)
+           2756 LOAD_ATTR                1 (NULL|self + _set_state)
+           2776 LOAD_CONST              31 ('CONNECTED')
+           2778 LOAD_CONST              32 ('Подключён к ')
+           2780 LOAD_FAST                0 (self)
+           2782 LOAD_ATTR              106 (connected_server)
+           2802 FORMAT_VALUE             0
+           2804 BUILD_STRING             2
+           2806 CALL                     2
+           2814 POP_TOP
+
+249        2816 LOAD_GLOBAL             28 (logger)
+           2826 LOAD_ATTR              109 (NULL|self + info)
+           2846 LOAD_CONST              33 ('Connected to Teacher server %s via %s')
+           2848 LOAD_FAST                0 (self)
+           2850 LOAD_ATTR              106 (connected_server)
+           2870 LOAD_FAST                1 (ep)
+           2872 LOAD_ATTR              110 (source)
+           2892 CALL                     3
+           2900 POP_TOP
+
+252        2902 LOAD_GLOBAL            112 (ScreenMode)
+           2912 LOAD_ATTR              114 (OFF)
+           2932 LOAD_FAST                0 (self)
+           2934 STORE_ATTR              58 (_screen_mode)
+
+253        2944 LOAD_FAST                0 (self)
+           2946 LOAD_ATTR              118 (_screen_event)
+           2966 LOAD_ATTR              121 (NULL|self + clear)
+           2986 CALL                     0
+           2994 POP_TOP
+
+255        2996 LOAD_GLOBAL              9 (NULL + asyncio)
+           3006 LOAD_ATTR              122 (create_task)
+           3026 LOAD_FAST                0 (self)
+           3028 LOAD_ATTR              125 (NULL|self + _heartbeat_loop)
+           3048 LOAD_FAST                4 (writer)
+           3050 LOAD_FAST                5 (write_lock)
+           3052 CALL                     2
+           3060 CALL                     1
+           3068 STORE_FAST              21 (hb_task)
+
+256        3070 LOAD_GLOBAL              9 (NULL + asyncio)
+           3080 LOAD_ATTR              122 (create_task)
+           3100 LOAD_FAST                0 (self)
+           3102 LOAD_ATTR              127 (NULL|self + _screen_stream_loop)
+           3122 LOAD_FAST                4 (writer)
+           3124 LOAD_FAST                5 (write_lock)
+           3126 CALL                     2
+           3134 CALL                     1
+           3142 STORE_FAST              22 (stream_task)
+
+257        3144 LOAD_GLOBAL            129 (NULL + FileTransferReceiver)
+           3154 CALL                     0
+           3162 STORE_FAST              23 (file_receiver)
+
+258        3164 NOP
+
+259     >> 3166 LOAD_FAST                0 (self)
+           3168 LOAD_ATTR              130 (_running)
+           3188 EXTENDED_ARG             3
+           3190 POP_JUMP_IF_FALSE     1006 (to 5204)
+
+260     >> 3192 LOAD_GLOBAL             43 (NULL + read_frame)
+           3202 LOAD_FAST                3 (reader)
+           3204 CALL                     1
+           3212 GET_AWAITABLE            0
+           3214 LOAD_CONST               0 (None)
+        >> 3216 SEND                     3 (to 3226)
+           3220 YIELD_VALUE              4
+           3222 RESUME                   3
+           3224 JUMP_BACKWARD_NO_INTERRUPT     5 (to 3216)
+        >> 3226 END_SEND
+           3228 UNPACK_SEQUENCE          2
+           3232 STORE_FAST              24 (mtype)
+           3234 STORE_FAST              25 (data)
+
+261        3236 LOAD_FAST               24 (mtype)
+           3238 LOAD_GLOBAL             44 (MessageType)
+           3248 LOAD_ATTR              132 (HEARTBEAT_ACK)
+           3268 COMPARE_OP              40 (==)
+           3272 POP_JUMP_IF_FALSE        1 (to 3276)
+
+262        3274 JUMP_BACKWARD           55 (to 3166)
+
+263     >> 3276 LOAD_FAST               24 (mtype)
+           3278 LOAD_GLOBAL             44 (MessageType)
+           3288 LOAD_ATTR              134 (CMD_REQUEST)
+           3308 COMPARE_OP              40 (==)
+           3312 POP_JUMP_IF_FALSE       51 (to 3416)
+
+264        3314 LOAD_GLOBAL             51 (NULL + decode_json)
+           3324 LOAD_FAST               25 (data)
+           3326 CALL                     1
+           3334 STORE_FAST              26 (req)
+
+265        3336 LOAD_GLOBAL              9 (NULL + asyncio)
+           3346 LOAD_ATTR              122 (create_task)
+           3366 LOAD_FAST                0 (self)
+           3368 LOAD_ATTR              137 (NULL|self + _handle_cmd_request)
+           3388 LOAD_FAST                4 (writer)
+           3390 LOAD_FAST                5 (write_lock)
+           3392 LOAD_FAST               26 (req)
+           3394 CALL                     3
+           3402 CALL                     1
+           3410 POP_TOP
+           3412 EXTENDED_ARG             3
+           3414 JUMP_FORWARD           880 (to 5176)
+
+266     >> 3416 LOAD_FAST               24 (mtype)
+           3418 LOAD_GLOBAL             44 (MessageType)
+           3428 LOAD_ATTR              138 (SCREEN_CONTROL)
+           3448 COMPARE_OP              40 (==)
+           3452 POP_JUMP_IF_FALSE      228 (to 3910)
+
+267        3454 LOAD_GLOBAL             51 (NULL + decode_json)
+           3464 LOAD_FAST               25 (data)
+           3466 CALL                     1
+           3474 STORE_FAST              27 (ctrl)
+
+268        3476 LOAD_GLOBAL            113 (NULL + ScreenMode)
+           3486 LOAD_GLOBAL            141 (NULL + int)
+           3496 LOAD_FAST               27 (ctrl)
+           3498 LOAD_ATTR               55 (NULL|self + get)
+           3518 LOAD_CONST              34 ('mode')
+           3520 LOAD_CONST              35 (0)
+           3522 CALL                     2
+           3530 CALL                     1
+           3538 CALL                     1
+           3546 LOAD_FAST                0 (self)
+           3548 STORE_ATTR              58 (_screen_mode)
+
+269        3558 LOAD_GLOBAL            143 (NULL + max)
+           3568 LOAD_CONST              36 (0.2)
+           3570 LOAD_GLOBAL            145 (NULL + min)
+           3580 LOAD_CONST              37 (25.0)
+           3582 LOAD_GLOBAL            147 (NULL + float)
+           3592 LOAD_FAST               27 (ctrl)
+           3594 LOAD_ATTR               55 (NULL|self + get)
+           3614 LOAD_CONST              38 ('fps')
+           3616 LOAD_CONST              39 (1.0)
+           3618 CALL                     2
+           3626 CALL                     1
+           3634 CALL                     2
+           3642 CALL                     2
+           3650 LOAD_FAST                0 (self)
+           3652 STORE_ATTR              74 (_screen_fps)
+
+270        3662 LOAD_GLOBAL            141 (NULL + int)
+           3672 LOAD_FAST               27 (ctrl)
+           3674 LOAD_ATTR               55 (NULL|self + get)
+           3694 LOAD_CONST              40 ('width')
+           3696 LOAD_CONST              41 (480)
+           3698 CALL                     2
+           3706 CALL                     1
+           3714 LOAD_FAST                0 (self)
+           3716 STORE_ATTR              75 (_screen_width)
+
+271        3726 LOAD_GLOBAL            141 (NULL + int)
+           3736 LOAD_FAST               27 (ctrl)
+           3738 LOAD_ATTR               55 (NULL|self + get)
+           3758 LOAD_CONST              42 ('quality')
+           3760 LOAD_CONST              43 (72)
+           3762 CALL                     2
+           3770 CALL                     1
+           3778 LOAD_FAST                0 (self)
+           3780 STORE_ATTR              76 (_screen_quality)
+
+272        3790 LOAD_GLOBAL            141 (NULL + int)
+           3800 LOAD_FAST               27 (ctrl)
+           3802 LOAD_ATTR               55 (NULL|self + get)
+           3822 LOAD_CONST              44 ('monitor')
+           3824 LOAD_CONST              45 (1)
+           3826 CALL                     2
+           3834 CALL                     1
+           3842 LOAD_FAST                0 (self)
+           3844 STORE_ATTR              77 (_screen_monitor)
+
+273        3854 LOAD_FAST                0 (self)
+           3856 LOAD_ATTR              118 (_screen_event)
+           3876 LOAD_ATTR              157 (NULL|self + set)
+           3896 CALL                     0
+           3904 POP_TOP
+           3906 EXTENDED_ARG             2
+           3908 JUMP_FORWARD           633 (to 5176)
+
+274     >> 3910 LOAD_FAST               24 (mtype)
+           3912 LOAD_GLOBAL             44 (MessageType)
+           3922 LOAD_ATTR              158 (REMOTE_INPUT)
+           3942 COMPARE_OP              40 (==)
+           3946 POP_JUMP_IF_FALSE       47 (to 4042)
+
+275        3948 LOAD_GLOBAL             51 (NULL + decode_json)
+           3958 LOAD_FAST               25 (data)
+           3960 CALL                     1
+           3968 STORE_FAST              28 (inp)
+
+276        3970 LOAD_GLOBAL              9 (NULL + asyncio)
+           3980 LOAD_ATTR              160 (to_thread)
+           4000 LOAD_GLOBAL            162 (handle_remote_input)
+           4010 LOAD_FAST               28 (inp)
+           4012 CALL                     2
+           4020 GET_AWAITABLE            0
+           4022 LOAD_CONST               0 (None)
+        >> 4024 SEND                     3 (to 4034)
+           4028 YIELD_VALUE              4
+           4030 RESUME                   3
+           4032 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4024)
+        >> 4034 END_SEND
+           4036 POP_TOP
+           4038 EXTENDED_ARG             2
+           4040 JUMP_FORWARD           567 (to 5176)
+
+277     >> 4042 LOAD_FAST               24 (mtype)
+           4044 LOAD_GLOBAL             44 (MessageType)
+           4054 LOAD_ATTR              164 (FILE_START)
+           4074 COMPARE_OP              40 (==)
+           4078 POP_JUMP_IF_FALSE      118 (to 4316)
+
+278        4080 LOAD_GLOBAL             51 (NULL + decode_json)
+           4090 LOAD_FAST               25 (data)
+           4092 CALL                     1
+           4100 STORE_FAST              29 (meta)
+
+279        4102 LOAD_GLOBAL              9 (NULL + asyncio)
+           4112 LOAD_ATTR              160 (to_thread)
+           4132 LOAD_FAST               23 (file_receiver)
+           4134 LOAD_ATTR              166 (start_transfer)
+           4154 LOAD_FAST               29 (meta)
+           4156 CALL                     2
+           4164 GET_AWAITABLE            0
+           4166 LOAD_CONST               0 (None)
+        >> 4168 SEND                     3 (to 4178)
+           4172 YIELD_VALUE              4
+           4174 RESUME                   3
+           4176 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4168)
+        >> 4178 END_SEND
+           4180 STORE_FAST              30 (err)
+
+280        4182 LOAD_FAST               30 (err)
+           4184 EXTENDED_ARG             1
+           4186 POP_JUMP_IF_NONE       494 (to 5176)
+
+281        4188 LOAD_FAST                5 (write_lock)
+           4190 BEFORE_ASYNC_WITH
+           4192 GET_AWAITABLE            1
+           4194 LOAD_CONST               0 (None)
+        >> 4196 SEND                     3 (to 4206)
+           4200 YIELD_VALUE              4
+           4202 RESUME                   3
+           4204 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4196)
+        >> 4206 END_SEND
+           4208 POP_TOP
+
+282        4210 LOAD_GLOBAL             67 (NULL + send_json)
+           4220 LOAD_FAST                4 (writer)
+           4222 LOAD_GLOBAL             44 (MessageType)
+           4232 LOAD_ATTR              168 (FILE_RESULT)
+           4252 LOAD_FAST               30 (err)
+           4254 CALL                     3
+           4262 GET_AWAITABLE            0
+           4264 LOAD_CONST               0 (None)
+        >> 4266 SEND                     3 (to 4276)
+           4270 YIELD_VALUE              5
+           4272 RESUME                   3
+           4274 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4266)
+        >> 4276 END_SEND
+           4278 POP_TOP
+
+281        4280 LOAD_CONST               0 (None)
+           4282 LOAD_CONST               0 (None)
+           4284 LOAD_CONST               0 (None)
+           4286 CALL                     2
+           4294 GET_AWAITABLE            2
+           4296 LOAD_CONST               0 (None)
+        >> 4298 SEND                     3 (to 4308)
+           4302 YIELD_VALUE              4
+           4304 RESUME                   3
+           4306 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4298)
+        >> 4308 END_SEND
+           4310 POP_TOP
+           4312 EXTENDED_ARG             1
+           4314 JUMP_FORWARD           430 (to 5176)
+
+283     >> 4316 LOAD_FAST               24 (mtype)
+           4318 LOAD_GLOBAL             44 (MessageType)
+           4328 LOAD_ATTR              170 (FILE_CHUNK)
+           4348 COMPARE_OP              40 (==)
+           4352 POP_JUMP_IF_FALSE       57 (to 4468)
+
+284        4354 LOAD_GLOBAL            173 (NULL + unpack_file_chunk)
+           4364 LOAD_FAST               25 (data)
+           4366 CALL                     1
+           4374 UNPACK_SEQUENCE          2
+           4378 STORE_FAST              31 (tid)
+           4380 STORE_FAST              32 (chunk)
+
+285        4382 LOAD_GLOBAL              9 (NULL + asyncio)
+           4392 LOAD_ATTR              160 (to_thread)
+           4412 LOAD_FAST               23 (file_receiver)
+           4414 LOAD_ATTR              174 (write_chunk)
+           4434 LOAD_FAST               31 (tid)
+           4436 LOAD_FAST               32 (chunk)
+           4438 CALL                     3
+           4446 GET_AWAITABLE            0
+           4448 LOAD_CONST               0 (None)
+        >> 4450 SEND                     3 (to 4460)
+           4454 YIELD_VALUE              4
+           4456 RESUME                   3
+           4458 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4450)
+        >> 4460 END_SEND
+           4462 POP_TOP
+           4464 EXTENDED_ARG             1
+           4466 JUMP_FORWARD           354 (to 5176)
+
+286     >> 4468 LOAD_FAST               24 (mtype)
+           4470 LOAD_GLOBAL             44 (MessageType)
+           4480 LOAD_ATTR              176 (FILE_END)
+           4500 COMPARE_OP              40 (==)
+           4504 POP_JUMP_IF_FALSE      141 (to 4788)
+
+287        4506 LOAD_GLOBAL             51 (NULL + decode_json)
+           4516 LOAD_FAST               25 (data)
+           4518 CALL                     1
+           4526 STORE_FAST              33 (end_meta)
+
+288        4528 LOAD_GLOBAL             53 (NULL + str)
+           4538 LOAD_FAST               33 (end_meta)
+           4540 LOAD_ATTR               55 (NULL|self + get)
+           4560 LOAD_CONST              46 ('transfer_id')
+           4562 LOAD_CONST              18 ('')
+           4564 CALL                     2
+           4572 CALL                     1
+           4580 STORE_FAST              31 (tid)
+
+289        4582 LOAD_GLOBAL              9 (NULL + asyncio)
+           4592 LOAD_ATTR              160 (to_thread)
+           4612 LOAD_FAST               23 (file_receiver)
+           4614 LOAD_ATTR              178 (finish_transfer)
+           4634 LOAD_FAST               31 (tid)
+           4636 CALL                     2
+           4644 GET_AWAITABLE            0
+           4646 LOAD_CONST               0 (None)
+        >> 4648 SEND                     3 (to 4658)
+           4652 YIELD_VALUE              4
+           4654 RESUME                   3
+           4656 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4648)
+        >> 4658 END_SEND
+           4660 STORE_FAST              34 (res)
+
+290        4662 LOAD_FAST                5 (write_lock)
+           4664 BEFORE_ASYNC_WITH
+           4666 GET_AWAITABLE            1
+           4668 LOAD_CONST               0 (None)
+        >> 4670 SEND                     3 (to 4680)
+           4674 YIELD_VALUE              4
+           4676 RESUME                   3
+           4678 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4670)
+        >> 4680 END_SEND
+           4682 POP_TOP
+
+291        4684 LOAD_GLOBAL             67 (NULL + send_json)
+           4694 LOAD_FAST                4 (writer)
+           4696 LOAD_GLOBAL             44 (MessageType)
+           4706 LOAD_ATTR              168 (FILE_RESULT)
+           4726 LOAD_FAST               34 (res)
+           4728 CALL                     3
+           4736 GET_AWAITABLE            0
+           4738 LOAD_CONST               0 (None)
+        >> 4740 SEND                     3 (to 4750)
+           4744 YIELD_VALUE              5
+           4746 RESUME                   3
+           4748 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4740)
+        >> 4750 END_SEND
+           4752 POP_TOP
+
+290        4754 LOAD_CONST               0 (None)
+           4756 LOAD_CONST               0 (None)
+           4758 LOAD_CONST               0 (None)
+           4760 CALL                     2
+           4768 GET_AWAITABLE            2
+           4770 LOAD_CONST               0 (None)
+        >> 4772 SEND                     3 (to 4782)
+           4776 YIELD_VALUE              4
+           4778 RESUME                   3
+           4780 JUMP_BACKWARD_NO_INTERRUPT     5 (to 4772)
+        >> 4782 END_SEND
+           4784 POP_TOP
+           4786 JUMP_FORWARD           194 (to 5176)
+
+292     >> 4788 LOAD_FAST               24 (mtype)
+           4790 LOAD_GLOBAL             44 (MessageType)
+           4800 LOAD_ATTR              180 (DEMO_CONTROL)
+           4820 COMPARE_OP              40 (==)
+           4824 POP_JUMP_IF_FALSE      127 (to 5080)
+
+293        4826 LOAD_GLOBAL             51 (NULL + decode_json)
+           4836 LOAD_FAST               25 (data)
+           4838 CALL                     1
+           4846 STORE_FAST              27 (ctrl)
+
+294        4848 LOAD_GLOBAL            183 (NULL + bool)
+           4858 LOAD_FAST               27 (ctrl)
+           4860 LOAD_ATTR               55 (NULL|self + get)
+           4880 LOAD_CONST              47 ('active')
+           4882 LOAD_CONST              12 (False)
+           4884 CALL                     2
+           4892 CALL                     1
+           4900 STORE_FAST              35 (active)
+
+295        4902 LOAD_GLOBAL             53 (NULL + str)
+           4912 LOAD_FAST               27 (ctrl)
+           4914 LOAD_ATTR               55 (NULL|self + get)
+           4934 LOAD_CONST              48 ('title')
+           4936 CALL                     1
+           4944 COPY                     1
+           4946 POP_JUMP_IF_TRUE         2 (to 4952)
+           4948 POP_TOP
+           4950 LOAD_CONST              49 ('Демонстрация экрана учителя')
+        >> 4952 CALL                     1
+           4960 STORE_FAST              36 (title)
+
+296        4962 LOAD_GLOBAL            183 (NULL + bool)
+           4972 LOAD_FAST               27 (ctrl)
+           4974 LOAD_ATTR               55 (NULL|self + get)
+           4994 LOAD_CONST              50 ('fullscreen')
+           4996 LOAD_CONST              28 (True)
+           4998 CALL                     2
+           5006 CALL                     1
+           5014 STORE_FAST              37 (fullscreen)
+
+297        5016 LOAD_FAST                0 (self)
+           5018 LOAD_ATTR              184 (on_demo_control)
+           5038 POP_JUMP_IF_FALSE       68 (to 5176)
+
+298        5040 LOAD_FAST                0 (self)
+           5042 LOAD_ATTR              185 (NULL|self + on_demo_control)
+           5062 LOAD_FAST               35 (active)
+           5064 LOAD_FAST               36 (title)
+           5066 LOAD_FAST               37 (fullscreen)
+           5068 CALL                     3
+           5076 POP_TOP
+           5078 JUMP_FORWARD            48 (to 5176)
+
+299     >> 5080 LOAD_FAST               24 (mtype)
+           5082 LOAD_GLOBAL             44 (MessageType)
+           5092 LOAD_ATTR              186 (DEMO_FRAME)
+           5112 COMPARE_OP              40 (==)
+           5116 POP_JUMP_IF_FALSE       29 (to 5176)
+
+300        5118 LOAD_FAST                0 (self)
+           5120 LOAD_ATTR              188 (on_demo_frame)
+           5140 POP_JUMP_IF_FALSE       17 (to 5176)
+
+301        5142 LOAD_FAST                0 (self)
+           5144 LOAD_ATTR              189 (NULL|self + on_demo_frame)
+           5164 LOAD_FAST               25 (data)
+           5166 CALL                     1
+           5174 POP_TOP
+
+259     >> 5176 LOAD_FAST                0 (self)
+           5178 LOAD_ATTR              130 (_running)
+           5198 POP_JUMP_IF_FALSE        2 (to 5204)
+           5200 EXTENDED_ARG             3
+           5202 JUMP_BACKWARD         1006 (to 3192)
+
+303     >> 5204 LOAD_FAST                0 (self)
+           5206 LOAD_ATTR              184 (on_demo_control)
+           5226 POP_JUMP_IF_FALSE       19 (to 5266)
+
+304        5228 LOAD_FAST                0 (self)
+           5230 LOAD_ATTR              185 (NULL|self + on_demo_control)
+           5250 LOAD_CONST              12 (False)
+           5252 LOAD_CONST              18 ('')
+           5254 LOAD_CONST              28 (True)
+           5256 CALL                     3
+           5264 POP_TOP
+
+305     >> 5266 LOAD_FAST               23 (file_receiver)
+           5268 LOAD_ATTR              191 (NULL|self + cleanup_all)
+           5288 CALL                     0
+           5296 POP_TOP
+
+306        5298 LOAD_FAST               21 (hb_task)
+           5300 LOAD_ATTR              193 (NULL|self + cancel)
+           5320 CALL                     0
+           5328 POP_TOP
+
+307        5330 LOAD_FAST               22 (stream_task)
+           5332 LOAD_ATTR              193 (NULL|self + cancel)
+           5352 CALL                     0
+           5360 POP_TOP
+
+308        5362 LOAD_GLOBAL              9 (NULL + asyncio)
+           5372 LOAD_ATTR              194 (gather)
+           5392 LOAD_FAST               21 (hb_task)
+           5394 LOAD_FAST               22 (stream_task)
+           5396 LOAD_CONST              28 (True)
+           5398 KW_NAMES                51 (('return_exceptions',))
+           5400 CALL                     3
+           5408 GET_AWAITABLE            0
+           5410 LOAD_CONST               0 (None)
+        >> 5412 SEND                     3 (to 5422)
+           5416 YIELD_VALUE              3
+           5418 RESUME                   3
+           5420 JUMP_BACKWARD_NO_INTERRUPT     5 (to 5412)
+        >> 5422 END_SEND
+           5424 POP_TOP
+
+310        5426 NOP
+
+312        5428 LOAD_FAST                4 (writer)
+           5430 LOAD_ATTR               33 (NULL|self + close)
+           5450 CALL                     0
+           5458 POP_TOP
+
+313        5460 LOAD_GLOBAL             35 (NULL + contextlib)
+           5470 LOAD_ATTR               36 (suppress)
+           5490 LOAD_GLOBAL             38 (Exception)
+           5500 CALL                     1
+           5508 BEFORE_WITH
+           5510 POP_TOP
+
+314        5512 LOAD_FAST                4 (writer)
+           5514 LOAD_ATTR               41 (NULL|self + wait_closed)
+           5534 CALL                     0
+           5542 GET_AWAITABLE            0
+           5544 LOAD_CONST               0 (None)
+        >> 5546 SEND                     3 (to 5556)
+           5550 YIELD_VALUE              3
+           5552 RESUME                   3
+           5554 JUMP_BACKWARD_NO_INTERRUPT     5 (to 5546)
+        >> 5556 END_SEND
+           5558 POP_TOP
+
+313        5560 LOAD_CONST               0 (None)
+           5562 LOAD_CONST               0 (None)
+           5564 LOAD_CONST               0 (None)
+           5566 CALL                     2
+           5574 POP_TOP
+           5576 RETURN_CONST            28 (True)
+
+172     >> 5578 CLEANUP_THROW
+           5580 EXTENDED_ARG            10
+           5582 JUMP_BACKWARD         2663 (to 258)
+
+314     >> 5584 CLEANUP_THROW
+           5586 EXTENDED_ARG             9
+           5588 JUMP_BACKWARD         2395 (to 800)
+
+313     >> 5590 PUSH_EXC_INFO
+           5592 WITH_EXCEPT_START
+           5594 POP_JUMP_IF_TRUE         1 (to 5598)
+           5596 RERAISE                  2
+        >> 5598 POP_TOP
+           5600 POP_EXCEPT
+           5602 POP_TOP
+           5604 POP_TOP
+           5606 RETURN_CONST            12 (False)
+        >> 5608 COPY                     3
+           5610 POP_EXCEPT
+           5612 RERAISE                  1
+
+190     >> 5614 CLEANUP_THROW
+           5616 EXTENDED_ARG             9
+           5618 JUMP_BACKWARD         2329 (to 962)
+
+204     >> 5620 CLEANUP_THROW
+           5622 EXTENDED_ARG             7
+           5624 JUMP_BACKWARD         1974 (to 1678)
+
+221     >> 5626 CLEANUP_THROW
+           5628 EXTENDED_ARG             7
+           5630 JUMP_BACKWARD         1937 (to 1758)
+
+230     >> 5632 CLEANUP_THROW
+           5634 EXTENDED_ARG             6
+           5636 JUMP_BACKWARD         1780 (to 2078)
+
+314     >> 5638 CLEANUP_THROW
+           5640 EXTENDED_ARG             6
+           5642 JUMP_BACKWARD         1716 (to 2212)
+
+313     >> 5644 PUSH_EXC_INFO
+           5646 WITH_EXCEPT_START
+           5648 POP_JUMP_IF_TRUE         1 (to 5652)
+           5650 RERAISE                  2
+        >> 5652 POP_TOP
+           5654 POP_EXCEPT
+           5656 POP_TOP
+           5658 POP_TOP
+           5660 RETURN_CONST            12 (False)
+        >> 5662 COPY                     3
+           5664 POP_EXCEPT
+           5666 RERAISE                  1
+
+260     >> 5668 CLEANUP_THROW
+           5670 EXTENDED_ARG             4
+           5672 JUMP_BACKWARD         1224 (to 3226)
+
+276     >> 5674 CLEANUP_THROW
+           5676 EXTENDED_ARG             3
+           5678 JUMP_BACKWARD          823 (to 4034)
+
+279     >> 5680 CLEANUP_THROW
+           5682 EXTENDED_ARG             2
+           5684 JUMP_BACKWARD          754 (to 4178)
+
+281     >> 5686 CLEANUP_THROW
+           5688 EXTENDED_ARG             2
+           5690 JUMP_BACKWARD          743 (to 4206)
+
+282     >> 5692 CLEANUP_THROW
+           5694 EXTENDED_ARG             2
+           5696 JUMP_BACKWARD          711 (to 4276)
+
+281     >> 5698 CLEANUP_THROW
+           5700 EXTENDED_ARG             2
+           5702 JUMP_BACKWARD          698 (to 4308)
+        >> 5704 PUSH_EXC_INFO
+           5706 WITH_EXCEPT_START
+           5708 GET_AWAITABLE            2
+           5710 LOAD_CONST               0 (None)
+        >> 5712 SEND                     4 (to 5724)
+           5716 YIELD_VALUE              5
+           5718 RESUME                   3
+           5720 JUMP_BACKWARD_NO_INTERRUPT     5 (to 5712)
+        >> 5722 CLEANUP_THROW
+        >> 5724 END_SEND
+           5726 POP_JUMP_IF_TRUE         1 (to 5730)
+           5728 RERAISE                  2
+        >> 5730 POP_TOP
+           5732 POP_EXCEPT
+           5734 POP_TOP
+           5736 POP_TOP
+           5738 EXTENDED_ARG             1
+           5740 JUMP_BACKWARD          283 (to 5176)
+        >> 5742 COPY                     3
+           5744 POP_EXCEPT
+           5746 RERAISE                  1
+
+285     >> 5748 CLEANUP_THROW
+           5750 EXTENDED_ARG             2
+           5752 JUMP_BACKWARD          647 (to 4460)
+
+289     >> 5754 CLEANUP_THROW
+           5756 EXTENDED_ARG             2
+           5758 JUMP_BACKWARD          551 (to 4658)
+
+290     >> 5760 CLEANUP_THROW
+           5762 EXTENDED_ARG             2
+           5764 JUMP_BACKWARD          543 (to 4680)
+
+291     >> 5766 CLEANUP_THROW
+           5768 EXTENDED_ARG             1
+           5770 JUMP_BACKWARD          511 (to 4750)
+
+290     >> 5772 CLEANUP_THROW
+           5774 EXTENDED_ARG             1
+           5776 JUMP_BACKWARD          498 (to 4782)
+        >> 5778 PUSH_EXC_INFO
+           5780 WITH_EXCEPT_START
+           5782 GET_AWAITABLE            2
+           5784 LOAD_CONST               0 (None)
+        >> 5786 SEND                     4 (to 5798)
+           5790 YIELD_VALUE              5
+           5792 RESUME                   3
+           5794 JUMP_BACKWARD_NO_INTERRUPT     5 (to 5786)
+        >> 5796 CLEANUP_THROW
+        >> 5798 END_SEND
+           5800 POP_JUMP_IF_TRUE         1 (to 5804)
+           5802 RERAISE                  2
+        >> 5804 POP_TOP
+           5806 POP_EXCEPT
+           5808 POP_TOP
+           5810 POP_TOP
+           5812 EXTENDED_ARG             1
+           5814 JUMP_BACKWARD          320 (to 5176)
+        >> 5816 COPY                     3
+           5818 POP_EXCEPT
+           5820 RERAISE                  1
+
+308     >> 5822 CLEANUP_THROW
+           5824 JUMP_BACKWARD          202 (to 5422)
+        >> 5826 PUSH_EXC_INFO
+
+303        5828 LOAD_FAST                0 (self)
+           5830 LOAD_ATTR              184 (on_demo_control)
+           5850 POP_JUMP_IF_FALSE       19 (to 5890)
+
+304        5852 LOAD_FAST                0 (self)
+           5854 LOAD_ATTR              185 (NULL|self + on_demo_control)
+           5874 LOAD_CONST              12 (False)
+           5876 LOAD_CONST              18 ('')
+           5878 LOAD_CONST              28 (True)
+           5880 CALL                     3
+           5888 POP_TOP
+
+305     >> 5890 LOAD_FAST               23 (file_receiver)
+           5892 LOAD_ATTR              191 (NULL|self + cleanup_all)
+           5912 CALL                     0
+           5920 POP_TOP
+
+306        5922 LOAD_FAST               21 (hb_task)
+           5924 LOAD_ATTR              193 (NULL|self + cancel)
+           5944 CALL                     0
+           5952 POP_TOP
+
+307        5954 LOAD_FAST               22 (stream_task)
+           5956 LOAD_ATTR              193 (NULL|self + cancel)
+           5976 CALL                     0
+           5984 POP_TOP
+
+308        5986 LOAD_GLOBAL              9 (NULL + asyncio)
+           5996 LOAD_ATTR              194 (gather)
+           6016 LOAD_FAST               21 (hb_task)
+           6018 LOAD_FAST               22 (stream_task)
+           6020 LOAD_CONST              28 (True)
+           6022 KW_NAMES                51 (('return_exceptions',))
+           6024 CALL                     3
+           6032 GET_AWAITABLE            0
+           6034 LOAD_CONST               0 (None)
+        >> 6036 SEND                     4 (to 6048)
+           6040 YIELD_VALUE              4
+           6042 RESUME                   3
+           6044 JUMP_BACKWARD_NO_INTERRUPT     5 (to 6036)
+        >> 6046 CLEANUP_THROW
+        >> 6048 END_SEND
+           6050 POP_TOP
+           6052 RERAISE                  0
+        >> 6054 COPY                     3
+           6056 POP_EXCEPT
+           6058 RERAISE                  1
+
+314     >> 6060 CLEANUP_THROW
+           6062 JUMP_BACKWARD          254 (to 5556)
+
+313     >> 6064 PUSH_EXC_INFO
+           6066 WITH_EXCEPT_START
+           6068 POP_JUMP_IF_TRUE         1 (to 6072)
+           6070 RERAISE                  2
+        >> 6072 POP_TOP
+           6074 POP_EXCEPT
+           6076 POP_TOP
+           6078 POP_TOP
+           6080 RETURN_CONST            28 (True)
+        >> 6082 COPY                     3
+           6084 POP_EXCEPT
+           6086 RERAISE                  1
+        >> 6088 PUSH_EXC_INFO
+
+312        6090 LOAD_FAST                4 (writer)
+           6092 LOAD_ATTR               33 (NULL|self + close)
+           6112 CALL                     0
+           6120 POP_TOP
+
+313        6122 LOAD_GLOBAL             35 (NULL + contextlib)
+           6132 LOAD_ATTR               36 (suppress)
+           6152 LOAD_GLOBAL             38 (Exception)
+           6162 CALL                     1
+           6170 BEFORE_WITH
+           6172 POP_TOP
+
+314        6174 LOAD_FAST                4 (writer)
+           6176 LOAD_ATTR               41 (NULL|self + wait_closed)
+           6196 CALL                     0
+           6204 GET_AWAITABLE            0
+           6206 LOAD_CONST               0 (None)
+        >> 6208 SEND                     4 (to 6220)
+           6212 YIELD_VALUE              4
+           6214 RESUME                   3
+           6216 JUMP_BACKWARD_NO_INTERRUPT     5 (to 6208)
+        >> 6218 CLEANUP_THROW
+        >> 6220 END_SEND
+           6222 POP_TOP
+
+313        6224 LOAD_CONST               0 (None)
+           6226 LOAD_CONST               0 (None)
+           6228 LOAD_CONST               0 (None)
+           6230 CALL                     2
+           6238 POP_TOP
+           6240 RERAISE                  0
+        >> 6242 PUSH_EXC_INFO
+           6244 WITH_EXCEPT_START
+           6246 POP_JUMP_IF_TRUE         1 (to 6250)
+           6248 RERAISE                  2
+        >> 6250 POP_TOP
+           6252 POP_EXCEPT
+           6254 POP_TOP
+           6256 POP_TOP
+           6258 RERAISE                  0
+        >> 6260 COPY                     3
+           6262 POP_EXCEPT
+           6264 RERAISE                  1
+        >> 6266 COPY                     3
+           6268 POP_EXCEPT
+           6270 RERAISE                  1
+        >> 6272 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+           6274 RERAISE                  1
+ExceptionTable:
+  4 to 250 -> 6272 [0] lasti
+  252 to 252 -> 5578 [2]
+  254 to 306 -> 6272 [0] lasti
+  310 to 668 -> 6088 [0]
+  672 to 752 -> 6272 [0] lasti
+  754 to 792 -> 5590 [1] lasti
+  794 to 794 -> 5584 [3]
+  796 to 802 -> 5590 [1] lasti
+  804 to 820 -> 6272 [0] lasti
+  822 to 954 -> 6088 [0]
+  956 to 956 -> 5614 [2]
+  958 to 1670 -> 6088 [0]
+  1672 to 1672 -> 5620 [2]
+  1674 to 1750 -> 6088 [0]
+  1752 to 1752 -> 5626 [2]
+  1754 to 2070 -> 6088 [0]
+  2072 to 2072 -> 5632 [2]
+  2074 to 2080 -> 6088 [0]
+  2084 to 2164 -> 6272 [0] lasti
+  2166 to 2204 -> 5644 [1] lasti
+  2206 to 2206 -> 5638 [3]
+  2208 to 2214 -> 5644 [1] lasti
+  2216 to 2232 -> 6272 [0] lasti
+  2234 to 3162 -> 6088 [0]
+  3166 to 3218 -> 5826 [0]
+  3220 to 3220 -> 5668 [2]
+  3222 to 4026 -> 5826 [0]
+  4028 to 4028 -> 5674 [2]
+  4030 to 4170 -> 5826 [0]
+  4172 to 4172 -> 5680 [2]
+  4174 to 4198 -> 5826 [0]
+  4200 to 4200 -> 5686 [3]
+  4202 to 4206 -> 5826 [0]
+  4208 to 4268 -> 5704 [1] lasti
+  4270 to 4270 -> 5692 [3]
+  4272 to 4278 -> 5704 [1] lasti
+  4280 to 4300 -> 5826 [0]
+  4302 to 4302 -> 5698 [2]
+  4304 to 4452 -> 5826 [0]
+  4454 to 4454 -> 5748 [2]
+  4456 to 4650 -> 5826 [0]
+  4652 to 4652 -> 5754 [2]
+  4654 to 4672 -> 5826 [0]
+  4674 to 4674 -> 5760 [3]
+  4676 to 4680 -> 5826 [0]
+  4682 to 4742 -> 5778 [1] lasti
+  4744 to 4744 -> 5766 [3]
+  4746 to 4752 -> 5778 [1] lasti
+  4754 to 4774 -> 5826 [0]
+  4776 to 4776 -> 5772 [2]
+  4778 to 5198 -> 5826 [0]
+  5204 to 5414 -> 6088 [0]
+  5416 to 5416 -> 5822 [2]
+  5418 to 5424 -> 6088 [0]
+  5428 to 5508 -> 6272 [0] lasti
+  5510 to 5548 -> 6064 [1] lasti
+  5550 to 5550 -> 6060 [3]
+  5552 to 5558 -> 6064 [1] lasti
+  5560 to 5578 -> 6272 [0] lasti
+  5584 to 5584 -> 5590 [1] lasti
+  5590 to 5598 -> 5608 [3] lasti
+  5600 to 5612 -> 6272 [0] lasti
+  5614 to 5614 -> 6088 [0]
+  5620 to 5620 -> 6088 [0]
+  5626 to 5626 -> 6088 [0]
+  5632 to 5632 -> 6088 [0]
+  5638 to 5638 -> 5644 [1] lasti
+  5644 to 5652 -> 5662 [3] lasti
+  5654 to 5666 -> 6272 [0] lasti
+  5668 to 5668 -> 5826 [0]
+  5674 to 5674 -> 5826 [0]
+  5680 to 5680 -> 5826 [0]
+  5686 to 5686 -> 5826 [0]
+  5692 to 5692 -> 5704 [1] lasti
+  5698 to 5698 -> 5826 [0]
+  5704 to 5714 -> 5742 [3] lasti
+  5716 to 5716 -> 5722 [6]
+  5718 to 5730 -> 5742 [3] lasti
+  5732 to 5748 -> 5826 [0]
+  5754 to 5754 -> 5826 [0]
+  5760 to 5760 -> 5826 [0]
+  5766 to 5766 -> 5778 [1] lasti
+  5772 to 5772 -> 5826 [0]
+  5778 to 5788 -> 5816 [3] lasti
+  5790 to 5790 -> 5796 [6]
+  5792 to 5804 -> 5816 [3] lasti
+  5806 to 5820 -> 5826 [0]
+  5822 to 5822 -> 6088 [0]
+  5826 to 6038 -> 6054 [1] lasti
+  6040 to 6040 -> 6046 [4]
+  6042 to 6052 -> 6054 [1] lasti
+  6054 to 6058 -> 6088 [0]
+  6060 to 6060 -> 6064 [1] lasti
+  6064 to 6072 -> 6082 [3] lasti
+  6074 to 6086 -> 6272 [0] lasti
+  6088 to 6170 -> 6266 [1] lasti
+  6172 to 6210 -> 6242 [3] lasti
+  6212 to 6212 -> 6218 [5]
+  6214 to 6222 -> 6242 [3] lasti
+  6224 to 6240 -> 6266 [1] lasti
+  6242 to 6250 -> 6260 [5] lasti
+  6252 to 6264 -> 6266 [1] lasti
+  6266 to 6270 -> 6272 [0] lasti
+
+Disassembly of <code object _handle_cmd_request, file "student_app\network\client.py", line 316>:
+316           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+322           6 LOAD_GLOBAL              1 (NULL + str)
+             16 LOAD_FAST                3 (req)
+             18 LOAD_ATTR                3 (NULL|self + get)
+             38 LOAD_CONST               1 ('request_id')
+             40 LOAD_CONST               2 ('')
+             42 CALL                     2
+             50 CALL                     1
+             58 STORE_FAST               4 (req_id)
+
+323          60 LOAD_GLOBAL              1 (NULL + str)
+             70 LOAD_FAST                3 (req)
+             72 LOAD_ATTR                3 (NULL|self + get)
+             92 LOAD_CONST               3 ('command')
+             94 LOAD_CONST               2 ('')
+             96 CALL                     2
+            104 CALL                     1
+            112 STORE_FAST               5 (command)
+
+324         114 LOAD_GLOBAL              5 (NULL + isinstance)
+            124 LOAD_FAST                3 (req)
+            126 LOAD_ATTR                3 (NULL|self + get)
+            146 LOAD_CONST               4 ('params')
+            148 CALL                     1
+            156 LOAD_GLOBAL              6 (dict)
+            166 CALL                     2
+            174 POP_JUMP_IF_FALSE       17 (to 210)
+            176 LOAD_FAST                3 (req)
+            178 LOAD_ATTR                3 (NULL|self + get)
+            198 LOAD_CONST               4 ('params')
+            200 CALL                     1
+            208 JUMP_FORWARD             1 (to 212)
+        >>  210 BUILD_MAP                0
+        >>  212 STORE_FAST               6 (params)
+
+325         214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR                8 (router)
+            236 LOAD_ATTR               11 (NULL|self + dispatch)
+            256 LOAD_FAST                5 (command)
+            258 LOAD_FAST                6 (params)
+            260 CALL                     2
+            268 GET_AWAITABLE            0
+            270 LOAD_CONST               0 (None)
+        >>  272 SEND                     3 (to 282)
+            276 YIELD_VALUE              2
+            278 RESUME                   3
+            280 JUMP_BACKWARD_NO_INTERRUPT     5 (to 272)
+        >>  282 END_SEND
+            284 STORE_FAST               7 (result)
+
+327         286 LOAD_FAST                4 (req_id)
+
+328         288 LOAD_GLOBAL             13 (NULL + bool)
+            298 LOAD_FAST                7 (result)
+            300 LOAD_ATTR                3 (NULL|self + get)
+            320 LOAD_CONST               5 ('ok')
+            322 LOAD_CONST               6 (False)
+            324 CALL                     2
+            332 CALL                     1
+
+329         340 LOAD_FAST                7 (result)
+            342 LOAD_ATTR                3 (NULL|self + get)
+            362 LOAD_CONST               7 ('data')
+            364 BUILD_MAP                0
+            366 CALL                     2
+
+330         374 LOAD_GLOBAL              1 (NULL + str)
+            384 LOAD_FAST                7 (result)
+            386 LOAD_ATTR                3 (NULL|self + get)
+            406 LOAD_CONST               8 ('error')
+            408 LOAD_CONST               2 ('')
+            410 CALL                     2
+            418 CALL                     1
+
+326         426 LOAD_CONST               9 (('request_id', 'ok', 'data', 'error'))
+            428 BUILD_CONST_KEY_MAP      4
+            430 STORE_FAST               8 (response)
+
+332         432 NOP
+
+333         434 LOAD_FAST                2 (write_lock)
+            436 BEFORE_ASYNC_WITH
+            438 GET_AWAITABLE            1
+            440 LOAD_CONST               0 (None)
+        >>  442 SEND                     3 (to 452)
+            446 YIELD_VALUE              3
+            448 RESUME                   3
+            450 JUMP_BACKWARD_NO_INTERRUPT     5 (to 442)
+        >>  452 END_SEND
+            454 POP_TOP
+
+334         456 LOAD_GLOBAL             15 (NULL + send_json)
+            466 LOAD_FAST                1 (writer)
+            468 LOAD_GLOBAL             16 (MessageType)
+            478 LOAD_ATTR               18 (CMD_RESPONSE)
+            498 LOAD_FAST                8 (response)
+            500 CALL                     3
+            508 GET_AWAITABLE            0
+            510 LOAD_CONST               0 (None)
+        >>  512 SEND                     3 (to 522)
+            516 YIELD_VALUE              4
+            518 RESUME                   3
+            520 JUMP_BACKWARD_NO_INTERRUPT     5 (to 512)
+        >>  522 END_SEND
+            524 POP_TOP
+
+333         526 LOAD_CONST               0 (None)
+            528 LOAD_CONST               0 (None)
+            530 LOAD_CONST               0 (None)
+            532 CALL                     2
+            540 GET_AWAITABLE            2
+            542 LOAD_CONST               0 (None)
+        >>  544 SEND                     3 (to 554)
+            548 YIELD_VALUE              3
+            550 RESUME                   3
+            552 JUMP_BACKWARD_NO_INTERRUPT     5 (to 544)
+        >>  554 END_SEND
+            556 POP_TOP
+            558 RETURN_CONST             0 (None)
+
+325     >>  560 CLEANUP_THROW
+            562 JUMP_BACKWARD          141 (to 282)
+
+333     >>  564 CLEANUP_THROW
+            566 JUMP_BACKWARD           58 (to 452)
+
+334     >>  568 CLEANUP_THROW
+            570 JUMP_BACKWARD           25 (to 522)
+
+333     >>  572 CLEANUP_THROW
+            574 JUMP_BACKWARD           11 (to 554)
+        >>  576 PUSH_EXC_INFO
+            578 WITH_EXCEPT_START
+            580 GET_AWAITABLE            2
+            582 LOAD_CONST               0 (None)
+        >>  584 SEND                     4 (to 596)
+            588 YIELD_VALUE              4
+            590 RESUME                   3
+            592 JUMP_BACKWARD_NO_INTERRUPT     5 (to 584)
+        >>  594 CLEANUP_THROW
+        >>  596 END_SEND
+            598 POP_JUMP_IF_TRUE         1 (to 602)
+            600 RERAISE                  2
+        >>  602 POP_TOP
+            604 POP_EXCEPT
+            606 POP_TOP
+            608 POP_TOP
+            610 RETURN_CONST             0 (None)
+        >>  612 COPY                     3
+            614 POP_EXCEPT
+            616 RERAISE                  1
+        >>  618 PUSH_EXC_INFO
+
+335         620 LOAD_GLOBAL             20 (Exception)
+            630 CHECK_EXC_MATCH
+            632 POP_JUMP_IF_FALSE        3 (to 640)
+            634 POP_TOP
+
+336         636 POP_EXCEPT
+            638 RETURN_CONST             0 (None)
+
+335     >>  640 RERAISE                  0
+        >>  642 COPY                     3
+            644 POP_EXCEPT
+            646 RERAISE                  1
+        >>  648 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            650 RERAISE                  1
+ExceptionTable:
+  4 to 274 -> 648 [0] lasti
+  276 to 276 -> 560 [2]
+  278 to 430 -> 648 [0] lasti
+  434 to 444 -> 618 [0]
+  446 to 446 -> 564 [3]
+  448 to 452 -> 618 [0]
+  454 to 514 -> 576 [1] lasti
+  516 to 516 -> 568 [3]
+  518 to 524 -> 576 [1] lasti
+  526 to 546 -> 618 [0]
+  548 to 548 -> 572 [2]
+  550 to 556 -> 618 [0]
+  558 to 560 -> 648 [0] lasti
+  564 to 564 -> 618 [0]
+  568 to 568 -> 576 [1] lasti
+  572 to 572 -> 618 [0]
+  576 to 586 -> 612 [3] lasti
+  588 to 588 -> 594 [6]
+  590 to 602 -> 612 [3] lasti
+  604 to 608 -> 618 [0]
+  610 to 610 -> 648 [0] lasti
+  612 to 616 -> 618 [0]
+  618 to 634 -> 642 [1] lasti
+  636 to 638 -> 648 [0] lasti
+  640 to 640 -> 642 [1] lasti
+  642 to 646 -> 648 [0] lasti
+
+Disassembly of <code object _heartbeat_loop, file "student_app\network\client.py", line 338>:
+338           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+343           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (_running)
+             28 POP_JUMP_IF_FALSE      180 (to 390)
+
+344     >>   30 LOAD_GLOBAL              3 (NULL + asyncio)
+             40 LOAD_ATTR                4 (sleep)
+             60 LOAD_CONST               1 (8.0)
+             62 CALL                     1
+             70 GET_AWAITABLE            0
+             72 LOAD_CONST               0 (None)
+        >>   74 SEND                     3 (to 84)
+             78 YIELD_VALUE              2
+             80 RESUME                   3
+             82 JUMP_BACKWARD_NO_INTERRUPT     5 (to 74)
+        >>   84 END_SEND
+             86 POP_TOP
+
+345          88 LOAD_GLOBAL              3 (NULL + asyncio)
+             98 LOAD_ATTR                6 (to_thread)
+            118 LOAD_GLOBAL              8 (get_active_window_title)
+            128 CALL                     1
+            136 GET_AWAITABLE            0
+            138 LOAD_CONST               0 (None)
+        >>  140 SEND                     3 (to 150)
+            144 YIELD_VALUE              2
+            146 RESUME                   3
+            148 JUMP_BACKWARD_NO_INTERRUPT     5 (to 140)
+        >>  150 END_SEND
+            152 STORE_FAST               3 (active_win)
+
+346         154 LOAD_FAST                2 (write_lock)
+            156 BEFORE_ASYNC_WITH
+            158 GET_AWAITABLE            1
+            160 LOAD_CONST               0 (None)
+        >>  162 SEND                     3 (to 172)
+            166 YIELD_VALUE              2
+            168 RESUME                   3
+            170 JUMP_BACKWARD_NO_INTERRUPT     5 (to 162)
+        >>  172 END_SEND
+            174 POP_TOP
+
+347         176 LOAD_GLOBAL             11 (NULL + send_json)
+
+348         186 LOAD_FAST                1 (writer)
+
+349         188 LOAD_GLOBAL             12 (MessageType)
+            198 LOAD_ATTR               14 (HEARTBEAT)
+
+351         218 LOAD_GLOBAL             17 (NULL + time)
+            228 LOAD_ATTR               16 (time)
+            248 CALL                     0
+
+352         256 LOAD_FAST                0 (self)
+            258 LOAD_ATTR               18 (router)
+            278 LOAD_ATTR               20 (screen_locked)
+
+353         298 LOAD_FAST                3 (active_win)
+
+350         300 LOAD_CONST               2 (('ts', 'locked', 'active_window'))
+            302 BUILD_CONST_KEY_MAP      3
+
+347         304 CALL                     3
+            312 GET_AWAITABLE            0
+            314 LOAD_CONST               0 (None)
+        >>  316 SEND                     3 (to 326)
+            320 YIELD_VALUE              3
+            322 RESUME                   3
+            324 JUMP_BACKWARD_NO_INTERRUPT     5 (to 316)
+        >>  326 END_SEND
+            328 POP_TOP
+
+346         330 LOAD_CONST               0 (None)
+            332 LOAD_CONST               0 (None)
+            334 LOAD_CONST               0 (None)
+            336 CALL                     2
+            344 GET_AWAITABLE            2
+            346 LOAD_CONST               0 (None)
+        >>  348 SEND                     3 (to 358)
+            352 YIELD_VALUE              2
+            354 RESUME                   3
+            356 JUMP_BACKWARD_NO_INTERRUPT     5 (to 348)
+        >>  358 END_SEND
+            360 POP_TOP
+
+343     >>  362 LOAD_FAST                0 (self)
+            364 LOAD_ATTR                0 (_running)
+            384 POP_JUMP_IF_FALSE        1 (to 388)
+            386 JUMP_BACKWARD          179 (to 30)
+        >>  388 RETURN_CONST             0 (None)
+        >>  390 RETURN_CONST             0 (None)
+
+344     >>  392 CLEANUP_THROW
+            394 JUMP_BACKWARD          156 (to 84)
+
+345     >>  396 CLEANUP_THROW
+            398 JUMP_BACKWARD          125 (to 150)
+
+346     >>  400 CLEANUP_THROW
+            402 JUMP_BACKWARD          116 (to 172)
+
+347     >>  404 CLEANUP_THROW
+            406 JUMP_BACKWARD           41 (to 326)
+
+346     >>  408 CLEANUP_THROW
+            410 JUMP_BACKWARD           27 (to 358)
+        >>  412 PUSH_EXC_INFO
+            414 WITH_EXCEPT_START
+            416 GET_AWAITABLE            2
+            418 LOAD_CONST               0 (None)
+        >>  420 SEND                     4 (to 432)
+            424 YIELD_VALUE              3
+            426 RESUME                   3
+            428 JUMP_BACKWARD_NO_INTERRUPT     5 (to 420)
+        >>  430 CLEANUP_THROW
+        >>  432 END_SEND
+            434 POP_JUMP_IF_TRUE         1 (to 438)
+            436 RERAISE                  2
+        >>  438 POP_TOP
+            440 POP_EXCEPT
+            442 POP_TOP
+            444 POP_TOP
+            446 JUMP_BACKWARD           43 (to 362)
+        >>  448 COPY                     3
+            450 POP_EXCEPT
+            452 RERAISE                  1
+        >>  454 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            456 RERAISE                  1
+ExceptionTable:
+  4 to 76 -> 454 [0] lasti
+  78 to 78 -> 392 [2]
+  80 to 142 -> 454 [0] lasti
+  144 to 144 -> 396 [2]
+  146 to 164 -> 454 [0] lasti
+  166 to 166 -> 400 [3]
+  168 to 172 -> 454 [0] lasti
+  174 to 318 -> 412 [1] lasti
+  320 to 320 -> 404 [3]
+  322 to 328 -> 412 [1] lasti
+  330 to 350 -> 454 [0] lasti
+  352 to 352 -> 408 [2]
+  354 to 384 -> 454 [0] lasti
+  388 to 392 -> 454 [0] lasti
+  396 to 396 -> 454 [0] lasti
+  400 to 400 -> 454 [0] lasti
+  404 to 404 -> 412 [1] lasti
+  408 to 408 -> 454 [0] lasti
+  412 to 422 -> 448 [3] lasti
+  424 to 424 -> 430 [6]
+  426 to 438 -> 448 [3] lasti
+  440 to 452 -> 454 [0] lasti
+
+Disassembly of <code object _screen_stream_loop, file "student_app\network\client.py", line 357>:
+357           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+362     >>    6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (_running)
+             28 EXTENDED_ARG             1
+             30 POP_JUMP_IF_FALSE      478 (to 988)
+
+363     >>   32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                2 (_screen_mode)
+             54 LOAD_GLOBAL              4 (ScreenMode)
+             64 LOAD_ATTR                6 (OFF)
+             84 COMPARE_OP              40 (==)
+             88 POP_JUMP_IF_FALSE       61 (to 212)
+
+364          90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                8 (_screen_event)
+            112 LOAD_ATTR               11 (NULL|self + clear)
+            132 CALL                     0
+            140 POP_TOP
+
+365         142 LOAD_FAST                0 (self)
+            144 LOAD_ATTR                8 (_screen_event)
+            164 LOAD_ATTR               13 (NULL|self + wait)
+            184 CALL                     0
+            192 GET_AWAITABLE            0
+            194 LOAD_CONST               0 (None)
+        >>  196 SEND                     3 (to 206)
+            200 YIELD_VALUE              2
+            202 RESUME                   3
+            204 JUMP_BACKWARD_NO_INTERRUPT     5 (to 196)
+        >>  206 END_SEND
+            208 POP_TOP
+
+366         210 JUMP_BACKWARD          103 (to 6)
+
+368     >>  212 LOAD_GLOBAL             15 (NULL + time)
+            222 LOAD_ATTR               16 (monotonic)
+            242 CALL                     0
+            250 STORE_FAST               3 (t0)
+
+369         252 LOAD_FAST                0 (self)
+            254 LOAD_ATTR                2 (_screen_mode)
+            274 STORE_FAST               4 (mode)
+
+370         276 LOAD_FAST                0 (self)
+            278 LOAD_ATTR               18 (_screen_width)
+            298 STORE_FAST               5 (target_w)
+
+371         300 LOAD_FAST                0 (self)
+            302 LOAD_ATTR               20 (_screen_quality)
+            322 STORE_FAST               6 (quality)
+
+372         324 LOAD_FAST                0 (self)
+            326 LOAD_ATTR               22 (_screen_monitor)
+            346 STORE_FAST               7 (mon_idx)
+
+373         348 NOP
+
+374         350 LOAD_GLOBAL             25 (NULL + asyncio)
+            360 LOAD_ATTR               26 (to_thread)
+
+375         380 LOAD_GLOBAL             28 (capture_screen_jpeg)
+
+376         390 LOAD_FAST                5 (target_w)
+
+377         392 LOAD_FAST                6 (quality)
+
+378         394 LOAD_FAST                7 (mon_idx)
+
+374         396 CALL                     4
+            404 GET_AWAITABLE            0
+            406 LOAD_CONST               0 (None)
+        >>  408 SEND                     3 (to 418)
+            412 YIELD_VALUE              3
+            414 RESUME                   3
+            416 JUMP_BACKWARD_NO_INTERRUPT     5 (to 408)
+        >>  418 END_SEND
+            420 UNPACK_SEQUENCE          3
+            424 STORE_FAST               8 (orig_w)
+            426 STORE_FAST               9 (orig_h)
+            428 STORE_FAST              10 (jpeg_bytes)
+
+380         430 LOAD_GLOBAL             31 (NULL + pack_screen_frame)
+            440 LOAD_FAST                8 (orig_w)
+            442 LOAD_FAST                9 (orig_h)
+            444 LOAD_FAST                4 (mode)
+            446 LOAD_FAST               10 (jpeg_bytes)
+            448 CALL                     4
+            456 STORE_FAST              11 (packed)
+
+381         458 LOAD_FAST                2 (write_lock)
+            460 BEFORE_ASYNC_WITH
+            462 GET_AWAITABLE            1
+            464 LOAD_CONST               0 (None)
+        >>  466 SEND                     3 (to 476)
+            470 YIELD_VALUE              3
+            472 RESUME                   3
+            474 JUMP_BACKWARD_NO_INTERRUPT     5 (to 466)
+        >>  476 END_SEND
+            478 POP_TOP
+
+382         480 LOAD_GLOBAL             33 (NULL + send_raw)
+            490 LOAD_FAST                1 (writer)
+            492 LOAD_GLOBAL             34 (MessageType)
+            502 LOAD_ATTR               36 (SCREEN_FRAME)
+            522 LOAD_FAST               11 (packed)
+            524 CALL                     3
+            532 GET_AWAITABLE            0
+            534 LOAD_CONST               0 (None)
+        >>  536 SEND                     3 (to 546)
+            540 YIELD_VALUE              4
+            542 RESUME                   3
+            544 JUMP_BACKWARD_NO_INTERRUPT     5 (to 536)
+        >>  546 END_SEND
+            548 POP_TOP
+
+381         550 LOAD_CONST               0 (None)
+            552 LOAD_CONST               0 (None)
+            554 LOAD_CONST               0 (None)
+            556 CALL                     2
+            564 GET_AWAITABLE            2
+            566 LOAD_CONST               0 (None)
+        >>  568 SEND                     3 (to 578)
+            572 YIELD_VALUE              3
+            574 RESUME                   3
+            576 JUMP_BACKWARD_NO_INTERRUPT     5 (to 568)
+        >>  578 END_SEND
+            580 POP_TOP
+
+388     >>  582 LOAD_CONST               3 (1.0)
+            584 LOAD_GLOBAL             47 (NULL + max)
+            594 LOAD_CONST               4 (0.2)
+            596 LOAD_FAST                0 (self)
+            598 LOAD_ATTR               48 (_screen_fps)
+            618 CALL                     2
+            626 BINARY_OP               11 (/)
+            630 STORE_FAST              13 (interval)
+
+389         632 LOAD_GLOBAL             15 (NULL + time)
+            642 LOAD_ATTR               16 (monotonic)
+            662 CALL                     0
+            670 LOAD_FAST                3 (t0)
+            672 BINARY_OP               10 (-)
+            676 STORE_FAST              14 (elapsed)
+
+390         678 LOAD_GLOBAL             47 (NULL + max)
+            688 LOAD_CONST               5 (0.03)
+            690 LOAD_FAST               13 (interval)
+            692 LOAD_FAST               14 (elapsed)
+            694 BINARY_OP               10 (-)
+            698 CALL                     2
+            706 STORE_FAST              15 (sleep_for)
+
+391         708 LOAD_FAST                0 (self)
+            710 LOAD_ATTR                8 (_screen_event)
+            730 LOAD_ATTR               11 (NULL|self + clear)
+            750 CALL                     0
+            758 POP_TOP
+
+392         760 LOAD_GLOBAL             51 (NULL + contextlib)
+            770 LOAD_ATTR               52 (suppress)
+            790 LOAD_GLOBAL             24 (asyncio)
+            800 LOAD_ATTR               54 (TimeoutError)
+            820 CALL                     1
+            828 BEFORE_WITH
+            830 POP_TOP
+
+393         832 LOAD_GLOBAL             25 (NULL + asyncio)
+            842 LOAD_ATTR               56 (wait_for)
+            862 LOAD_FAST                0 (self)
+            864 LOAD_ATTR                8 (_screen_event)
+            884 LOAD_ATTR               13 (NULL|self + wait)
+            904 CALL                     0
+            912 LOAD_FAST               15 (sleep_for)
+            914 KW_NAMES                 6 (('timeout',))
+            916 CALL                     2
+            924 GET_AWAITABLE            0
+            926 LOAD_CONST               0 (None)
+        >>  928 SEND                     3 (to 938)
+            932 YIELD_VALUE              3
+            934 RESUME                   3
+            936 JUMP_BACKWARD_NO_INTERRUPT     5 (to 928)
+        >>  938 END_SEND
+            940 POP_TOP
+
+392         942 LOAD_CONST               0 (None)
+            944 LOAD_CONST               0 (None)
+            946 LOAD_CONST               0 (None)
+            948 CALL                     2
+            956 POP_TOP
+
+362     >>  958 LOAD_FAST                0 (self)
+            960 LOAD_ATTR                0 (_running)
+            980 POP_JUMP_IF_FALSE        2 (to 986)
+            982 EXTENDED_ARG             1
+            984 JUMP_BACKWARD          477 (to 32)
+        >>  986 RETURN_CONST             0 (None)
+        >>  988 RETURN_CONST             0 (None)
+
+365     >>  990 CLEANUP_THROW
+            992 EXTENDED_ARG             1
+            994 JUMP_BACKWARD          395 (to 206)
+
+374     >>  996 CLEANUP_THROW
+            998 EXTENDED_ARG             1
+           1000 JUMP_BACKWARD          292 (to 418)
+
+381     >> 1002 CLEANUP_THROW
+           1004 EXTENDED_ARG             1
+           1006 JUMP_BACKWARD          266 (to 476)
+
+382     >> 1008 CLEANUP_THROW
+           1010 JUMP_BACKWARD          233 (to 546)
+
+381     >> 1012 CLEANUP_THROW
+           1014 JUMP_BACKWARD          219 (to 578)
+        >> 1016 PUSH_EXC_INFO
+           1018 WITH_EXCEPT_START
+           1020 GET_AWAITABLE            2
+           1022 LOAD_CONST               0 (None)
+        >> 1024 SEND                     4 (to 1036)
+           1028 YIELD_VALUE              4
+           1030 RESUME                   3
+           1032 JUMP_BACKWARD_NO_INTERRUPT     5 (to 1024)
+        >> 1034 CLEANUP_THROW
+        >> 1036 END_SEND
+           1038 POP_JUMP_IF_TRUE         1 (to 1042)
+           1040 RERAISE                  2
+        >> 1042 POP_TOP
+           1044 POP_EXCEPT
+           1046 POP_TOP
+           1048 POP_TOP
+           1050 JUMP_BACKWARD          235 (to 582)
+        >> 1052 COPY                     3
+           1054 POP_EXCEPT
+           1056 RERAISE                  1
+        >> 1058 PUSH_EXC_INFO
+
+383        1060 LOAD_GLOBAL             38 (Exception)
+           1070 CHECK_EXC_MATCH
+           1072 POP_JUMP_IF_FALSE       63 (to 1200)
+           1074 STORE_FAST              12 (exc)
+
+384        1076 LOAD_GLOBAL             40 (logger)
+           1086 LOAD_ATTR               43 (NULL|self + debug)
+           1106 LOAD_CONST               1 ('Screen capture failed: %s')
+           1108 LOAD_FAST               12 (exc)
+           1110 CALL                     2
+           1118 POP_TOP
+
+385        1120 LOAD_GLOBAL             25 (NULL + asyncio)
+           1130 LOAD_ATTR               44 (sleep)
+           1150 LOAD_CONST               2 (1.5)
+           1152 CALL                     1
+           1160 GET_AWAITABLE            0
+           1162 LOAD_CONST               0 (None)
+        >> 1164 SEND                     4 (to 1176)
+           1168 YIELD_VALUE              4
+           1170 RESUME                   3
+           1172 JUMP_BACKWARD_NO_INTERRUPT     5 (to 1164)
+        >> 1174 CLEANUP_THROW
+        >> 1176 END_SEND
+           1178 POP_TOP
+
+386        1180 POP_EXCEPT
+           1182 LOAD_CONST               0 (None)
+           1184 STORE_FAST              12 (exc)
+           1186 DELETE_FAST             12 (exc)
+           1188 EXTENDED_ARG             2
+           1190 JUMP_BACKWARD          593 (to 6)
+        >> 1192 LOAD_CONST               0 (None)
+           1194 STORE_FAST              12 (exc)
+           1196 DELETE_FAST             12 (exc)
+           1198 RERAISE                  1
+
+383     >> 1200 RERAISE                  0
+        >> 1202 COPY                     3
+           1204 POP_EXCEPT
+           1206 RERAISE                  1
+
+393     >> 1208 CLEANUP_THROW
+           1210 JUMP_BACKWARD          137 (to 938)
+
+392     >> 1212 PUSH_EXC_INFO
+           1214 WITH_EXCEPT_START
+           1216 POP_JUMP_IF_TRUE         1 (to 1220)
+           1218 RERAISE                  2
+        >> 1220 POP_TOP
+           1222 POP_EXCEPT
+           1224 POP_TOP
+           1226 POP_TOP
+           1228 JUMP_BACKWARD          136 (to 958)
+        >> 1230 COPY                     3
+           1232 POP_EXCEPT
+           1234 RERAISE                  1
+        >> 1236 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+           1238 RERAISE                  1
+ExceptionTable:
+  4 to 198 -> 1236 [0] lasti
+  200 to 200 -> 990 [2]
+  202 to 346 -> 1236 [0] lasti
+  350 to 410 -> 1058 [0]
+  412 to 412 -> 996 [2]
+  414 to 468 -> 1058 [0]
+  470 to 470 -> 1002 [3]
+  472 to 476 -> 1058 [0]
+  478 to 538 -> 1016 [1] lasti
+  540 to 540 -> 1008 [3]
+  542 to 548 -> 1016 [1] lasti
+  550 to 570 -> 1058 [0]
+  572 to 572 -> 1012 [2]
+  574 to 580 -> 1058 [0]
+  582 to 828 -> 1236 [0] lasti
+  830 to 930 -> 1212 [1] lasti
+  932 to 932 -> 1208 [3]
+  934 to 940 -> 1212 [1] lasti
+  942 to 980 -> 1236 [0] lasti
+  986 to 990 -> 1236 [0] lasti
+  996 to 996 -> 1058 [0]
+  1002 to 1002 -> 1058 [0]
+  1008 to 1008 -> 1016 [1] lasti
+  1012 to 1012 -> 1058 [0]
+  1016 to 1026 -> 1052 [3] lasti
+  1028 to 1028 -> 1034 [6]
+  1030 to 1042 -> 1052 [3] lasti
+  1044 to 1056 -> 1058 [0]
+  1058 to 1074 -> 1202 [1] lasti
+  1076 to 1166 -> 1192 [1] lasti
+  1168 to 1168 -> 1174 [3]
+  1170 to 1178 -> 1192 [1] lasti
+  1180 to 1190 -> 1236 [0] lasti
+  1192 to 1200 -> 1202 [1] lasti
+  1202 to 1206 -> 1236 [0] lasti
+  1208 to 1208 -> 1212 [1] lasti
+  1212 to 1220 -> 1230 [3] lasti
+  1222 to 1234 -> 1236 [0] lasti

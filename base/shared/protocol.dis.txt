@@ -1,0 +1,749 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Binary-framed async network protocol and UDP LAN discovery packet helpers.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (json)
+             32 STORE_NAME               4 (json)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (struct)
+             40 STORE_NAME               5 (struct)
+
+  8          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('IntEnum',))
+             46 IMPORT_NAME              6 (enum)
+             48 IMPORT_FROM              7 (IntEnum)
+             50 STORE_NAME               7 (IntEnum)
+             52 POP_TOP
+
+  9          54 LOAD_CONST               1 (0)
+             56 LOAD_CONST               5 (('Any',))
+             58 IMPORT_NAME              8 (typing)
+             60 IMPORT_FROM              9 (Any)
+             62 STORE_NAME               9 (Any)
+             64 POP_TOP
+
+ 11          66 LOAD_CONST               6 (1)
+             68 STORE_NAME              10 (PROTOCOL_VERSION)
+
+ 12          70 PUSH_NULL
+             72 LOAD_NAME                5 (struct)
+             74 LOAD_ATTR               22 (Struct)
+             94 LOAD_CONST               7 ('!IB')
+             96 CALL                     1
+            104 STORE_NAME              12 (HEADER_STRUCT)
+
+ 13         106 PUSH_NULL
+            108 LOAD_NAME                5 (struct)
+            110 LOAD_ATTR               22 (Struct)
+            130 LOAD_CONST               8 ('!HHB')
+            132 CALL                     1
+            140 STORE_NAME              13 (SCREEN_HEADER_STRUCT)
+
+ 14         142 LOAD_CONST               9 (16777216)
+            144 STORE_NAME              14 (MAX_FRAME_SIZE)
+
+ 15         146 LOAD_CONST              10 (b'CLRMGR1')
+            148 STORE_NAME              15 (DISCOVERY_MAGIC)
+
+ 18         150 PUSH_NULL
+            152 LOAD_BUILD_CLASS
+            154 LOAD_CONST              11 (<code object ProtocolError, file "shared\protocol.py", line 18>)
+            156 MAKE_FUNCTION            0
+            158 LOAD_CONST              12 ('ProtocolError')
+            160 LOAD_NAME               16 (Exception)
+            162 CALL                     3
+            170 STORE_NAME              17 (ProtocolError)
+
+ 22         172 PUSH_NULL
+            174 LOAD_BUILD_CLASS
+            176 LOAD_CONST              13 (<code object MessageType, file "shared\protocol.py", line 22>)
+            178 MAKE_FUNCTION            0
+            180 LOAD_CONST              14 ('MessageType')
+            182 LOAD_NAME                7 (IntEnum)
+            184 CALL                     3
+            192 STORE_NAME              18 (MessageType)
+
+ 54         194 PUSH_NULL
+            196 LOAD_BUILD_CLASS
+            198 LOAD_CONST              15 (<code object ScreenMode, file "shared\protocol.py", line 54>)
+            200 MAKE_FUNCTION            0
+            202 LOAD_CONST              16 ('ScreenMode')
+            204 LOAD_NAME                7 (IntEnum)
+            206 CALL                     3
+            214 STORE_NAME              19 (ScreenMode)
+
+ 60         216 LOAD_CONST              28 (('writer', 'asyncio.StreamWriter', 'msg_type', 'MessageType', 'payload', 'bytes', 'return', 'None'))
+            218 LOAD_CONST              17 (<code object send_raw, file "shared\protocol.py", line 60>)
+            220 MAKE_FUNCTION            4 (annotations)
+            222 STORE_NAME              20 (send_raw)
+
+ 69         224 NOP
+
+ 70         226 NOP
+
+ 69         228 NOP
+
+ 71         230 NOP
+
+ 69         232 NOP
+
+ 72         234 NOP
+
+ 69         236 NOP
+
+ 73         238 NOP
+
+ 69         240 LOAD_CONST              29 (('writer', 'asyncio.StreamWriter', 'msg_type', 'MessageType', 'data', 'dict[str, Any]', 'return', 'None'))
+            242 LOAD_CONST              18 (<code object send_json, file "shared\protocol.py", line 69>)
+            244 MAKE_FUNCTION            4 (annotations)
+            246 STORE_NAME              21 (send_json)
+
+ 79         248 LOAD_CONST              30 (('reader', 'asyncio.StreamReader', 'return', 'tuple[MessageType, bytes]'))
+            250 LOAD_CONST              19 (<code object read_frame, file "shared\protocol.py", line 79>)
+            252 MAKE_FUNCTION            4 (annotations)
+            254 STORE_NAME              22 (read_frame)
+
+ 93         256 LOAD_CONST              31 (('payload', 'bytes', 'return', 'dict[str, Any]'))
+            258 LOAD_CONST              20 (<code object decode_json, file "shared\protocol.py", line 93>)
+            260 MAKE_FUNCTION            4 (annotations)
+            262 STORE_NAME              23 (decode_json)
+
+104         264 LOAD_CONST              32 (('width', 'int', 'height', 'int', 'mode', 'ScreenMode', 'jpeg_bytes', 'bytes', 'return', 'bytes'))
+            266 LOAD_CONST              21 (<code object pack_screen_frame, file "shared\protocol.py", line 104>)
+            268 MAKE_FUNCTION            4 (annotations)
+            270 STORE_NAME              24 (pack_screen_frame)
+
+109         272 LOAD_CONST              33 (('payload', 'bytes', 'return', 'tuple[int, int, ScreenMode, bytes]'))
+            274 LOAD_CONST              22 (<code object unpack_screen_frame, file "shared\protocol.py", line 109>)
+            276 MAKE_FUNCTION            4 (annotations)
+            278 STORE_NAME              25 (unpack_screen_frame)
+
+121         280 LOAD_CONST              23 (32)
+            282 STORE_NAME              26 (FILE_ID_LEN)
+
+124         284 LOAD_CONST              34 (('transfer_id', 'str', 'chunk', 'bytes', 'return', 'bytes'))
+            286 LOAD_CONST              24 (<code object pack_file_chunk, file "shared\protocol.py", line 124>)
+            288 MAKE_FUNCTION            4 (annotations)
+            290 STORE_NAME              27 (pack_file_chunk)
+
+132         292 LOAD_CONST              35 (('payload', 'bytes', 'return', 'tuple[str, bytes]'))
+            294 LOAD_CONST              25 (<code object unpack_file_chunk, file "shared\protocol.py", line 132>)
+            296 MAKE_FUNCTION            4 (annotations)
+            298 STORE_NAME              28 (unpack_file_chunk)
+
+140         300 LOAD_CONST              36 (('data', 'dict[str, Any]', 'return', 'bytes'))
+            302 LOAD_CONST              26 (<code object encode_discovery_packet, file "shared\protocol.py", line 140>)
+            304 MAKE_FUNCTION            4 (annotations)
+            306 STORE_NAME              29 (encode_discovery_packet)
+
+145         308 LOAD_CONST              37 (('raw', 'bytes', 'return', 'dict[str, Any] | None'))
+            310 LOAD_CONST              27 (<code object decode_discovery_packet, file "shared\protocol.py", line 145>)
+            312 MAKE_FUNCTION            4 (annotations)
+            314 STORE_NAME              30 (decode_discovery_packet)
+            316 RETURN_CONST             3 (None)
+
+Disassembly of <code object ProtocolError, file "shared\protocol.py", line 18>:
+ 18           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ProtocolError')
+              8 STORE_NAME               2 (__qualname__)
+
+ 19          10 LOAD_CONST               1 ('Raised when a malformed or oversized frame is received.')
+             12 STORE_NAME               3 (__doc__)
+             14 RETURN_CONST             2 (None)
+
+Disassembly of <code object MessageType, file "shared\protocol.py", line 22>:
+ 22           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('MessageType')
+              8 STORE_NAME               2 (__qualname__)
+
+ 24          10 LOAD_CONST               1 (1)
+             12 STORE_NAME               3 (AUTH_CHALLENGE)
+
+ 25          14 LOAD_CONST               2 (2)
+             16 STORE_NAME               4 (AUTH_RESPONSE)
+
+ 26          18 LOAD_CONST               3 (3)
+             20 STORE_NAME               5 (AUTH_RESULT)
+
+ 29          22 LOAD_CONST               4 (10)
+             24 STORE_NAME               6 (HEARTBEAT)
+
+ 30          26 LOAD_CONST               5 (11)
+             28 STORE_NAME               7 (HEARTBEAT_ACK)
+
+ 33          30 LOAD_CONST               6 (20)
+             32 STORE_NAME               8 (CMD_REQUEST)
+
+ 34          34 LOAD_CONST               7 (21)
+             36 STORE_NAME               9 (CMD_RESPONSE)
+
+ 37          38 LOAD_CONST               8 (30)
+             40 STORE_NAME              10 (SCREEN_CONTROL)
+
+ 38          42 LOAD_CONST               9 (31)
+             44 STORE_NAME              11 (SCREEN_FRAME)
+
+ 41          46 LOAD_CONST              10 (40)
+             48 STORE_NAME              12 (REMOTE_INPUT)
+
+ 44          50 LOAD_CONST              11 (50)
+             52 STORE_NAME              13 (FILE_START)
+
+ 45          54 LOAD_CONST              12 (51)
+             56 STORE_NAME              14 (FILE_CHUNK)
+
+ 46          58 LOAD_CONST              13 (52)
+             60 STORE_NAME              15 (FILE_END)
+
+ 47          62 LOAD_CONST              14 (53)
+             64 STORE_NAME              16 (FILE_RESULT)
+
+ 50          66 LOAD_CONST              15 (60)
+             68 STORE_NAME              17 (DEMO_CONTROL)
+
+ 51          70 LOAD_CONST              16 (61)
+             72 STORE_NAME              18 (DEMO_FRAME)
+             74 RETURN_CONST            17 (None)
+
+Disassembly of <code object ScreenMode, file "shared\protocol.py", line 54>:
+ 54           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ScreenMode')
+              8 STORE_NAME               2 (__qualname__)
+
+ 55          10 LOAD_CONST               1 (0)
+             12 STORE_NAME               3 (OFF)
+
+ 56          14 LOAD_CONST               2 (1)
+             16 STORE_NAME               4 (THUMB)
+
+ 57          18 LOAD_CONST               3 (2)
+             20 STORE_NAME               5 (LIVE)
+             22 RETURN_CONST             4 (None)
+
+Disassembly of <code object send_raw, file "shared\protocol.py", line 60>:
+ 60           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+ 62           6 LOAD_GLOBAL              1 (NULL + len)
+             16 LOAD_FAST                2 (payload)
+             18 CALL                     1
+             26 LOAD_GLOBAL              2 (MAX_FRAME_SIZE)
+             36 COMPARE_OP              68 (>)
+             40 POP_JUMP_IF_FALSE       24 (to 90)
+
+ 63          42 LOAD_GLOBAL              5 (NULL + ProtocolError)
+             52 LOAD_CONST               1 ('Outgoing frame too large: ')
+             54 LOAD_GLOBAL              1 (NULL + len)
+             64 LOAD_FAST                2 (payload)
+             66 CALL                     1
+             74 FORMAT_VALUE             0
+             76 LOAD_CONST               2 (' bytes')
+             78 BUILD_STRING             3
+             80 CALL                     1
+             88 RAISE_VARARGS            1
+
+ 64     >>   90 LOAD_GLOBAL              6 (HEADER_STRUCT)
+            100 LOAD_ATTR                9 (NULL|self + pack)
+            120 LOAD_GLOBAL              1 (NULL + len)
+            130 LOAD_FAST                2 (payload)
+            132 CALL                     1
+            140 LOAD_GLOBAL             11 (NULL + int)
+            150 LOAD_FAST                1 (msg_type)
+            152 CALL                     1
+            160 CALL                     2
+            168 STORE_FAST               3 (header)
+
+ 65         170 LOAD_FAST                0 (writer)
+            172 LOAD_ATTR               13 (NULL|self + write)
+            192 LOAD_FAST                3 (header)
+            194 LOAD_FAST                2 (payload)
+            196 BINARY_OP                0 (+)
+            200 CALL                     1
+            208 POP_TOP
+
+ 66         210 LOAD_FAST                0 (writer)
+            212 LOAD_ATTR               15 (NULL|self + drain)
+            232 CALL                     0
+            240 GET_AWAITABLE            0
+            242 LOAD_CONST               3 (None)
+        >>  244 SEND                     3 (to 254)
+            248 YIELD_VALUE              2
+            250 RESUME                   3
+            252 JUMP_BACKWARD_NO_INTERRUPT     5 (to 244)
+        >>  254 END_SEND
+            256 POP_TOP
+            258 RETURN_CONST             3 (None)
+        >>  260 CLEANUP_THROW
+            262 JUMP_BACKWARD            5 (to 254)
+        >>  264 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            266 RERAISE                  1
+ExceptionTable:
+  4 to 246 -> 264 [0] lasti
+  248 to 248 -> 260 [2]
+  250 to 260 -> 264 [0] lasti
+
+Disassembly of <code object send_json, file "shared\protocol.py", line 69>:
+ 69           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+ 75           6 LOAD_GLOBAL              1 (NULL + json)
+             16 LOAD_ATTR                2 (dumps)
+             36 LOAD_FAST                2 (data)
+             38 LOAD_CONST               1 (False)
+             40 LOAD_CONST               2 ((',', ':'))
+             42 KW_NAMES                 3 (('ensure_ascii', 'separators'))
+             44 CALL                     3
+             52 LOAD_ATTR                5 (NULL|self + encode)
+             72 LOAD_CONST               4 ('utf-8')
+             74 CALL                     1
+             82 STORE_FAST               3 (payload)
+
+ 76          84 LOAD_GLOBAL              7 (NULL + send_raw)
+             94 LOAD_FAST                0 (writer)
+             96 LOAD_FAST                1 (msg_type)
+             98 LOAD_FAST                3 (payload)
+            100 CALL                     3
+            108 GET_AWAITABLE            0
+            110 LOAD_CONST               5 (None)
+        >>  112 SEND                     3 (to 122)
+            116 YIELD_VALUE              2
+            118 RESUME                   3
+            120 JUMP_BACKWARD_NO_INTERRUPT     5 (to 112)
+        >>  122 END_SEND
+            124 POP_TOP
+            126 RETURN_CONST             5 (None)
+        >>  128 CLEANUP_THROW
+            130 JUMP_BACKWARD            5 (to 122)
+        >>  132 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            134 RERAISE                  1
+ExceptionTable:
+  4 to 114 -> 132 [0] lasti
+  116 to 116 -> 128 [2]
+  118 to 128 -> 132 [0] lasti
+
+Disassembly of <code object read_frame, file "shared\protocol.py", line 79>:
+ 79           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+ 81           6 LOAD_FAST                0 (reader)
+              8 LOAD_ATTR                1 (NULL|self + readexactly)
+             28 LOAD_GLOBAL              2 (HEADER_STRUCT)
+             38 LOAD_ATTR                4 (size)
+             58 CALL                     1
+             66 GET_AWAITABLE            0
+             68 LOAD_CONST               1 (None)
+        >>   70 SEND                     3 (to 80)
+             74 YIELD_VALUE              2
+             76 RESUME                   3
+             78 JUMP_BACKWARD_NO_INTERRUPT     5 (to 70)
+        >>   80 END_SEND
+             82 STORE_FAST               1 (header_bytes)
+
+ 82          84 LOAD_GLOBAL              2 (HEADER_STRUCT)
+             94 LOAD_ATTR                7 (NULL|self + unpack)
+            114 LOAD_FAST                1 (header_bytes)
+            116 CALL                     1
+            124 UNPACK_SEQUENCE          2
+            128 STORE_FAST               2 (length)
+            130 STORE_FAST               3 (raw_type)
+
+ 83         132 LOAD_FAST                2 (length)
+            134 LOAD_GLOBAL              8 (MAX_FRAME_SIZE)
+            144 COMPARE_OP              68 (>)
+            148 POP_JUMP_IF_FALSE       15 (to 180)
+
+ 84         150 LOAD_GLOBAL             11 (NULL + ProtocolError)
+            160 LOAD_CONST               2 ('Incoming frame exceeds max size: ')
+            162 LOAD_FAST                2 (length)
+            164 FORMAT_VALUE             0
+            166 LOAD_CONST               3 (' bytes')
+            168 BUILD_STRING             3
+            170 CALL                     1
+            178 RAISE_VARARGS            1
+
+ 85     >>  180 NOP
+
+ 86         182 LOAD_GLOBAL             13 (NULL + MessageType)
+            192 LOAD_FAST                3 (raw_type)
+            194 CALL                     1
+            202 STORE_FAST               4 (msg_type)
+
+ 89         204 LOAD_FAST                2 (length)
+            206 LOAD_CONST               5 (0)
+            208 COMPARE_OP              68 (>)
+            212 POP_JUMP_IF_FALSE       25 (to 264)
+            214 LOAD_FAST                0 (reader)
+            216 LOAD_ATTR                1 (NULL|self + readexactly)
+            236 LOAD_FAST                2 (length)
+            238 CALL                     1
+            246 GET_AWAITABLE            0
+            248 LOAD_CONST               1 (None)
+        >>  250 SEND                     3 (to 260)
+            254 YIELD_VALUE              2
+            256 RESUME                   3
+            258 JUMP_BACKWARD_NO_INTERRUPT     5 (to 250)
+        >>  260 END_SEND
+            262 JUMP_FORWARD             1 (to 266)
+        >>  264 LOAD_CONST               6 (b'')
+        >>  266 STORE_FAST               6 (payload)
+
+ 90         268 LOAD_FAST                4 (msg_type)
+            270 LOAD_FAST                6 (payload)
+            272 BUILD_TUPLE              2
+            274 RETURN_VALUE
+
+ 81     >>  276 CLEANUP_THROW
+            278 JUMP_BACKWARD          100 (to 80)
+        >>  280 PUSH_EXC_INFO
+
+ 87         282 LOAD_GLOBAL             14 (ValueError)
+            292 CHECK_EXC_MATCH
+            294 POP_JUMP_IF_FALSE       20 (to 336)
+            296 STORE_FAST               5 (exc)
+
+ 88         298 LOAD_GLOBAL             11 (NULL + ProtocolError)
+            308 LOAD_CONST               4 ('Unknown message type: ')
+            310 LOAD_FAST                3 (raw_type)
+            312 FORMAT_VALUE             0
+            314 BUILD_STRING             2
+            316 CALL                     1
+            324 LOAD_FAST                5 (exc)
+            326 RAISE_VARARGS            2
+        >>  328 LOAD_CONST               1 (None)
+            330 STORE_FAST               5 (exc)
+            332 DELETE_FAST              5 (exc)
+            334 RERAISE                  1
+
+ 87     >>  336 RERAISE                  0
+        >>  338 COPY                     3
+            340 POP_EXCEPT
+            342 RERAISE                  1
+
+ 89     >>  344 CLEANUP_THROW
+            346 JUMP_BACKWARD           44 (to 260)
+        >>  348 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            350 RERAISE                  1
+ExceptionTable:
+  4 to 72 -> 348 [0] lasti
+  74 to 74 -> 276 [2]
+  76 to 178 -> 348 [0] lasti
+  182 to 202 -> 280 [0]
+  204 to 252 -> 348 [0] lasti
+  254 to 254 -> 344 [2]
+  256 to 276 -> 348 [0] lasti
+  280 to 296 -> 338 [1] lasti
+  298 to 326 -> 328 [1] lasti
+  328 to 336 -> 338 [1] lasti
+  338 to 344 -> 348 [0] lasti
+
+Disassembly of <code object decode_json, file "shared\protocol.py", line 93>:
+ 93           0 RESUME                   0
+
+ 95           2 NOP
+
+ 96           4 LOAD_GLOBAL              1 (NULL + json)
+             14 LOAD_ATTR                2 (loads)
+             34 LOAD_FAST                0 (payload)
+             36 LOAD_ATTR                5 (NULL|self + decode)
+             56 LOAD_CONST               1 ('utf-8')
+             58 CALL                     1
+             66 CALL                     1
+             74 STORE_FAST               1 (obj)
+
+ 99          76 LOAD_GLOBAL             13 (NULL + isinstance)
+             86 LOAD_FAST                1 (obj)
+             88 LOAD_GLOBAL             14 (dict)
+             98 CALL                     2
+            106 POP_JUMP_IF_TRUE        11 (to 130)
+
+100         108 LOAD_GLOBAL             11 (NULL + ProtocolError)
+            118 LOAD_CONST               4 ('Expected JSON object payload')
+            120 CALL                     1
+            128 RAISE_VARARGS            1
+
+101     >>  130 LOAD_FAST                1 (obj)
+            132 RETURN_VALUE
+        >>  134 PUSH_EXC_INFO
+
+ 97         136 LOAD_GLOBAL              6 (UnicodeDecodeError)
+            146 LOAD_GLOBAL              0 (json)
+            156 LOAD_ATTR                8 (JSONDecodeError)
+            176 BUILD_TUPLE              2
+            178 CHECK_EXC_MATCH
+            180 POP_JUMP_IF_FALSE       20 (to 222)
+            182 STORE_FAST               2 (exc)
+
+ 98         184 LOAD_GLOBAL             11 (NULL + ProtocolError)
+            194 LOAD_CONST               2 ('Invalid JSON payload: ')
+            196 LOAD_FAST                2 (exc)
+            198 FORMAT_VALUE             0
+            200 BUILD_STRING             2
+            202 CALL                     1
+            210 LOAD_FAST                2 (exc)
+            212 RAISE_VARARGS            2
+        >>  214 LOAD_CONST               3 (None)
+            216 STORE_FAST               2 (exc)
+            218 DELETE_FAST              2 (exc)
+            220 RERAISE                  1
+
+ 97     >>  222 RERAISE                  0
+        >>  224 COPY                     3
+            226 POP_EXCEPT
+            228 RERAISE                  1
+ExceptionTable:
+  4 to 74 -> 134 [0]
+  134 to 182 -> 224 [1] lasti
+  184 to 212 -> 214 [1] lasti
+  214 to 222 -> 224 [1] lasti
+
+Disassembly of <code object pack_screen_frame, file "shared\protocol.py", line 104>:
+104           0 RESUME                   0
+
+106           2 LOAD_GLOBAL              0 (SCREEN_HEADER_STRUCT)
+             12 LOAD_ATTR                3 (NULL|self + pack)
+             32 LOAD_FAST                0 (width)
+             34 LOAD_FAST                1 (height)
+             36 LOAD_GLOBAL              5 (NULL + int)
+             46 LOAD_FAST                2 (mode)
+             48 CALL                     1
+             56 CALL                     3
+             64 LOAD_FAST                3 (jpeg_bytes)
+             66 BINARY_OP                0 (+)
+             70 RETURN_VALUE
+
+Disassembly of <code object unpack_screen_frame, file "shared\protocol.py", line 109>:
+109           0 RESUME                   0
+
+111           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                0 (payload)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (SCREEN_HEADER_STRUCT)
+             32 LOAD_ATTR                4 (size)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE       11 (to 80)
+
+112          58 LOAD_GLOBAL              7 (NULL + ProtocolError)
+             68 LOAD_CONST               1 ('Screen frame payload too short')
+             70 CALL                     1
+             78 RAISE_VARARGS            1
+
+113     >>   80 LOAD_GLOBAL              2 (SCREEN_HEADER_STRUCT)
+             90 LOAD_ATTR                9 (NULL|self + unpack_from)
+            110 LOAD_FAST                0 (payload)
+            112 LOAD_CONST               2 (0)
+            114 CALL                     2
+            122 UNPACK_SEQUENCE          3
+            126 STORE_FAST               1 (width)
+            128 STORE_FAST               2 (height)
+            130 STORE_FAST               3 (raw_mode)
+
+114         132 NOP
+
+115         134 LOAD_GLOBAL             11 (NULL + ScreenMode)
+            144 LOAD_FAST                3 (raw_mode)
+            146 CALL                     1
+            154 STORE_FAST               4 (mode)
+
+118         156 LOAD_FAST                1 (width)
+            158 LOAD_FAST                2 (height)
+            160 LOAD_FAST                4 (mode)
+            162 LOAD_FAST                0 (payload)
+            164 LOAD_GLOBAL              2 (SCREEN_HEADER_STRUCT)
+            174 LOAD_ATTR                4 (size)
+            194 LOAD_CONST               4 (None)
+            196 BINARY_SLICE
+            198 BUILD_TUPLE              4
+            200 RETURN_VALUE
+        >>  202 PUSH_EXC_INFO
+
+116         204 LOAD_GLOBAL             12 (ValueError)
+            214 CHECK_EXC_MATCH
+            216 POP_JUMP_IF_FALSE       20 (to 258)
+            218 STORE_FAST               5 (exc)
+
+117         220 LOAD_GLOBAL              7 (NULL + ProtocolError)
+            230 LOAD_CONST               3 ('Invalid screen mode: ')
+            232 LOAD_FAST                3 (raw_mode)
+            234 FORMAT_VALUE             0
+            236 BUILD_STRING             2
+            238 CALL                     1
+            246 LOAD_FAST                5 (exc)
+            248 RAISE_VARARGS            2
+        >>  250 LOAD_CONST               4 (None)
+            252 STORE_FAST               5 (exc)
+            254 DELETE_FAST              5 (exc)
+            256 RERAISE                  1
+
+116     >>  258 RERAISE                  0
+        >>  260 COPY                     3
+            262 POP_EXCEPT
+            264 RERAISE                  1
+ExceptionTable:
+  134 to 154 -> 202 [0]
+  202 to 218 -> 260 [1] lasti
+  220 to 248 -> 250 [1] lasti
+  250 to 258 -> 260 [1] lasti
+
+Disassembly of <code object pack_file_chunk, file "shared\protocol.py", line 124>:
+124           0 RESUME                   0
+
+126           2 LOAD_FAST                0 (transfer_id)
+              4 LOAD_ATTR                1 (NULL|self + encode)
+             24 LOAD_CONST               1 ('ascii')
+             26 CALL                     1
+             34 STORE_FAST               2 (tid_bytes)
+
+127          36 LOAD_GLOBAL              3 (NULL + len)
+             46 LOAD_FAST                2 (tid_bytes)
+             48 CALL                     1
+             56 LOAD_GLOBAL              4 (FILE_ID_LEN)
+             66 COMPARE_OP              55 (!=)
+             70 POP_JUMP_IF_FALSE       19 (to 110)
+
+128          72 LOAD_GLOBAL              7 (NULL + ProtocolError)
+             82 LOAD_CONST               2 ('transfer_id must be ')
+             84 LOAD_GLOBAL              4 (FILE_ID_LEN)
+             94 FORMAT_VALUE             0
+             96 LOAD_CONST               3 (' ASCII chars')
+             98 BUILD_STRING             3
+            100 CALL                     1
+            108 RAISE_VARARGS            1
+
+129     >>  110 LOAD_FAST                2 (tid_bytes)
+            112 LOAD_FAST                1 (chunk)
+            114 BINARY_OP                0 (+)
+            118 RETURN_VALUE
+
+Disassembly of <code object unpack_file_chunk, file "shared\protocol.py", line 132>:
+132           0 RESUME                   0
+
+134           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                0 (payload)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (FILE_ID_LEN)
+             32 COMPARE_OP               2 (<)
+             36 POP_JUMP_IF_FALSE       11 (to 60)
+
+135          38 LOAD_GLOBAL              5 (NULL + ProtocolError)
+             48 LOAD_CONST               1 ('File chunk payload too short')
+             50 CALL                     1
+             58 RAISE_VARARGS            1
+
+136     >>   60 LOAD_FAST                0 (payload)
+             62 LOAD_CONST               2 (None)
+             64 LOAD_GLOBAL              2 (FILE_ID_LEN)
+             74 BINARY_SLICE
+             76 LOAD_ATTR                7 (NULL|self + decode)
+             96 LOAD_CONST               3 ('ascii')
+             98 LOAD_CONST               4 ('strict')
+            100 KW_NAMES                 5 (('errors',))
+            102 CALL                     2
+            110 STORE_FAST               1 (transfer_id)
+
+137         112 LOAD_FAST                1 (transfer_id)
+            114 LOAD_FAST                0 (payload)
+            116 LOAD_GLOBAL              2 (FILE_ID_LEN)
+            126 LOAD_CONST               2 (None)
+            128 BINARY_SLICE
+            130 BUILD_TUPLE              2
+            132 RETURN_VALUE
+
+Disassembly of <code object encode_discovery_packet, file "shared\protocol.py", line 140>:
+140           0 RESUME                   0
+
+142           2 LOAD_GLOBAL              0 (DISCOVERY_MAGIC)
+             12 LOAD_GLOBAL              3 (NULL + json)
+             22 LOAD_ATTR                4 (dumps)
+             42 LOAD_FAST                0 (data)
+             44 LOAD_CONST               1 ((',', ':'))
+             46 KW_NAMES                 2 (('separators',))
+             48 CALL                     2
+             56 LOAD_ATTR                7 (NULL|self + encode)
+             76 LOAD_CONST               3 ('utf-8')
+             78 CALL                     1
+             86 BINARY_OP                0 (+)
+             90 RETURN_VALUE
+
+Disassembly of <code object decode_discovery_packet, file "shared\protocol.py", line 145>:
+145           0 RESUME                   0
+
+147           2 LOAD_FAST                0 (raw)
+              4 LOAD_ATTR                1 (NULL|self + startswith)
+             24 LOAD_GLOBAL              2 (DISCOVERY_MAGIC)
+             34 CALL                     1
+             42 POP_JUMP_IF_TRUE         1 (to 46)
+
+148          44 RETURN_CONST             1 (None)
+
+149     >>   46 NOP
+
+150          48 LOAD_GLOBAL              5 (NULL + json)
+             58 LOAD_ATTR                6 (loads)
+             78 LOAD_FAST                0 (raw)
+             80 LOAD_GLOBAL              9 (NULL + len)
+             90 LOAD_GLOBAL              2 (DISCOVERY_MAGIC)
+            100 CALL                     1
+            108 LOAD_CONST               1 (None)
+            110 BINARY_SLICE
+            112 LOAD_ATTR               11 (NULL|self + decode)
+            132 LOAD_CONST               2 ('utf-8')
+            134 CALL                     1
+            142 CALL                     1
+            150 STORE_FAST               1 (obj)
+
+153         152 LOAD_GLOBAL             17 (NULL + isinstance)
+            162 LOAD_FAST                1 (obj)
+            164 LOAD_GLOBAL             18 (dict)
+            174 CALL                     2
+            182 POP_JUMP_IF_FALSE        2 (to 188)
+            184 LOAD_FAST                1 (obj)
+            186 RETURN_VALUE
+        >>  188 LOAD_CONST               1 (None)
+            190 RETURN_VALUE
+        >>  192 PUSH_EXC_INFO
+
+151         194 LOAD_GLOBAL             12 (UnicodeDecodeError)
+            204 LOAD_GLOBAL              4 (json)
+            214 LOAD_ATTR               14 (JSONDecodeError)
+            234 BUILD_TUPLE              2
+            236 CHECK_EXC_MATCH
+            238 POP_JUMP_IF_FALSE        3 (to 246)
+            240 POP_TOP
+
+152         242 POP_EXCEPT
+            244 RETURN_CONST             1 (None)
+
+151     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  48 to 150 -> 192 [0]
+  192 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti

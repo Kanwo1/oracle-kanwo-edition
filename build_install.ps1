@@ -20,7 +20,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Role build failed.' }
 & $updateBuild -ReleaseVersion $release -Compiler $csc -PackagePath $updatePackage
 
 $helper = Join-Path $build 'payload\OracleNetwork.exe'
-$helperSource = Join-Path $build 'OracleNetwork.cs'
+$helperSource = Join-Path $build 'src/windows/OracleNetwork.cs'
 & $csc /nologo /codepage:65001 /target:winexe /platform:x64 /r:Microsoft.CSharp.dll /optimize+ "/out:$helper" "/win32icon:$icon" $helperSource
 if ($LASTEXITCODE -ne 0) { throw 'Network helper build failed.' }
 
@@ -28,7 +28,7 @@ $setup = Join-Path $output 'OracleSetup.exe'
 $temporarySetup = Join-Path $build 'OracleSetup.exe'
 $teacher = Join-Path $build 'payload\OracleTeacher.exe'
 $student = Join-Path $build 'payload\OracleStudent.exe'
-$installerSource = Join-Path $build 'OracleSetup.cs'
+$installerSource = Join-Path $build 'src/windows/OracleSetup.cs'
 & $csc /nologo /codepage:65001 /target:winexe /platform:x64 /r:Microsoft.CSharp.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /optimize+ /main:OracleSetup "/out:$temporarySetup" "/win32icon:$icon" "/resource:$teacher,teacher" "/resource:$student,student" "/resource:$helper,network" "/resource:$updater,update" "/resource:$guide,guide" "/resource:$icon,icon" "/resource:$iconPng,graphic" $installerSource $helperSource
 if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
 

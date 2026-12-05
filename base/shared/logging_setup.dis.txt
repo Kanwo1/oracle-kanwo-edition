@@ -1,0 +1,261 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Structured logging with rotating file audit logs and optional UI listener.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (logging)
+             24 STORE_NAME               3 (logging)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('RotatingFileHandler',))
+             30 IMPORT_NAME              4 (logging.handlers)
+             32 IMPORT_FROM              5 (RotatingFileHandler)
+             34 STORE_NAME               5 (RotatingFileHandler)
+             36 POP_TOP
+
+  7          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               5 (('Path',))
+             42 IMPORT_NAME              6 (pathlib)
+             44 IMPORT_FROM              7 (Path)
+             46 STORE_NAME               7 (Path)
+             48 POP_TOP
+
+  8          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               6 (('Callable',))
+             54 IMPORT_NAME              8 (typing)
+             56 IMPORT_FROM              9 (Callable)
+             58 STORE_NAME               9 (Callable)
+             60 POP_TOP
+
+ 11          62 PUSH_NULL
+             64 LOAD_BUILD_CLASS
+             66 LOAD_CONST               7 (<code object CallbackLogHandler, file "shared\logging_setup.py", line 11>)
+             68 MAKE_FUNCTION            0
+             70 LOAD_CONST               8 ('CallbackLogHandler')
+             72 LOAD_NAME                3 (logging)
+             74 LOAD_ATTR               20 (Handler)
+             94 CALL                     3
+            102 STORE_NAME              11 (CallbackLogHandler)
+
+ 28         104 NOP
+
+ 25         106 LOAD_CONST              10 ((None,))
+
+ 26         108 NOP
+
+ 25         110 NOP
+
+ 27         112 NOP
+
+ 25         114 NOP
+
+ 28         116 NOP
+
+ 25         118 NOP
+
+ 29         120 NOP
+
+ 25         122 LOAD_CONST              11 (('log_dir', 'Path', 'app_name', 'str', 'ui_callback', 'Callable[[str], None] | None', 'return', 'logging.Logger'))
+            124 LOAD_CONST               9 (<code object setup_logging, file "shared\logging_setup.py", line 25>)
+            126 MAKE_FUNCTION            5 (defaults, annotations)
+            128 STORE_NAME              12 (setup_logging)
+            130 RETURN_CONST             3 (None)
+
+Disassembly of <code object CallbackLogHandler, file "shared\logging_setup.py", line 11>:
+              0 MAKE_CELL                0 (__class__)
+
+ 11           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('CallbackLogHandler')
+             10 STORE_NAME               2 (__qualname__)
+
+ 12          12 LOAD_CONST               1 ('Forwards formatted log records to a UI callback.')
+             14 STORE_NAME               3 (__doc__)
+
+ 14          16 LOAD_CONST               4 (('callback', 'Callable[[str], None]', 'return', 'None'))
+             18 LOAD_CLOSURE             0 (__class__)
+             20 BUILD_TUPLE              1
+             22 LOAD_CONST               2 (<code object __init__, file "shared\logging_setup.py", line 14>)
+             24 MAKE_FUNCTION           12 (annotations, closure)
+             26 STORE_NAME               4 (__init__)
+
+ 18          28 LOAD_CONST               5 (('record', 'logging.LogRecord', 'return', 'None'))
+             30 LOAD_CONST               3 (<code object emit, file "shared\logging_setup.py", line 18>)
+             32 MAKE_FUNCTION            4 (annotations)
+             34 STORE_NAME               5 (emit)
+             36 LOAD_CLOSURE             0 (__class__)
+             38 COPY                     1
+             40 STORE_NAME               6 (__classcell__)
+             42 RETURN_VALUE
+
+Disassembly of <code object __init__, file "shared\logging_setup.py", line 14>:
+              0 COPY_FREE_VARS           1
+
+ 14           2 RESUME                   0
+
+ 15           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 CALL                     0
+             30 POP_TOP
+
+ 16          32 LOAD_FAST                1 (callback)
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (_callback)
+             46 RETURN_CONST             0 (None)
+
+Disassembly of <code object emit, file "shared\logging_setup.py", line 18>:
+ 18           0 RESUME                   0
+
+ 19           2 NOP
+
+ 20           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _callback)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                3 (NULL|self + format)
+             48 LOAD_FAST                1 (record)
+             50 CALL                     1
+             58 CALL                     1
+             66 POP_TOP
+             68 RETURN_CONST             0 (None)
+        >>   70 PUSH_EXC_INFO
+
+ 21          72 LOAD_GLOBAL              4 (Exception)
+             82 CHECK_EXC_MATCH
+             84 POP_JUMP_IF_FALSE        3 (to 92)
+             86 POP_TOP
+
+ 22          88 POP_EXCEPT
+             90 RETURN_CONST             0 (None)
+
+ 21     >>   92 RERAISE                  0
+        >>   94 COPY                     3
+             96 POP_EXCEPT
+             98 RERAISE                  1
+ExceptionTable:
+  4 to 66 -> 70 [0]
+  70 to 86 -> 94 [1] lasti
+  92 to 92 -> 94 [1] lasti
+
+Disassembly of <code object setup_logging, file "shared\logging_setup.py", line 25>:
+ 25           0 RESUME                   0
+
+ 31           2 LOAD_FAST                0 (log_dir)
+              4 LOAD_ATTR                1 (NULL|self + mkdir)
+             24 LOAD_CONST               1 (True)
+             26 LOAD_CONST               1 (True)
+             28 KW_NAMES                 2 (('parents', 'exist_ok'))
+             30 CALL                     2
+             38 POP_TOP
+
+ 32          40 LOAD_GLOBAL              3 (NULL + logging)
+             50 LOAD_ATTR                4 (getLogger)
+             70 LOAD_CONST               3 ('classroom_manager')
+             72 CALL                     1
+             80 STORE_FAST               3 (logger)
+
+ 33          82 LOAD_FAST                3 (logger)
+             84 LOAD_ATTR                7 (NULL|self + setLevel)
+            104 LOAD_GLOBAL              2 (logging)
+            114 LOAD_ATTR                8 (INFO)
+            134 CALL                     1
+            142 POP_TOP
+
+ 34         144 LOAD_FAST                3 (logger)
+            146 LOAD_ATTR               10 (handlers)
+            166 LOAD_ATTR               13 (NULL|self + clear)
+            186 CALL                     0
+            194 POP_TOP
+
+ 36         196 LOAD_GLOBAL              3 (NULL + logging)
+            206 LOAD_ATTR               14 (Formatter)
+
+ 37         226 LOAD_CONST               4 ('%(asctime)s [%(levelname)s] %(name)s: %(message)s')
+
+ 38         228 LOAD_CONST               5 ('%H:%M:%S')
+
+ 36         230 KW_NAMES                 6 (('datefmt',))
+            232 CALL                     2
+            240 STORE_FAST               4 (fmt)
+
+ 41         242 LOAD_GLOBAL             17 (NULL + RotatingFileHandler)
+
+ 42         252 LOAD_FAST                0 (log_dir)
+            254 LOAD_FAST                1 (app_name)
+            256 FORMAT_VALUE             0
+            258 LOAD_CONST               7 ('.log')
+            260 BUILD_STRING             2
+            262 BINARY_OP               11 (/)
+
+ 43         266 LOAD_CONST               8 (5242880)
+
+ 44         268 LOAD_CONST               9 (3)
+
+ 45         270 LOAD_CONST              10 ('utf-8')
+
+ 41         272 KW_NAMES                11 (('maxBytes', 'backupCount', 'encoding'))
+            274 CALL                     4
+            282 STORE_FAST               5 (file_handler)
+
+ 47         284 LOAD_FAST                5 (file_handler)
+            286 LOAD_ATTR               19 (NULL|self + setFormatter)
+            306 LOAD_FAST                4 (fmt)
+            308 CALL                     1
+            316 POP_TOP
+
+ 48         318 LOAD_FAST                3 (logger)
+            320 LOAD_ATTR               21 (NULL|self + addHandler)
+            340 LOAD_FAST                5 (file_handler)
+            342 CALL                     1
+            350 POP_TOP
+
+ 50         352 LOAD_GLOBAL              3 (NULL + logging)
+            362 LOAD_ATTR               22 (StreamHandler)
+            382 CALL                     0
+            390 STORE_FAST               6 (stream_handler)
+
+ 51         392 LOAD_FAST                6 (stream_handler)
+            394 LOAD_ATTR               19 (NULL|self + setFormatter)
+            414 LOAD_FAST                4 (fmt)
+            416 CALL                     1
+            424 POP_TOP
+
+ 52         426 LOAD_FAST                3 (logger)
+            428 LOAD_ATTR               21 (NULL|self + addHandler)
+            448 LOAD_FAST                6 (stream_handler)
+            450 CALL                     1
+            458 POP_TOP
+
+ 54         460 LOAD_FAST                2 (ui_callback)
+            462 POP_JUMP_IF_NONE        45 (to 554)
+
+ 55         464 LOAD_GLOBAL             25 (NULL + CallbackLogHandler)
+            474 LOAD_FAST                2 (ui_callback)
+            476 CALL                     1
+            484 STORE_FAST               7 (cb_handler)
+
+ 56         486 LOAD_FAST                7 (cb_handler)
+            488 LOAD_ATTR               19 (NULL|self + setFormatter)
+            508 LOAD_FAST                4 (fmt)
+            510 CALL                     1
+            518 POP_TOP
+
+ 57         520 LOAD_FAST                3 (logger)
+            522 LOAD_ATTR               21 (NULL|self + addHandler)
+            542 LOAD_FAST                7 (cb_handler)
+            544 CALL                     1
+            552 POP_TOP
+
+ 59     >>  554 LOAD_FAST                3 (logger)
+            556 RETURN_VALUE

@@ -1,0 +1,329 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Entry point for the Student background tray agent.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (ctypes)
+             32 STORE_NAME               4 (ctypes)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (os)
+             40 STORE_NAME               5 (os)
+
+  8          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (sys)
+             48 STORE_NAME               6 (sys)
+
+ 10          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               4 (('QApplication',))
+             54 IMPORT_NAME              7 (PySide6.QtWidgets)
+             56 IMPORT_FROM              8 (QApplication)
+             58 STORE_NAME               8 (QApplication)
+             60 POP_TOP
+
+ 11          62 LOAD_CONST               1 (0)
+             64 LOAD_CONST               5 (('QEventLoop',))
+             66 IMPORT_NAME              9 (qasync)
+             68 IMPORT_FROM             10 (QEventLoop)
+             70 STORE_NAME              10 (QEventLoop)
+             72 POP_TOP
+
+ 13          74 LOAD_CONST               1 (0)
+             76 LOAD_CONST               6 (('StudentConfig', 'get_app_data_dir', 'load_config', 'save_config'))
+             78 IMPORT_NAME             11 (shared.config)
+             80 IMPORT_FROM             12 (StudentConfig)
+             82 STORE_NAME              12 (StudentConfig)
+             84 IMPORT_FROM             13 (get_app_data_dir)
+             86 STORE_NAME              13 (get_app_data_dir)
+             88 IMPORT_FROM             14 (load_config)
+             90 STORE_NAME              14 (load_config)
+             92 IMPORT_FROM             15 (save_config)
+             94 STORE_NAME              15 (save_config)
+             96 POP_TOP
+
+ 14          98 LOAD_CONST               1 (0)
+            100 LOAD_CONST               7 (('setup_logging',))
+            102 IMPORT_NAME             16 (shared.logging_setup)
+            104 IMPORT_FROM             17 (setup_logging)
+            106 STORE_NAME              17 (setup_logging)
+            108 POP_TOP
+
+ 15         110 LOAD_CONST               1 (0)
+            112 LOAD_CONST               8 (('StudentSettingsDialog',))
+            114 IMPORT_NAME             18 (student_app.ui.dialogs)
+            116 IMPORT_FROM             19 (StudentSettingsDialog)
+            118 STORE_NAME              19 (StudentSettingsDialog)
+            120 POP_TOP
+
+ 16         122 LOAD_CONST               1 (0)
+            124 LOAD_CONST               9 (('StudentTrayAgent',))
+            126 IMPORT_NAME             20 (student_app.ui.tray_agent)
+            128 IMPORT_FROM             21 (StudentTrayAgent)
+            130 STORE_NAME              21 (StudentTrayAgent)
+            132 POP_TOP
+
+ 17         134 LOAD_CONST               1 (0)
+            136 LOAD_CONST              10 (('get_stylesheet', 'make_app_icon', 'set_windows_app_id'))
+            138 IMPORT_NAME             22 (teacher_app.ui.theme)
+            140 IMPORT_FROM             23 (get_stylesheet)
+            142 STORE_NAME              23 (get_stylesheet)
+            144 IMPORT_FROM             24 (make_app_icon)
+            146 STORE_NAME              24 (make_app_icon)
+            148 IMPORT_FROM             25 (set_windows_app_id)
+            150 STORE_NAME              25 (set_windows_app_id)
+            152 POP_TOP
+
+ 19         154 LOAD_CONST              11 (183)
+            156 STORE_NAME              26 (ERROR_ALREADY_EXISTS)
+
+ 22         158 LOAD_CONST              12 (<code object _acquire_single_instance_mutex, file "main.py", line 22>)
+            160 MAKE_FUNCTION            0
+            162 STORE_NAME              27 (_acquire_single_instance_mutex)
+
+ 32         164 LOAD_CONST              15 (('return', 'int'))
+            166 LOAD_CONST              13 (<code object main, file "main.py", line 32>)
+            168 MAKE_FUNCTION            4 (annotations)
+            170 STORE_NAME              28 (main)
+
+ 70         172 LOAD_NAME               29 (__name__)
+            174 LOAD_CONST              14 ('__main__')
+            176 COMPARE_OP              40 (==)
+            180 POP_JUMP_IF_FALSE       13 (to 208)
+
+ 71         182 PUSH_NULL
+            184 LOAD_NAME               30 (SystemExit)
+            186 PUSH_NULL
+            188 LOAD_NAME               28 (main)
+            190 CALL                     0
+            198 CALL                     1
+            206 RAISE_VARARGS            1
+
+ 70     >>  208 RETURN_CONST             3 (None)
+
+Disassembly of <code object _acquire_single_instance_mutex, file "main.py", line 22>:
+ 22           0 RESUME                   0
+
+ 24           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_TRUE        34 (to 108)
+             40 LOAD_GLOBAL              4 (os)
+             50 LOAD_ATTR                6 (environ)
+             70 LOAD_ATTR                9 (NULL|self + get)
+             90 LOAD_CONST               2 ('CLASSROOM_ALLOW_MULTI')
+             92 CALL                     1
+            100 LOAD_CONST               3 ('1')
+            102 COMPARE_OP              40 (==)
+            106 POP_JUMP_IF_FALSE        1 (to 110)
+
+ 25     >>  108 RETURN_CONST             4 (None)
+
+ 26     >>  110 LOAD_GLOBAL             10 (ctypes)
+            120 LOAD_ATTR               12 (windll)
+            140 LOAD_ATTR               14 (kernel32)
+            160 LOAD_ATTR               17 (NULL|self + CreateMutexW)
+            180 LOAD_CONST               4 (None)
+            182 LOAD_CONST               5 (False)
+            184 LOAD_CONST               6 ('Local\\ClassroomManagerStudentAgent')
+            186 CALL                     3
+            194 STORE_FAST               0 (handle)
+
+ 27         196 LOAD_GLOBAL             10 (ctypes)
+            206 LOAD_ATTR               12 (windll)
+            226 LOAD_ATTR               14 (kernel32)
+            246 LOAD_ATTR               19 (NULL|self + GetLastError)
+            266 CALL                     0
+            274 LOAD_GLOBAL             20 (ERROR_ALREADY_EXISTS)
+            284 COMPARE_OP              40 (==)
+            288 POP_JUMP_IF_FALSE        1 (to 292)
+
+ 28         290 RETURN_CONST             5 (False)
+
+ 29     >>  292 LOAD_FAST                0 (handle)
+            294 RETURN_VALUE
+
+Disassembly of <code object main, file "main.py", line 32>:
+ 32           0 RESUME                   0
+
+ 33           2 LOAD_GLOBAL              1 (NULL + _acquire_single_instance_mutex)
+             12 CALL                     0
+             20 STORE_FAST               0 (mutex)
+
+ 34          22 LOAD_FAST                0 (mutex)
+             24 LOAD_CONST               1 (False)
+             26 IS_OP                    0
+             28 POP_JUMP_IF_FALSE        1 (to 32)
+
+ 35          30 RETURN_CONST             2 (0)
+
+ 37     >>   32 LOAD_GLOBAL              3 (NULL + set_windows_app_id)
+             42 LOAD_CONST               3 ('ClassroomManager.Student.Agent')
+             44 CALL                     1
+             52 POP_TOP
+
+ 39          54 LOAD_GLOBAL              5 (NULL + QApplication)
+             64 LOAD_GLOBAL              6 (sys)
+             74 LOAD_ATTR                8 (argv)
+             94 CALL                     1
+            102 STORE_FAST               1 (app)
+
+ 40         104 LOAD_FAST                1 (app)
+            106 LOAD_ATTR               11 (NULL|self + setApplicationName)
+            126 LOAD_CONST               4 ('ClassroomManager Student')
+            128 CALL                     1
+            136 POP_TOP
+
+ 41         138 LOAD_FAST                1 (app)
+            140 LOAD_ATTR               13 (NULL|self + setWindowIcon)
+            160 LOAD_GLOBAL             15 (NULL + make_app_icon)
+            170 LOAD_CONST               5 ('student')
+            172 CALL                     1
+            180 CALL                     1
+            188 POP_TOP
+
+ 42         190 LOAD_FAST                1 (app)
+            192 LOAD_ATTR               17 (NULL|self + setQuitOnLastWindowClosed)
+            212 LOAD_CONST               1 (False)
+            214 CALL                     1
+            222 POP_TOP
+
+ 43         224 LOAD_FAST                1 (app)
+            226 LOAD_ATTR               19 (NULL|self + setStyleSheet)
+            246 LOAD_GLOBAL             21 (NULL + get_stylesheet)
+            256 LOAD_CONST               6 ('dark')
+            258 CALL                     1
+            266 CALL                     1
+            274 POP_TOP
+
+ 45         276 LOAD_GLOBAL             23 (NULL + get_app_data_dir)
+            286 LOAD_CONST               5 ('student')
+            288 CALL                     1
+            296 STORE_FAST               2 (data_dir)
+
+ 46         298 LOAD_FAST                2 (data_dir)
+            300 LOAD_CONST               7 ('config.json')
+            302 BINARY_OP               11 (/)
+            306 STORE_FAST               3 (config_path)
+
+ 47         308 LOAD_GLOBAL             25 (NULL + load_config)
+            318 LOAD_FAST                3 (config_path)
+            320 LOAD_GLOBAL             26 (StudentConfig)
+            330 CALL                     2
+            338 STORE_FAST               4 (config)
+
+ 50         340 LOAD_FAST                4 (config)
+            342 LOAD_ATTR               28 (initialized)
+            362 POP_JUMP_IF_FALSE       12 (to 388)
+            364 LOAD_FAST                4 (config)
+            366 LOAD_ATTR               30 (admin_password_hash)
+            386 POP_JUMP_IF_TRUE        69 (to 526)
+
+ 51     >>  388 LOAD_GLOBAL             33 (NULL + StudentSettingsDialog)
+            398 LOAD_FAST                4 (config)
+            400 LOAD_CONST               8 (True)
+            402 KW_NAMES                 9 (('first_run',))
+            404 CALL                     2
+            412 STORE_FAST               5 (setup_dlg)
+
+ 52         414 LOAD_FAST                5 (setup_dlg)
+            416 LOAD_ATTR               35 (NULL|self + exec)
+            436 CALL                     0
+            444 LOAD_GLOBAL             32 (StudentSettingsDialog)
+            454 LOAD_ATTR               36 (DialogCode)
+            474 LOAD_ATTR               38 (Accepted)
+            494 COMPARE_OP              55 (!=)
+            498 POP_JUMP_IF_FALSE        1 (to 502)
+
+ 53         500 RETURN_CONST             2 (0)
+
+ 54     >>  502 LOAD_GLOBAL             41 (NULL + save_config)
+            512 LOAD_FAST                3 (config_path)
+            514 LOAD_FAST                4 (config)
+            516 CALL                     2
+            524 POP_TOP
+
+ 56     >>  526 LOAD_GLOBAL             43 (NULL + setup_logging)
+            536 LOAD_FAST                2 (data_dir)
+            538 LOAD_CONST              10 ('logs')
+            540 BINARY_OP               11 (/)
+            544 LOAD_CONST               5 ('student')
+            546 CALL                     2
+            554 POP_TOP
+
+ 58         556 LOAD_GLOBAL             45 (NULL + QEventLoop)
+            566 LOAD_FAST                1 (app)
+            568 CALL                     1
+            576 STORE_FAST               6 (loop)
+
+ 59         578 LOAD_GLOBAL             47 (NULL + asyncio)
+            588 LOAD_ATTR               48 (set_event_loop)
+            608 LOAD_FAST                6 (loop)
+            610 CALL                     1
+            618 POP_TOP
+
+ 61         620 LOAD_GLOBAL             51 (NULL + StudentTrayAgent)
+            630 LOAD_FAST                1 (app)
+            632 LOAD_FAST                4 (config)
+            634 LOAD_FAST                3 (config_path)
+            636 LOAD_FAST                6 (loop)
+            638 KW_NAMES                11 (('loop',))
+            640 CALL                     4
+            648 STORE_FAST               7 (agent)
+
+ 63         650 LOAD_FAST                6 (loop)
+            652 BEFORE_WITH
+            654 POP_TOP
+
+ 64         656 LOAD_FAST                6 (loop)
+            658 LOAD_ATTR               53 (NULL|self + call_soon)
+            678 LOAD_FAST                7 (agent)
+            680 LOAD_ATTR               54 (start)
+            700 CALL                     1
+            708 POP_TOP
+
+ 65         710 LOAD_FAST                6 (loop)
+            712 LOAD_ATTR               57 (NULL|self + run_forever)
+            732 CALL                     0
+            740 POP_TOP
+
+ 63         742 LOAD_CONST               0 (None)
+            744 LOAD_CONST               0 (None)
+            746 LOAD_CONST               0 (None)
+            748 CALL                     2
+            756 POP_TOP
+
+ 67         758 RETURN_CONST             2 (0)
+
+ 63     >>  760 PUSH_EXC_INFO
+            762 WITH_EXCEPT_START
+            764 POP_JUMP_IF_TRUE         1 (to 768)
+            766 RERAISE                  2
+        >>  768 POP_TOP
+            770 POP_EXCEPT
+            772 POP_TOP
+            774 POP_TOP
+
+ 67         776 RETURN_CONST             2 (0)
+        >>  778 COPY                     3
+            780 POP_EXCEPT
+            782 RERAISE                  1
+ExceptionTable:
+  654 to 740 -> 760 [1] lasti
+  760 to 768 -> 778 [3] lasti

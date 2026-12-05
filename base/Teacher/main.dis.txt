@@ -1,0 +1,288 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Entry point for the Teacher desktop application.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (sys)
+             32 STORE_NAME               4 (sys)
+
+  8          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('QApplication',))
+             38 IMPORT_NAME              5 (PySide6.QtWidgets)
+             40 IMPORT_FROM              6 (QApplication)
+             42 STORE_NAME               6 (QApplication)
+             44 POP_TOP
+
+  9          46 LOAD_CONST               1 (0)
+             48 LOAD_CONST               5 (('QEventLoop',))
+             50 IMPORT_NAME              7 (qasync)
+             52 IMPORT_FROM              8 (QEventLoop)
+             54 STORE_NAME               8 (QEventLoop)
+             56 POP_TOP
+
+ 11          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               6 (('TeacherConfig', 'get_app_data_dir', 'load_config', 'save_config'))
+             62 IMPORT_NAME              9 (shared.config)
+             64 IMPORT_FROM             10 (TeacherConfig)
+             66 STORE_NAME              10 (TeacherConfig)
+             68 IMPORT_FROM             11 (get_app_data_dir)
+             70 STORE_NAME              11 (get_app_data_dir)
+             72 IMPORT_FROM             12 (load_config)
+             74 STORE_NAME              12 (load_config)
+             76 IMPORT_FROM             13 (save_config)
+             78 STORE_NAME              13 (save_config)
+             80 POP_TOP
+
+ 12          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               7 (('setup_logging',))
+             86 IMPORT_NAME             14 (shared.logging_setup)
+             88 IMPORT_FROM             15 (setup_logging)
+             90 STORE_NAME              15 (setup_logging)
+             92 POP_TOP
+
+ 13          94 LOAD_CONST               1 (0)
+             96 LOAD_CONST               8 (('TeacherLoginDialog', 'TeacherSetupWizardDialog'))
+             98 IMPORT_NAME             16 (teacher_app.ui.dialogs)
+            100 IMPORT_FROM             17 (TeacherLoginDialog)
+            102 STORE_NAME              17 (TeacherLoginDialog)
+            104 IMPORT_FROM             18 (TeacherSetupWizardDialog)
+            106 STORE_NAME              18 (TeacherSetupWizardDialog)
+            108 POP_TOP
+
+ 14         110 LOAD_CONST               1 (0)
+            112 LOAD_CONST               9 (('ServerSignals', 'TeacherMainWindow'))
+            114 IMPORT_NAME             19 (teacher_app.ui.main_window)
+            116 IMPORT_FROM             20 (ServerSignals)
+            118 STORE_NAME              20 (ServerSignals)
+            120 IMPORT_FROM             21 (TeacherMainWindow)
+            122 STORE_NAME              21 (TeacherMainWindow)
+            124 POP_TOP
+
+ 15         126 LOAD_CONST               1 (0)
+            128 LOAD_CONST              10 (('get_stylesheet', 'make_app_icon', 'set_windows_app_id'))
+            130 IMPORT_NAME             22 (teacher_app.ui.theme)
+            132 IMPORT_FROM             23 (get_stylesheet)
+            134 STORE_NAME              23 (get_stylesheet)
+            136 IMPORT_FROM             24 (make_app_icon)
+            138 STORE_NAME              24 (make_app_icon)
+            140 IMPORT_FROM             25 (set_windows_app_id)
+            142 STORE_NAME              25 (set_windows_app_id)
+            144 POP_TOP
+
+ 18         146 LOAD_CONST              13 (('return', 'int'))
+            148 LOAD_CONST              11 (<code object main, file "main.py", line 18>)
+            150 MAKE_FUNCTION            4 (annotations)
+            152 STORE_NAME              26 (main)
+
+ 57         154 LOAD_NAME               27 (__name__)
+            156 LOAD_CONST              12 ('__main__')
+            158 COMPARE_OP              40 (==)
+            162 POP_JUMP_IF_FALSE       13 (to 190)
+
+ 58         164 PUSH_NULL
+            166 LOAD_NAME               28 (SystemExit)
+            168 PUSH_NULL
+            170 LOAD_NAME               26 (main)
+            172 CALL                     0
+            180 CALL                     1
+            188 RAISE_VARARGS            1
+
+ 57     >>  190 RETURN_CONST             3 (None)
+
+Disassembly of <code object main, file "main.py", line 18>:
+ 18           0 RESUME                   0
+
+ 19           2 LOAD_GLOBAL              1 (NULL + set_windows_app_id)
+             12 LOAD_CONST               1 ('ClassroomManager.Teacher.Console')
+             14 CALL                     1
+             22 POP_TOP
+
+ 21          24 LOAD_GLOBAL              3 (NULL + QApplication)
+             34 LOAD_GLOBAL              4 (sys)
+             44 LOAD_ATTR                6 (argv)
+             64 CALL                     1
+             72 STORE_FAST               0 (app)
+
+ 22          74 LOAD_FAST                0 (app)
+             76 LOAD_ATTR                9 (NULL|self + setApplicationName)
+             96 LOAD_CONST               2 ('ClassroomManager Teacher')
+             98 CALL                     1
+            106 POP_TOP
+
+ 23         108 LOAD_FAST                0 (app)
+            110 LOAD_ATTR               11 (NULL|self + setWindowIcon)
+            130 LOAD_GLOBAL             13 (NULL + make_app_icon)
+            140 LOAD_CONST               3 ('teacher')
+            142 CALL                     1
+            150 CALL                     1
+            158 POP_TOP
+
+ 25         160 LOAD_GLOBAL             15 (NULL + get_app_data_dir)
+            170 LOAD_CONST               3 ('teacher')
+            172 CALL                     1
+            180 STORE_FAST               1 (data_dir)
+
+ 26         182 LOAD_FAST                1 (data_dir)
+            184 LOAD_CONST               4 ('config.json')
+            186 BINARY_OP               11 (/)
+            190 STORE_FAST               2 (config_path)
+
+ 27         192 LOAD_GLOBAL             17 (NULL + load_config)
+            202 LOAD_FAST                2 (config_path)
+            204 LOAD_GLOBAL             18 (TeacherConfig)
+            214 CALL                     2
+            222 STORE_FAST               3 (config)
+
+ 28         224 LOAD_FAST                0 (app)
+            226 LOAD_ATTR               21 (NULL|self + setStyleSheet)
+            246 LOAD_GLOBAL             23 (NULL + get_stylesheet)
+            256 LOAD_FAST                3 (config)
+            258 LOAD_ATTR               24 (theme)
+            278 CALL                     1
+            286 CALL                     1
+            294 POP_TOP
+
+ 31         296 LOAD_FAST                3 (config)
+            298 LOAD_ATTR               26 (initialized)
+            318 POP_JUMP_IF_FALSE       12 (to 344)
+            320 LOAD_FAST                3 (config)
+            322 LOAD_ATTR               28 (password_hash)
+            342 POP_JUMP_IF_TRUE        68 (to 480)
+
+ 32     >>  344 LOAD_GLOBAL             31 (NULL + TeacherSetupWizardDialog)
+            354 LOAD_FAST                3 (config)
+            356 CALL                     1
+            364 STORE_FAST               4 (wizard)
+
+ 33         366 LOAD_FAST                4 (wizard)
+            368 LOAD_ATTR               33 (NULL|self + exec)
+            388 CALL                     0
+            396 LOAD_GLOBAL             30 (TeacherSetupWizardDialog)
+            406 LOAD_ATTR               34 (DialogCode)
+            426 LOAD_ATTR               36 (Accepted)
+            446 COMPARE_OP              55 (!=)
+            450 POP_JUMP_IF_FALSE        1 (to 454)
+
+ 34         452 RETURN_CONST             5 (0)
+
+ 35     >>  454 LOAD_GLOBAL             39 (NULL + save_config)
+            464 LOAD_FAST                2 (config_path)
+            466 LOAD_FAST                3 (config)
+            468 CALL                     2
+            476 POP_TOP
+            478 JUMP_FORWARD            76 (to 632)
+
+ 37     >>  480 LOAD_GLOBAL             41 (NULL + TeacherLoginDialog)
+            490 LOAD_FAST                3 (config)
+            492 LOAD_ATTR               28 (password_hash)
+            512 LOAD_FAST                3 (config)
+            514 LOAD_ATTR               42 (classroom_id)
+            534 CALL                     2
+            542 STORE_FAST               5 (login)
+
+ 38         544 LOAD_FAST                5 (login)
+            546 LOAD_ATTR               33 (NULL|self + exec)
+            566 CALL                     0
+            574 LOAD_GLOBAL             40 (TeacherLoginDialog)
+            584 LOAD_ATTR               34 (DialogCode)
+            604 LOAD_ATTR               36 (Accepted)
+            624 COMPARE_OP              55 (!=)
+            628 POP_JUMP_IF_FALSE        1 (to 632)
+
+ 39         630 RETURN_CONST             5 (0)
+
+ 41     >>  632 LOAD_GLOBAL             45 (NULL + ServerSignals)
+            642 CALL                     0
+            650 STORE_FAST               6 (signals)
+
+ 42         652 LOAD_GLOBAL             47 (NULL + setup_logging)
+            662 LOAD_FAST                1 (data_dir)
+            664 LOAD_CONST               6 ('logs')
+            666 BINARY_OP               11 (/)
+            670 LOAD_CONST               3 ('teacher')
+            672 LOAD_FAST                6 (signals)
+            674 LOAD_ATTR               48 (log_line)
+            694 LOAD_ATTR               50 (emit)
+            714 KW_NAMES                 7 (('ui_callback',))
+            716 CALL                     3
+            724 POP_TOP
+
+ 44         726 LOAD_GLOBAL             53 (NULL + QEventLoop)
+            736 LOAD_FAST                0 (app)
+            738 CALL                     1
+            746 STORE_FAST               7 (loop)
+
+ 45         748 LOAD_GLOBAL             55 (NULL + asyncio)
+            758 LOAD_ATTR               56 (set_event_loop)
+            778 LOAD_FAST                7 (loop)
+            780 CALL                     1
+            788 POP_TOP
+
+ 47         790 LOAD_GLOBAL             59 (NULL + TeacherMainWindow)
+            800 LOAD_FAST                3 (config)
+            802 LOAD_FAST                2 (config_path)
+            804 LOAD_FAST                1 (data_dir)
+            806 LOAD_FAST                6 (signals)
+            808 CALL                     4
+            816 STORE_FAST               8 (window)
+
+ 48         818 LOAD_FAST                8 (window)
+            820 LOAD_ATTR               61 (NULL|self + show)
+            840 CALL                     0
+            848 POP_TOP
+
+ 50         850 LOAD_FAST                7 (loop)
+            852 BEFORE_WITH
+            854 POP_TOP
+
+ 51         856 LOAD_FAST                7 (loop)
+            858 LOAD_ATTR               63 (NULL|self + create_task)
+            878 LOAD_FAST                8 (window)
+            880 LOAD_ATTR               65 (NULL|self + start_server)
+            900 CALL                     0
+            908 CALL                     1
+            916 POP_TOP
+
+ 52         918 LOAD_FAST                7 (loop)
+            920 LOAD_ATTR               67 (NULL|self + run_forever)
+            940 CALL                     0
+            948 POP_TOP
+
+ 50         950 LOAD_CONST               0 (None)
+            952 LOAD_CONST               0 (None)
+            954 LOAD_CONST               0 (None)
+            956 CALL                     2
+            964 POP_TOP
+
+ 54         966 RETURN_CONST             5 (0)
+
+ 50     >>  968 PUSH_EXC_INFO
+            970 WITH_EXCEPT_START
+            972 POP_JUMP_IF_TRUE         1 (to 976)
+            974 RERAISE                  2
+        >>  976 POP_TOP
+            978 POP_EXCEPT
+            980 POP_TOP
+            982 POP_TOP
+
+ 54         984 RETURN_CONST             5 (0)
+        >>  986 COPY                     3
+            988 POP_EXCEPT
+            990 RERAISE                  1
+ExceptionTable:
+  854 to 948 -> 968 [1] lasti
+  968 to 976 -> 986 [3] lasti

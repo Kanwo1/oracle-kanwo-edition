@@ -1,0 +1,5 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Teacher GUI package.')
+              4 STORE_NAME               0 (__doc__)
+              6 RETURN_CONST             1 (None)

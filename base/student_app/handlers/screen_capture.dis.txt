@@ -1,0 +1,741 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('High-clarity off-thread multi-monitor screen capture and JPEG encoding.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (io)
+             24 STORE_NAME               3 (io)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Any',))
+             30 IMPORT_NAME              4 (typing)
+             32 IMPORT_FROM              5 (Any)
+             34 STORE_NAME               5 (Any)
+             36 POP_TOP
+
+  8          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               3 (None)
+             42 IMPORT_NAME              6 (mss)
+             44 STORE_NAME               6 (mss)
+
+  9          46 LOAD_CONST               1 (0)
+             48 LOAD_CONST               5 (('Image', 'ImageDraw', 'ImageGrab'))
+             50 IMPORT_NAME              7 (PIL)
+             52 IMPORT_FROM              8 (Image)
+             54 STORE_NAME               8 (Image)
+             56 IMPORT_FROM              9 (ImageDraw)
+             58 STORE_NAME               9 (ImageDraw)
+             60 IMPORT_FROM             10 (ImageGrab)
+             62 STORE_NAME              10 (ImageGrab)
+             64 POP_TOP
+
+ 12          66 LOAD_CONST              10 (('return', 'list[dict[str, Any]]'))
+             68 LOAD_CONST               6 (<code object list_monitors, file "student_app\handlers\screen_capture.py", line 12>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME              11 (list_monitors)
+
+ 46          74 LOAD_CONST              11 ((1,))
+             76 LOAD_CONST              12 (('monitor_index', 'int', 'return', 'tuple[int, int, int, int]'))
+             78 LOAD_CONST               7 (<code object get_monitor_rect, file "student_app\handlers\screen_capture.py", line 46>)
+             80 MAKE_FUNCTION            5 (defaults, annotations)
+             82 STORE_NAME              12 (get_monitor_rect)
+
+ 61          84 LOAD_CONST              13 (('width', 'int', 'height', 'int', 'return', 'Image.Image'))
+             86 LOAD_CONST               8 (<code object _make_placeholder_image, file "student_app\handlers\screen_capture.py", line 61>)
+             88 MAKE_FUNCTION            4 (annotations)
+             90 STORE_NAME              13 (_make_placeholder_image)
+
+ 71          92 NOP
+
+ 72          94 NOP
+
+ 73          96 NOP
+
+ 70          98 LOAD_CONST              14 ((480, 85, 1))
+
+ 71         100 NOP
+
+ 70         102 NOP
+
+ 72         104 NOP
+
+ 70         106 NOP
+
+ 73         108 NOP
+
+ 70         110 NOP
+
+ 74         112 NOP
+
+ 70         114 LOAD_CONST              15 (('target_width', 'int', 'quality', 'int', 'monitor_index', 'int', 'return', 'tuple[int, int, bytes]'))
+            116 LOAD_CONST               9 (<code object capture_screen_jpeg, file "student_app\handlers\screen_capture.py", line 70>)
+            118 MAKE_FUNCTION            5 (defaults, annotations)
+            120 STORE_NAME              14 (capture_screen_jpeg)
+            122 RETURN_CONST             3 (None)
+
+Disassembly of <code object list_monitors, file "student_app\handlers\screen_capture.py", line 12>:
+ 12           0 RESUME                   0
+
+ 14           2 BUILD_LIST               0
+              4 STORE_FAST               0 (result)
+
+ 15           6 NOP
+
+ 16           8 LOAD_GLOBAL              1 (NULL + mss)
+             18 LOAD_ATTR                2 (MSS)
+             38 CALL                     0
+             46 BEFORE_WITH
+             48 STORE_FAST               1 (sct)
+
+ 18          50 LOAD_GLOBAL              5 (NULL + enumerate)
+             60 LOAD_FAST                1 (sct)
+             62 LOAD_ATTR                6 (monitors)
+             82 LOAD_CONST               1 (1)
+             84 LOAD_CONST               2 (None)
+             86 BINARY_SLICE
+             88 LOAD_CONST               1 (1)
+             90 KW_NAMES                 3 (('start',))
+             92 CALL                     2
+            100 GET_ITER
+        >>  102 FOR_ITER                93 (to 292)
+            106 UNPACK_SEQUENCE          2
+            110 STORE_FAST               2 (idx)
+            112 STORE_FAST               3 (mon)
+
+ 19         114 LOAD_FAST                0 (result)
+            116 LOAD_ATTR                9 (NULL|self + append)
+
+ 21         136 LOAD_FAST                2 (idx)
+
+ 22         138 LOAD_CONST               4 ('Монитор ')
+            140 LOAD_FAST                2 (idx)
+            142 FORMAT_VALUE             0
+            144 LOAD_CONST               5 (' (')
+            146 LOAD_FAST                3 (mon)
+            148 LOAD_CONST               6 ('width')
+            150 BINARY_SUBSCR
+            154 FORMAT_VALUE             0
+            156 LOAD_CONST               7 ('×')
+            158 LOAD_FAST                3 (mon)
+            160 LOAD_CONST               8 ('height')
+            162 BINARY_SUBSCR
+            166 FORMAT_VALUE             0
+            168 LOAD_CONST               9 (')')
+            170 BUILD_STRING             7
+
+ 23         172 LOAD_GLOBAL             11 (NULL + int)
+            182 LOAD_FAST                3 (mon)
+            184 LOAD_CONST              10 ('left')
+            186 BINARY_SUBSCR
+            190 CALL                     1
+
+ 24         198 LOAD_GLOBAL             11 (NULL + int)
+            208 LOAD_FAST                3 (mon)
+            210 LOAD_CONST              11 ('top')
+            212 BINARY_SUBSCR
+            216 CALL                     1
+
+ 25         224 LOAD_GLOBAL             11 (NULL + int)
+            234 LOAD_FAST                3 (mon)
+            236 LOAD_CONST               6 ('width')
+            238 BINARY_SUBSCR
+            242 CALL                     1
+
+ 26         250 LOAD_GLOBAL             11 (NULL + int)
+            260 LOAD_FAST                3 (mon)
+            262 LOAD_CONST               8 ('height')
+            264 BINARY_SUBSCR
+            268 CALL                     1
+
+ 20         276 LOAD_CONST              12 (('index', 'name', 'left', 'top', 'width', 'height'))
+            278 BUILD_CONST_KEY_MAP      6
+
+ 19         280 CALL                     1
+            288 POP_TOP
+            290 JUMP_BACKWARD           95 (to 102)
+
+ 18     >>  292 END_FOR
+            294 NOP
+
+ 16         296 LOAD_CONST               2 (None)
+            298 LOAD_CONST               2 (None)
+            300 LOAD_CONST               2 (None)
+            302 CALL                     2
+            310 POP_TOP
+
+ 32     >>  312 LOAD_FAST                0 (result)
+            314 POP_JUMP_IF_TRUE        24 (to 364)
+
+ 33         316 LOAD_FAST                0 (result)
+            318 LOAD_ATTR                9 (NULL|self + append)
+
+ 35         338 LOAD_CONST               1 (1)
+
+ 36         340 LOAD_CONST              13 ('Монитор 1 (1920×1080)')
+
+ 37         342 LOAD_CONST              14 (0)
+
+ 38         344 LOAD_CONST              14 (0)
+
+ 39         346 LOAD_CONST              15 (1920)
+
+ 40         348 LOAD_CONST              16 (1080)
+
+ 34         350 LOAD_CONST              12 (('index', 'name', 'left', 'top', 'width', 'height'))
+            352 BUILD_CONST_KEY_MAP      6
+
+ 33         354 CALL                     1
+            362 POP_TOP
+
+ 43     >>  364 LOAD_FAST                0 (result)
+            366 RETURN_VALUE
+
+ 16     >>  368 PUSH_EXC_INFO
+            370 WITH_EXCEPT_START
+            372 POP_JUMP_IF_TRUE         1 (to 376)
+            374 RERAISE                  2
+        >>  376 POP_TOP
+            378 POP_EXCEPT
+            380 POP_TOP
+            382 POP_TOP
+            384 JUMP_BACKWARD           37 (to 312)
+        >>  386 COPY                     3
+            388 POP_EXCEPT
+            390 RERAISE                  1
+        >>  392 PUSH_EXC_INFO
+
+ 29         394 LOAD_GLOBAL             12 (Exception)
+            404 CHECK_EXC_MATCH
+            406 POP_JUMP_IF_FALSE        3 (to 414)
+            408 POP_TOP
+
+ 30         410 POP_EXCEPT
+            412 JUMP_BACKWARD           51 (to 312)
+
+ 29     >>  414 RERAISE                  0
+        >>  416 COPY                     3
+            418 POP_EXCEPT
+            420 RERAISE                  1
+ExceptionTable:
+  8 to 46 -> 392 [0]
+  48 to 292 -> 368 [1] lasti
+  296 to 310 -> 392 [0]
+  368 to 376 -> 386 [3] lasti
+  378 to 390 -> 392 [0]
+  392 to 408 -> 416 [1] lasti
+  414 to 414 -> 416 [1] lasti
+
+Disassembly of <code object get_monitor_rect, file "student_app\handlers\screen_capture.py", line 46>:
+ 46           0 RESUME                   0
+
+ 48           2 NOP
+
+ 49           4 LOAD_GLOBAL              1 (NULL + mss)
+             14 LOAD_ATTR                2 (MSS)
+             34 CALL                     0
+             42 BEFORE_WITH
+             44 STORE_FAST               1 (sct)
+
+ 50          46 LOAD_FAST                0 (monitor_index)
+             48 LOAD_CONST               1 (0)
+             50 COMPARE_OP              40 (==)
+             54 POP_JUMP_IF_FALSE       16 (to 88)
+
+ 51          56 LOAD_FAST                1 (sct)
+             58 LOAD_ATTR                4 (monitors)
+             78 LOAD_CONST               1 (0)
+             80 BINARY_SUBSCR
+             84 STORE_FAST               2 (m)
+             86 JUMP_FORWARD           103 (to 294)
+
+ 52     >>   88 LOAD_CONST               2 (1)
+             90 LOAD_FAST                0 (monitor_index)
+             92 SWAP                     2
+             94 COPY                     2
+             96 COMPARE_OP              26 (<=)
+            100 POP_JUMP_IF_FALSE       24 (to 150)
+            102 LOAD_GLOBAL              7 (NULL + len)
+            112 LOAD_FAST                1 (sct)
+            114 LOAD_ATTR                4 (monitors)
+            134 CALL                     1
+            142 COMPARE_OP               2 (<)
+            146 POP_JUMP_IF_FALSE       19 (to 186)
+            148 JUMP_FORWARD             2 (to 154)
+        >>  150 POP_TOP
+            152 JUMP_FORWARD            16 (to 186)
+
+ 53     >>  154 LOAD_FAST                1 (sct)
+            156 LOAD_ATTR                4 (monitors)
+            176 LOAD_FAST                0 (monitor_index)
+            178 BINARY_SUBSCR
+            182 STORE_FAST               2 (m)
+            184 JUMP_FORWARD            54 (to 294)
+
+ 55     >>  186 LOAD_GLOBAL              7 (NULL + len)
+            196 LOAD_FAST                1 (sct)
+            198 LOAD_ATTR                4 (monitors)
+            218 CALL                     1
+            226 LOAD_CONST               2 (1)
+            228 COMPARE_OP              68 (>)
+            232 POP_JUMP_IF_FALSE       15 (to 264)
+            234 LOAD_FAST                1 (sct)
+            236 LOAD_ATTR                4 (monitors)
+            256 LOAD_CONST               2 (1)
+            258 BINARY_SUBSCR
+            262 JUMP_FORWARD            14 (to 292)
+        >>  264 LOAD_FAST                1 (sct)
+            266 LOAD_ATTR                4 (monitors)
+            286 LOAD_CONST               1 (0)
+            288 BINARY_SUBSCR
+        >>  292 STORE_FAST               2 (m)
+
+ 56     >>  294 LOAD_GLOBAL              9 (NULL + int)
+            304 LOAD_FAST                2 (m)
+            306 LOAD_CONST               3 ('left')
+            308 BINARY_SUBSCR
+            312 CALL                     1
+            320 LOAD_GLOBAL              9 (NULL + int)
+            330 LOAD_FAST                2 (m)
+            332 LOAD_CONST               4 ('top')
+            334 BINARY_SUBSCR
+            338 CALL                     1
+            346 LOAD_GLOBAL              9 (NULL + int)
+            356 LOAD_FAST                2 (m)
+            358 LOAD_CONST               5 ('width')
+            360 BINARY_SUBSCR
+            364 CALL                     1
+            372 LOAD_GLOBAL              9 (NULL + int)
+            382 LOAD_FAST                2 (m)
+            384 LOAD_CONST               6 ('height')
+            386 BINARY_SUBSCR
+            390 CALL                     1
+            398 BUILD_TUPLE              4
+
+ 49         400 SWAP                     2
+            402 LOAD_CONST               7 (None)
+            404 LOAD_CONST               7 (None)
+            406 LOAD_CONST               7 (None)
+            408 CALL                     2
+            416 POP_TOP
+            418 RETURN_VALUE
+        >>  420 PUSH_EXC_INFO
+            422 WITH_EXCEPT_START
+            424 POP_JUMP_IF_TRUE         1 (to 428)
+            426 RERAISE                  2
+        >>  428 POP_TOP
+            430 POP_EXCEPT
+            432 POP_TOP
+            434 POP_TOP
+            436 RETURN_CONST             7 (None)
+        >>  438 COPY                     3
+            440 POP_EXCEPT
+            442 RERAISE                  1
+        >>  444 PUSH_EXC_INFO
+
+ 57         446 LOAD_GLOBAL             10 (Exception)
+            456 CHECK_EXC_MATCH
+            458 POP_JUMP_IF_FALSE        3 (to 466)
+            460 POP_TOP
+
+ 58         462 POP_EXCEPT
+            464 RETURN_CONST             8 ((0, 0, 1920, 1080))
+
+ 57     >>  466 RERAISE                  0
+        >>  468 COPY                     3
+            470 POP_EXCEPT
+            472 RERAISE                  1
+ExceptionTable:
+  4 to 42 -> 444 [0]
+  44 to 398 -> 420 [1] lasti
+  400 to 416 -> 444 [0]
+  420 to 428 -> 438 [3] lasti
+  430 to 434 -> 444 [0]
+  438 to 442 -> 444 [0]
+  444 to 460 -> 468 [1] lasti
+  466 to 466 -> 468 [1] lasti
+
+Disassembly of <code object _make_placeholder_image, file "student_app\handlers\screen_capture.py", line 61>:
+ 61           0 RESUME                   0
+
+ 63           2 LOAD_GLOBAL              1 (NULL + Image)
+             12 LOAD_ATTR                2 (new)
+             32 LOAD_CONST               1 ('RGB')
+             34 LOAD_GLOBAL              5 (NULL + max)
+             44 LOAD_CONST               2 (320)
+             46 LOAD_FAST                0 (width)
+             48 CALL                     2
+             56 LOAD_GLOBAL              5 (NULL + max)
+             66 LOAD_CONST               3 (180)
+             68 LOAD_FAST                1 (height)
+             70 CALL                     2
+             78 BUILD_TUPLE              2
+             80 LOAD_CONST               4 ((18, 18, 18))
+             82 KW_NAMES                 5 (('color',))
+             84 CALL                     3
+             92 STORE_FAST               2 (img)
+
+ 64          94 LOAD_GLOBAL              7 (NULL + ImageDraw)
+            104 LOAD_ATTR                8 (Draw)
+            124 LOAD_FAST                2 (img)
+            126 CALL                     1
+            134 STORE_FAST               3 (draw)
+
+ 65         136 LOAD_FAST                3 (draw)
+            138 LOAD_ATTR               11 (NULL|self + rectangle)
+            158 LOAD_CONST               6 (4)
+            160 LOAD_CONST               6 (4)
+            162 LOAD_FAST                2 (img)
+            164 LOAD_ATTR               12 (width)
+            184 LOAD_CONST               7 (5)
+            186 BINARY_OP               10 (-)
+            190 LOAD_FAST                2 (img)
+            192 LOAD_ATTR               14 (height)
+            212 LOAD_CONST               7 (5)
+            214 BINARY_OP               10 (-)
+            218 BUILD_LIST               4
+            220 LOAD_CONST               8 ((42, 42, 42))
+            222 LOAD_CONST               9 (2)
+            224 KW_NAMES                10 (('outline', 'width'))
+            226 CALL                     3
+            234 POP_TOP
+
+ 66         236 LOAD_FAST                3 (draw)
+            238 LOAD_ATTR               17 (NULL|self + text)
+            258 LOAD_CONST              11 (20)
+            260 LOAD_FAST                2 (img)
+            262 LOAD_ATTR               14 (height)
+            282 LOAD_CONST               9 (2)
+            284 BINARY_OP                2 (//)
+            288 LOAD_CONST              12 (10)
+            290 BINARY_OP               10 (-)
+            294 BUILD_TUPLE              2
+            296 LOAD_CONST              13 ('Screen unavailable (Windows Lock / UAC)')
+            298 LOAD_CONST              14 ((160, 160, 160))
+            300 KW_NAMES                15 (('fill',))
+            302 CALL                     3
+            310 POP_TOP
+
+ 67         312 LOAD_FAST                2 (img)
+            314 RETURN_VALUE
+
+Disassembly of <code object capture_screen_jpeg, file "student_app\handlers\screen_capture.py", line 70>:
+ 70           0 RESUME                   0
+
+ 79           2 LOAD_CONST               1 (None)
+              4 STORE_FAST               3 (img)
+
+ 80           6 LOAD_CONST               2 ((1920, 1080))
+              8 UNPACK_SEQUENCE          2
+             12 STORE_FAST               4 (orig_w)
+             14 STORE_FAST               5 (orig_h)
+
+ 83          16 NOP
+
+ 84          18 LOAD_GLOBAL              1 (NULL + mss)
+             28 LOAD_ATTR                2 (MSS)
+             48 CALL                     0
+             56 BEFORE_WITH
+             58 STORE_FAST               6 (sct)
+
+ 85          60 LOAD_FAST                2 (monitor_index)
+             62 LOAD_CONST               3 (0)
+             64 COMPARE_OP              40 (==)
+             68 POP_JUMP_IF_FALSE       16 (to 102)
+
+ 86          70 LOAD_FAST                6 (sct)
+             72 LOAD_ATTR                4 (monitors)
+             92 LOAD_CONST               3 (0)
+             94 BINARY_SUBSCR
+             98 STORE_FAST               7 (monitor)
+            100 JUMP_FORWARD           103 (to 308)
+
+ 87     >>  102 LOAD_CONST               4 (1)
+            104 LOAD_FAST                2 (monitor_index)
+            106 SWAP                     2
+            108 COPY                     2
+            110 COMPARE_OP              26 (<=)
+            114 POP_JUMP_IF_FALSE       24 (to 164)
+            116 LOAD_GLOBAL              7 (NULL + len)
+            126 LOAD_FAST                6 (sct)
+            128 LOAD_ATTR                4 (monitors)
+            148 CALL                     1
+            156 COMPARE_OP               2 (<)
+            160 POP_JUMP_IF_FALSE       19 (to 200)
+            162 JUMP_FORWARD             2 (to 168)
+        >>  164 POP_TOP
+            166 JUMP_FORWARD            16 (to 200)
+
+ 88     >>  168 LOAD_FAST                6 (sct)
+            170 LOAD_ATTR                4 (monitors)
+            190 LOAD_FAST                2 (monitor_index)
+            192 BINARY_SUBSCR
+            196 STORE_FAST               7 (monitor)
+            198 JUMP_FORWARD            54 (to 308)
+
+ 90     >>  200 LOAD_GLOBAL              7 (NULL + len)
+            210 LOAD_FAST                6 (sct)
+            212 LOAD_ATTR                4 (monitors)
+            232 CALL                     1
+            240 LOAD_CONST               4 (1)
+            242 COMPARE_OP              68 (>)
+            246 POP_JUMP_IF_FALSE       15 (to 278)
+            248 LOAD_FAST                6 (sct)
+            250 LOAD_ATTR                4 (monitors)
+            270 LOAD_CONST               4 (1)
+            272 BINARY_SUBSCR
+            276 JUMP_FORWARD            14 (to 306)
+        >>  278 LOAD_FAST                6 (sct)
+            280 LOAD_ATTR                4 (monitors)
+            300 LOAD_CONST               3 (0)
+            302 BINARY_SUBSCR
+        >>  306 STORE_FAST               7 (monitor)
+
+ 91     >>  308 LOAD_FAST                6 (sct)
+            310 LOAD_ATTR                9 (NULL|self + grab)
+            330 LOAD_FAST                7 (monitor)
+            332 CALL                     1
+            340 STORE_FAST               8 (shot)
+
+ 92         342 LOAD_FAST                8 (shot)
+            344 LOAD_ATTR               10 (size)
+            364 UNPACK_SEQUENCE          2
+            368 STORE_FAST               4 (orig_w)
+            370 STORE_FAST               5 (orig_h)
+
+ 93         372 LOAD_GLOBAL             13 (NULL + Image)
+            382 LOAD_ATTR               14 (frombytes)
+            402 LOAD_CONST               5 ('RGB')
+            404 LOAD_FAST                8 (shot)
+            406 LOAD_ATTR               10 (size)
+            426 LOAD_FAST                8 (shot)
+            428 LOAD_ATTR               16 (rgb)
+            448 CALL                     3
+            456 STORE_FAST               3 (img)
+
+ 84         458 LOAD_CONST               1 (None)
+            460 LOAD_CONST               1 (None)
+            462 LOAD_CONST               1 (None)
+            464 CALL                     2
+            472 POP_TOP
+
+ 98     >>  474 LOAD_FAST                3 (img)
+            476 POP_JUMP_IF_NOT_NONE    58 (to 594)
+
+ 99         478 NOP
+
+100         480 LOAD_GLOBAL             21 (NULL + ImageGrab)
+            490 LOAD_ATTR                8 (grab)
+            510 LOAD_FAST                2 (monitor_index)
+            512 LOAD_CONST               3 (0)
+            514 COMPARE_OP              40 (==)
+            518 KW_NAMES                 6 (('all_screens',))
+            520 CALL                     1
+            528 STORE_FAST               9 (grabbed)
+
+101         530 LOAD_FAST                9 (grabbed)
+            532 LOAD_ATTR               10 (size)
+            552 UNPACK_SEQUENCE          2
+            556 STORE_FAST               4 (orig_w)
+            558 STORE_FAST               5 (orig_h)
+
+102         560 LOAD_FAST                9 (grabbed)
+            562 LOAD_ATTR               23 (NULL|self + convert)
+            582 LOAD_CONST               5 ('RGB')
+            584 CALL                     1
+            592 STORE_FAST               3 (img)
+
+107     >>  594 LOAD_FAST                3 (img)
+            596 POP_JUMP_IF_NOT_NONE    54 (to 706)
+
+108         598 LOAD_FAST                0 (target_width)
+            600 LOAD_CONST               3 (0)
+            602 COMPARE_OP              68 (>)
+            606 POP_JUMP_IF_FALSE        2 (to 612)
+            608 LOAD_FAST                0 (target_width)
+            610 JUMP_FORWARD             1 (to 614)
+        >>  612 LOAD_CONST               7 (640)
+        >>  614 STORE_FAST              10 (w)
+
+109         616 LOAD_GLOBAL             25 (NULL + max)
+            626 LOAD_CONST               8 (180)
+            628 LOAD_GLOBAL             27 (NULL + int)
+            638 LOAD_FAST               10 (w)
+            640 LOAD_CONST               9 (9)
+            642 BINARY_OP                5 (*)
+            646 LOAD_CONST              10 (16)
+            648 BINARY_OP               11 (/)
+            652 CALL                     1
+            660 CALL                     2
+            668 STORE_FAST              11 (h)
+
+110         670 LOAD_GLOBAL             29 (NULL + _make_placeholder_image)
+            680 LOAD_FAST               10 (w)
+            682 LOAD_FAST               11 (h)
+            684 CALL                     2
+            692 STORE_FAST               3 (img)
+
+111         694 LOAD_CONST               2 ((1920, 1080))
+            696 UNPACK_SEQUENCE          2
+            700 STORE_FAST               4 (orig_w)
+            702 STORE_FAST               5 (orig_h)
+            704 JUMP_FORWARD           125 (to 956)
+
+112     >>  706 LOAD_FAST                0 (target_width)
+            708 LOAD_CONST               3 (0)
+            710 COMPARE_OP              68 (>)
+            714 POP_JUMP_IF_FALSE      120 (to 956)
+            716 LOAD_FAST                4 (orig_w)
+            718 LOAD_FAST                0 (target_width)
+            720 COMPARE_OP              68 (>)
+            724 POP_JUMP_IF_FALSE      115 (to 956)
+
+113         726 LOAD_FAST                0 (target_width)
+            728 LOAD_GLOBAL             31 (NULL + float)
+            738 LOAD_FAST                4 (orig_w)
+            740 CALL                     1
+            748 BINARY_OP               11 (/)
+            752 STORE_FAST              12 (scale)
+
+114         754 LOAD_GLOBAL             25 (NULL + max)
+            764 LOAD_CONST               4 (1)
+            766 LOAD_GLOBAL             27 (NULL + int)
+            776 LOAD_FAST                5 (orig_h)
+            778 LOAD_FAST               12 (scale)
+            780 BINARY_OP                5 (*)
+            784 CALL                     1
+            792 CALL                     2
+            800 STORE_FAST              13 (new_h)
+
+116         802 LOAD_FAST                0 (target_width)
+            804 LOAD_CONST              11 (720)
+            806 COMPARE_OP              92 (>=)
+            810 POP_JUMP_IF_FALSE       26 (to 864)
+            812 LOAD_GLOBAL             12 (Image)
+            822 LOAD_ATTR               32 (Resampling)
+            842 LOAD_ATTR               34 (LANCZOS)
+            862 JUMP_FORWARD            25 (to 914)
+        >>  864 LOAD_GLOBAL             12 (Image)
+            874 LOAD_ATTR               32 (Resampling)
+            894 LOAD_ATTR               36 (BILINEAR)
+        >>  914 STORE_FAST              14 (resample)
+
+117         916 LOAD_FAST                3 (img)
+            918 LOAD_ATTR               39 (NULL|self + resize)
+            938 LOAD_FAST                0 (target_width)
+            940 LOAD_FAST               13 (new_h)
+            942 BUILD_TUPLE              2
+            944 LOAD_FAST               14 (resample)
+            946 CALL                     2
+            954 STORE_FAST               3 (img)
+
+119     >>  956 LOAD_GLOBAL             25 (NULL + max)
+            966 LOAD_CONST              12 (30)
+            968 LOAD_GLOBAL             41 (NULL + min)
+            978 LOAD_CONST              13 (98)
+            980 LOAD_GLOBAL             27 (NULL + int)
+            990 LOAD_FAST                1 (quality)
+            992 CALL                     1
+           1000 CALL                     2
+           1008 CALL                     2
+           1016 STORE_FAST              15 (q)
+
+121        1018 LOAD_FAST               15 (q)
+           1020 LOAD_CONST              14 (80)
+           1022 COMPARE_OP              92 (>=)
+           1026 POP_JUMP_IF_FALSE        2 (to 1032)
+           1028 LOAD_CONST               3 (0)
+           1030 JUMP_FORWARD             1 (to 1034)
+        >> 1032 LOAD_CONST              15 (2)
+        >> 1034 STORE_FAST              16 (subsampling)
+
+122        1036 LOAD_GLOBAL             43 (NULL + io)
+           1046 LOAD_ATTR               44 (BytesIO)
+           1066 CALL                     0
+           1074 STORE_FAST              17 (buf)
+
+123        1076 LOAD_FAST                3 (img)
+           1078 LOAD_ATTR               47 (NULL|self + save)
+           1098 LOAD_FAST               17 (buf)
+           1100 LOAD_CONST              16 ('JPEG')
+           1102 LOAD_FAST               15 (q)
+           1104 LOAD_FAST               16 (subsampling)
+           1106 LOAD_CONST              17 (False)
+           1108 KW_NAMES                18 (('format', 'quality', 'subsampling', 'optimize'))
+           1110 CALL                     5
+           1118 POP_TOP
+
+124        1120 LOAD_FAST                4 (orig_w)
+           1122 LOAD_FAST                5 (orig_h)
+           1124 LOAD_FAST               17 (buf)
+           1126 LOAD_ATTR               49 (NULL|self + getvalue)
+           1146 CALL                     0
+           1154 BUILD_TUPLE              3
+           1156 RETURN_VALUE
+
+ 84     >> 1158 PUSH_EXC_INFO
+           1160 WITH_EXCEPT_START
+           1162 POP_JUMP_IF_TRUE         1 (to 1166)
+           1164 RERAISE                  2
+        >> 1166 POP_TOP
+           1168 POP_EXCEPT
+           1170 POP_TOP
+           1172 POP_TOP
+           1174 EXTENDED_ARG             1
+           1176 JUMP_BACKWARD          352 (to 474)
+        >> 1178 COPY                     3
+           1180 POP_EXCEPT
+           1182 RERAISE                  1
+        >> 1184 PUSH_EXC_INFO
+
+ 94        1186 LOAD_GLOBAL             18 (Exception)
+           1196 CHECK_EXC_MATCH
+           1198 POP_JUMP_IF_FALSE        6 (to 1212)
+           1200 POP_TOP
+
+ 95        1202 LOAD_CONST               1 (None)
+           1204 STORE_FAST               3 (img)
+           1206 POP_EXCEPT
+           1208 EXTENDED_ARG             1
+           1210 JUMP_BACKWARD          369 (to 474)
+
+ 94     >> 1212 RERAISE                  0
+        >> 1214 COPY                     3
+           1216 POP_EXCEPT
+           1218 RERAISE                  1
+        >> 1220 PUSH_EXC_INFO
+
+103        1222 LOAD_GLOBAL             18 (Exception)
+           1232 CHECK_EXC_MATCH
+           1234 POP_JUMP_IF_FALSE        6 (to 1248)
+           1236 POP_TOP
+
+104        1238 LOAD_CONST               1 (None)
+           1240 STORE_FAST               3 (img)
+           1242 POP_EXCEPT
+           1244 EXTENDED_ARG             1
+           1246 JUMP_BACKWARD          327 (to 594)
+
+103     >> 1248 RERAISE                  0
+        >> 1250 COPY                     3
+           1252 POP_EXCEPT
+           1254 RERAISE                  1
+ExceptionTable:
+  18 to 56 -> 1184 [0]
+  58 to 456 -> 1158 [1] lasti
+  458 to 472 -> 1184 [0]
+  480 to 592 -> 1220 [0]
+  1158 to 1166 -> 1178 [3] lasti
+  1168 to 1182 -> 1184 [0]
+  1184 to 1204 -> 1214 [1] lasti
+  1212 to 1212 -> 1214 [1] lasti
+  1220 to 1240 -> 1250 [1] lasti
+  1248 to 1248 -> 1250 [1] lasti

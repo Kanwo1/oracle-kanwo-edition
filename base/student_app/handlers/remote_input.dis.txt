@@ -1,0 +1,937 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Native Windows remote mouse and keyboard injection via Win32 SendInput.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (ctypes)
+             24 STORE_NAME               3 (ctypes)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (sys)
+             32 STORE_NAME               4 (sys)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('wintypes',))
+             38 IMPORT_NAME              3 (ctypes)
+             40 IMPORT_FROM              5 (wintypes)
+             42 STORE_NAME               5 (wintypes)
+             44 POP_TOP
+
+  8          46 LOAD_CONST               1 (0)
+             48 LOAD_CONST               5 (('Any',))
+             50 IMPORT_NAME              6 (typing)
+             52 IMPORT_FROM              7 (Any)
+             54 STORE_NAME               7 (Any)
+             56 POP_TOP
+
+ 10          58 LOAD_CONST               1 (0)
+             60 STORE_NAME               8 (INPUT_MOUSE)
+
+ 11          62 LOAD_CONST               6 (1)
+             64 STORE_NAME               9 (INPUT_KEYBOARD)
+
+ 13          66 LOAD_CONST               6 (1)
+             68 STORE_NAME              10 (MOUSEEVENTF_MOVE)
+
+ 14          70 LOAD_CONST               7 (2)
+             72 STORE_NAME              11 (MOUSEEVENTF_LEFTDOWN)
+
+ 15          74 LOAD_CONST               8 (4)
+             76 STORE_NAME              12 (MOUSEEVENTF_LEFTUP)
+
+ 16          78 LOAD_CONST               9 (8)
+             80 STORE_NAME              13 (MOUSEEVENTF_RIGHTDOWN)
+
+ 17          82 LOAD_CONST              10 (16)
+             84 STORE_NAME              14 (MOUSEEVENTF_RIGHTUP)
+
+ 18          86 LOAD_CONST              11 (32)
+             88 STORE_NAME              15 (MOUSEEVENTF_MIDDLEDOWN)
+
+ 19          90 LOAD_CONST              12 (64)
+             92 STORE_NAME              16 (MOUSEEVENTF_MIDDLEUP)
+
+ 20          94 LOAD_CONST              13 (2048)
+             96 STORE_NAME              17 (MOUSEEVENTF_WHEEL)
+
+ 21          98 LOAD_CONST              14 (16384)
+            100 STORE_NAME              18 (MOUSEEVENTF_VIRTUALDESK)
+
+ 22         102 LOAD_CONST              15 (32768)
+            104 STORE_NAME              19 (MOUSEEVENTF_ABSOLUTE)
+
+ 24         106 LOAD_CONST              16 (76)
+            108 STORE_NAME              20 (SM_XVIRTUALSCREEN)
+
+ 25         110 LOAD_CONST              17 (77)
+            112 STORE_NAME              21 (SM_YVIRTUALSCREEN)
+
+ 26         114 LOAD_CONST              18 (78)
+            116 STORE_NAME              22 (SM_CXVIRTUALSCREEN)
+
+ 27         118 LOAD_CONST              19 (79)
+            120 STORE_NAME              23 (SM_CYVIRTUALSCREEN)
+
+ 29         122 LOAD_CONST               7 (2)
+            124 STORE_NAME              24 (KEYEVENTF_KEYUP)
+
+ 30         126 LOAD_CONST               8 (4)
+            128 STORE_NAME              25 (KEYEVENTF_UNICODE)
+
+ 32         130 PUSH_NULL
+            132 LOAD_NAME                3 (ctypes)
+            134 LOAD_ATTR               52 (sizeof)
+            154 LOAD_NAME                3 (ctypes)
+            156 LOAD_ATTR               54 (c_void_p)
+            176 CALL                     1
+            184 LOAD_CONST               9 (8)
+            186 COMPARE_OP              40 (==)
+            190 POP_JUMP_IF_FALSE       12 (to 216)
+            192 LOAD_NAME                3 (ctypes)
+            194 LOAD_ATTR               56 (c_uint64)
+            214 JUMP_FORWARD            11 (to 238)
+        >>  216 LOAD_NAME                3 (ctypes)
+            218 LOAD_ATTR               58 (c_uint32)
+        >>  238 STORE_NAME              30 (ULONG_PTR)
+
+ 35         240 PUSH_NULL
+            242 LOAD_BUILD_CLASS
+            244 LOAD_CONST              20 (<code object MOUSEINPUT, file "student_app\handlers\remote_input.py", line 35>)
+            246 MAKE_FUNCTION            0
+            248 LOAD_CONST              21 ('MOUSEINPUT')
+            250 LOAD_NAME                3 (ctypes)
+            252 LOAD_ATTR               62 (Structure)
+            272 CALL                     3
+            280 STORE_NAME              32 (MOUSEINPUT)
+
+ 46         282 PUSH_NULL
+            284 LOAD_BUILD_CLASS
+            286 LOAD_CONST              22 (<code object KEYBDINPUT, file "student_app\handlers\remote_input.py", line 46>)
+            288 MAKE_FUNCTION            0
+            290 LOAD_CONST              23 ('KEYBDINPUT')
+            292 LOAD_NAME                3 (ctypes)
+            294 LOAD_ATTR               62 (Structure)
+            314 CALL                     3
+            322 STORE_NAME              33 (KEYBDINPUT)
+
+ 56         324 PUSH_NULL
+            326 LOAD_BUILD_CLASS
+            328 LOAD_CONST              24 (<code object HARDWAREINPUT, file "student_app\handlers\remote_input.py", line 56>)
+            330 MAKE_FUNCTION            0
+            332 LOAD_CONST              25 ('HARDWAREINPUT')
+            334 LOAD_NAME                3 (ctypes)
+            336 LOAD_ATTR               62 (Structure)
+            356 CALL                     3
+            364 STORE_NAME              34 (HARDWAREINPUT)
+
+ 64         366 PUSH_NULL
+            368 LOAD_BUILD_CLASS
+            370 LOAD_CONST              26 (<code object _INPUT_UNION, file "student_app\handlers\remote_input.py", line 64>)
+            372 MAKE_FUNCTION            0
+            374 LOAD_CONST              27 ('_INPUT_UNION')
+            376 LOAD_NAME                3 (ctypes)
+            378 LOAD_ATTR               70 (Union)
+            398 CALL                     3
+            406 STORE_NAME              36 (_INPUT_UNION)
+
+ 72         408 PUSH_NULL
+            410 LOAD_BUILD_CLASS
+            412 LOAD_CONST              28 (<code object INPUT, file "student_app\handlers\remote_input.py", line 72>)
+            414 MAKE_FUNCTION            0
+            416 LOAD_CONST              29 ('INPUT')
+            418 LOAD_NAME                3 (ctypes)
+            420 LOAD_ATTR               62 (Structure)
+            440 CALL                     3
+            448 STORE_NAME              37 (INPUT)
+
+ 79         450 LOAD_CONST              34 (('events', 'INPUT', 'return', 'None'))
+            452 LOAD_CONST              30 (<code object _send_input, file "student_app\handlers\remote_input.py", line 79>)
+            454 MAKE_FUNCTION            4 (annotations)
+            456 STORE_NAME              38 (_send_input)
+
+ 86         458 LOAD_CONST               1 (0)
+            460 LOAD_CONST              31 (('get_monitor_rect',))
+            462 IMPORT_NAME             39 (student_app.handlers.screen_capture)
+            464 IMPORT_FROM             40 (get_monitor_rect)
+            466 STORE_NAME              40 (get_monitor_rect)
+            468 POP_TOP
+
+ 89         470 LOAD_CONST              35 ((1,))
+            472 LOAD_CONST              36 (('nx', 'float', 'ny', 'float', 'monitor_index', 'int', 'return', 'tuple[int, int]'))
+            474 LOAD_CONST              32 (<code object _norm_coord_on_monitor, file "student_app\handlers\remote_input.py", line 89>)
+            476 MAKE_FUNCTION            5 (defaults, annotations)
+            478 STORE_NAME              41 (_norm_coord_on_monitor)
+
+112         480 LOAD_CONST              37 (('payload', 'dict[str, Any]', 'return', 'None'))
+            482 LOAD_CONST              33 (<code object handle_remote_input, file "student_app\handlers\remote_input.py", line 112>)
+            484 MAKE_FUNCTION            4 (annotations)
+            486 STORE_NAME              42 (handle_remote_input)
+            488 RETURN_CONST             3 (None)
+
+Disassembly of <code object MOUSEINPUT, file "student_app\handlers\remote_input.py", line 35>:
+ 35           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('MOUSEINPUT')
+              8 STORE_NAME               2 (__qualname__)
+
+ 37          10 LOAD_CONST               1 ('dx')
+             12 LOAD_NAME                3 (wintypes)
+             14 LOAD_ATTR                8 (LONG)
+             34 BUILD_TUPLE              2
+
+ 38          36 LOAD_CONST               2 ('dy')
+             38 LOAD_NAME                3 (wintypes)
+             40 LOAD_ATTR                8 (LONG)
+             60 BUILD_TUPLE              2
+
+ 39          62 LOAD_CONST               3 ('mouseData')
+             64 LOAD_NAME                3 (wintypes)
+             66 LOAD_ATTR               10 (DWORD)
+             86 BUILD_TUPLE              2
+
+ 40          88 LOAD_CONST               4 ('dwFlags')
+             90 LOAD_NAME                3 (wintypes)
+             92 LOAD_ATTR               10 (DWORD)
+            112 BUILD_TUPLE              2
+
+ 41         114 LOAD_CONST               5 ('time')
+            116 LOAD_NAME                3 (wintypes)
+            118 LOAD_ATTR               10 (DWORD)
+            138 BUILD_TUPLE              2
+
+ 42         140 LOAD_CONST               6 ('dwExtraInfo')
+            142 LOAD_NAME                6 (ULONG_PTR)
+            144 BUILD_TUPLE              2
+
+ 36         146 BUILD_LIST               6
+            148 STORE_NAME               7 (_fields_)
+            150 RETURN_CONST             7 (None)
+
+Disassembly of <code object KEYBDINPUT, file "student_app\handlers\remote_input.py", line 46>:
+ 46           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('KEYBDINPUT')
+              8 STORE_NAME               2 (__qualname__)
+
+ 48          10 LOAD_CONST               1 ('wVk')
+             12 LOAD_NAME                3 (wintypes)
+             14 LOAD_ATTR                8 (WORD)
+             34 BUILD_TUPLE              2
+
+ 49          36 LOAD_CONST               2 ('wScan')
+             38 LOAD_NAME                3 (wintypes)
+             40 LOAD_ATTR                8 (WORD)
+             60 BUILD_TUPLE              2
+
+ 50          62 LOAD_CONST               3 ('dwFlags')
+             64 LOAD_NAME                3 (wintypes)
+             66 LOAD_ATTR               10 (DWORD)
+             86 BUILD_TUPLE              2
+
+ 51          88 LOAD_CONST               4 ('time')
+             90 LOAD_NAME                3 (wintypes)
+             92 LOAD_ATTR               10 (DWORD)
+            112 BUILD_TUPLE              2
+
+ 52         114 LOAD_CONST               5 ('dwExtraInfo')
+            116 LOAD_NAME                6 (ULONG_PTR)
+            118 BUILD_TUPLE              2
+
+ 47         120 BUILD_LIST               5
+            122 STORE_NAME               7 (_fields_)
+            124 RETURN_CONST             6 (None)
+
+Disassembly of <code object HARDWAREINPUT, file "student_app\handlers\remote_input.py", line 56>:
+ 56           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('HARDWAREINPUT')
+              8 STORE_NAME               2 (__qualname__)
+
+ 58          10 LOAD_CONST               1 ('uMsg')
+             12 LOAD_NAME                3 (wintypes)
+             14 LOAD_ATTR                8 (DWORD)
+             34 BUILD_TUPLE              2
+
+ 59          36 LOAD_CONST               2 ('wParamL')
+             38 LOAD_NAME                3 (wintypes)
+             40 LOAD_ATTR               10 (WORD)
+             60 BUILD_TUPLE              2
+
+ 60          62 LOAD_CONST               3 ('wParamH')
+             64 LOAD_NAME                3 (wintypes)
+             66 LOAD_ATTR               10 (WORD)
+             86 BUILD_TUPLE              2
+
+ 57          88 BUILD_LIST               3
+             90 STORE_NAME               6 (_fields_)
+             92 RETURN_CONST             4 (None)
+
+Disassembly of <code object _INPUT_UNION, file "student_app\handlers\remote_input.py", line 64>:
+ 64           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_INPUT_UNION')
+              8 STORE_NAME               2 (__qualname__)
+
+ 66          10 LOAD_CONST               1 ('mi')
+             12 LOAD_NAME                3 (MOUSEINPUT)
+             14 BUILD_TUPLE              2
+
+ 67          16 LOAD_CONST               2 ('ki')
+             18 LOAD_NAME                4 (KEYBDINPUT)
+             20 BUILD_TUPLE              2
+
+ 68          22 LOAD_CONST               3 ('hi')
+             24 LOAD_NAME                5 (HARDWAREINPUT)
+             26 BUILD_TUPLE              2
+
+ 65          28 BUILD_LIST               3
+             30 STORE_NAME               6 (_fields_)
+             32 RETURN_CONST             4 (None)
+
+Disassembly of <code object INPUT, file "student_app\handlers\remote_input.py", line 72>:
+ 72           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('INPUT')
+              8 STORE_NAME               2 (__qualname__)
+
+ 74          10 LOAD_CONST               1 ('type')
+             12 LOAD_NAME                3 (wintypes)
+             14 LOAD_ATTR                8 (DWORD)
+             34 BUILD_TUPLE              2
+
+ 75          36 LOAD_CONST               2 ('union')
+             38 LOAD_NAME                5 (_INPUT_UNION)
+             40 BUILD_TUPLE              2
+
+ 73          42 BUILD_LIST               2
+             44 STORE_NAME               6 (_fields_)
+             46 RETURN_CONST             3 (None)
+
+Disassembly of <code object _send_input, file "student_app\handlers\remote_input.py", line 79>:
+ 79           0 RESUME                   0
+
+ 80           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 LOAD_FAST                0 (events)
+             42 POP_JUMP_IF_TRUE         1 (to 46)
+
+ 81     >>   44 RETURN_CONST             0 (None)
+
+ 82     >>   46 LOAD_GLOBAL              5 (NULL + INPUT)
+             56 LOAD_GLOBAL              7 (NULL + len)
+             66 LOAD_FAST                0 (events)
+             68 CALL                     1
+             76 BINARY_OP                5 (*)
+             80 LOAD_FAST                0 (events)
+             82 CALL_FUNCTION_EX         0
+             84 STORE_FAST               1 (arr)
+
+ 83          86 LOAD_GLOBAL              8 (ctypes)
+             96 LOAD_ATTR               10 (windll)
+            116 LOAD_ATTR               12 (user32)
+            136 LOAD_ATTR               15 (NULL|self + SendInput)
+            156 LOAD_GLOBAL              7 (NULL + len)
+            166 LOAD_FAST                0 (events)
+            168 CALL                     1
+            176 LOAD_GLOBAL              9 (NULL + ctypes)
+            186 LOAD_ATTR               16 (byref)
+            206 LOAD_FAST                1 (arr)
+            208 CALL                     1
+            216 LOAD_GLOBAL              9 (NULL + ctypes)
+            226 LOAD_ATTR               18 (sizeof)
+            246 LOAD_GLOBAL              4 (INPUT)
+            256 CALL                     1
+            264 CALL                     3
+            272 POP_TOP
+            274 RETURN_CONST             0 (None)
+
+Disassembly of <code object _norm_coord_on_monitor, file "student_app\handlers\remote_input.py", line 89>:
+ 89           0 RESUME                   0
+
+ 91           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (0.0)
+             14 LOAD_GLOBAL              3 (NULL + min)
+             24 LOAD_CONST               2 (1.0)
+             26 LOAD_GLOBAL              5 (NULL + float)
+             36 LOAD_FAST                0 (nx)
+             38 CALL                     1
+             46 CALL                     2
+             54 CALL                     2
+             62 STORE_FAST               3 (cx)
+
+ 92          64 LOAD_GLOBAL              1 (NULL + max)
+             74 LOAD_CONST               1 (0.0)
+             76 LOAD_GLOBAL              3 (NULL + min)
+             86 LOAD_CONST               2 (1.0)
+             88 LOAD_GLOBAL              5 (NULL + float)
+             98 LOAD_FAST                1 (ny)
+            100 CALL                     1
+            108 CALL                     2
+            116 CALL                     2
+            124 STORE_FAST               4 (cy)
+
+ 94         126 LOAD_GLOBAL              6 (sys)
+            136 LOAD_ATTR                8 (platform)
+            156 LOAD_CONST               3 ('win32')
+            158 COMPARE_OP              55 (!=)
+            162 POP_JUMP_IF_FALSE       46 (to 256)
+
+ 95         164 LOAD_GLOBAL             11 (NULL + int)
+            174 LOAD_GLOBAL             13 (NULL + round)
+            184 LOAD_FAST                3 (cx)
+            186 LOAD_CONST               4 (65535)
+            188 BINARY_OP                5 (*)
+            192 CALL                     1
+            200 CALL                     1
+            208 LOAD_GLOBAL             11 (NULL + int)
+            218 LOAD_GLOBAL             13 (NULL + round)
+            228 LOAD_FAST                4 (cy)
+            230 LOAD_CONST               4 (65535)
+            232 BINARY_OP                5 (*)
+            236 CALL                     1
+            244 CALL                     1
+            252 BUILD_TUPLE              2
+            254 RETURN_VALUE
+
+ 97     >>  256 LOAD_GLOBAL             15 (NULL + get_monitor_rect)
+            266 LOAD_FAST                2 (monitor_index)
+            268 CALL                     1
+            276 UNPACK_SEQUENCE          4
+            280 STORE_FAST               5 (mon_left)
+            282 STORE_FAST               6 (mon_top)
+            284 STORE_FAST               7 (mon_w)
+            286 STORE_FAST               8 (mon_h)
+
+ 98         288 LOAD_FAST                5 (mon_left)
+            290 LOAD_FAST                3 (cx)
+            292 LOAD_GLOBAL              1 (NULL + max)
+            302 LOAD_CONST               5 (1)
+            304 LOAD_FAST                7 (mon_w)
+            306 LOAD_CONST               5 (1)
+            308 BINARY_OP               10 (-)
+            312 CALL                     2
+            320 BINARY_OP                5 (*)
+            324 BINARY_OP                0 (+)
+            328 STORE_FAST               9 (abs_x)
+
+ 99         330 LOAD_FAST                6 (mon_top)
+            332 LOAD_FAST                4 (cy)
+            334 LOAD_GLOBAL              1 (NULL + max)
+            344 LOAD_CONST               5 (1)
+            346 LOAD_FAST                8 (mon_h)
+            348 LOAD_CONST               5 (1)
+            350 BINARY_OP               10 (-)
+            354 CALL                     2
+            362 BINARY_OP                5 (*)
+            366 BINARY_OP                0 (+)
+            370 STORE_FAST              10 (abs_y)
+
+101         372 LOAD_GLOBAL             16 (ctypes)
+            382 LOAD_ATTR               18 (windll)
+            402 LOAD_ATTR               20 (user32)
+            422 STORE_FAST              11 (user32)
+
+102         424 LOAD_GLOBAL             11 (NULL + int)
+            434 LOAD_FAST               11 (user32)
+            436 LOAD_ATTR               23 (NULL|self + GetSystemMetrics)
+            456 LOAD_GLOBAL             24 (SM_XVIRTUALSCREEN)
+            466 CALL                     1
+            474 CALL                     1
+            482 STORE_FAST              12 (v_left)
+
+103         484 LOAD_GLOBAL             11 (NULL + int)
+            494 LOAD_FAST               11 (user32)
+            496 LOAD_ATTR               23 (NULL|self + GetSystemMetrics)
+            516 LOAD_GLOBAL             26 (SM_YVIRTUALSCREEN)
+            526 CALL                     1
+            534 CALL                     1
+            542 STORE_FAST              13 (v_top)
+
+104         544 LOAD_GLOBAL              1 (NULL + max)
+            554 LOAD_CONST               5 (1)
+            556 LOAD_GLOBAL             11 (NULL + int)
+            566 LOAD_FAST               11 (user32)
+            568 LOAD_ATTR               23 (NULL|self + GetSystemMetrics)
+            588 LOAD_GLOBAL             28 (SM_CXVIRTUALSCREEN)
+            598 CALL                     1
+            606 CALL                     1
+            614 CALL                     2
+            622 STORE_FAST              14 (v_w)
+
+105         624 LOAD_GLOBAL              1 (NULL + max)
+            634 LOAD_CONST               5 (1)
+            636 LOAD_GLOBAL             11 (NULL + int)
+            646 LOAD_FAST               11 (user32)
+            648 LOAD_ATTR               23 (NULL|self + GetSystemMetrics)
+            668 LOAD_GLOBAL             30 (SM_CYVIRTUALSCREEN)
+            678 CALL                     1
+            686 CALL                     1
+            694 CALL                     2
+            702 STORE_FAST              15 (v_h)
+
+107         704 LOAD_GLOBAL             11 (NULL + int)
+            714 LOAD_GLOBAL             13 (NULL + round)
+            724 LOAD_FAST                9 (abs_x)
+            726 LOAD_FAST               12 (v_left)
+            728 BINARY_OP               10 (-)
+            732 LOAD_CONST               6 (65535.0)
+            734 BINARY_OP                5 (*)
+            738 LOAD_GLOBAL              1 (NULL + max)
+            748 LOAD_CONST               5 (1)
+            750 LOAD_FAST               14 (v_w)
+            752 LOAD_CONST               5 (1)
+            754 BINARY_OP               10 (-)
+            758 CALL                     2
+            766 BINARY_OP               11 (/)
+            770 CALL                     1
+            778 CALL                     1
+            786 STORE_FAST              16 (vx)
+
+108         788 LOAD_GLOBAL             11 (NULL + int)
+            798 LOAD_GLOBAL             13 (NULL + round)
+            808 LOAD_FAST               10 (abs_y)
+            810 LOAD_FAST               13 (v_top)
+            812 BINARY_OP               10 (-)
+            816 LOAD_CONST               6 (65535.0)
+            818 BINARY_OP                5 (*)
+            822 LOAD_GLOBAL              1 (NULL + max)
+            832 LOAD_CONST               5 (1)
+            834 LOAD_FAST               15 (v_h)
+            836 LOAD_CONST               5 (1)
+            838 BINARY_OP               10 (-)
+            842 CALL                     2
+            850 BINARY_OP               11 (/)
+            854 CALL                     1
+            862 CALL                     1
+            870 STORE_FAST              17 (vy)
+
+109         872 LOAD_GLOBAL              1 (NULL + max)
+            882 LOAD_CONST               7 (0)
+            884 LOAD_GLOBAL              3 (NULL + min)
+            894 LOAD_CONST               4 (65535)
+            896 LOAD_FAST               16 (vx)
+            898 CALL                     2
+            906 CALL                     2
+            914 LOAD_GLOBAL              1 (NULL + max)
+            924 LOAD_CONST               7 (0)
+            926 LOAD_GLOBAL              3 (NULL + min)
+            936 LOAD_CONST               4 (65535)
+            938 LOAD_FAST               17 (vy)
+            940 CALL                     2
+            948 CALL                     2
+            956 BUILD_TUPLE              2
+            958 RETURN_VALUE
+
+Disassembly of <code object handle_remote_input, file "student_app\handlers\remote_input.py", line 112>:
+112           0 RESUME                   0
+
+114           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              55 (!=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+115          40 RETURN_CONST             2 (None)
+
+117     >>   42 LOAD_GLOBAL              5 (NULL + str)
+             52 LOAD_FAST                0 (payload)
+             54 LOAD_ATTR                7 (NULL|self + get)
+             74 LOAD_CONST               3 ('event')
+             76 LOAD_CONST               4 ('')
+             78 CALL                     2
+             86 CALL                     1
+             94 STORE_FAST               1 (event)
+
+118          96 LOAD_GLOBAL              9 (NULL + int)
+            106 LOAD_FAST                0 (payload)
+            108 LOAD_ATTR                7 (NULL|self + get)
+            128 LOAD_CONST               5 ('monitor')
+            130 LOAD_CONST               6 (1)
+            132 CALL                     2
+            140 CALL                     1
+            148 STORE_FAST               2 (monitor_index)
+
+119         150 LOAD_GLOBAL             10 (MOUSEEVENTF_ABSOLUTE)
+            160 LOAD_GLOBAL             12 (MOUSEEVENTF_VIRTUALDESK)
+            170 BINARY_OP                7 (|)
+            174 STORE_FAST               3 (abs_flags)
+
+121         176 LOAD_FAST                1 (event)
+            178 LOAD_CONST               7 ('mouse_move')
+            180 COMPARE_OP              40 (==)
+            184 POP_JUMP_IF_FALSE      108 (to 402)
+
+122         186 LOAD_GLOBAL             15 (NULL + _norm_coord_on_monitor)
+            196 LOAD_FAST                0 (payload)
+            198 LOAD_ATTR                7 (NULL|self + get)
+            218 LOAD_CONST               8 ('x')
+            220 LOAD_CONST               9 (0.0)
+            222 CALL                     2
+            230 LOAD_FAST                0 (payload)
+            232 LOAD_ATTR                7 (NULL|self + get)
+            252 LOAD_CONST              10 ('y')
+            254 LOAD_CONST               9 (0.0)
+            256 CALL                     2
+            264 LOAD_FAST                2 (monitor_index)
+            266 CALL                     3
+            274 UNPACK_SEQUENCE          2
+            278 STORE_FAST               4 (dx)
+            280 STORE_FAST               5 (dy)
+
+123         282 LOAD_GLOBAL             17 (NULL + INPUT)
+
+124         292 LOAD_GLOBAL             18 (INPUT_MOUSE)
+
+125         302 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+            312 LOAD_GLOBAL             23 (NULL + MOUSEINPUT)
+            322 LOAD_FAST                4 (dx)
+            324 LOAD_FAST                5 (dy)
+            326 LOAD_CONST              11 (0)
+            328 LOAD_GLOBAL             24 (MOUSEEVENTF_MOVE)
+            338 LOAD_FAST                3 (abs_flags)
+            340 BINARY_OP                7 (|)
+            344 LOAD_CONST              11 (0)
+            346 LOAD_CONST              11 (0)
+            348 CALL                     6
+            356 KW_NAMES                12 (('mi',))
+            358 CALL                     1
+
+123         366 KW_NAMES                13 (('type', 'union'))
+            368 CALL                     2
+            376 STORE_FAST               6 (inp)
+
+127         378 LOAD_GLOBAL             27 (NULL + _send_input)
+            388 LOAD_FAST                6 (inp)
+            390 CALL                     1
+            398 POP_TOP
+            400 RETURN_CONST             2 (None)
+
+129     >>  402 LOAD_FAST                1 (event)
+            404 LOAD_CONST              14 (('mouse_down', 'mouse_up'))
+            406 CONTAINS_OP              0
+            408 POP_JUMP_IF_FALSE      240 (to 890)
+
+130         410 LOAD_GLOBAL             15 (NULL + _norm_coord_on_monitor)
+            420 LOAD_FAST                0 (payload)
+            422 LOAD_ATTR                7 (NULL|self + get)
+            442 LOAD_CONST               8 ('x')
+            444 LOAD_CONST               9 (0.0)
+            446 CALL                     2
+            454 LOAD_FAST                0 (payload)
+            456 LOAD_ATTR                7 (NULL|self + get)
+            476 LOAD_CONST              10 ('y')
+            478 LOAD_CONST               9 (0.0)
+            480 CALL                     2
+            488 LOAD_FAST                2 (monitor_index)
+            490 CALL                     3
+            498 UNPACK_SEQUENCE          2
+            502 STORE_FAST               4 (dx)
+            504 STORE_FAST               5 (dy)
+
+131         506 LOAD_GLOBAL              5 (NULL + str)
+            516 LOAD_FAST                0 (payload)
+            518 LOAD_ATTR                7 (NULL|self + get)
+            538 LOAD_CONST              15 ('button')
+            540 LOAD_CONST              16 ('left')
+            542 CALL                     2
+            550 CALL                     1
+            558 STORE_FAST               7 (button)
+
+132         560 LOAD_FAST                1 (event)
+            562 LOAD_CONST              17 ('mouse_down')
+            564 COMPARE_OP              40 (==)
+            568 STORE_FAST               8 (down)
+
+134         570 LOAD_GLOBAL             28 (MOUSEEVENTF_LEFTDOWN)
+
+135         580 LOAD_GLOBAL             30 (MOUSEEVENTF_LEFTUP)
+
+136         590 LOAD_GLOBAL             32 (MOUSEEVENTF_RIGHTDOWN)
+
+137         600 LOAD_GLOBAL             34 (MOUSEEVENTF_RIGHTUP)
+
+138         610 LOAD_GLOBAL             36 (MOUSEEVENTF_MIDDLEDOWN)
+
+139         620 LOAD_GLOBAL             38 (MOUSEEVENTF_MIDDLEUP)
+
+133         630 LOAD_CONST              18 ((('left', True), ('left', False), ('right', True), ('right', False), ('middle', True), ('middle', False)))
+            632 BUILD_CONST_KEY_MAP      6
+            634 STORE_FAST               9 (flag_map)
+
+141         636 LOAD_FAST                9 (flag_map)
+            638 LOAD_ATTR                7 (NULL|self + get)
+            658 LOAD_FAST                7 (button)
+            660 LOAD_FAST                8 (down)
+            662 BUILD_TUPLE              2
+            664 CALL                     1
+            672 STORE_FAST              10 (btn_flag)
+
+142         674 LOAD_FAST               10 (btn_flag)
+            676 POP_JUMP_IF_NOT_NONE     1 (to 680)
+
+143         678 RETURN_CONST             2 (None)
+
+144     >>  680 LOAD_GLOBAL             17 (NULL + INPUT)
+
+145         690 LOAD_GLOBAL             18 (INPUT_MOUSE)
+
+146         700 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+            710 LOAD_GLOBAL             23 (NULL + MOUSEINPUT)
+            720 LOAD_FAST                4 (dx)
+            722 LOAD_FAST                5 (dy)
+            724 LOAD_CONST              11 (0)
+            726 LOAD_GLOBAL             24 (MOUSEEVENTF_MOVE)
+            736 LOAD_FAST                3 (abs_flags)
+            738 BINARY_OP                7 (|)
+            742 LOAD_CONST              11 (0)
+            744 LOAD_CONST              11 (0)
+            746 CALL                     6
+            754 KW_NAMES                12 (('mi',))
+            756 CALL                     1
+
+144         764 KW_NAMES                13 (('type', 'union'))
+            766 CALL                     2
+            774 STORE_FAST              11 (move_inp)
+
+148         776 LOAD_GLOBAL             17 (NULL + INPUT)
+
+149         786 LOAD_GLOBAL             18 (INPUT_MOUSE)
+
+150         796 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+            806 LOAD_GLOBAL             23 (NULL + MOUSEINPUT)
+            816 LOAD_FAST                4 (dx)
+            818 LOAD_FAST                5 (dy)
+            820 LOAD_CONST              11 (0)
+            822 LOAD_FAST               10 (btn_flag)
+            824 LOAD_FAST                3 (abs_flags)
+            826 BINARY_OP                7 (|)
+            830 LOAD_CONST              11 (0)
+            832 LOAD_CONST              11 (0)
+            834 CALL                     6
+            842 KW_NAMES                12 (('mi',))
+            844 CALL                     1
+
+148         852 KW_NAMES                13 (('type', 'union'))
+            854 CALL                     2
+            862 STORE_FAST              12 (btn_inp)
+
+152         864 LOAD_GLOBAL             27 (NULL + _send_input)
+            874 LOAD_FAST               11 (move_inp)
+            876 LOAD_FAST               12 (btn_inp)
+            878 CALL                     2
+            886 POP_TOP
+            888 RETURN_CONST             2 (None)
+
+154     >>  890 LOAD_FAST                1 (event)
+            892 LOAD_CONST              19 ('mouse_wheel')
+            894 COMPARE_OP              40 (==)
+            898 POP_JUMP_IF_FALSE      113 (to 1126)
+
+155         900 LOAD_GLOBAL              9 (NULL + int)
+            910 LOAD_FAST                0 (payload)
+            912 LOAD_ATTR                7 (NULL|self + get)
+            932 LOAD_CONST              20 ('delta')
+            934 LOAD_CONST              11 (0)
+            936 CALL                     2
+            944 CALL                     1
+            952 STORE_FAST              13 (delta)
+
+156         954 LOAD_GLOBAL             17 (NULL + INPUT)
+
+157         964 LOAD_GLOBAL             18 (INPUT_MOUSE)
+
+158         974 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+            984 LOAD_GLOBAL             23 (NULL + MOUSEINPUT)
+            994 LOAD_CONST              11 (0)
+            996 LOAD_CONST              11 (0)
+            998 LOAD_GLOBAL             41 (NULL + ctypes)
+           1008 LOAD_ATTR               42 (c_uint32)
+           1028 LOAD_FAST               13 (delta)
+           1030 CALL                     1
+           1038 LOAD_ATTR               44 (value)
+           1058 LOAD_GLOBAL             46 (MOUSEEVENTF_WHEEL)
+           1068 LOAD_CONST              11 (0)
+           1070 LOAD_CONST              11 (0)
+           1072 CALL                     6
+           1080 KW_NAMES                12 (('mi',))
+           1082 CALL                     1
+
+156        1090 KW_NAMES                13 (('type', 'union'))
+           1092 CALL                     2
+           1100 STORE_FAST               6 (inp)
+
+160        1102 LOAD_GLOBAL             27 (NULL + _send_input)
+           1112 LOAD_FAST                6 (inp)
+           1114 CALL                     1
+           1122 POP_TOP
+           1124 RETURN_CONST             2 (None)
+
+162     >> 1126 LOAD_FAST                1 (event)
+           1128 LOAD_CONST              21 (('key_down', 'key_up'))
+           1130 CONTAINS_OP              0
+           1132 POP_JUMP_IF_FALSE      103 (to 1340)
+
+163        1134 LOAD_GLOBAL              9 (NULL + int)
+           1144 LOAD_FAST                0 (payload)
+           1146 LOAD_ATTR                7 (NULL|self + get)
+           1166 LOAD_CONST              22 ('vk')
+           1168 LOAD_CONST              11 (0)
+           1170 CALL                     2
+           1178 CALL                     1
+           1186 STORE_FAST              14 (vk)
+
+164        1188 LOAD_FAST               14 (vk)
+           1190 LOAD_CONST              11 (0)
+           1192 COMPARE_OP              26 (<=)
+           1196 POP_JUMP_IF_TRUE         5 (to 1208)
+           1198 LOAD_FAST               14 (vk)
+           1200 LOAD_CONST              23 (254)
+           1202 COMPARE_OP              68 (>)
+           1206 POP_JUMP_IF_FALSE        1 (to 1210)
+
+165     >> 1208 RETURN_CONST             2 (None)
+
+166     >> 1210 LOAD_FAST                1 (event)
+           1212 LOAD_CONST              24 ('key_down')
+           1214 COMPARE_OP              40 (==)
+           1218 POP_JUMP_IF_FALSE        2 (to 1224)
+           1220 LOAD_CONST              11 (0)
+           1222 JUMP_FORWARD             5 (to 1234)
+        >> 1224 LOAD_GLOBAL             48 (KEYEVENTF_KEYUP)
+        >> 1234 STORE_FAST              15 (flags)
+
+167        1236 LOAD_GLOBAL             17 (NULL + INPUT)
+
+168        1246 LOAD_GLOBAL             50 (INPUT_KEYBOARD)
+
+169        1256 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+           1266 LOAD_GLOBAL             53 (NULL + KEYBDINPUT)
+           1276 LOAD_FAST               14 (vk)
+           1278 LOAD_CONST              11 (0)
+           1280 LOAD_FAST               15 (flags)
+           1282 LOAD_CONST              11 (0)
+           1284 LOAD_CONST              11 (0)
+           1286 CALL                     5
+           1294 KW_NAMES                25 (('ki',))
+           1296 CALL                     1
+
+167        1304 KW_NAMES                13 (('type', 'union'))
+           1306 CALL                     2
+           1314 STORE_FAST               6 (inp)
+
+171        1316 LOAD_GLOBAL             27 (NULL + _send_input)
+           1326 LOAD_FAST                6 (inp)
+           1328 CALL                     1
+           1336 POP_TOP
+           1338 RETURN_CONST             2 (None)
+
+173     >> 1340 LOAD_FAST                1 (event)
+           1342 LOAD_CONST              26 ('key_text')
+           1344 COMPARE_OP              40 (==)
+           1348 POP_JUMP_IF_FALSE      184 (to 1718)
+
+174        1350 LOAD_GLOBAL              5 (NULL + str)
+           1360 LOAD_FAST                0 (payload)
+           1362 LOAD_ATTR                7 (NULL|self + get)
+           1382 LOAD_CONST              27 ('text')
+           1384 LOAD_CONST               4 ('')
+           1386 CALL                     2
+           1394 CALL                     1
+           1402 STORE_FAST              16 (text)
+
+175        1404 BUILD_LIST               0
+           1406 STORE_FAST              17 (events)
+
+176        1408 LOAD_FAST               16 (text)
+           1410 GET_ITER
+        >> 1412 FOR_ITER               138 (to 1692)
+           1416 STORE_FAST              18 (ch)
+
+177        1418 LOAD_GLOBAL             55 (NULL + ord)
+           1428 LOAD_FAST               18 (ch)
+           1430 CALL                     1
+           1438 STORE_FAST              19 (code)
+
+178        1440 LOAD_FAST               17 (events)
+           1442 LOAD_ATTR               57 (NULL|self + append)
+
+179        1462 LOAD_GLOBAL             17 (NULL + INPUT)
+
+180        1472 LOAD_GLOBAL             50 (INPUT_KEYBOARD)
+
+181        1482 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+           1492 LOAD_GLOBAL             53 (NULL + KEYBDINPUT)
+           1502 LOAD_CONST              11 (0)
+           1504 LOAD_FAST               19 (code)
+           1506 LOAD_GLOBAL             58 (KEYEVENTF_UNICODE)
+           1516 LOAD_CONST              11 (0)
+           1518 LOAD_CONST              11 (0)
+           1520 CALL                     5
+           1528 KW_NAMES                25 (('ki',))
+           1530 CALL                     1
+
+179        1538 KW_NAMES                13 (('type', 'union'))
+           1540 CALL                     2
+
+178        1548 CALL                     1
+           1556 POP_TOP
+
+184        1558 LOAD_FAST               17 (events)
+           1560 LOAD_ATTR               57 (NULL|self + append)
+
+185        1580 LOAD_GLOBAL             17 (NULL + INPUT)
+
+186        1590 LOAD_GLOBAL             50 (INPUT_KEYBOARD)
+
+187        1600 LOAD_GLOBAL             21 (NULL + _INPUT_UNION)
+           1610 LOAD_GLOBAL             53 (NULL + KEYBDINPUT)
+           1620 LOAD_CONST              11 (0)
+           1622 LOAD_FAST               19 (code)
+           1624 LOAD_GLOBAL             58 (KEYEVENTF_UNICODE)
+           1634 LOAD_GLOBAL             48 (KEYEVENTF_KEYUP)
+           1644 BINARY_OP                7 (|)
+           1648 LOAD_CONST              11 (0)
+           1650 LOAD_CONST              11 (0)
+           1652 CALL                     5
+           1660 KW_NAMES                25 (('ki',))
+           1662 CALL                     1
+
+185        1670 KW_NAMES                13 (('type', 'union'))
+           1672 CALL                     2
+
+184        1680 CALL                     1
+           1688 POP_TOP
+           1690 JUMP_BACKWARD          140 (to 1412)
+
+176     >> 1692 END_FOR
+
+190        1694 LOAD_FAST               17 (events)
+           1696 POP_JUMP_IF_FALSE        9 (to 1716)
+
+191        1698 LOAD_GLOBAL             27 (NULL + _send_input)
+           1708 LOAD_FAST               17 (events)
+           1710 CALL_FUNCTION_EX         0
+           1712 POP_TOP
+           1714 RETURN_CONST             2 (None)
+
+190     >> 1716 RETURN_CONST             2 (None)
+
+173     >> 1718 RETURN_CONST             2 (None)

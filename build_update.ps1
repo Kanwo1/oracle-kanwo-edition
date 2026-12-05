@@ -32,7 +32,7 @@ try {
     }
     [IO.File]::WriteAllText($publicKey, $rsa.ToXmlString($false), [Text.Encoding]::ASCII)
     $updater = Join-Path $payload 'OracleUpdate.exe'
-    $source = Join-Path $PSScriptRoot 'OracleUpdate.cs'
+    $source = Join-Path $PSScriptRoot 'src/windows/OracleUpdate.cs'
     & $Compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ "/out:$updater" "/resource:$publicKey,update-public-key" $source
     if ($LASTEXITCODE -ne 0) { throw 'Update helper build failed.' }
 

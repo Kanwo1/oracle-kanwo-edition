@@ -1,0 +1,1987 @@
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Dialog for sending one or multiple files to a student or the entire classroom (Liquid Glass UI).')
+              6 STORE_NAME               0 (__doc__)
+
+  3           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+  5          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (asyncio)
+             26 STORE_NAME               3 (asyncio)
+
+  6          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               4 (('Path',))
+             32 IMPORT_NAME              4 (pathlib)
+             34 IMPORT_FROM              5 (Path)
+             36 STORE_NAME               5 (Path)
+             38 POP_TOP
+
+  8          40 LOAD_CONST               1 (0)
+             42 LOAD_CONST               5 (('QSize', 'Qt'))
+             44 IMPORT_NAME              6 (PySide6.QtCore)
+             46 IMPORT_FROM              7 (QSize)
+             48 STORE_NAME               7 (QSize)
+             50 IMPORT_FROM              8 (Qt)
+             52 STORE_NAME               8 (Qt)
+             54 POP_TOP
+
+  9          56 LOAD_CONST               1 (0)
+             58 LOAD_CONST               6 (('QDragEnterEvent', 'QDropEvent'))
+             60 IMPORT_NAME              9 (PySide6.QtGui)
+             62 IMPORT_FROM             10 (QDragEnterEvent)
+             64 STORE_NAME              10 (QDragEnterEvent)
+             66 IMPORT_FROM             11 (QDropEvent)
+             68 STORE_NAME              11 (QDropEvent)
+             70 POP_TOP
+
+ 10          72 LOAD_CONST               1 (0)
+             74 LOAD_CONST               7 (('QCheckBox', 'QComboBox', 'QFileDialog', 'QFormLayout', 'QHBoxLayout', 'QLabel', 'QLineEdit', 'QListWidget', 'QMessageBox', 'QPlainTextEdit', 'QProgressBar', 'QPushButton', 'QVBoxLayout'))
+             76 IMPORT_NAME             12 (PySide6.QtWidgets)
+             78 IMPORT_FROM             13 (QCheckBox)
+             80 STORE_NAME              13 (QCheckBox)
+             82 IMPORT_FROM             14 (QComboBox)
+             84 STORE_NAME              14 (QComboBox)
+             86 IMPORT_FROM             15 (QFileDialog)
+             88 STORE_NAME              15 (QFileDialog)
+             90 IMPORT_FROM             16 (QFormLayout)
+             92 STORE_NAME              16 (QFormLayout)
+             94 IMPORT_FROM             17 (QHBoxLayout)
+             96 STORE_NAME              17 (QHBoxLayout)
+             98 IMPORT_FROM             18 (QLabel)
+            100 STORE_NAME              18 (QLabel)
+            102 IMPORT_FROM             19 (QLineEdit)
+            104 STORE_NAME              19 (QLineEdit)
+            106 IMPORT_FROM             20 (QListWidget)
+            108 STORE_NAME              20 (QListWidget)
+            110 IMPORT_FROM             21 (QMessageBox)
+            112 STORE_NAME              21 (QMessageBox)
+            114 IMPORT_FROM             22 (QPlainTextEdit)
+            116 STORE_NAME              22 (QPlainTextEdit)
+            118 IMPORT_FROM             23 (QProgressBar)
+            120 STORE_NAME              23 (QProgressBar)
+            122 IMPORT_FROM             24 (QPushButton)
+            124 STORE_NAME              24 (QPushButton)
+            126 IMPORT_FROM             25 (QVBoxLayout)
+            128 STORE_NAME              25 (QVBoxLayout)
+            130 POP_TOP
+
+ 26         132 LOAD_CONST               1 (0)
+            134 LOAD_CONST               8 (('TeacherServer',))
+            136 IMPORT_NAME             26 (teacher_app.network.server)
+            138 IMPORT_FROM             27 (TeacherServer)
+            140 STORE_NAME              27 (TeacherServer)
+            142 POP_TOP
+
+ 27         144 LOAD_CONST               1 (0)
+            146 LOAD_CONST               9 (('GlassFrame', 'LiquidDialog', 'get_tokens', 'make_app_icon', 'make_icon'))
+            148 IMPORT_NAME             28 (teacher_app.ui.theme)
+            150 IMPORT_FROM             29 (GlassFrame)
+            152 STORE_NAME              29 (GlassFrame)
+            154 IMPORT_FROM             30 (LiquidDialog)
+            156 STORE_NAME              30 (LiquidDialog)
+            158 IMPORT_FROM             31 (get_tokens)
+            160 STORE_NAME              31 (get_tokens)
+            162 IMPORT_FROM             32 (make_app_icon)
+            164 STORE_NAME              32 (make_app_icon)
+            166 IMPORT_FROM             33 (make_icon)
+            168 STORE_NAME              33 (make_icon)
+            170 POP_TOP
+
+ 35         172 BUILD_LIST               0
+            174 LOAD_CONST              10 ((('Рабочий стол ученика (Desktop)', '@desktop'), ('Загрузки ученика (Downloads)', '@downloads'), ('Документы ученика (Documents)', '@documents'), ('Общий рабочий стол (Public Desktop)', '@public_desktop'), ('Своя папка на ПК ученика...', '__CUSTOM__')))
+            176 LIST_EXTEND              1
+            178 STORE_NAME              34 (DEST_PRESETS)
+            180 LOAD_CONST              11 ('list[tuple[str, str]]')
+            182 LOAD_NAME               35 (__annotations__)
+            184 LOAD_CONST              12 ('DEST_PRESETS')
+            186 STORE_SUBSCR
+
+ 44         190 PUSH_NULL
+            192 LOAD_BUILD_CLASS
+            194 LOAD_CONST              13 (<code object FileTransferDialog, file "teacher_app\ui\file_transfer_dialog.py", line 44>)
+            196 MAKE_FUNCTION            0
+            198 LOAD_CONST              14 ('FileTransferDialog')
+            200 LOAD_NAME               30 (LiquidDialog)
+            202 CALL                     3
+            210 STORE_NAME              36 (FileTransferDialog)
+            212 RETURN_CONST             3 (None)
+
+Disassembly of <code object FileTransferDialog, file "teacher_app\ui\file_transfer_dialog.py", line 44>:
+              0 MAKE_CELL                0 (__class__)
+
+ 44           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('FileTransferDialog')
+             10 STORE_NAME               2 (__qualname__)
+
+ 45          12 LOAD_CONST               1 ('Lets the teacher drag-and-drop or pick files, choose target PCs & destination, and track delivery.')
+             14 STORE_NAME               3 (__doc__)
+
+ 50          16 NOP
+
+ 51          18 NOP
+
+ 47          20 LOAD_CONST              14 ((None, None))
+
+ 49          22 NOP
+
+ 47          24 NOP
+
+ 50          26 NOP
+
+ 47          28 NOP
+
+ 52          30 NOP
+
+ 47          32 LOAD_CONST              15 (('server', 'TeacherServer', 'preselected_client_id', 'str | None', 'return', 'None'))
+             34 LOAD_CLOSURE             0 (__class__)
+             36 BUILD_TUPLE              1
+             38 LOAD_CONST               2 (<code object __init__, file "teacher_app\ui\file_transfer_dialog.py", line 47>)
+             40 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             42 STORE_NAME               4 (__init__)
+
+227          44 LOAD_CONST              16 (('event', 'QDragEnterEvent', 'return', 'None'))
+             46 LOAD_CONST               3 (<code object dragEnterEvent, file "teacher_app\ui\file_transfer_dialog.py", line 227>)
+             48 MAKE_FUNCTION            4 (annotations)
+             50 STORE_NAME               5 (dragEnterEvent)
+
+236          52 LOAD_CONST              17 (('return', 'None'))
+             54 LOAD_CLOSURE             0 (__class__)
+             56 BUILD_TUPLE              1
+             58 LOAD_CONST               4 (<code object dragLeaveEvent, file "teacher_app\ui\file_transfer_dialog.py", line 236>)
+             60 MAKE_FUNCTION           12 (annotations, closure)
+             62 STORE_NAME               6 (dragLeaveEvent)
+
+241          64 LOAD_CONST              18 (('event', 'QDropEvent', 'return', 'None'))
+             66 LOAD_CONST               5 (<code object dropEvent, file "teacher_app\ui\file_transfer_dialog.py", line 241>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME               7 (dropEvent)
+
+257          72 LOAD_CONST              17 (('return', 'None'))
+             74 LOAD_CONST               6 (<code object _update_count_badge, file "teacher_app\ui\file_transfer_dialog.py", line 257>)
+             76 MAKE_FUNCTION            4 (annotations)
+             78 STORE_NAME               8 (_update_count_badge)
+
+268          80 LOAD_CONST              19 (('paths', 'list[Path]', 'return', 'None'))
+             82 LOAD_CONST               7 (<code object _add_file_paths, file "teacher_app\ui\file_transfer_dialog.py", line 268>)
+             84 MAKE_FUNCTION            4 (annotations)
+             86 STORE_NAME               9 (_add_file_paths)
+
+277          88 LOAD_CONST              17 (('return', 'None'))
+             90 LOAD_CONST               8 (<code object _on_dest_changed, file "teacher_app\ui\file_transfer_dialog.py", line 277>)
+             92 MAKE_FUNCTION            4 (annotations)
+             94 STORE_NAME              10 (_on_dest_changed)
+
+282          96 LOAD_CONST              17 (('return', 'None'))
+             98 LOAD_CONST               9 (<code object _pick_files, file "teacher_app\ui\file_transfer_dialog.py", line 282>)
+            100 MAKE_FUNCTION            4 (annotations)
+            102 STORE_NAME              11 (_pick_files)
+
+286         104 LOAD_CONST              17 (('return', 'None'))
+            106 LOAD_CONST              10 (<code object _clear_files, file "teacher_app\ui\file_transfer_dialog.py", line 286>)
+            108 MAKE_FUNCTION            4 (annotations)
+            110 STORE_NAME              12 (_clear_files)
+
+291         112 LOAD_CONST              20 (('return', 'str'))
+            114 LOAD_CONST              11 (<code object _resolve_dest_spec, file "teacher_app\ui\file_transfer_dialog.py", line 291>)
+            116 MAKE_FUNCTION            4 (annotations)
+            118 STORE_NAME              13 (_resolve_dest_spec)
+
+297         120 LOAD_CONST              17 (('return', 'None'))
+            122 LOAD_CONST              12 (<code object _start_send, file "teacher_app\ui\file_transfer_dialog.py", line 297>)
+            124 MAKE_FUNCTION            4 (annotations)
+            126 STORE_NAME              14 (_start_send)
+
+320         128 LOAD_CONST              21 (('files', 'list[Path]', 'targets', 'list[str]', 'dest_spec', 'str', 'return', 'None'))
+            130 LOAD_CONST              13 (<code object _run_transfer, file "teacher_app\ui\file_transfer_dialog.py", line 320>)
+            132 MAKE_FUNCTION            4 (annotations)
+            134 STORE_NAME              15 (_run_transfer)
+            136 LOAD_CLOSURE             0 (__class__)
+            138 COPY                     1
+            140 STORE_NAME              16 (__classcell__)
+            142 RETURN_VALUE
+
+Disassembly of <code object __init__, file "teacher_app\ui\file_transfer_dialog.py", line 47>:
+              0 COPY_FREE_VARS           1
+
+ 47           2 RESUME                   0
+
+ 53           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF              29 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                3 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+ 54          34 LOAD_FAST                1 (server)
+             36 LOAD_FAST                0 (self)
+             38 STORE_ATTR               2 (server)
+
+ 55          48 BUILD_LIST               0
+             50 LOAD_FAST                0 (self)
+             52 STORE_ATTR               3 (_files)
+
+ 56          62 LOAD_CONST               1 (False)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               4 (_sending)
+
+ 58          76 LOAD_FAST                0 (self)
+             78 LOAD_ATTR               11 (NULL|self + setWindowTitle)
+             98 LOAD_CONST               2 ('Передача файлов ученикам')
+            100 CALL                     1
+            108 POP_TOP
+
+ 59         110 LOAD_FAST                0 (self)
+            112 LOAD_ATTR               13 (NULL|self + setWindowIcon)
+            132 LOAD_GLOBAL             15 (NULL + make_app_icon)
+            142 LOAD_CONST               3 ('teacher')
+            144 CALL                     1
+            152 CALL                     1
+            160 POP_TOP
+
+ 60         162 LOAD_FAST                0 (self)
+            164 LOAD_ATTR               17 (NULL|self + setMinimumSize)
+            184 LOAD_CONST               4 (680)
+            186 LOAD_CONST               5 (560)
+            188 CALL                     2
+            196 POP_TOP
+
+ 61         198 LOAD_FAST                0 (self)
+            200 LOAD_ATTR               19 (NULL|self + setAcceptDrops)
+            220 LOAD_CONST               6 (True)
+            222 CALL                     1
+            230 POP_TOP
+
+ 63         232 LOAD_GLOBAL             21 (NULL + get_tokens)
+            242 CALL                     0
+            250 STORE_FAST               4 (tokens)
+
+ 64         252 LOAD_GLOBAL             23 (NULL + QVBoxLayout)
+            262 LOAD_FAST                0 (self)
+            264 CALL                     1
+            272 STORE_FAST               5 (layout)
+
+ 65         274 LOAD_FAST                5 (layout)
+            276 LOAD_ATTR               25 (NULL|self + setContentsMargins)
+            296 LOAD_CONST               7 (24)
+            298 LOAD_CONST               8 (22)
+            300 LOAD_CONST               7 (24)
+            302 LOAD_CONST               9 (20)
+            304 CALL                     4
+            312 POP_TOP
+
+ 66         314 LOAD_FAST                5 (layout)
+            316 LOAD_ATTR               27 (NULL|self + setSpacing)
+            336 LOAD_CONST              10 (14)
+            338 CALL                     1
+            346 POP_TOP
+
+ 69         348 LOAD_GLOBAL             29 (NULL + QHBoxLayout)
+            358 CALL                     0
+            366 STORE_FAST               6 (hdr)
+
+ 70         368 LOAD_FAST                6 (hdr)
+            370 LOAD_ATTR               27 (NULL|self + setSpacing)
+            390 LOAD_CONST              11 (12)
+            392 CALL                     1
+            400 POP_TOP
+
+ 72         402 LOAD_GLOBAL             31 (NULL + GlassFrame)
+            412 LOAD_CONST              12 ('accent')
+            414 LOAD_CONST              11 (12)
+            416 KW_NAMES                13 (('variant', 'radius'))
+            418 CALL                     2
+            426 STORE_FAST               7 (badge)
+
+ 73         428 LOAD_FAST                7 (badge)
+            430 LOAD_ATTR               33 (NULL|self + setFixedSize)
+            450 LOAD_CONST              14 (40)
+            452 LOAD_CONST              14 (40)
+            454 CALL                     2
+            462 POP_TOP
+
+ 74         464 LOAD_GLOBAL             23 (NULL + QVBoxLayout)
+            474 LOAD_FAST                7 (badge)
+            476 CALL                     1
+            484 STORE_FAST               8 (b_lay)
+
+ 75         486 LOAD_FAST                8 (b_lay)
+            488 LOAD_ATTR               25 (NULL|self + setContentsMargins)
+            508 LOAD_CONST              15 (0)
+            510 LOAD_CONST              15 (0)
+            512 LOAD_CONST              15 (0)
+            514 LOAD_CONST              15 (0)
+            516 CALL                     4
+            524 POP_TOP
+
+ 76         526 LOAD_GLOBAL             35 (NULL + QLabel)
+            536 CALL                     0
+            544 STORE_FAST               9 (b_ico)
+
+ 77         546 LOAD_FAST                9 (b_ico)
+            548 LOAD_ATTR               37 (NULL|self + setPixmap)
+            568 LOAD_GLOBAL             39 (NULL + make_icon)
+            578 LOAD_CONST              16 ('send_file')
+            580 LOAD_FAST                4 (tokens)
+            582 LOAD_ATTR               40 (accent)
+            602 LOAD_CONST               9 (20)
+            604 CALL                     3
+            612 LOAD_ATTR               43 (NULL|self + pixmap)
+            632 LOAD_CONST               9 (20)
+            634 LOAD_CONST               9 (20)
+            636 CALL                     2
+            644 CALL                     1
+            652 POP_TOP
+
+ 78         654 LOAD_FAST                9 (b_ico)
+            656 LOAD_ATTR               45 (NULL|self + setAlignment)
+            676 LOAD_GLOBAL             46 (Qt)
+            686 LOAD_ATTR               48 (AlignmentFlag)
+            706 LOAD_ATTR               50 (AlignCenter)
+            726 CALL                     1
+            734 POP_TOP
+
+ 79         736 LOAD_FAST                8 (b_lay)
+            738 LOAD_ATTR               53 (NULL|self + addWidget)
+            758 LOAD_FAST                9 (b_ico)
+            760 CALL                     1
+            768 POP_TOP
+
+ 80         770 LOAD_FAST                6 (hdr)
+            772 LOAD_ATTR               53 (NULL|self + addWidget)
+            792 LOAD_FAST                7 (badge)
+            794 CALL                     1
+            802 POP_TOP
+
+ 82         804 LOAD_GLOBAL             23 (NULL + QVBoxLayout)
+            814 CALL                     0
+            822 STORE_FAST              10 (hdr_text)
+
+ 83         824 LOAD_FAST               10 (hdr_text)
+            826 LOAD_ATTR               27 (NULL|self + setSpacing)
+            846 LOAD_CONST              17 (2)
+            848 CALL                     1
+            856 POP_TOP
+
+ 84         858 LOAD_GLOBAL             35 (NULL + QLabel)
+            868 LOAD_CONST               2 ('Передача файлов ученикам')
+            870 CALL                     1
+            878 STORE_FAST              11 (title)
+
+ 85         880 LOAD_FAST               11 (title)
+            882 LOAD_ATTR               55 (NULL|self + setObjectName)
+            902 LOAD_CONST              18 ('DialogTitle')
+            904 CALL                     1
+            912 POP_TOP
+
+ 86         914 LOAD_GLOBAL             35 (NULL + QLabel)
+            924 LOAD_CONST              19 ('Зашифрованная отправка с проверкой целостности TLS + SHA-256')
+            926 CALL                     1
+            934 STORE_FAST              12 (sub)
+
+ 87         936 LOAD_FAST               12 (sub)
+            938 LOAD_ATTR               55 (NULL|self + setObjectName)
+            958 LOAD_CONST              20 ('MutedLabel')
+            960 CALL                     1
+            968 POP_TOP
+
+ 88         970 LOAD_FAST               10 (hdr_text)
+            972 LOAD_ATTR               53 (NULL|self + addWidget)
+            992 LOAD_FAST               11 (title)
+            994 CALL                     1
+           1002 POP_TOP
+
+ 89        1004 LOAD_FAST               10 (hdr_text)
+           1006 LOAD_ATTR               53 (NULL|self + addWidget)
+           1026 LOAD_FAST               12 (sub)
+           1028 CALL                     1
+           1036 POP_TOP
+
+ 90        1038 LOAD_FAST                6 (hdr)
+           1040 LOAD_ATTR               57 (NULL|self + addLayout)
+           1060 LOAD_FAST               10 (hdr_text)
+           1062 LOAD_CONST              21 (1)
+           1064 KW_NAMES                22 (('stretch',))
+           1066 CALL                     2
+           1074 POP_TOP
+
+ 92        1076 LOAD_GLOBAL             35 (NULL + QLabel)
+           1086 LOAD_CONST              23 ('0 файлов')
+           1088 CALL                     1
+           1096 LOAD_FAST                0 (self)
+           1098 STORE_ATTR              29 (count_badge)
+
+ 93        1108 LOAD_FAST                0 (self)
+           1110 LOAD_ATTR               58 (count_badge)
+           1130 LOAD_ATTR               55 (NULL|self + setObjectName)
+           1150 LOAD_CONST              24 ('AccentBadge')
+           1152 CALL                     1
+           1160 POP_TOP
+
+ 94        1162 LOAD_FAST                6 (hdr)
+           1164 LOAD_ATTR               53 (NULL|self + addWidget)
+           1184 LOAD_FAST                0 (self)
+           1186 LOAD_ATTR               58 (count_badge)
+           1206 LOAD_GLOBAL             46 (Qt)
+           1216 LOAD_ATTR               48 (AlignmentFlag)
+           1236 LOAD_ATTR               60 (AlignVCenter)
+           1256 KW_NAMES                25 (('alignment',))
+           1258 CALL                     2
+           1266 POP_TOP
+
+ 95        1268 LOAD_FAST                5 (layout)
+           1270 LOAD_ATTR               57 (NULL|self + addLayout)
+           1290 LOAD_FAST                6 (hdr)
+           1292 CALL                     1
+           1300 POP_TOP
+
+ 98        1302 LOAD_GLOBAL             31 (NULL + GlassFrame)
+           1312 LOAD_CONST              26 ('card')
+           1314 LOAD_CONST              27 (16)
+           1316 KW_NAMES                13 (('variant', 'radius'))
+           1318 CALL                     2
+           1326 LOAD_FAST                0 (self)
+           1328 STORE_ATTR              31 (drop_card)
+
+ 99        1338 LOAD_GLOBAL             23 (NULL + QVBoxLayout)
+           1348 LOAD_FAST                0 (self)
+           1350 LOAD_ATTR               62 (drop_card)
+           1370 CALL                     1
+           1378 STORE_FAST              13 (drop_v)
+
+100        1380 LOAD_FAST               13 (drop_v)
+           1382 LOAD_ATTR               25 (NULL|self + setContentsMargins)
+           1402 LOAD_CONST              27 (16)
+           1404 LOAD_CONST              10 (14)
+           1406 LOAD_CONST              27 (16)
+           1408 LOAD_CONST              27 (16)
+           1410 CALL                     4
+           1418 POP_TOP
+
+101        1420 LOAD_FAST               13 (drop_v)
+           1422 LOAD_ATTR               27 (NULL|self + setSpacing)
+           1442 LOAD_CONST              28 (10)
+           1444 CALL                     1
+           1452 POP_TOP
+
+103        1454 LOAD_GLOBAL             29 (NULL + QHBoxLayout)
+           1464 CALL                     0
+           1472 STORE_FAST              14 (file_bar)
+
+104        1474 LOAD_FAST               14 (file_bar)
+           1476 LOAD_ATTR               27 (NULL|self + setSpacing)
+           1496 LOAD_CONST              29 (8)
+           1498 CALL                     1
+           1506 POP_TOP
+
+106        1508 LOAD_GLOBAL             35 (NULL + QLabel)
+           1518 CALL                     0
+           1526 STORE_FAST              15 (hint_icon)
+
+107        1528 LOAD_FAST               15 (hint_icon)
+           1530 LOAD_ATTR               37 (NULL|self + setPixmap)
+           1550 LOAD_GLOBAL             39 (NULL + make_icon)
+           1560 LOAD_CONST              30 ('upload')
+           1562 LOAD_FAST                4 (tokens)
+           1564 LOAD_ATTR               64 (text_muted)
+           1584 LOAD_CONST              27 (16)
+           1586 CALL                     3
+           1594 LOAD_ATTR               43 (NULL|self + pixmap)
+           1614 LOAD_CONST              27 (16)
+           1616 LOAD_CONST              27 (16)
+           1618 CALL                     2
+           1626 CALL                     1
+           1634 POP_TOP
+
+108        1636 LOAD_FAST               14 (file_bar)
+           1638 LOAD_ATTR               53 (NULL|self + addWidget)
+           1658 LOAD_FAST               15 (hint_icon)
+           1660 CALL                     1
+           1668 POP_TOP
+
+110        1670 LOAD_GLOBAL             35 (NULL + QLabel)
+           1680 LOAD_CONST              31 ('Перетащите файлы в окно или выберите вручную')
+           1682 CALL                     1
+           1690 LOAD_FAST                0 (self)
+           1692 STORE_ATTR              33 (drop_hint_lbl)
+
+111        1702 LOAD_FAST                0 (self)
+           1704 LOAD_ATTR               66 (drop_hint_lbl)
+           1724 LOAD_ATTR               55 (NULL|self + setObjectName)
+           1744 LOAD_CONST              20 ('MutedLabel')
+           1746 CALL                     1
+           1754 POP_TOP
+
+112        1756 LOAD_FAST               14 (file_bar)
+           1758 LOAD_ATTR               53 (NULL|self + addWidget)
+           1778 LOAD_FAST                0 (self)
+           1780 LOAD_ATTR               66 (drop_hint_lbl)
+           1800 LOAD_CONST              21 (1)
+           1802 KW_NAMES                22 (('stretch',))
+           1804 CALL                     2
+           1812 POP_TOP
+
+114        1814 LOAD_GLOBAL             69 (NULL + QPushButton)
+           1824 LOAD_CONST              32 ('+ Добавить файлы')
+           1826 CALL                     1
+           1834 STORE_FAST              16 (add_btn)
+
+115        1836 LOAD_FAST               16 (add_btn)
+           1838 LOAD_ATTR               71 (NULL|self + setProperty)
+           1858 LOAD_CONST              12 ('accent')
+           1860 LOAD_CONST              33 ('primary')
+           1862 CALL                     2
+           1870 POP_TOP
+
+116        1872 LOAD_FAST               16 (add_btn)
+           1874 LOAD_ATTR               73 (NULL|self + setIcon)
+           1894 LOAD_GLOBAL             39 (NULL + make_icon)
+           1904 LOAD_CONST              30 ('upload')
+           1906 LOAD_CONST              34 ('#FFFFFF')
+           1908 LOAD_CONST              35 (15)
+           1910 CALL                     3
+           1918 CALL                     1
+           1926 POP_TOP
+
+117        1928 LOAD_FAST               16 (add_btn)
+           1930 LOAD_ATTR               75 (NULL|self + setIconSize)
+           1950 LOAD_GLOBAL             77 (NULL + QSize)
+           1960 LOAD_CONST              35 (15)
+           1962 LOAD_CONST              35 (15)
+           1964 CALL                     2
+           1972 CALL                     1
+           1980 POP_TOP
+
+118        1982 LOAD_FAST               16 (add_btn)
+           1984 LOAD_ATTR               79 (NULL|self + setCursor)
+           2004 LOAD_GLOBAL             46 (Qt)
+           2014 LOAD_ATTR               80 (CursorShape)
+           2034 LOAD_ATTR               82 (PointingHandCursor)
+           2054 CALL                     1
+           2062 POP_TOP
+
+119        2064 LOAD_FAST               16 (add_btn)
+           2066 LOAD_ATTR               84 (clicked)
+           2086 LOAD_ATTR               87 (NULL|self + connect)
+           2106 LOAD_FAST                0 (self)
+           2108 LOAD_ATTR               88 (_pick_files)
+           2128 CALL                     1
+           2136 POP_TOP
+
+121        2138 LOAD_GLOBAL             69 (NULL + QPushButton)
+           2148 LOAD_CONST              36 ('Очистить')
+           2150 CALL                     1
+           2158 STORE_FAST              17 (clear_btn)
+
+122        2160 LOAD_FAST               17 (clear_btn)
+           2162 LOAD_ATTR               73 (NULL|self + setIcon)
+           2182 LOAD_GLOBAL             39 (NULL + make_icon)
+           2192 LOAD_CONST              37 ('trash')
+           2194 LOAD_CONST              35 (15)
+           2196 KW_NAMES                38 (('size',))
+           2198 CALL                     2
+           2206 CALL                     1
+           2214 POP_TOP
+
+123        2216 LOAD_FAST               17 (clear_btn)
+           2218 LOAD_ATTR               75 (NULL|self + setIconSize)
+           2238 LOAD_GLOBAL             77 (NULL + QSize)
+           2248 LOAD_CONST              35 (15)
+           2250 LOAD_CONST              35 (15)
+           2252 CALL                     2
+           2260 CALL                     1
+           2268 POP_TOP
+
+124        2270 LOAD_FAST               17 (clear_btn)
+           2272 LOAD_ATTR               79 (NULL|self + setCursor)
+           2292 LOAD_GLOBAL             46 (Qt)
+           2302 LOAD_ATTR               80 (CursorShape)
+           2322 LOAD_ATTR               82 (PointingHandCursor)
+           2342 CALL                     1
+           2350 POP_TOP
+
+125        2352 LOAD_FAST               17 (clear_btn)
+           2354 LOAD_ATTR               84 (clicked)
+           2374 LOAD_ATTR               87 (NULL|self + connect)
+           2394 LOAD_FAST                0 (self)
+           2396 LOAD_ATTR               90 (_clear_files)
+           2416 CALL                     1
+           2424 POP_TOP
+
+127        2426 LOAD_FAST               14 (file_bar)
+           2428 LOAD_ATTR               53 (NULL|self + addWidget)
+           2448 LOAD_FAST               16 (add_btn)
+           2450 CALL                     1
+           2458 POP_TOP
+
+128        2460 LOAD_FAST               14 (file_bar)
+           2462 LOAD_ATTR               53 (NULL|self + addWidget)
+           2482 LOAD_FAST               17 (clear_btn)
+           2484 CALL                     1
+           2492 POP_TOP
+
+129        2494 LOAD_FAST               13 (drop_v)
+           2496 LOAD_ATTR               57 (NULL|self + addLayout)
+           2516 LOAD_FAST               14 (file_bar)
+           2518 CALL                     1
+           2526 POP_TOP
+
+131        2528 LOAD_GLOBAL             93 (NULL + QListWidget)
+           2538 CALL                     0
+           2546 LOAD_FAST                0 (self)
+           2548 STORE_ATTR              47 (file_list)
+
+132        2558 LOAD_FAST                0 (self)
+           2560 LOAD_ATTR               94 (file_list)
+           2580 LOAD_ATTR               19 (NULL|self + setAcceptDrops)
+           2600 LOAD_CONST               1 (False)
+           2602 CALL                     1
+           2610 POP_TOP
+
+133        2612 LOAD_FAST                0 (self)
+           2614 LOAD_ATTR               94 (file_list)
+           2634 LOAD_ATTR               97 (NULL|self + setMinimumHeight)
+           2654 LOAD_CONST              39 (96)
+           2656 CALL                     1
+           2664 POP_TOP
+
+134        2666 LOAD_FAST                0 (self)
+           2668 LOAD_ATTR               94 (file_list)
+           2688 LOAD_ATTR               99 (NULL|self + setMaximumHeight)
+           2708 LOAD_CONST              40 (130)
+           2710 CALL                     1
+           2718 POP_TOP
+
+135        2720 LOAD_FAST               13 (drop_v)
+           2722 LOAD_ATTR               53 (NULL|self + addWidget)
+           2742 LOAD_FAST                0 (self)
+           2744 LOAD_ATTR               94 (file_list)
+           2764 CALL                     1
+           2772 POP_TOP
+
+136        2774 LOAD_FAST                5 (layout)
+           2776 LOAD_ATTR               53 (NULL|self + addWidget)
+           2796 LOAD_FAST                0 (self)
+           2798 LOAD_ATTR               62 (drop_card)
+           2818 CALL                     1
+           2826 POP_TOP
+
+139        2828 LOAD_GLOBAL             31 (NULL + GlassFrame)
+           2838 LOAD_CONST              26 ('card')
+           2840 LOAD_CONST              27 (16)
+           2842 KW_NAMES                13 (('variant', 'radius'))
+           2844 CALL                     2
+           2852 STORE_FAST              18 (dest_card)
+
+140        2854 LOAD_GLOBAL             23 (NULL + QVBoxLayout)
+           2864 LOAD_FAST               18 (dest_card)
+           2866 CALL                     1
+           2874 STORE_FAST              19 (dest_v)
+
+141        2876 LOAD_FAST               19 (dest_v)
+           2878 LOAD_ATTR               25 (NULL|self + setContentsMargins)
+           2898 LOAD_CONST              27 (16)
+           2900 LOAD_CONST              10 (14)
+           2902 LOAD_CONST              27 (16)
+           2904 LOAD_CONST              10 (14)
+           2906 CALL                     4
+           2914 POP_TOP
+
+142        2916 LOAD_FAST               19 (dest_v)
+           2918 LOAD_ATTR               27 (NULL|self + setSpacing)
+           2938 LOAD_CONST              28 (10)
+           2940 CALL                     1
+           2948 POP_TOP
+
+144        2950 LOAD_GLOBAL            101 (NULL + QFormLayout)
+           2960 CALL                     0
+           2968 STORE_FAST              20 (form)
+
+145        2970 LOAD_FAST               20 (form)
+           2972 LOAD_ATTR              103 (NULL|self + setHorizontalSpacing)
+           2992 LOAD_CONST              10 (14)
+           2994 CALL                     1
+           3002 POP_TOP
+
+146        3004 LOAD_FAST               20 (form)
+           3006 LOAD_ATTR              105 (NULL|self + setVerticalSpacing)
+           3026 LOAD_CONST              41 (9)
+           3028 CALL                     1
+           3036 POP_TOP
+
+147        3038 LOAD_FAST               20 (form)
+           3040 LOAD_ATTR              107 (NULL|self + setLabelAlignment)
+           3060 LOAD_GLOBAL             46 (Qt)
+           3070 LOAD_ATTR               48 (AlignmentFlag)
+           3090 LOAD_ATTR              108 (AlignLeft)
+           3110 LOAD_GLOBAL             46 (Qt)
+           3120 LOAD_ATTR               48 (AlignmentFlag)
+           3140 LOAD_ATTR               60 (AlignVCenter)
+           3160 BINARY_OP                7 (|)
+           3164 CALL                     1
+           3172 POP_TOP
+
+149        3174 LOAD_GLOBAL            111 (NULL + QComboBox)
+           3184 CALL                     0
+           3192 LOAD_FAST                0 (self)
+           3194 STORE_ATTR              56 (target_combo)
+
+150        3204 LOAD_FAST                0 (self)
+           3206 LOAD_ATTR              112 (target_combo)
+           3226 LOAD_ATTR              115 (NULL|self + addItem)
+           3246 LOAD_CONST              42 ('Весь класс (все онлайн: ')
+           3248 LOAD_GLOBAL            117 (NULL + len)
+           3258 LOAD_FAST                1 (server)
+           3260 LOAD_ATTR              118 (clients)
+           3280 CALL                     1
+           3288 FORMAT_VALUE             0
+           3290 LOAD_CONST              43 (')')
+           3292 BUILD_STRING             3
+           3294 LOAD_CONST              44 ('__ALL__')
+           3296 CALL                     2
+           3304 POP_TOP
+
+151        3306 LOAD_FAST                1 (server)
+           3308 LOAD_ATTR              118 (clients)
+           3328 LOAD_ATTR              121 (NULL|self + items)
+           3348 CALL                     0
+           3356 GET_ITER
+        >> 3358 FOR_ITER                59 (to 3480)
+           3362 UNPACK_SEQUENCE          2
+           3366 STORE_FAST              21 (cid)
+           3368 STORE_FAST              22 (sess)
+
+152        3370 LOAD_FAST                0 (self)
+           3372 LOAD_ATTR              112 (target_combo)
+           3392 LOAD_ATTR              115 (NULL|self + addItem)
+           3412 LOAD_FAST               22 (sess)
+           3414 LOAD_ATTR              122 (label)
+           3434 FORMAT_VALUE             0
+           3436 LOAD_CONST              45 (' (')
+           3438 LOAD_FAST               22 (sess)
+           3440 LOAD_ATTR              124 (ip)
+           3460 FORMAT_VALUE             0
+           3462 LOAD_CONST              43 (')')
+           3464 BUILD_STRING             4
+           3466 LOAD_FAST               21 (cid)
+           3468 CALL                     2
+           3476 POP_TOP
+           3478 JUMP_BACKWARD           61 (to 3358)
+
+151     >> 3480 END_FOR
+
+153        3482 LOAD_FAST                2 (preselected_client_id)
+           3484 POP_JUMP_IF_FALSE       59 (to 3604)
+
+154        3486 LOAD_FAST                0 (self)
+           3488 LOAD_ATTR              112 (target_combo)
+           3508 LOAD_ATTR              127 (NULL|self + findData)
+           3528 LOAD_FAST                2 (preselected_client_id)
+           3530 CALL                     1
+           3538 STORE_FAST              23 (idx)
+
+155        3540 LOAD_FAST               23 (idx)
+           3542 LOAD_CONST              15 (0)
+           3544 COMPARE_OP              92 (>=)
+           3548 POP_JUMP_IF_FALSE       27 (to 3604)
+
+156        3550 LOAD_FAST                0 (self)
+           3552 LOAD_ATTR              112 (target_combo)
+           3572 LOAD_ATTR              129 (NULL|self + setCurrentIndex)
+           3592 LOAD_FAST               23 (idx)
+           3594 CALL                     1
+           3602 POP_TOP
+
+158     >> 3604 LOAD_GLOBAL            111 (NULL + QComboBox)
+           3614 CALL                     0
+           3622 LOAD_FAST                0 (self)
+           3624 STORE_ATTR              65 (dest_combo)
+
+159        3634 LOAD_GLOBAL            132 (DEST_PRESETS)
+           3644 GET_ITER
+        >> 3646 FOR_ITER                33 (to 3716)
+           3650 UNPACK_SEQUENCE          2
+           3654 STORE_FAST              24 (label)
+           3656 STORE_FAST              25 (token)
+
+160        3658 LOAD_FAST                0 (self)
+           3660 LOAD_ATTR              130 (dest_combo)
+           3680 LOAD_ATTR              115 (NULL|self + addItem)
+           3700 LOAD_FAST               24 (label)
+           3702 LOAD_FAST               25 (token)
+           3704 CALL                     2
+           3712 POP_TOP
+           3714 JUMP_BACKWARD           35 (to 3646)
+
+159     >> 3716 END_FOR
+
+161        3718 LOAD_FAST                0 (self)
+           3720 LOAD_ATTR              130 (dest_combo)
+           3740 LOAD_ATTR              134 (currentIndexChanged)
+           3760 LOAD_ATTR               87 (NULL|self + connect)
+           3780 LOAD_FAST                0 (self)
+           3782 LOAD_ATTR              136 (_on_dest_changed)
+           3802 CALL                     1
+           3810 POP_TOP
+
+163        3812 LOAD_GLOBAL            139 (NULL + QLineEdit)
+           3822 LOAD_CONST              46 ('C:\\ClassFiles')
+           3824 CALL                     1
+           3832 LOAD_FAST                0 (self)
+           3834 STORE_ATTR              70 (custom_dir_edit)
+
+164        3844 LOAD_FAST                0 (self)
+           3846 LOAD_ATTR              140 (custom_dir_edit)
+           3866 LOAD_ATTR              143 (NULL|self + setPlaceholderText)
+
+165        3886 LOAD_CONST              47 ('Например: C:\\Lessons\\Урок_1 или %USERPROFILE%\\Desktop\\Задания')
+
+164        3888 CALL                     1
+           3896 POP_TOP
+
+167        3898 LOAD_FAST                0 (self)
+           3900 LOAD_ATTR              140 (custom_dir_edit)
+           3920 LOAD_ATTR              145 (NULL|self + setVisible)
+           3940 LOAD_CONST               1 (False)
+           3942 CALL                     1
+           3950 POP_TOP
+
+168        3952 LOAD_GLOBAL             35 (NULL + QLabel)
+           3962 LOAD_CONST              48 ('Папка на ПК:')
+           3964 CALL                     1
+           3972 LOAD_FAST                0 (self)
+           3974 STORE_ATTR              73 (custom_dir_lbl)
+
+169        3984 LOAD_FAST                0 (self)
+           3986 LOAD_ATTR              146 (custom_dir_lbl)
+           4006 LOAD_ATTR              145 (NULL|self + setVisible)
+           4026 LOAD_CONST               1 (False)
+           4028 CALL                     1
+           4036 POP_TOP
+
+171        4038 LOAD_FAST               20 (form)
+           4040 LOAD_ATTR              149 (NULL|self + addRow)
+           4060 LOAD_CONST              49 ('Кому отправить:')
+           4062 LOAD_FAST                0 (self)
+           4064 LOAD_ATTR              112 (target_combo)
+           4084 CALL                     2
+           4092 POP_TOP
+
+172        4094 LOAD_FAST               20 (form)
+           4096 LOAD_ATTR              149 (NULL|self + addRow)
+           4116 LOAD_CONST              50 ('Куда сохранить:')
+           4118 LOAD_FAST                0 (self)
+           4120 LOAD_ATTR              130 (dest_combo)
+           4140 CALL                     2
+           4148 POP_TOP
+
+173        4150 LOAD_FAST               20 (form)
+           4152 LOAD_ATTR              149 (NULL|self + addRow)
+           4172 LOAD_FAST                0 (self)
+           4174 LOAD_ATTR              146 (custom_dir_lbl)
+           4194 LOAD_FAST                0 (self)
+           4196 LOAD_ATTR              140 (custom_dir_edit)
+           4216 CALL                     2
+           4224 POP_TOP
+
+174        4226 LOAD_FAST               19 (dest_v)
+           4228 LOAD_ATTR               57 (NULL|self + addLayout)
+           4248 LOAD_FAST               20 (form)
+           4250 CALL                     1
+           4258 POP_TOP
+
+176        4260 LOAD_GLOBAL             29 (NULL + QHBoxLayout)
+           4270 CALL                     0
+           4278 STORE_FAST              26 (checks_row)
+
+177        4280 LOAD_FAST               26 (checks_row)
+           4282 LOAD_ATTR               27 (NULL|self + setSpacing)
+           4302 LOAD_CONST              51 (18)
+           4304 CALL                     1
+           4312 POP_TOP
+
+178        4314 LOAD_GLOBAL            151 (NULL + QCheckBox)
+           4324 LOAD_CONST              52 ('Перезаписать')
+           4326 CALL                     1
+           4334 LOAD_FAST                0 (self)
+           4336 STORE_ATTR              76 (overwrite_check)
+
+179        4346 LOAD_FAST                0 (self)
+           4348 LOAD_ATTR              152 (overwrite_check)
+           4368 LOAD_ATTR              155 (NULL|self + setToolTip)
+           4388 LOAD_CONST              53 ('Перезаписать файл, если файл с таким именем уже существует')
+           4390 CALL                     1
+           4398 POP_TOP
+
+180        4400 LOAD_FAST                0 (self)
+           4402 LOAD_ATTR              152 (overwrite_check)
+           4422 LOAD_ATTR              157 (NULL|self + setChecked)
+           4442 LOAD_CONST               6 (True)
+           4444 CALL                     1
+           4452 POP_TOP
+
+182        4454 LOAD_GLOBAL            151 (NULL + QCheckBox)
+           4464 LOAD_CONST              54 ('Открыть сразу после доставки')
+           4466 CALL                     1
+           4474 LOAD_FAST                0 (self)
+           4476 STORE_ATTR              79 (open_after_check)
+
+183        4486 LOAD_FAST                0 (self)
+           4488 LOAD_ATTR              158 (open_after_check)
+           4508 LOAD_ATTR              157 (NULL|self + setChecked)
+           4528 LOAD_CONST               1 (False)
+           4530 CALL                     1
+           4538 POP_TOP
+
+185        4540 LOAD_FAST               26 (checks_row)
+           4542 LOAD_ATTR               53 (NULL|self + addWidget)
+           4562 LOAD_FAST                0 (self)
+           4564 LOAD_ATTR              152 (overwrite_check)
+           4584 CALL                     1
+           4592 POP_TOP
+
+186        4594 LOAD_FAST               26 (checks_row)
+           4596 LOAD_ATTR               53 (NULL|self + addWidget)
+           4616 LOAD_FAST                0 (self)
+           4618 LOAD_ATTR              158 (open_after_check)
+           4638 CALL                     1
+           4646 POP_TOP
+
+187        4648 LOAD_FAST               26 (checks_row)
+           4650 LOAD_ATTR              161 (NULL|self + addStretch)
+           4670 CALL                     0
+           4678 POP_TOP
+
+188        4680 LOAD_FAST               19 (dest_v)
+           4682 LOAD_ATTR               57 (NULL|self + addLayout)
+           4702 LOAD_FAST               26 (checks_row)
+           4704 CALL                     1
+           4712 POP_TOP
+
+189        4714 LOAD_FAST                5 (layout)
+           4716 LOAD_ATTR               53 (NULL|self + addWidget)
+           4736 LOAD_FAST               18 (dest_card)
+           4738 CALL                     1
+           4746 POP_TOP
+
+192        4748 LOAD_GLOBAL            163 (NULL + QProgressBar)
+           4758 CALL                     0
+           4766 LOAD_FAST                0 (self)
+           4768 STORE_ATTR              82 (progress)
+
+193        4778 LOAD_FAST                0 (self)
+           4780 LOAD_ATTR              164 (progress)
+           4800 LOAD_ATTR              167 (NULL|self + setRange)
+           4820 LOAD_CONST              15 (0)
+           4822 LOAD_CONST              55 (100)
+           4824 CALL                     2
+           4832 POP_TOP
+
+194        4834 LOAD_FAST                0 (self)
+           4836 LOAD_ATTR              164 (progress)
+           4856 LOAD_ATTR              169 (NULL|self + setValue)
+           4876 LOAD_CONST              15 (0)
+           4878 CALL                     1
+           4886 POP_TOP
+
+195        4888 LOAD_FAST                5 (layout)
+           4890 LOAD_ATTR               53 (NULL|self + addWidget)
+           4910 LOAD_FAST                0 (self)
+           4912 LOAD_ATTR              164 (progress)
+           4932 CALL                     1
+           4940 POP_TOP
+
+197        4942 LOAD_GLOBAL            171 (NULL + QPlainTextEdit)
+           4952 CALL                     0
+           4960 LOAD_FAST                0 (self)
+           4962 STORE_ATTR              86 (log_box)
+
+198        4972 LOAD_FAST                0 (self)
+           4974 LOAD_ATTR              172 (log_box)
+           4994 LOAD_ATTR               55 (NULL|self + setObjectName)
+           5014 LOAD_CONST              56 ('ConsoleBox')
+           5016 CALL                     1
+           5024 POP_TOP
+
+199        5026 LOAD_FAST                0 (self)
+           5028 LOAD_ATTR              172 (log_box)
+           5048 LOAD_ATTR              175 (NULL|self + setReadOnly)
+           5068 LOAD_CONST               6 (True)
+           5070 CALL                     1
+           5078 POP_TOP
+
+200        5080 LOAD_FAST                0 (self)
+           5082 LOAD_ATTR              172 (log_box)
+           5102 LOAD_ATTR              143 (NULL|self + setPlaceholderText)
+
+201        5122 LOAD_CONST              57 ('Журнал доставки файлов по каждому компьютеру появится здесь...')
+
+200        5124 CALL                     1
+           5132 POP_TOP
+
+203        5134 LOAD_FAST                5 (layout)
+           5136 LOAD_ATTR               53 (NULL|self + addWidget)
+           5156 LOAD_FAST                0 (self)
+           5158 LOAD_ATTR              172 (log_box)
+           5178 LOAD_CONST              21 (1)
+           5180 KW_NAMES                22 (('stretch',))
+           5182 CALL                     2
+           5190 POP_TOP
+
+206        5192 LOAD_GLOBAL             29 (NULL + QHBoxLayout)
+           5202 CALL                     0
+           5210 STORE_FAST              27 (btns)
+
+207        5212 LOAD_FAST               27 (btns)
+           5214 LOAD_ATTR               27 (NULL|self + setSpacing)
+           5234 LOAD_CONST              28 (10)
+           5236 CALL                     1
+           5244 POP_TOP
+
+208        5246 LOAD_FAST               27 (btns)
+           5248 LOAD_ATTR              161 (NULL|self + addStretch)
+           5268 CALL                     0
+           5276 POP_TOP
+
+210        5278 LOAD_GLOBAL             69 (NULL + QPushButton)
+           5288 LOAD_CONST              58 ('Закрыть')
+           5290 CALL                     1
+           5298 STORE_FAST              28 (close_btn)
+
+211        5300 LOAD_FAST               28 (close_btn)
+           5302 LOAD_ATTR               79 (NULL|self + setCursor)
+           5322 LOAD_GLOBAL             46 (Qt)
+           5332 LOAD_ATTR               80 (CursorShape)
+           5352 LOAD_ATTR               82 (PointingHandCursor)
+           5372 CALL                     1
+           5380 POP_TOP
+
+212        5382 LOAD_FAST               28 (close_btn)
+           5384 LOAD_ATTR               84 (clicked)
+           5404 LOAD_ATTR               87 (NULL|self + connect)
+           5424 LOAD_FAST                0 (self)
+           5426 LOAD_ATTR              176 (close)
+           5446 CALL                     1
+           5454 POP_TOP
+
+214        5456 LOAD_GLOBAL             69 (NULL + QPushButton)
+           5466 LOAD_CONST              59 ('Отправить файлы')
+           5468 CALL                     1
+           5476 LOAD_FAST                0 (self)
+           5478 STORE_ATTR              89 (send_btn)
+
+215        5488 LOAD_FAST                0 (self)
+           5490 LOAD_ATTR              178 (send_btn)
+           5510 LOAD_ATTR               71 (NULL|self + setProperty)
+           5530 LOAD_CONST              12 ('accent')
+           5532 LOAD_CONST              60 ('success')
+           5534 CALL                     2
+           5542 POP_TOP
+
+216        5544 LOAD_FAST                0 (self)
+           5546 LOAD_ATTR              178 (send_btn)
+           5566 LOAD_ATTR               73 (NULL|self + setIcon)
+           5586 LOAD_GLOBAL             39 (NULL + make_icon)
+           5596 LOAD_CONST              16 ('send_file')
+           5598 LOAD_CONST              34 ('#FFFFFF')
+           5600 LOAD_CONST              35 (15)
+           5602 CALL                     3
+           5610 CALL                     1
+           5618 POP_TOP
+
+217        5620 LOAD_FAST                0 (self)
+           5622 LOAD_ATTR              178 (send_btn)
+           5642 LOAD_ATTR               75 (NULL|self + setIconSize)
+           5662 LOAD_GLOBAL             77 (NULL + QSize)
+           5672 LOAD_CONST              35 (15)
+           5674 LOAD_CONST              35 (15)
+           5676 CALL                     2
+           5684 CALL                     1
+           5692 POP_TOP
+
+218        5694 LOAD_FAST                0 (self)
+           5696 LOAD_ATTR              178 (send_btn)
+           5716 LOAD_ATTR               79 (NULL|self + setCursor)
+           5736 LOAD_GLOBAL             46 (Qt)
+           5746 LOAD_ATTR               80 (CursorShape)
+           5766 LOAD_ATTR               82 (PointingHandCursor)
+           5786 CALL                     1
+           5794 POP_TOP
+
+219        5796 LOAD_FAST                0 (self)
+           5798 LOAD_ATTR              178 (send_btn)
+           5818 LOAD_ATTR              181 (NULL|self + setDefault)
+           5838 LOAD_CONST               6 (True)
+           5840 CALL                     1
+           5848 POP_TOP
+
+220        5850 LOAD_FAST                0 (self)
+           5852 LOAD_ATTR              178 (send_btn)
+           5872 LOAD_ATTR               84 (clicked)
+           5892 LOAD_ATTR               87 (NULL|self + connect)
+           5912 LOAD_FAST                0 (self)
+           5914 LOAD_ATTR              182 (_start_send)
+           5934 CALL                     1
+           5942 POP_TOP
+
+222        5944 LOAD_FAST               27 (btns)
+           5946 LOAD_ATTR               53 (NULL|self + addWidget)
+           5966 LOAD_FAST               28 (close_btn)
+           5968 CALL                     1
+           5976 POP_TOP
+
+223        5978 LOAD_FAST               27 (btns)
+           5980 LOAD_ATTR               53 (NULL|self + addWidget)
+           6000 LOAD_FAST                0 (self)
+           6002 LOAD_ATTR              178 (send_btn)
+           6022 CALL                     1
+           6030 POP_TOP
+
+224        6032 LOAD_FAST                5 (layout)
+           6034 LOAD_ATTR               57 (NULL|self + addLayout)
+           6054 LOAD_FAST               27 (btns)
+           6056 CALL                     1
+           6064 POP_TOP
+           6066 RETURN_CONST             0 (None)
+
+Disassembly of <code object dragEnterEvent, file "teacher_app\ui\file_transfer_dialog.py", line 227>:
+227           0 RESUME                   0
+
+228           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + mimeData)
+             24 CALL                     0
+             32 STORE_FAST               2 (mime)
+
+229          34 LOAD_FAST                2 (mime)
+             36 LOAD_ATTR                3 (NULL|self + hasUrls)
+             56 CALL                     0
+             64 POP_JUMP_IF_FALSE      103 (to 272)
+             66 LOAD_GLOBAL              5 (NULL + any)
+             76 LOAD_CONST               1 (<code object <genexpr>, file "teacher_app\ui\file_transfer_dialog.py", line 229>)
+             78 MAKE_FUNCTION            0
+             80 LOAD_FAST                2 (mime)
+             82 LOAD_ATTR                7 (NULL|self + urls)
+            102 CALL                     0
+            110 GET_ITER
+            112 CALL                     0
+            120 CALL                     1
+            128 POP_JUMP_IF_FALSE       71 (to 272)
+
+230         130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR                8 (drop_card)
+            152 LOAD_ATTR               11 (NULL|self + setProperty)
+            172 LOAD_CONST               2 ('selected')
+            174 LOAD_CONST               3 ('true')
+            176 CALL                     2
+            184 POP_TOP
+
+231         186 LOAD_FAST                0 (self)
+            188 LOAD_ATTR                8 (drop_card)
+            208 LOAD_ATTR               13 (NULL|self + update)
+            228 CALL                     0
+            236 POP_TOP
+
+232         238 LOAD_FAST                1 (event)
+            240 LOAD_ATTR               15 (NULL|self + acceptProposedAction)
+            260 CALL                     0
+            268 POP_TOP
+            270 RETURN_CONST             0 (None)
+
+234     >>  272 LOAD_FAST                1 (event)
+            274 LOAD_ATTR               17 (NULL|self + ignore)
+            294 CALL                     0
+            302 POP_TOP
+            304 RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr>, file "teacher_app\ui\file_transfer_dialog.py", line 229>:
+229           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                20 (to 52)
+             12 STORE_FAST               1 (u)
+             14 LOAD_FAST                1 (u)
+             16 LOAD_ATTR                1 (NULL|self + isLocalFile)
+             36 CALL                     0
+             44 YIELD_VALUE              1
+             46 RESUME                   1
+             48 POP_TOP
+             50 JUMP_BACKWARD           22 (to 8)
+        >>   52 END_FOR
+             54 RETURN_CONST             0 (None)
+        >>   56 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             58 RERAISE                  1
+ExceptionTable:
+  4 to 54 -> 56 [0] lasti
+
+Disassembly of <code object dragLeaveEvent, file "teacher_app\ui\file_transfer_dialog.py", line 236>:
+              0 COPY_FREE_VARS           1
+
+236           2 RESUME                   0
+
+237           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (drop_card)
+             26 LOAD_ATTR                3 (NULL|self + setProperty)
+             46 LOAD_CONST               1 ('selected')
+             48 LOAD_CONST               2 ('false')
+             50 CALL                     2
+             58 POP_TOP
+
+238          60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                0 (drop_card)
+             82 LOAD_ATTR                5 (NULL|self + update)
+            102 CALL                     0
+            110 POP_TOP
+
+239         112 LOAD_GLOBAL              6 (super)
+            122 LOAD_DEREF               2 (__class__)
+            124 LOAD_FAST                0 (self)
+            126 LOAD_SUPER_ATTR         17 (NULL|self + dragLeaveEvent)
+            130 LOAD_FAST                1 (event)
+            132 CALL                     1
+            140 POP_TOP
+            142 RETURN_CONST             0 (None)
+
+Disassembly of <code object dropEvent, file "teacher_app\ui\file_transfer_dialog.py", line 241>:
+241           0 RESUME                   0
+
+242           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (drop_card)
+             24 LOAD_ATTR                3 (NULL|self + setProperty)
+             44 LOAD_CONST               1 ('selected')
+             46 LOAD_CONST               2 ('false')
+             48 CALL                     2
+             56 POP_TOP
+
+243          58 LOAD_FAST                0 (self)
+             60 LOAD_ATTR                0 (drop_card)
+             80 LOAD_ATTR                5 (NULL|self + update)
+            100 CALL                     0
+            108 POP_TOP
+
+244         110 BUILD_LIST               0
+            112 STORE_FAST               2 (paths)
+
+245         114 LOAD_FAST                1 (event)
+            116 LOAD_ATTR                7 (NULL|self + mimeData)
+            136 CALL                     0
+            144 LOAD_ATTR                9 (NULL|self + urls)
+            164 CALL                     0
+            172 GET_ITER
+        >>  174 FOR_ITER                95 (to 368)
+            178 STORE_FAST               3 (url)
+
+246         180 LOAD_FAST                3 (url)
+            182 LOAD_ATTR               11 (NULL|self + isLocalFile)
+            202 CALL                     0
+            210 POP_JUMP_IF_TRUE         1 (to 214)
+            212 JUMP_BACKWARD           20 (to 174)
+
+247     >>  214 LOAD_GLOBAL             13 (NULL + Path)
+            224 LOAD_FAST                3 (url)
+            226 LOAD_ATTR               15 (NULL|self + toLocalFile)
+            246 CALL                     0
+            254 CALL                     1
+            262 STORE_FAST               4 (p)
+
+248         264 LOAD_FAST                4 (p)
+            266 LOAD_ATTR               17 (NULL|self + exists)
+            286 CALL                     0
+            294 POP_JUMP_IF_TRUE         1 (to 298)
+            296 JUMP_BACKWARD           62 (to 174)
+        >>  298 LOAD_FAST                4 (p)
+            300 LOAD_ATTR               19 (NULL|self + is_file)
+            320 CALL                     0
+            328 POP_JUMP_IF_TRUE         1 (to 332)
+            330 JUMP_BACKWARD           79 (to 174)
+
+249     >>  332 LOAD_FAST                2 (paths)
+            334 LOAD_ATTR               21 (NULL|self + append)
+            354 LOAD_FAST                4 (p)
+            356 CALL                     1
+            364 POP_TOP
+            366 JUMP_BACKWARD           97 (to 174)
+
+245     >>  368 END_FOR
+
+250         370 LOAD_FAST                2 (paths)
+            372 POP_JUMP_IF_FALSE       34 (to 442)
+
+251         374 LOAD_FAST                0 (self)
+            376 LOAD_ATTR               23 (NULL|self + _add_file_paths)
+            396 LOAD_FAST                2 (paths)
+            398 CALL                     1
+            406 POP_TOP
+
+252         408 LOAD_FAST                1 (event)
+            410 LOAD_ATTR               25 (NULL|self + acceptProposedAction)
+            430 CALL                     0
+            438 POP_TOP
+            440 RETURN_CONST             0 (None)
+
+254     >>  442 LOAD_FAST                1 (event)
+            444 LOAD_ATTR               27 (NULL|self + ignore)
+            464 CALL                     0
+            472 POP_TOP
+            474 RETURN_CONST             0 (None)
+
+Disassembly of <code object _update_count_badge, file "teacher_app\ui\file_transfer_dialog.py", line 257>:
+257           0 RESUME                   0
+
+258           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (_files)
+             34 CALL                     1
+             42 STORE_FAST               1 (n)
+
+259          44 LOAD_FAST                1 (n)
+             46 LOAD_CONST               1 (0)
+             48 COMPARE_OP              40 (==)
+             52 POP_JUMP_IF_FALSE       28 (to 110)
+
+260          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (count_badge)
+             76 LOAD_ATTR                7 (NULL|self + setText)
+             96 LOAD_CONST               2 ('0 файлов')
+             98 CALL                     1
+            106 POP_TOP
+            108 RETURN_CONST             0 (None)
+
+261     >>  110 LOAD_FAST                1 (n)
+            112 LOAD_CONST               3 (10)
+            114 BINARY_OP                6 (%)
+            118 LOAD_CONST               4 (1)
+            120 COMPARE_OP              40 (==)
+            124 POP_JUMP_IF_FALSE       39 (to 204)
+            126 LOAD_FAST                1 (n)
+            128 LOAD_CONST               5 (100)
+            130 BINARY_OP                6 (%)
+            134 LOAD_CONST               6 (11)
+            136 COMPARE_OP              55 (!=)
+            140 POP_JUMP_IF_FALSE       31 (to 204)
+
+262         142 LOAD_FAST                0 (self)
+            144 LOAD_ATTR                4 (count_badge)
+            164 LOAD_ATTR                7 (NULL|self + setText)
+            184 LOAD_FAST                1 (n)
+            186 FORMAT_VALUE             0
+            188 LOAD_CONST               7 (' файл')
+            190 BUILD_STRING             2
+            192 CALL                     1
+            200 POP_TOP
+            202 RETURN_CONST             0 (None)
+
+263     >>  204 LOAD_FAST                1 (n)
+            206 LOAD_CONST               3 (10)
+            208 BINARY_OP                6 (%)
+            212 LOAD_CONST               8 ((2, 3, 4))
+            214 CONTAINS_OP              0
+            216 POP_JUMP_IF_FALSE       38 (to 294)
+            218 LOAD_FAST                1 (n)
+            220 LOAD_CONST               5 (100)
+            222 BINARY_OP                6 (%)
+            226 LOAD_CONST               9 ((12, 13, 14))
+            228 CONTAINS_OP              1
+            230 POP_JUMP_IF_FALSE       31 (to 294)
+
+264         232 LOAD_FAST                0 (self)
+            234 LOAD_ATTR                4 (count_badge)
+            254 LOAD_ATTR                7 (NULL|self + setText)
+            274 LOAD_FAST                1 (n)
+            276 FORMAT_VALUE             0
+            278 LOAD_CONST              10 (' файла')
+            280 BUILD_STRING             2
+            282 CALL                     1
+            290 POP_TOP
+            292 RETURN_CONST             0 (None)
+
+266     >>  294 LOAD_FAST                0 (self)
+            296 LOAD_ATTR                4 (count_badge)
+            316 LOAD_ATTR                7 (NULL|self + setText)
+            336 LOAD_FAST                1 (n)
+            338 FORMAT_VALUE             0
+            340 LOAD_CONST              11 (' файлов')
+            342 BUILD_STRING             2
+            344 CALL                     1
+            352 POP_TOP
+            354 RETURN_CONST             0 (None)
+
+Disassembly of <code object _add_file_paths, file "teacher_app\ui\file_transfer_dialog.py", line 268>:
+268           0 RESUME                   0
+
+269           2 LOAD_FAST                1 (paths)
+              4 GET_ITER
+        >>    6 FOR_ITER               165 (to 340)
+             10 STORE_FAST               2 (p)
+
+270          12 LOAD_FAST                2 (p)
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                0 (_files)
+             36 CONTAINS_OP              1
+             38 POP_JUMP_IF_TRUE         1 (to 42)
+             40 JUMP_BACKWARD           18 (to 6)
+        >>   42 LOAD_FAST                2 (p)
+             44 LOAD_ATTR                3 (NULL|self + is_file)
+             64 CALL                     0
+             72 POP_JUMP_IF_TRUE         1 (to 76)
+             74 JUMP_BACKWARD           35 (to 6)
+
+271     >>   76 LOAD_FAST                0 (self)
+             78 LOAD_ATTR                0 (_files)
+             98 LOAD_ATTR                5 (NULL|self + append)
+            118 LOAD_FAST                2 (p)
+            120 CALL                     1
+            128 POP_TOP
+
+272         130 LOAD_FAST                2 (p)
+            132 LOAD_ATTR                7 (NULL|self + stat)
+            152 CALL                     0
+            160 LOAD_ATTR                8 (st_size)
+            180 LOAD_CONST               1 (1024.0)
+            182 BINARY_OP               11 (/)
+            186 STORE_FAST               3 (size_kb)
+
+273         188 LOAD_FAST                3 (size_kb)
+            190 LOAD_CONST               2 (1024)
+            192 COMPARE_OP              92 (>=)
+            196 POP_JUMP_IF_FALSE        9 (to 216)
+            198 LOAD_FAST                3 (size_kb)
+            200 LOAD_CONST               1 (1024.0)
+            202 BINARY_OP               11 (/)
+            206 LOAD_CONST               3 ('.2f')
+            208 FORMAT_VALUE             4 (with format)
+            210 LOAD_CONST               4 (' МБ')
+            212 BUILD_STRING             2
+            214 JUMP_FORWARD             5 (to 226)
+        >>  216 LOAD_FAST                3 (size_kb)
+            218 LOAD_CONST               5 ('.1f')
+            220 FORMAT_VALUE             4 (with format)
+            222 LOAD_CONST               6 (' КБ')
+            224 BUILD_STRING             2
+        >>  226 STORE_FAST               4 (size_lbl)
+
+274         228 LOAD_FAST                0 (self)
+            230 LOAD_ATTR               10 (file_list)
+            250 LOAD_ATTR               13 (NULL|self + addItem)
+            270 LOAD_FAST                2 (p)
+            272 LOAD_ATTR               14 (name)
+            292 FORMAT_VALUE             0
+            294 LOAD_CONST               7 ('  (')
+            296 LOAD_FAST                4 (size_lbl)
+            298 FORMAT_VALUE             0
+            300 LOAD_CONST               8 (')  —  ')
+            302 LOAD_FAST                2 (p)
+            304 LOAD_ATTR               16 (parent)
+            324 FORMAT_VALUE             0
+            326 BUILD_STRING             5
+            328 CALL                     1
+            336 POP_TOP
+            338 JUMP_BACKWARD          167 (to 6)
+
+269     >>  340 END_FOR
+
+275         342 LOAD_FAST                0 (self)
+            344 LOAD_ATTR               19 (NULL|self + _update_count_badge)
+            364 CALL                     0
+            372 POP_TOP
+            374 RETURN_CONST             0 (None)
+
+Disassembly of <code object _on_dest_changed, file "teacher_app\ui\file_transfer_dialog.py", line 277>:
+277           0 RESUME                   0
+
+278           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (dest_combo)
+             24 LOAD_ATTR                3 (NULL|self + currentData)
+             44 CALL                     0
+             52 LOAD_CONST               1 ('__CUSTOM__')
+             54 COMPARE_OP              40 (==)
+             58 STORE_FAST               1 (is_custom)
+
+279          60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                4 (custom_dir_lbl)
+             82 LOAD_ATTR                7 (NULL|self + setVisible)
+            102 LOAD_FAST                1 (is_custom)
+            104 CALL                     1
+            112 POP_TOP
+
+280         114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                8 (custom_dir_edit)
+            136 LOAD_ATTR                7 (NULL|self + setVisible)
+            156 LOAD_FAST                1 (is_custom)
+            158 CALL                     1
+            166 POP_TOP
+            168 RETURN_CONST             0 (None)
+
+Disassembly of <code object _pick_files, file "teacher_app\ui\file_transfer_dialog.py", line 282>:
+282           0 RESUME                   0
+
+283           2 LOAD_GLOBAL              1 (NULL + QFileDialog)
+             12 LOAD_ATTR                2 (getOpenFileNames)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_CONST               1 ('Выберите файлы для отправки ученикам')
+             36 CALL                     2
+             44 UNPACK_SEQUENCE          2
+             48 STORE_FAST               1 (raw_paths)
+             50 STORE_FAST               2 (_)
+
+284          52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                5 (NULL|self + _add_file_paths)
+             74 LOAD_FAST                1 (raw_paths)
+             76 GET_ITER
+             78 LOAD_FAST_AND_CLEAR      3 (p_str)
+             80 SWAP                     2
+             82 BUILD_LIST               0
+             84 SWAP                     2
+        >>   86 FOR_ITER                13 (to 116)
+             90 STORE_FAST               3 (p_str)
+             92 LOAD_GLOBAL              7 (NULL + Path)
+            102 LOAD_FAST                3 (p_str)
+            104 CALL                     1
+            112 LIST_APPEND              2
+            114 JUMP_BACKWARD           15 (to 86)
+        >>  116 END_FOR
+            118 SWAP                     2
+            120 STORE_FAST               3 (p_str)
+            122 CALL                     1
+            130 POP_TOP
+            132 RETURN_CONST             0 (None)
+        >>  134 SWAP                     2
+            136 POP_TOP
+            138 SWAP                     2
+            140 STORE_FAST               3 (p_str)
+            142 RERAISE                  0
+ExceptionTable:
+  82 to 116 -> 134 [4]
+
+Disassembly of <code object _clear_files, file "teacher_app\ui\file_transfer_dialog.py", line 286>:
+286           0 RESUME                   0
+
+287           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_files)
+             24 LOAD_ATTR                3 (NULL|self + clear)
+             44 CALL                     0
+             52 POP_TOP
+
+288          54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (file_list)
+             76 LOAD_ATTR                3 (NULL|self + clear)
+             96 CALL                     0
+            104 POP_TOP
+
+289         106 LOAD_FAST                0 (self)
+            108 LOAD_ATTR                7 (NULL|self + _update_count_badge)
+            128 CALL                     0
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+Disassembly of <code object _resolve_dest_spec, file "teacher_app\ui\file_transfer_dialog.py", line 291>:
+291           0 RESUME                   0
+
+292           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (dest_combo)
+             34 LOAD_ATTR                5 (NULL|self + currentData)
+             54 CALL                     0
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               1 ('@desktop')
+        >>   70 CALL                     1
+             78 STORE_FAST               1 (token)
+
+293          80 LOAD_FAST                1 (token)
+             82 LOAD_CONST               2 ('__CUSTOM__')
+             84 COMPARE_OP              40 (==)
+             88 POP_JUMP_IF_FALSE       40 (to 170)
+
+294          90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                6 (custom_dir_edit)
+            112 LOAD_ATTR                9 (NULL|self + text)
+            132 CALL                     0
+            140 LOAD_ATTR               11 (NULL|self + strip)
+            160 CALL                     0
+            168 RETURN_VALUE
+
+295     >>  170 LOAD_FAST                1 (token)
+            172 RETURN_VALUE
+
+Disassembly of <code object _start_send, file "teacher_app\ui\file_transfer_dialog.py", line 297>:
+297           0 RESUME                   0
+
+298           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_sending)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+299          26 RETURN_CONST             0 (None)
+
+300     >>   28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                2 (_files)
+             50 POP_JUMP_IF_TRUE        24 (to 100)
+
+301          52 LOAD_GLOBAL              5 (NULL + QMessageBox)
+             62 LOAD_ATTR                6 (warning)
+             82 LOAD_FAST                0 (self)
+             84 LOAD_CONST               1 ('Нет файлов')
+             86 LOAD_CONST               2 ('Сначала перетащите или выберите хотя бы один файл.')
+             88 CALL                     3
+             96 POP_TOP
+
+302          98 RETURN_CONST             0 (None)
+
+303     >>  100 LOAD_FAST                0 (self)
+            102 LOAD_ATTR                9 (NULL|self + _resolve_dest_spec)
+            122 CALL                     0
+            130 STORE_FAST               1 (dest_spec)
+
+304         132 LOAD_FAST                1 (dest_spec)
+            134 POP_JUMP_IF_TRUE        24 (to 184)
+
+305         136 LOAD_GLOBAL              5 (NULL + QMessageBox)
+            146 LOAD_ATTR                6 (warning)
+            166 LOAD_FAST                0 (self)
+            168 LOAD_CONST               3 ('Не указана папка')
+            170 LOAD_CONST               4 ('Укажите путь к папке на ПК ученика.')
+            172 CALL                     3
+            180 POP_TOP
+
+306         182 RETURN_CONST             0 (None)
+
+308     >>  184 LOAD_FAST                0 (self)
+            186 LOAD_ATTR               10 (target_combo)
+            206 LOAD_ATTR               13 (NULL|self + currentData)
+            226 CALL                     0
+            234 STORE_FAST               2 (target_data)
+
+309         236 LOAD_FAST                2 (target_data)
+            238 LOAD_CONST               5 ('__ALL__')
+            240 COMPARE_OP              40 (==)
+            244 POP_JUMP_IF_FALSE       46 (to 338)
+
+310         246 LOAD_GLOBAL             15 (NULL + list)
+            256 LOAD_FAST                0 (self)
+            258 LOAD_ATTR               16 (server)
+            278 LOAD_ATTR               18 (clients)
+            298 LOAD_ATTR               21 (NULL|self + keys)
+            318 CALL                     0
+            326 CALL                     1
+            334 STORE_FAST               3 (targets)
+            336 JUMP_FORWARD            12 (to 362)
+
+312     >>  338 LOAD_GLOBAL             23 (NULL + str)
+            348 LOAD_FAST                2 (target_data)
+            350 CALL                     1
+            358 BUILD_LIST               1
+            360 STORE_FAST               3 (targets)
+
+314     >>  362 LOAD_FAST                3 (targets)
+            364 POP_JUMP_IF_TRUE        24 (to 414)
+
+315         366 LOAD_GLOBAL              5 (NULL + QMessageBox)
+            376 LOAD_ATTR                6 (warning)
+            396 LOAD_FAST                0 (self)
+            398 LOAD_CONST               6 ('Нет учеников')
+            400 LOAD_CONST               7 ('Нет подключённых компьютеров учеников.')
+            402 CALL                     3
+            410 POP_TOP
+
+316         412 RETURN_CONST             0 (None)
+
+318     >>  414 LOAD_GLOBAL             25 (NULL + asyncio)
+            424 LOAD_ATTR               26 (create_task)
+            444 LOAD_FAST                0 (self)
+            446 LOAD_ATTR               29 (NULL|self + _run_transfer)
+            466 LOAD_GLOBAL             15 (NULL + list)
+            476 LOAD_FAST                0 (self)
+            478 LOAD_ATTR                2 (_files)
+            498 CALL                     1
+            506 LOAD_FAST                3 (targets)
+            508 LOAD_FAST                1 (dest_spec)
+            510 CALL                     3
+            518 CALL                     1
+            526 POP_TOP
+            528 RETURN_CONST             0 (None)
+
+Disassembly of <code object _run_transfer, file "teacher_app\ui\file_transfer_dialog.py", line 320>:
+320           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+321           6 LOAD_CONST               1 (True)
+              8 LOAD_FAST                0 (self)
+             10 STORE_ATTR               0 (_sending)
+
+322          20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                2 (send_btn)
+             42 LOAD_ATTR                5 (NULL|self + setEnabled)
+             62 LOAD_CONST               2 (False)
+             64 CALL                     1
+             72 POP_TOP
+
+323          74 LOAD_FAST                0 (self)
+             76 LOAD_ATTR                6 (progress)
+             96 LOAD_ATTR                9 (NULL|self + setValue)
+            116 LOAD_CONST               3 (0)
+            118 CALL                     1
+            126 POP_TOP
+
+324         128 LOAD_FAST                0 (self)
+            130 LOAD_ATTR               10 (overwrite_check)
+            150 LOAD_ATTR               13 (NULL|self + isChecked)
+            170 CALL                     0
+            178 STORE_FAST               4 (overwrite)
+
+325         180 LOAD_FAST                0 (self)
+            182 LOAD_ATTR               14 (open_after_check)
+            202 LOAD_ATTR               13 (NULL|self + isChecked)
+            222 CALL                     0
+            230 STORE_FAST               5 (open_after)
+
+327         232 LOAD_GLOBAL             17 (NULL + len)
+            242 LOAD_FAST                1 (files)
+            244 CALL                     1
+            252 LOAD_GLOBAL             17 (NULL + len)
+            262 LOAD_FAST                2 (targets)
+            264 CALL                     1
+            272 BINARY_OP                5 (*)
+            276 STORE_FAST               6 (total_ops)
+
+328         278 LOAD_CONST               3 (0)
+            280 STORE_FAST               7 (done_ops)
+
+329         282 LOAD_CONST               3 (0)
+            284 STORE_FAST               8 (ok_count)
+
+331         286 LOAD_FAST                0 (self)
+            288 LOAD_ATTR               18 (log_box)
+            308 LOAD_ATTR               21 (NULL|self + appendPlainText)
+
+332         328 LOAD_CONST               4 ('Начинаю передачу ')
+            330 LOAD_GLOBAL             17 (NULL + len)
+            340 LOAD_FAST                1 (files)
+            342 CALL                     1
+            350 FORMAT_VALUE             0
+            352 LOAD_CONST               5 (' файл(ов) на ')
+            354 LOAD_GLOBAL             17 (NULL + len)
+            364 LOAD_FAST                2 (targets)
+            366 CALL                     1
+            374 FORMAT_VALUE             0
+            376 LOAD_CONST               6 (' ПК → ')
+            378 LOAD_FAST                3 (dest_spec)
+            380 FORMAT_VALUE             0
+            382 LOAD_CONST               7 ('...')
+            384 BUILD_STRING             7
+
+331         386 CALL                     1
+            394 POP_TOP
+
+335         396 NOP
+
+336         398 LOAD_FAST                1 (files)
+            400 GET_ITER
+        >>  402 EXTENDED_ARG             1
+            404 FOR_ITER               324 (to 1056)
+            408 STORE_FAST               9 (fpath)
+
+337         410 LOAD_FAST                0 (self)
+            412 LOAD_ATTR               22 (server)
+            432 LOAD_ATTR               25 (NULL|self + broadcast_file)
+
+338         452 LOAD_FAST                9 (fpath)
+
+339         454 LOAD_FAST                3 (dest_spec)
+
+340         456 LOAD_FAST                4 (overwrite)
+
+341         458 LOAD_FAST                5 (open_after)
+
+342         460 LOAD_FAST                2 (targets)
+
+337         462 KW_NAMES                 8 (('dest_dir', 'overwrite', 'open_after', 'client_ids'))
+            464 CALL                     5
+            472 GET_AWAITABLE            0
+            474 LOAD_CONST               0 (None)
+        >>  476 SEND                     3 (to 486)
+            480 YIELD_VALUE              3
+            482 RESUME                   3
+            484 JUMP_BACKWARD_NO_INTERRUPT     5 (to 476)
+        >>  486 END_SEND
+            488 STORE_FAST              10 (results)
+
+344         490 LOAD_FAST               10 (results)
+            492 LOAD_ATTR               27 (NULL|self + items)
+            512 CALL                     0
+            520 GET_ITER
+        >>  522 EXTENDED_ARG             1
+            524 FOR_ITER               261 (to 1050)
+            528 UNPACK_SEQUENCE          2
+            532 STORE_FAST              11 (cid)
+            534 STORE_FAST              12 (res)
+
+345         536 LOAD_FAST                7 (done_ops)
+            538 LOAD_CONST               9 (1)
+            540 BINARY_OP               13 (+=)
+            544 STORE_FAST               7 (done_ops)
+
+346         546 LOAD_FAST                0 (self)
+            548 LOAD_ATTR               22 (server)
+            568 LOAD_ATTR               28 (clients)
+            588 LOAD_ATTR               31 (NULL|self + get)
+            608 LOAD_FAST               11 (cid)
+            610 CALL                     1
+            618 STORE_FAST              13 (sess)
+
+347         620 LOAD_FAST               13 (sess)
+            622 POP_JUMP_IF_FALSE       12 (to 648)
+            624 LOAD_FAST               13 (sess)
+            626 LOAD_ATTR               32 (label)
+            646 JUMP_FORWARD             1 (to 650)
+        >>  648 LOAD_FAST               11 (cid)
+        >>  650 STORE_FAST              14 (name)
+
+348         652 LOAD_FAST               12 (res)
+            654 LOAD_ATTR               31 (NULL|self + get)
+            674 LOAD_CONST              10 ('ok')
+            676 CALL                     1
+            684 POP_JUMP_IF_FALSE       67 (to 820)
+
+349         686 LOAD_FAST                8 (ok_count)
+            688 LOAD_CONST               9 (1)
+            690 BINARY_OP               13 (+=)
+            694 STORE_FAST               8 (ok_count)
+
+350         696 LOAD_FAST                0 (self)
+            698 LOAD_ATTR               18 (log_box)
+            718 LOAD_ATTR               21 (NULL|self + appendPlainText)
+
+351         738 LOAD_CONST              11 ('  [OK] ')
+            740 LOAD_FAST               14 (name)
+            742 FORMAT_VALUE             0
+            744 LOAD_CONST              12 (': ')
+            746 LOAD_FAST                9 (fpath)
+            748 LOAD_ATTR               34 (name)
+            768 FORMAT_VALUE             0
+            770 LOAD_CONST              13 (' → ')
+            772 LOAD_FAST               12 (res)
+            774 LOAD_ATTR               31 (NULL|self + get)
+            794 LOAD_CONST              14 ('saved_path')
+            796 CALL                     1
+            804 FORMAT_VALUE             0
+            806 BUILD_STRING             6
+
+350         808 CALL                     1
+            816 POP_TOP
+            818 JUMP_FORWARD            61 (to 942)
+
+354     >>  820 LOAD_FAST                0 (self)
+            822 LOAD_ATTR               18 (log_box)
+            842 LOAD_ATTR               21 (NULL|self + appendPlainText)
+
+355         862 LOAD_CONST              15 ('  [ОШИБКА] ')
+            864 LOAD_FAST               14 (name)
+            866 FORMAT_VALUE             0
+            868 LOAD_CONST              12 (': ')
+            870 LOAD_FAST                9 (fpath)
+            872 LOAD_ATTR               34 (name)
+            892 FORMAT_VALUE             0
+            894 LOAD_CONST              16 (' — ')
+            896 LOAD_FAST               12 (res)
+            898 LOAD_ATTR               31 (NULL|self + get)
+            918 LOAD_CONST              17 ('error')
+            920 CALL                     1
+            928 FORMAT_VALUE             0
+            930 BUILD_STRING             6
+
+354         932 CALL                     1
+            940 POP_TOP
+
+357     >>  942 LOAD_FAST                0 (self)
+            944 LOAD_ATTR                6 (progress)
+            964 LOAD_ATTR                9 (NULL|self + setValue)
+            984 LOAD_GLOBAL             37 (NULL + int)
+            994 LOAD_FAST                7 (done_ops)
+            996 LOAD_CONST              18 (100)
+            998 BINARY_OP                5 (*)
+           1002 LOAD_GLOBAL             39 (NULL + max)
+           1012 LOAD_CONST               9 (1)
+           1014 LOAD_FAST                6 (total_ops)
+           1016 CALL                     2
+           1024 BINARY_OP               11 (/)
+           1028 CALL                     1
+           1036 CALL                     1
+           1044 POP_TOP
+           1046 EXTENDED_ARG             1
+           1048 JUMP_BACKWARD          264 (to 522)
+
+344     >> 1050 END_FOR
+           1052 EXTENDED_ARG             1
+           1054 JUMP_BACKWARD          327 (to 402)
+
+336     >> 1056 END_FOR
+
+358        1058 LOAD_FAST                0 (self)
+           1060 LOAD_ATTR               18 (log_box)
+           1080 LOAD_ATTR               21 (NULL|self + appendPlainText)
+
+359        1100 LOAD_CONST              19 ('Завершено: успешно доставлено ')
+           1102 LOAD_FAST                8 (ok_count)
+           1104 FORMAT_VALUE             0
+           1106 LOAD_CONST              20 (' из ')
+           1108 LOAD_FAST                6 (total_ops)
+           1110 FORMAT_VALUE             0
+           1112 LOAD_CONST              21 ('.\n')
+           1114 BUILD_STRING             5
+
+358        1116 CALL                     1
+           1124 POP_TOP
+
+362        1126 LOAD_CONST               2 (False)
+           1128 LOAD_FAST                0 (self)
+           1130 STORE_ATTR               0 (_sending)
+
+363        1140 LOAD_FAST                0 (self)
+           1142 LOAD_ATTR                2 (send_btn)
+           1162 LOAD_ATTR                5 (NULL|self + setEnabled)
+           1182 LOAD_CONST               1 (True)
+           1184 CALL                     1
+           1192 POP_TOP
+           1194 RETURN_CONST             0 (None)
+
+337     >> 1196 CLEANUP_THROW
+           1198 EXTENDED_ARG             1
+           1200 JUMP_BACKWARD          358 (to 486)
+        >> 1202 PUSH_EXC_INFO
+
+362        1204 LOAD_CONST               2 (False)
+           1206 LOAD_FAST                0 (self)
+           1208 STORE_ATTR               0 (_sending)
+
+363        1218 LOAD_FAST                0 (self)
+           1220 LOAD_ATTR                2 (send_btn)
+           1240 LOAD_ATTR                5 (NULL|self + setEnabled)
+           1260 LOAD_CONST               1 (True)
+           1262 CALL                     1
+           1270 POP_TOP
+           1272 RERAISE                  0
+        >> 1274 COPY                     3
+           1276 POP_EXCEPT
+           1278 RERAISE                  1
+        >> 1280 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+           1282 RERAISE                  1
+ExceptionTable:
+  4 to 394 -> 1280 [0] lasti
+  398 to 478 -> 1202 [0]
+  480 to 480 -> 1196 [3]
+  482 to 1124 -> 1202 [0]
+  1126 to 1194 -> 1280 [0] lasti
+  1196 to 1196 -> 1202 [0]
+  1202 to 1272 -> 1274 [1] lasti
+  1274 to 1278 -> 1280 [0] lasti

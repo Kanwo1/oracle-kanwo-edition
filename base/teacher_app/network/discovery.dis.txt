@@ -1,0 +1,768 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('UDP LAN discovery responder so students find the teacher PC without static IPs.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (asyncio)
+             24 STORE_NAME               3 (asyncio)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (logging)
+             32 STORE_NAME               4 (logging)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (socket)
+             40 STORE_NAME               5 (socket)
+
+  8          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('Callable',))
+             46 IMPORT_NAME              6 (typing)
+             48 IMPORT_FROM              7 (Callable)
+             50 STORE_NAME               7 (Callable)
+             52 POP_TOP
+
+ 10          54 LOAD_CONST               1 (0)
+             56 LOAD_CONST               5 (('decode_discovery_packet', 'encode_discovery_packet'))
+             58 IMPORT_NAME              8 (shared.protocol)
+             60 IMPORT_FROM              9 (decode_discovery_packet)
+             62 STORE_NAME               9 (decode_discovery_packet)
+             64 IMPORT_FROM             10 (encode_discovery_packet)
+             66 STORE_NAME              10 (encode_discovery_packet)
+             68 POP_TOP
+
+ 11          70 LOAD_CONST               1 (0)
+             72 LOAD_CONST               6 (('compute_discovery_tag',))
+             74 IMPORT_NAME             11 (shared.security)
+             76 IMPORT_FROM             12 (compute_discovery_tag)
+             78 STORE_NAME              12 (compute_discovery_tag)
+             80 POP_TOP
+
+ 13          82 PUSH_NULL
+             84 LOAD_NAME                4 (logging)
+             86 LOAD_ATTR               26 (getLogger)
+            106 LOAD_CONST               7 ('classroom_manager.teacher.discovery')
+            108 CALL                     1
+            116 STORE_NAME              14 (logger)
+
+ 16         118 LOAD_CONST              13 (('return', 'list[str]'))
+            120 LOAD_CONST               8 (<code object get_local_ipv4_addresses, file "teacher_app\network\discovery.py", line 16>)
+            122 MAKE_FUNCTION            4 (annotations)
+            124 STORE_NAME              15 (get_local_ipv4_addresses)
+
+ 40         126 PUSH_NULL
+            128 LOAD_BUILD_CLASS
+            130 LOAD_CONST               9 (<code object _DiscoveryProtocol, file "teacher_app\network\discovery.py", line 40>)
+            132 MAKE_FUNCTION            0
+            134 LOAD_CONST              10 ('_DiscoveryProtocol')
+            136 LOAD_NAME                3 (asyncio)
+            138 LOAD_ATTR               32 (DatagramProtocol)
+            158 CALL                     3
+            166 STORE_NAME              17 (_DiscoveryProtocol)
+
+103         168 PUSH_NULL
+            170 LOAD_BUILD_CLASS
+            172 LOAD_CONST              11 (<code object DiscoveryResponder, file "teacher_app\network\discovery.py", line 103>)
+            174 MAKE_FUNCTION            0
+            176 LOAD_CONST              12 ('DiscoveryResponder')
+            178 CALL                     2
+            186 STORE_NAME              18 (DiscoveryResponder)
+            188 RETURN_CONST             3 (None)
+
+Disassembly of <code object get_local_ipv4_addresses, file "teacher_app\network\discovery.py", line 16>:
+ 16           0 RESUME                   0
+
+ 18           2 BUILD_LIST               0
+              4 STORE_FAST               0 (addrs)
+
+ 19           6 NOP
+
+ 21           8 LOAD_GLOBAL              1 (NULL + socket)
+             18 LOAD_ATTR                0 (socket)
+             38 LOAD_GLOBAL              0 (socket)
+             48 LOAD_ATTR                2 (AF_INET)
+             68 LOAD_GLOBAL              0 (socket)
+             78 LOAD_ATTR                4 (SOCK_DGRAM)
+             98 CALL                     2
+            106 BEFORE_WITH
+            108 STORE_FAST               1 (s)
+
+ 22         110 LOAD_FAST                1 (s)
+            112 LOAD_ATTR                7 (NULL|self + connect)
+            132 LOAD_CONST               1 (('10.255.255.255', 1))
+            134 CALL                     1
+            142 POP_TOP
+
+ 23         144 LOAD_FAST                1 (s)
+            146 LOAD_ATTR                9 (NULL|self + getsockname)
+            166 CALL                     0
+            174 LOAD_CONST               2 (0)
+            176 BINARY_SUBSCR
+            180 STORE_FAST               2 (primary)
+
+ 24         182 LOAD_FAST                2 (primary)
+            184 POP_JUMP_IF_FALSE       34 (to 254)
+            186 LOAD_FAST                2 (primary)
+            188 LOAD_ATTR               11 (NULL|self + startswith)
+            208 LOAD_CONST               3 ('127.')
+            210 CALL                     1
+            218 POP_JUMP_IF_TRUE        17 (to 254)
+
+ 25         220 LOAD_FAST                0 (addrs)
+            222 LOAD_ATTR               13 (NULL|self + append)
+            242 LOAD_FAST                2 (primary)
+            244 CALL                     1
+            252 POP_TOP
+
+ 21     >>  254 LOAD_CONST               4 (None)
+            256 LOAD_CONST               4 (None)
+            258 LOAD_CONST               4 (None)
+            260 CALL                     2
+            268 POP_TOP
+
+ 29     >>  270 NOP
+
+ 30         272 LOAD_GLOBAL              1 (NULL + socket)
+            282 LOAD_ATTR               16 (getaddrinfo)
+            302 LOAD_GLOBAL              1 (NULL + socket)
+            312 LOAD_ATTR               18 (gethostname)
+            332 CALL                     0
+            340 LOAD_CONST               4 (None)
+            342 LOAD_GLOBAL              0 (socket)
+            352 LOAD_ATTR                2 (AF_INET)
+            372 CALL                     3
+            380 GET_ITER
+        >>  382 FOR_ITER                53 (to 492)
+            386 STORE_FAST               3 (info)
+
+ 31         388 LOAD_FAST                3 (info)
+            390 LOAD_CONST               5 (4)
+            392 BINARY_SUBSCR
+            396 LOAD_CONST               2 (0)
+            398 BINARY_SUBSCR
+            402 STORE_FAST               4 (ip)
+
+ 32         404 LOAD_FAST                4 (ip)
+            406 POP_JUMP_IF_TRUE         1 (to 410)
+            408 JUMP_BACKWARD           14 (to 382)
+        >>  410 LOAD_FAST                4 (ip)
+            412 LOAD_ATTR               11 (NULL|self + startswith)
+            432 LOAD_CONST               3 ('127.')
+            434 CALL                     1
+            442 POP_JUMP_IF_FALSE        1 (to 446)
+            444 JUMP_BACKWARD           32 (to 382)
+        >>  446 LOAD_FAST                4 (ip)
+            448 LOAD_FAST                0 (addrs)
+            450 CONTAINS_OP              1
+            452 POP_JUMP_IF_TRUE         1 (to 456)
+            454 JUMP_BACKWARD           37 (to 382)
+
+ 33     >>  456 LOAD_FAST                0 (addrs)
+            458 LOAD_ATTR               13 (NULL|self + append)
+            478 LOAD_FAST                4 (ip)
+            480 CALL                     1
+            488 POP_TOP
+            490 JUMP_BACKWARD           55 (to 382)
+
+ 30     >>  492 END_FOR
+            494 NOP
+
+ 37     >>  496 LOAD_FAST                0 (addrs)
+            498 COPY                     1
+            500 POP_JUMP_IF_TRUE         3 (to 508)
+            502 POP_TOP
+            504 LOAD_CONST               6 ('127.0.0.1')
+            506 BUILD_LIST               1
+        >>  508 RETURN_VALUE
+
+ 21     >>  510 PUSH_EXC_INFO
+            512 WITH_EXCEPT_START
+            514 POP_JUMP_IF_TRUE         1 (to 518)
+            516 RERAISE                  2
+        >>  518 POP_TOP
+            520 POP_EXCEPT
+            522 POP_TOP
+            524 POP_TOP
+            526 JUMP_BACKWARD          129 (to 270)
+        >>  528 COPY                     3
+            530 POP_EXCEPT
+            532 RERAISE                  1
+        >>  534 PUSH_EXC_INFO
+
+ 26         536 LOAD_GLOBAL             14 (OSError)
+            546 CHECK_EXC_MATCH
+            548 POP_JUMP_IF_FALSE        3 (to 556)
+            550 POP_TOP
+
+ 27         552 POP_EXCEPT
+            554 JUMP_BACKWARD          143 (to 270)
+
+ 26     >>  556 RERAISE                  0
+        >>  558 COPY                     3
+            560 POP_EXCEPT
+            562 RERAISE                  1
+        >>  564 PUSH_EXC_INFO
+
+ 34         566 LOAD_GLOBAL             14 (OSError)
+            576 CHECK_EXC_MATCH
+            578 POP_JUMP_IF_FALSE        3 (to 586)
+            580 POP_TOP
+
+ 35         582 POP_EXCEPT
+            584 JUMP_BACKWARD           45 (to 496)
+
+ 34     >>  586 RERAISE                  0
+        >>  588 COPY                     3
+            590 POP_EXCEPT
+            592 RERAISE                  1
+ExceptionTable:
+  8 to 106 -> 534 [0]
+  108 to 252 -> 510 [1] lasti
+  254 to 268 -> 534 [0]
+  272 to 406 -> 564 [0]
+  410 to 442 -> 564 [0]
+  446 to 452 -> 564 [0]
+  456 to 492 -> 564 [0]
+  510 to 518 -> 528 [3] lasti
+  520 to 532 -> 534 [0]
+  534 to 550 -> 558 [1] lasti
+  556 to 556 -> 558 [1] lasti
+  564 to 580 -> 588 [1] lasti
+  586 to 586 -> 588 [1] lasti
+
+Disassembly of <code object _DiscoveryProtocol, file "teacher_app\network\discovery.py", line 40>:
+ 40           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_DiscoveryProtocol')
+              8 STORE_NAME               2 (__qualname__)
+
+ 47          10 NOP
+
+ 41          12 LOAD_CONST               5 ((None,))
+
+ 43          14 NOP
+
+ 41          16 NOP
+
+ 44          18 NOP
+
+ 41          20 NOP
+
+ 45          22 NOP
+
+ 41          24 NOP
+
+ 46          26 NOP
+
+ 41          28 NOP
+
+ 47          30 NOP
+
+ 41          32 NOP
+
+ 48          34 NOP
+
+ 41          36 LOAD_CONST               6 (('get_classroom_id', 'Callable[[], str]', 'get_class_secret', 'Callable[[], str]', 'get_tcp_port', 'Callable[[], int]', 'get_cert_fingerprint', 'Callable[[], str]', 'get_classrooms', 'Callable[[], list[dict[str, str]]] | None', 'return', 'None'))
+             38 LOAD_CONST               2 (<code object __init__, file "teacher_app\network\discovery.py", line 41>)
+             40 MAKE_FUNCTION            5 (defaults, annotations)
+             42 STORE_NAME               3 (__init__)
+
+ 56          44 LOAD_CONST               7 (('transport', 'asyncio.BaseTransport', 'return', 'None'))
+             46 LOAD_CONST               3 (<code object connection_made, file "teacher_app\network\discovery.py", line 56>)
+             48 MAKE_FUNCTION            4 (annotations)
+             50 STORE_NAME               4 (connection_made)
+
+ 59          52 LOAD_CONST               8 (('data', 'bytes', 'addr', 'tuple[str, int]', 'return', 'None'))
+             54 LOAD_CONST               4 (<code object datagram_received, file "teacher_app\network\discovery.py", line 59>)
+             56 MAKE_FUNCTION            4 (annotations)
+             58 STORE_NAME               5 (datagram_received)
+             60 RETURN_CONST             1 (None)
+
+Disassembly of <code object __init__, file "teacher_app\network\discovery.py", line 41>:
+ 41           0 RESUME                   0
+
+ 49           2 LOAD_FAST                1 (get_classroom_id)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_get_classroom_id)
+
+ 50          16 LOAD_FAST                2 (get_class_secret)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_get_class_secret)
+
+ 51          30 LOAD_FAST                3 (get_tcp_port)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (_get_tcp_port)
+
+ 52          44 LOAD_FAST                4 (get_cert_fingerprint)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (_get_cert_fingerprint)
+
+ 53          58 LOAD_FAST                5 (get_classrooms)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (_get_classrooms)
+
+ 54          72 LOAD_CONST               0 (None)
+             74 LOAD_FAST                0 (self)
+             76 STORE_ATTR               5 (transport)
+             86 RETURN_CONST             0 (None)
+
+Disassembly of <code object connection_made, file "teacher_app\network\discovery.py", line 56>:
+ 56           0 RESUME                   0
+
+ 57           2 LOAD_FAST                1 (transport)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (transport)
+             16 RETURN_CONST             0 (None)
+
+Disassembly of <code object datagram_received, file "teacher_app\network\discovery.py", line 59>:
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_GLOBAL              1 (NULL + decode_discovery_packet)
+             12 LOAD_FAST                1 (data)
+             14 CALL                     1
+             22 STORE_FAST               3 (packet)
+
+ 61          24 LOAD_FAST                3 (packet)
+             26 POP_JUMP_IF_FALSE       20 (to 68)
+             28 LOAD_FAST                3 (packet)
+             30 LOAD_ATTR                3 (NULL|self + get)
+             50 LOAD_CONST               1 ('type')
+             52 CALL                     1
+             60 LOAD_CONST               2 ('DISCOVER')
+             62 COMPARE_OP              55 (!=)
+             66 POP_JUMP_IF_FALSE        1 (to 70)
+
+ 62     >>   68 RETURN_CONST             0 (None)
+
+ 64     >>   70 LOAD_GLOBAL              5 (NULL + str)
+             80 LOAD_FAST                3 (packet)
+             82 LOAD_ATTR                3 (NULL|self + get)
+            102 LOAD_CONST               3 ('classroom_id')
+            104 LOAD_CONST               4 ('')
+            106 CALL                     2
+            114 CALL                     1
+            122 LOAD_ATTR                7 (NULL|self + strip)
+            142 CALL                     0
+            150 LOAD_ATTR                9 (NULL|self + lower)
+            170 CALL                     0
+            178 STORE_FAST               4 (req_room)
+
+ 65         180 LOAD_GLOBAL              5 (NULL + str)
+            190 LOAD_FAST                3 (packet)
+            192 LOAD_ATTR                3 (NULL|self + get)
+            212 LOAD_CONST               5 ('secret_tag')
+            214 LOAD_CONST               4 ('')
+            216 CALL                     2
+            224 CALL                     1
+            232 STORE_FAST               5 (req_tag)
+
+ 69         234 LOAD_FAST                0 (self)
+            236 LOAD_ATTR               10 (_get_classrooms)
+            256 POP_JUMP_IF_NONE        16 (to 290)
+
+ 68         258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR               11 (NULL|self + _get_classrooms)
+            280 CALL                     0
+            288 JUMP_FORWARD            33 (to 356)
+
+ 70     >>  290 LOAD_FAST                0 (self)
+            292 LOAD_ATTR               13 (NULL|self + _get_classroom_id)
+            312 CALL                     0
+            320 LOAD_FAST                0 (self)
+            322 LOAD_ATTR               15 (NULL|self + _get_class_secret)
+            342 CALL                     0
+            350 LOAD_CONST               6 (('id', 'secret'))
+            352 BUILD_CONST_KEY_MAP      2
+            354 BUILD_LIST               1
+
+ 67     >>  356 STORE_FAST               6 (candidates)
+
+ 73         358 LOAD_CONST               4 ('')
+            360 STORE_FAST               7 (matched_room)
+
+ 74         362 LOAD_CONST               4 ('')
+            364 STORE_FAST               8 (matched_tag)
+
+ 75         366 LOAD_FAST                6 (candidates)
+            368 GET_ITER
+        >>  370 FOR_ITER               132 (to 638)
+            374 STORE_FAST               9 (room)
+
+ 76         376 LOAD_GLOBAL              5 (NULL + str)
+            386 LOAD_FAST                9 (room)
+            388 LOAD_ATTR                3 (NULL|self + get)
+            408 LOAD_CONST               7 ('id')
+            410 LOAD_CONST               4 ('')
+            412 CALL                     2
+            420 CALL                     1
+            428 LOAD_ATTR                7 (NULL|self + strip)
+            448 CALL                     0
+            456 STORE_FAST              10 (rid)
+
+ 77         458 LOAD_GLOBAL              5 (NULL + str)
+            468 LOAD_FAST                9 (room)
+            470 LOAD_ATTR                3 (NULL|self + get)
+            490 LOAD_CONST               8 ('secret')
+            492 LOAD_CONST               4 ('')
+            494 CALL                     2
+            502 CALL                     1
+            510 LOAD_ATTR                7 (NULL|self + strip)
+            530 CALL                     0
+            538 STORE_FAST              11 (sec)
+
+ 78         540 LOAD_FAST               10 (rid)
+            542 POP_JUMP_IF_FALSE        2 (to 548)
+            544 LOAD_FAST               11 (sec)
+            546 POP_JUMP_IF_TRUE         1 (to 550)
+
+ 79     >>  548 JUMP_BACKWARD           90 (to 370)
+
+ 80     >>  550 LOAD_GLOBAL             17 (NULL + compute_discovery_tag)
+            560 LOAD_FAST               10 (rid)
+            562 LOAD_FAST               11 (sec)
+            564 CALL                     2
+            572 STORE_FAST              12 (expected_tag)
+
+ 81         574 LOAD_FAST                4 (req_room)
+            576 LOAD_FAST               10 (rid)
+            578 LOAD_ATTR                9 (NULL|self + lower)
+            598 CALL                     0
+            606 COMPARE_OP              40 (==)
+            610 POP_JUMP_IF_TRUE         1 (to 614)
+            612 JUMP_BACKWARD          122 (to 370)
+        >>  614 LOAD_FAST                5 (req_tag)
+            616 LOAD_FAST               12 (expected_tag)
+            618 COMPARE_OP              40 (==)
+            622 POP_JUMP_IF_TRUE         1 (to 626)
+            624 JUMP_BACKWARD          128 (to 370)
+
+ 82     >>  626 LOAD_FAST               10 (rid)
+            628 STORE_FAST               7 (matched_room)
+
+ 83         630 LOAD_FAST               12 (expected_tag)
+            632 STORE_FAST               8 (matched_tag)
+
+ 84         634 POP_TOP
+            636 JUMP_FORWARD             1 (to 640)
+
+ 75     >>  638 END_FOR
+
+ 86     >>  640 LOAD_FAST                7 (matched_room)
+            642 POP_JUMP_IF_TRUE         1 (to 646)
+
+ 87         644 RETURN_CONST             0 (None)
+
+ 90     >>  646 LOAD_CONST               9 ('OFFER')
+
+ 91         648 LOAD_FAST                7 (matched_room)
+
+ 92         650 LOAD_FAST                8 (matched_tag)
+
+ 93         652 LOAD_FAST                0 (self)
+            654 LOAD_ATTR               19 (NULL|self + _get_tcp_port)
+            674 CALL                     0
+
+ 94         682 LOAD_GLOBAL             21 (NULL + socket)
+            692 LOAD_ATTR               22 (gethostname)
+            712 CALL                     0
+
+ 95         720 LOAD_FAST                0 (self)
+            722 LOAD_ATTR               25 (NULL|self + _get_cert_fingerprint)
+            742 CALL                     0
+
+ 96         750 LOAD_GLOBAL              5 (NULL + str)
+            760 LOAD_FAST                3 (packet)
+            762 LOAD_ATTR                3 (NULL|self + get)
+            782 LOAD_CONST              10 ('nonce')
+            784 LOAD_CONST               4 ('')
+            786 CALL                     2
+            794 CALL                     1
+
+ 89         802 LOAD_CONST              11 (('type', 'classroom_id', 'secret_tag', 'tcp_port', 'server_name', 'cert_fingerprint', 'nonce'))
+            804 BUILD_CONST_KEY_MAP      7
+            806 STORE_FAST              13 (offer)
+
+ 98         808 LOAD_FAST                0 (self)
+            810 LOAD_ATTR               26 (transport)
+            830 POP_JUMP_IF_NONE        68 (to 968)
+
+ 99         832 LOAD_FAST                0 (self)
+            834 LOAD_ATTR               26 (transport)
+            854 LOAD_ATTR               29 (NULL|self + sendto)
+            874 LOAD_GLOBAL             31 (NULL + encode_discovery_packet)
+            884 LOAD_FAST               13 (offer)
+            886 CALL                     1
+            894 LOAD_FAST                2 (addr)
+            896 CALL                     2
+            904 POP_TOP
+
+100         906 LOAD_GLOBAL             32 (logger)
+            916 LOAD_ATTR               35 (NULL|self + debug)
+            936 LOAD_CONST              12 ('Replied to LAN discovery probe for room=%s from %s:%s')
+            938 LOAD_FAST                7 (matched_room)
+            940 LOAD_FAST                2 (addr)
+            942 LOAD_CONST              13 (0)
+            944 BINARY_SUBSCR
+            948 LOAD_FAST                2 (addr)
+            950 LOAD_CONST              14 (1)
+            952 BINARY_SUBSCR
+            956 CALL                     4
+            964 POP_TOP
+            966 RETURN_CONST             0 (None)
+
+ 98     >>  968 RETURN_CONST             0 (None)
+
+Disassembly of <code object DiscoveryResponder, file "teacher_app\network\discovery.py", line 103>:
+103           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('DiscoveryResponder')
+              8 STORE_NAME               2 (__qualname__)
+
+104          10 LOAD_CONST               1 ('Listens for student UDP broadcast probes and replies with current Teacher endpoint.')
+             12 STORE_NAME               3 (__doc__)
+
+113          14 NOP
+
+106          16 LOAD_CONST               6 ((None,))
+
+108          18 NOP
+
+106          20 NOP
+
+109          22 NOP
+
+106          24 NOP
+
+110          26 NOP
+
+106          28 NOP
+
+111          30 NOP
+
+106          32 NOP
+
+112          34 NOP
+
+106          36 NOP
+
+113          38 NOP
+
+106          40 NOP
+
+114          42 NOP
+
+106          44 LOAD_CONST               7 (('discovery_port', 'int', 'get_classroom_id', 'Callable[[], str]', 'get_class_secret', 'Callable[[], str]', 'get_tcp_port', 'Callable[[], int]', 'get_cert_fingerprint', 'Callable[[], str]', 'get_classrooms', 'Callable[[], list[dict[str, str]]] | None', 'return', 'None'))
+             46 LOAD_CONST               3 (<code object __init__, file "teacher_app\network\discovery.py", line 106>)
+             48 MAKE_FUNCTION            5 (defaults, annotations)
+             50 STORE_NAME               4 (__init__)
+
+123          52 LOAD_CONST               8 (('return', 'None'))
+             54 LOAD_CONST               4 (<code object start, file "teacher_app\network\discovery.py", line 123>)
+             56 MAKE_FUNCTION            4 (annotations)
+             58 STORE_NAME               5 (start)
+
+143          60 LOAD_CONST               8 (('return', 'None'))
+             62 LOAD_CONST               5 (<code object stop, file "teacher_app\network\discovery.py", line 143>)
+             64 MAKE_FUNCTION            4 (annotations)
+             66 STORE_NAME               6 (stop)
+             68 RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__, file "teacher_app\network\discovery.py", line 106>:
+106           0 RESUME                   0
+
+115           2 LOAD_FAST                1 (discovery_port)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (discovery_port)
+
+116          16 LOAD_FAST                2 (get_classroom_id)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_get_classroom_id)
+
+117          30 LOAD_FAST                3 (get_class_secret)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (_get_class_secret)
+
+118          44 LOAD_FAST                4 (get_tcp_port)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (_get_tcp_port)
+
+119          58 LOAD_FAST                5 (get_cert_fingerprint)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (_get_cert_fingerprint)
+
+120          72 LOAD_FAST                6 (get_classrooms)
+             74 LOAD_FAST                0 (self)
+             76 STORE_ATTR               5 (_get_classrooms)
+
+121          86 LOAD_CONST               0 (None)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (_transport)
+            100 RETURN_CONST             0 (None)
+
+Disassembly of <code object start, file "teacher_app\network\discovery.py", line 123>:
+              0 MAKE_CELL                0 (self)
+
+123           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+
+124           8 LOAD_GLOBAL              1 (NULL + asyncio)
+             18 LOAD_ATTR                2 (get_running_loop)
+             38 CALL                     0
+             46 STORE_FAST               1 (loop)
+
+125          48 LOAD_GLOBAL              5 (NULL + socket)
+             58 LOAD_ATTR                4 (socket)
+             78 LOAD_GLOBAL              4 (socket)
+             88 LOAD_ATTR                6 (AF_INET)
+            108 LOAD_GLOBAL              4 (socket)
+            118 LOAD_ATTR                8 (SOCK_DGRAM)
+            138 LOAD_GLOBAL              4 (socket)
+            148 LOAD_ATTR               10 (IPPROTO_UDP)
+            168 CALL                     3
+            176 STORE_FAST               2 (sock)
+
+126         178 LOAD_FAST                2 (sock)
+            180 LOAD_ATTR               13 (NULL|self + setsockopt)
+            200 LOAD_GLOBAL              4 (socket)
+            210 LOAD_ATTR               14 (SOL_SOCKET)
+            230 LOAD_GLOBAL              4 (socket)
+            240 LOAD_ATTR               16 (SO_REUSEADDR)
+            260 LOAD_CONST               1 (1)
+            262 CALL                     3
+            270 POP_TOP
+
+127         272 LOAD_FAST                2 (sock)
+            274 LOAD_ATTR               13 (NULL|self + setsockopt)
+            294 LOAD_GLOBAL              4 (socket)
+            304 LOAD_ATTR               14 (SOL_SOCKET)
+            324 LOAD_GLOBAL              4 (socket)
+            334 LOAD_ATTR               18 (SO_BROADCAST)
+            354 LOAD_CONST               1 (1)
+            356 CALL                     3
+            364 POP_TOP
+
+128         366 LOAD_FAST                2 (sock)
+            368 LOAD_ATTR               21 (NULL|self + bind)
+            388 LOAD_CONST               2 ('0.0.0.0')
+            390 LOAD_DEREF               0 (self)
+            392 LOAD_ATTR               22 (discovery_port)
+            412 BUILD_TUPLE              2
+            414 CALL                     1
+            422 POP_TOP
+
+129         424 LOAD_FAST                2 (sock)
+            426 LOAD_ATTR               25 (NULL|self + setblocking)
+            446 LOAD_CONST               3 (False)
+            448 CALL                     1
+            456 POP_TOP
+
+131         458 LOAD_FAST                1 (loop)
+            460 LOAD_ATTR               27 (NULL|self + create_datagram_endpoint)
+
+132         480 LOAD_CLOSURE             0 (self)
+            482 BUILD_TUPLE              1
+            484 LOAD_CONST               4 (<code object <lambda>, file "teacher_app\network\discovery.py", line 132>)
+            486 MAKE_FUNCTION            8 (closure)
+
+139         488 LOAD_FAST                2 (sock)
+
+131         490 KW_NAMES                 5 (('sock',))
+            492 CALL                     2
+            500 GET_AWAITABLE            0
+            502 LOAD_CONST               0 (None)
+        >>  504 SEND                     3 (to 514)
+            508 YIELD_VALUE              2
+            510 RESUME                   3
+            512 JUMP_BACKWARD_NO_INTERRUPT     5 (to 504)
+        >>  514 END_SEND
+            516 UNPACK_SEQUENCE          2
+            520 LOAD_DEREF               0 (self)
+            522 STORE_ATTR              14 (_transport)
+            532 STORE_FAST               3 (_)
+
+141         534 LOAD_GLOBAL             30 (logger)
+            544 LOAD_ATTR               33 (NULL|self + info)
+            564 LOAD_CONST               6 ('UDP LAN Discovery Responder listening on port %d')
+            566 LOAD_DEREF               0 (self)
+            568 LOAD_ATTR               22 (discovery_port)
+            588 CALL                     2
+            596 POP_TOP
+            598 RETURN_CONST             0 (None)
+
+131     >>  600 CLEANUP_THROW
+            602 JUMP_BACKWARD           45 (to 514)
+        >>  604 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            606 RERAISE                  1
+ExceptionTable:
+  6 to 506 -> 604 [0] lasti
+  508 to 508 -> 600 [2]
+  510 to 600 -> 604 [0] lasti
+
+Disassembly of <code object <lambda>, file "teacher_app\network\discovery.py", line 132>:
+              0 COPY_FREE_VARS           1
+
+132           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + _DiscoveryProtocol)
+
+133          14 LOAD_DEREF               0 (self)
+             16 LOAD_ATTR                2 (_get_classroom_id)
+
+134          36 LOAD_DEREF               0 (self)
+             38 LOAD_ATTR                4 (_get_class_secret)
+
+135          58 LOAD_DEREF               0 (self)
+             60 LOAD_ATTR                6 (_get_tcp_port)
+
+136          80 LOAD_DEREF               0 (self)
+             82 LOAD_ATTR                8 (_get_cert_fingerprint)
+
+137         102 LOAD_DEREF               0 (self)
+            104 LOAD_ATTR               10 (_get_classrooms)
+
+132         124 CALL                     5
+            132 RETURN_VALUE
+
+Disassembly of <code object stop, file "teacher_app\network\discovery.py", line 143>:
+143           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+144           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (_transport)
+             28 POP_JUMP_IF_NONE        55 (to 140)
+
+145          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                0 (_transport)
+             52 LOAD_ATTR                3 (NULL|self + close)
+             72 CALL                     0
+             80 POP_TOP
+
+146          82 LOAD_CONST               0 (None)
+             84 LOAD_FAST                0 (self)
+             86 STORE_ATTR               0 (_transport)
+
+147          96 LOAD_GLOBAL              4 (logger)
+            106 LOAD_ATTR                7 (NULL|self + info)
+            126 LOAD_CONST               1 ('UDP LAN Discovery Responder stopped')
+            128 CALL                     1
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+144     >>  140 RETURN_CONST             0 (None)
+        >>  142 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            144 RERAISE                  1
+ExceptionTable:
+  4 to 140 -> 142 [0] lasti

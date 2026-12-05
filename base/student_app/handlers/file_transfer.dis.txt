@@ -1,0 +1,958 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Chunked file receiver with SHA-256 integrity check and preset Windows folders.')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (hashlib)
+             24 STORE_NAME               3 (hashlib)
+
+  6          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (logging)
+             32 STORE_NAME               4 (logging)
+
+  7          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (os)
+             40 STORE_NAME               5 (os)
+
+  8          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (sys)
+             48 STORE_NAME               6 (sys)
+
+  9          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               4 (('dataclass', 'field'))
+             54 IMPORT_NAME              7 (dataclasses)
+             56 IMPORT_FROM              8 (dataclass)
+             58 STORE_NAME               8 (dataclass)
+             60 IMPORT_FROM              9 (field)
+             62 STORE_NAME               9 (field)
+             64 POP_TOP
+
+ 10          66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               5 (('Path',))
+             70 IMPORT_NAME             10 (pathlib)
+             72 IMPORT_FROM             11 (Path)
+             74 STORE_NAME              11 (Path)
+             76 POP_TOP
+
+ 11          78 LOAD_CONST               1 (0)
+             80 LOAD_CONST               6 (('Any', 'BinaryIO'))
+             82 IMPORT_NAME             12 (typing)
+             84 IMPORT_FROM             13 (Any)
+             86 STORE_NAME              13 (Any)
+             88 IMPORT_FROM             14 (BinaryIO)
+             90 STORE_NAME              14 (BinaryIO)
+             92 POP_TOP
+
+ 13          94 PUSH_NULL
+             96 LOAD_NAME                4 (logging)
+             98 LOAD_ATTR               30 (getLogger)
+            118 LOAD_CONST               7 ('classroom_manager.student.files')
+            120 CALL                     1
+            128 STORE_NAME              16 (logger)
+
+ 16         130 LOAD_CONST              14 (('dest_spec', 'str', 'return', 'Path'))
+            132 LOAD_CONST               8 (<code object resolve_destination_dir, file "student_app\handlers\file_transfer.py", line 16>)
+            134 MAKE_FUNCTION            4 (annotations)
+            136 STORE_NAME              17 (resolve_destination_dir)
+
+ 38         138 LOAD_CONST              15 (('path', 'Path', 'return', 'Path'))
+            140 LOAD_CONST               9 (<code object _unique_path, file "student_app\handlers\file_transfer.py", line 38>)
+            142 MAKE_FUNCTION            4 (annotations)
+            144 STORE_NAME              18 (_unique_path)
+
+ 51         146 LOAD_NAME                8 (dataclass)
+
+ 52         148 PUSH_NULL
+            150 LOAD_BUILD_CLASS
+            152 LOAD_CONST              10 (<code object _ActiveTransfer, file "student_app\handlers\file_transfer.py", line 51>)
+            154 MAKE_FUNCTION            0
+            156 LOAD_CONST              11 ('_ActiveTransfer')
+            158 CALL                     2
+
+ 51         166 CALL                     0
+
+ 52         174 STORE_NAME              19 (_ActiveTransfer)
+
+ 65         176 PUSH_NULL
+            178 LOAD_BUILD_CLASS
+            180 LOAD_CONST              12 (<code object FileTransferReceiver, file "student_app\handlers\file_transfer.py", line 65>)
+            182 MAKE_FUNCTION            0
+            184 LOAD_CONST              13 ('FileTransferReceiver')
+            186 CALL                     2
+            194 STORE_NAME              20 (FileTransferReceiver)
+            196 RETURN_CONST             3 (None)
+
+Disassembly of <code object resolve_destination_dir, file "student_app\handlers\file_transfer.py", line 16>:
+ 16           0 RESUME                   0
+
+ 18           2 LOAD_FAST                0 (dest_spec)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 LOAD_CONST               1 ('@desktop')
+        >>   12 LOAD_ATTR                1 (NULL|self + strip)
+             32 CALL                     0
+             40 STORE_FAST               1 (spec)
+
+ 19          42 LOAD_GLOBAL              3 (NULL + Path)
+             52 LOAD_ATTR                4 (home)
+             72 CALL                     0
+             80 STORE_FAST               2 (home)
+
+ 22          82 LOAD_FAST                2 (home)
+             84 LOAD_CONST               2 ('Desktop')
+             86 BINARY_OP               11 (/)
+
+ 23          90 LOAD_FAST                2 (home)
+             92 LOAD_CONST               3 ('Downloads')
+             94 BINARY_OP               11 (/)
+
+ 24          98 LOAD_FAST                2 (home)
+            100 LOAD_CONST               4 ('Documents')
+            102 BINARY_OP               11 (/)
+
+ 25         106 LOAD_GLOBAL              3 (NULL + Path)
+            116 LOAD_GLOBAL              6 (os)
+            126 LOAD_ATTR                8 (environ)
+            146 LOAD_ATTR               11 (NULL|self + get)
+            166 LOAD_CONST               5 ('PUBLIC')
+            168 LOAD_GLOBAL             13 (NULL + str)
+            178 LOAD_FAST                2 (home)
+            180 CALL                     1
+            188 CALL                     2
+            196 CALL                     1
+            204 LOAD_CONST               2 ('Desktop')
+            206 BINARY_OP               11 (/)
+
+ 21         210 LOAD_CONST               6 (('@desktop', '@downloads', '@documents', '@public_desktop'))
+            212 BUILD_CONST_KEY_MAP      4
+            214 STORE_FAST               3 (presets)
+
+ 27         216 LOAD_FAST                1 (spec)
+            218 LOAD_ATTR               15 (NULL|self + lower)
+            238 CALL                     0
+            246 STORE_FAST               4 (lower)
+
+ 28         248 LOAD_FAST                4 (lower)
+            250 LOAD_FAST                3 (presets)
+            252 CONTAINS_OP              0
+            254 POP_JUMP_IF_FALSE        6 (to 268)
+
+ 29         256 LOAD_FAST                3 (presets)
+            258 LOAD_FAST                4 (lower)
+            260 BINARY_SUBSCR
+            264 STORE_FAST               5 (target)
+            266 JUMP_FORWARD            71 (to 410)
+
+ 31     >>  268 LOAD_GLOBAL              6 (os)
+            278 LOAD_ATTR               16 (path)
+            298 LOAD_ATTR               19 (NULL|self + expandvars)
+            318 LOAD_GLOBAL              6 (os)
+            328 LOAD_ATTR               16 (path)
+            348 LOAD_ATTR               21 (NULL|self + expanduser)
+            368 LOAD_FAST                1 (spec)
+            370 CALL                     1
+            378 CALL                     1
+            386 STORE_FAST               6 (expanded)
+
+ 32         388 LOAD_GLOBAL              3 (NULL + Path)
+            398 LOAD_FAST                6 (expanded)
+            400 CALL                     1
+            408 STORE_FAST               5 (target)
+
+ 34     >>  410 LOAD_FAST                5 (target)
+            412 LOAD_ATTR               23 (NULL|self + mkdir)
+            432 LOAD_CONST               7 (True)
+            434 LOAD_CONST               7 (True)
+            436 KW_NAMES                 8 (('parents', 'exist_ok'))
+            438 CALL                     2
+            446 POP_TOP
+
+ 35         448 LOAD_FAST                5 (target)
+            450 RETURN_VALUE
+
+Disassembly of <code object _unique_path, file "student_app\handlers\file_transfer.py", line 38>:
+ 38           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (path)
+              4 LOAD_ATTR                1 (NULL|self + exists)
+             24 CALL                     0
+             32 POP_JUMP_IF_TRUE         2 (to 38)
+
+ 40          34 LOAD_FAST                0 (path)
+             36 RETURN_VALUE
+
+ 41     >>   38 LOAD_FAST                0 (path)
+             40 LOAD_ATTR                2 (stem)
+             60 STORE_FAST               1 (stem)
+
+ 42          62 LOAD_FAST                0 (path)
+             64 LOAD_ATTR                4 (suffix)
+             84 STORE_FAST               2 (suffix)
+
+ 43          86 LOAD_FAST                0 (path)
+             88 LOAD_ATTR                6 (parent)
+            108 STORE_FAST               3 (parent)
+
+ 44         110 LOAD_GLOBAL              9 (NULL + range)
+            120 LOAD_CONST               1 (1)
+            122 LOAD_CONST               2 (10000)
+            124 CALL                     2
+            132 GET_ITER
+        >>  134 FOR_ITER                35 (to 208)
+            138 STORE_FAST               4 (idx)
+
+ 45         140 LOAD_FAST                3 (parent)
+            142 LOAD_FAST                1 (stem)
+            144 FORMAT_VALUE             0
+            146 LOAD_CONST               3 (' (')
+            148 LOAD_FAST                4 (idx)
+            150 FORMAT_VALUE             0
+            152 LOAD_CONST               4 (')')
+            154 LOAD_FAST                2 (suffix)
+            156 FORMAT_VALUE             0
+            158 BUILD_STRING             5
+            160 BINARY_OP               11 (/)
+            164 STORE_FAST               5 (candidate)
+
+ 46         166 LOAD_FAST                5 (candidate)
+            168 LOAD_ATTR                1 (NULL|self + exists)
+            188 CALL                     0
+            196 POP_JUMP_IF_FALSE        1 (to 200)
+            198 JUMP_BACKWARD           33 (to 134)
+
+ 47     >>  200 LOAD_FAST                5 (candidate)
+            202 SWAP                     2
+            204 POP_TOP
+            206 RETURN_VALUE
+
+ 44     >>  208 END_FOR
+
+ 48         210 LOAD_FAST                0 (path)
+            212 RETURN_VALUE
+
+Disassembly of <code object _ActiveTransfer, file "student_app\handlers\file_transfer.py", line 51>:
+ 51           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_ActiveTransfer')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 53          12 LOAD_CONST               1 ('str')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('transfer_id')
+             18 STORE_SUBSCR
+
+ 54          22 LOAD_CONST               3 ('Path')
+             24 LOAD_NAME                3 (__annotations__)
+             26 LOAD_CONST               4 ('final_path')
+             28 STORE_SUBSCR
+
+ 55          32 LOAD_CONST               3 ('Path')
+             34 LOAD_NAME                3 (__annotations__)
+             36 LOAD_CONST               5 ('part_path')
+             38 STORE_SUBSCR
+
+ 56          42 LOAD_CONST               6 ('int')
+             44 LOAD_NAME                3 (__annotations__)
+             46 LOAD_CONST               7 ('expected_size')
+             48 STORE_SUBSCR
+
+ 57          52 LOAD_CONST               1 ('str')
+             54 LOAD_NAME                3 (__annotations__)
+             56 LOAD_CONST               8 ('expected_sha256')
+             58 STORE_SUBSCR
+
+ 58          62 LOAD_CONST               9 ('bool')
+             64 LOAD_NAME                3 (__annotations__)
+             66 LOAD_CONST              10 ('overwrite')
+             68 STORE_SUBSCR
+
+ 59          72 LOAD_CONST               9 ('bool')
+             74 LOAD_NAME                3 (__annotations__)
+             76 LOAD_CONST              11 ('open_after')
+             78 STORE_SUBSCR
+
+ 60          82 LOAD_CONST              12 ('BinaryIO')
+             84 LOAD_NAME                3 (__annotations__)
+             86 LOAD_CONST              13 ('fh')
+             88 STORE_SUBSCR
+
+ 61          92 PUSH_NULL
+             94 LOAD_NAME                4 (field)
+             96 LOAD_NAME                5 (hashlib)
+             98 LOAD_ATTR               12 (sha256)
+            118 KW_NAMES                14 (('default_factory',))
+            120 CALL                     1
+            128 STORE_NAME               7 (hasher)
+            130 LOAD_CONST              15 ('Any')
+            132 LOAD_NAME                3 (__annotations__)
+            134 LOAD_CONST              16 ('hasher')
+            136 STORE_SUBSCR
+
+ 62         140 LOAD_CONST              17 (0)
+            142 STORE_NAME               8 (received)
+            144 LOAD_CONST               6 ('int')
+            146 LOAD_NAME                3 (__annotations__)
+            148 LOAD_CONST              18 ('received')
+            150 STORE_SUBSCR
+            154 RETURN_CONST            19 (None)
+
+Disassembly of <code object FileTransferReceiver, file "student_app\handlers\file_transfer.py", line 65>:
+ 65           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('FileTransferReceiver')
+              8 STORE_NAME               2 (__qualname__)
+
+ 66          10 LOAD_CONST               1 ('Manages concurrent incoming chunked file transfers from the Teacher server.')
+             12 STORE_NAME               3 (__doc__)
+
+ 68          14 LOAD_CONST               9 (('return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__, file "student_app\handlers\file_transfer.py", line 68>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 71          22 LOAD_CONST              10 (('meta', 'dict[str, Any]', 'return', 'dict[str, Any] | None'))
+             24 LOAD_CONST               3 (<code object start_transfer, file "student_app\handlers\file_transfer.py", line 71>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (start_transfer)
+
+108          30 LOAD_CONST              11 (('transfer_id', 'str', 'chunk', 'bytes', 'return', 'None'))
+             32 LOAD_CONST               4 (<code object write_chunk, file "student_app\handlers\file_transfer.py", line 108>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (write_chunk)
+
+116          38 LOAD_CONST              12 (('transfer_id', 'str', 'return', 'dict[str, Any]'))
+             40 LOAD_CONST               5 (<code object finish_transfer, file "student_app\handlers\file_transfer.py", line 116>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (finish_transfer)
+
+161          46 LOAD_CONST               9 (('return', 'None'))
+             48 LOAD_CONST               6 (<code object cleanup_all, file "student_app\handlers\file_transfer.py", line 161>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               8 (cleanup_all)
+
+170          54 LOAD_NAME                9 (staticmethod)
+
+171          56 LOAD_CONST              13 (('path', 'Path', 'return', 'None'))
+             58 LOAD_CONST               7 (<code object _remove_quiet, file "student_app\handlers\file_transfer.py", line 170>)
+             60 MAKE_FUNCTION            4 (annotations)
+
+170          62 CALL                     0
+
+171          70 STORE_NAME              10 (_remove_quiet)
+             72 RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__, file "student_app\handlers\file_transfer.py", line 68>:
+ 68           0 RESUME                   0
+
+ 69           2 BUILD_MAP                0
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_active)
+             16 RETURN_CONST             0 (None)
+
+Disassembly of <code object start_transfer, file "student_app\handlers\file_transfer.py", line 71>:
+ 71           0 RESUME                   0
+
+ 73           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                1 (meta)
+             14 LOAD_ATTR                3 (NULL|self + get)
+             34 LOAD_CONST               1 ('transfer_id')
+             36 LOAD_CONST               2 ('')
+             38 CALL                     2
+             46 CALL                     1
+             54 STORE_FAST               2 (transfer_id)
+
+ 74          56 LOAD_GLOBAL              1 (NULL + str)
+             66 LOAD_FAST                1 (meta)
+             68 LOAD_ATTR                3 (NULL|self + get)
+             88 LOAD_CONST               3 ('filename')
+             90 LOAD_CONST               2 ('')
+             92 CALL                     2
+            100 CALL                     1
+            108 LOAD_ATTR                5 (NULL|self + strip)
+            128 CALL                     0
+            136 STORE_FAST               3 (raw_name)
+
+ 75         138 LOAD_GLOBAL              7 (NULL + Path)
+            148 LOAD_FAST                3 (raw_name)
+            150 CALL                     1
+            158 LOAD_ATTR                8 (name)
+            178 STORE_FAST               4 (safe_name)
+
+ 76         180 LOAD_FAST                2 (transfer_id)
+            182 POP_JUMP_IF_FALSE        6 (to 196)
+            184 LOAD_FAST                4 (safe_name)
+            186 POP_JUMP_IF_FALSE        4 (to 196)
+            188 LOAD_FAST                4 (safe_name)
+            190 LOAD_CONST               4 (('.', '..'))
+            192 CONTAINS_OP              0
+            194 POP_JUMP_IF_FALSE        6 (to 208)
+
+ 77     >>  196 LOAD_FAST                2 (transfer_id)
+            198 LOAD_CONST               5 (False)
+            200 LOAD_CONST               6 ('Некорректное имя файла')
+            202 LOAD_CONST               7 (('transfer_id', 'ok', 'error'))
+            204 BUILD_CONST_KEY_MAP      3
+            206 RETURN_VALUE
+
+ 79     >>  208 LOAD_GLOBAL              1 (NULL + str)
+            218 LOAD_FAST                1 (meta)
+            220 LOAD_ATTR                3 (NULL|self + get)
+            240 LOAD_CONST               8 ('dest_dir')
+            242 CALL                     1
+            250 COPY                     1
+            252 POP_JUMP_IF_TRUE         2 (to 258)
+            254 POP_TOP
+            256 LOAD_CONST               9 ('@desktop')
+        >>  258 CALL                     1
+            266 STORE_FAST               5 (dest_dir_spec)
+
+ 80         268 LOAD_GLOBAL             11 (NULL + int)
+            278 LOAD_FAST                1 (meta)
+            280 LOAD_ATTR                3 (NULL|self + get)
+            300 LOAD_CONST              10 ('size')
+            302 LOAD_CONST              11 (0)
+            304 CALL                     2
+            312 CALL                     1
+            320 STORE_FAST               6 (expected_size)
+
+ 81         322 LOAD_GLOBAL              1 (NULL + str)
+            332 LOAD_FAST                1 (meta)
+            334 LOAD_ATTR                3 (NULL|self + get)
+            354 LOAD_CONST              12 ('sha256')
+            356 LOAD_CONST               2 ('')
+            358 CALL                     2
+            366 CALL                     1
+            374 LOAD_ATTR               13 (NULL|self + lower)
+            394 CALL                     0
+            402 STORE_FAST               7 (expected_sha256)
+
+ 82         404 LOAD_GLOBAL             15 (NULL + bool)
+            414 LOAD_FAST                1 (meta)
+            416 LOAD_ATTR                3 (NULL|self + get)
+            436 LOAD_CONST              13 ('overwrite')
+            438 LOAD_CONST              14 (True)
+            440 CALL                     2
+            448 CALL                     1
+            456 STORE_FAST               8 (overwrite)
+
+ 83         458 LOAD_GLOBAL             15 (NULL + bool)
+            468 LOAD_FAST                1 (meta)
+            470 LOAD_ATTR                3 (NULL|self + get)
+            490 LOAD_CONST              15 ('open_after')
+            492 LOAD_CONST               5 (False)
+            494 CALL                     2
+            502 CALL                     1
+            510 STORE_FAST               9 (open_after)
+
+ 85         512 NOP
+
+ 86         514 LOAD_GLOBAL             17 (NULL + resolve_destination_dir)
+            524 LOAD_FAST                5 (dest_dir_spec)
+            526 CALL                     1
+            534 STORE_FAST              10 (dest_dir)
+
+ 87         536 LOAD_FAST               10 (dest_dir)
+            538 LOAD_FAST                4 (safe_name)
+            540 BINARY_OP               11 (/)
+            544 STORE_FAST              11 (final_path)
+
+ 88         546 LOAD_FAST                8 (overwrite)
+            548 POP_JUMP_IF_TRUE        11 (to 572)
+
+ 89         550 LOAD_GLOBAL             19 (NULL + _unique_path)
+            560 LOAD_FAST               11 (final_path)
+            562 CALL                     1
+            570 STORE_FAST              11 (final_path)
+
+ 90     >>  572 LOAD_FAST               10 (dest_dir)
+            574 LOAD_CONST              16 ('.')
+            576 LOAD_FAST                4 (safe_name)
+            578 FORMAT_VALUE             0
+            580 LOAD_CONST              16 ('.')
+            582 LOAD_FAST                2 (transfer_id)
+            584 LOAD_CONST              17 (None)
+            586 LOAD_CONST              18 (8)
+            588 BINARY_SLICE
+            590 FORMAT_VALUE             0
+            592 LOAD_CONST              19 ('.part')
+            594 BUILD_STRING             5
+            596 BINARY_OP               11 (/)
+            600 STORE_FAST              12 (part_path)
+
+ 91         602 LOAD_FAST               12 (part_path)
+            604 LOAD_ATTR               21 (NULL|self + open)
+            624 LOAD_CONST              20 ('wb')
+            626 CALL                     1
+            634 STORE_FAST              13 (fh)
+
+ 96         636 LOAD_GLOBAL             29 (NULL + _ActiveTransfer)
+
+ 97         646 LOAD_FAST                2 (transfer_id)
+
+ 98         648 LOAD_FAST               11 (final_path)
+
+ 99         650 LOAD_FAST               12 (part_path)
+
+100         652 LOAD_FAST                6 (expected_size)
+
+101         654 LOAD_FAST                7 (expected_sha256)
+
+102         656 LOAD_FAST                8 (overwrite)
+
+103         658 LOAD_FAST                9 (open_after)
+
+104         660 LOAD_FAST               13 (fh)
+
+ 96         662 KW_NAMES                23 (('transfer_id', 'final_path', 'part_path', 'expected_size', 'expected_sha256', 'overwrite', 'open_after', 'fh'))
+            664 CALL                     8
+            672 LOAD_FAST                0 (self)
+            674 LOAD_ATTR               30 (_active)
+            694 LOAD_FAST                2 (transfer_id)
+            696 STORE_SUBSCR
+
+106         700 RETURN_CONST            17 (None)
+        >>  702 PUSH_EXC_INFO
+
+ 92         704 LOAD_GLOBAL             22 (OSError)
+            714 CHECK_EXC_MATCH
+            716 POP_JUMP_IF_FALSE       42 (to 802)
+            718 STORE_FAST              14 (exc)
+
+ 93         720 LOAD_GLOBAL             24 (logger)
+            730 LOAD_ATTR               27 (NULL|self + warning)
+            750 LOAD_CONST              21 ("Cannot prepare destination '%s': %s")
+            752 LOAD_FAST                5 (dest_dir_spec)
+            754 LOAD_FAST               14 (exc)
+            756 CALL                     3
+            764 POP_TOP
+
+ 94         766 LOAD_FAST                2 (transfer_id)
+            768 LOAD_CONST               5 (False)
+            770 LOAD_CONST              22 ('Нет доступа к папке: ')
+            772 LOAD_FAST               14 (exc)
+            774 FORMAT_VALUE             0
+            776 BUILD_STRING             2
+            778 LOAD_CONST               7 (('transfer_id', 'ok', 'error'))
+            780 BUILD_CONST_KEY_MAP      3
+            782 SWAP                     2
+            784 POP_EXCEPT
+            786 LOAD_CONST              17 (None)
+            788 STORE_FAST              14 (exc)
+            790 DELETE_FAST             14 (exc)
+            792 RETURN_VALUE
+        >>  794 LOAD_CONST              17 (None)
+            796 STORE_FAST              14 (exc)
+            798 DELETE_FAST             14 (exc)
+            800 RERAISE                  1
+
+ 92     >>  802 RERAISE                  0
+        >>  804 COPY                     3
+            806 POP_EXCEPT
+            808 RERAISE                  1
+ExceptionTable:
+  514 to 634 -> 702 [0]
+  702 to 718 -> 804 [1] lasti
+  720 to 780 -> 794 [1] lasti
+  782 to 782 -> 804 [1] lasti
+  794 to 802 -> 804 [1] lasti
+
+Disassembly of <code object write_chunk, file "student_app\handlers\file_transfer.py", line 108>:
+108           0 RESUME                   0
+
+109           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_active)
+             24 LOAD_ATTR                3 (NULL|self + get)
+             44 LOAD_FAST                1 (transfer_id)
+             46 CALL                     1
+             54 STORE_FAST               3 (tx)
+
+110          56 LOAD_FAST                3 (tx)
+             58 POP_JUMP_IF_NOT_NONE     1 (to 62)
+
+111          60 RETURN_CONST             0 (None)
+
+112     >>   62 LOAD_FAST                3 (tx)
+             64 LOAD_ATTR                4 (fh)
+             84 LOAD_ATTR                7 (NULL|self + write)
+            104 LOAD_FAST                2 (chunk)
+            106 CALL                     1
+            114 POP_TOP
+
+113         116 LOAD_FAST                3 (tx)
+            118 LOAD_ATTR                8 (hasher)
+            138 LOAD_ATTR               11 (NULL|self + update)
+            158 LOAD_FAST                2 (chunk)
+            160 CALL                     1
+            168 POP_TOP
+
+114         170 LOAD_FAST                3 (tx)
+            172 COPY                     1
+            174 LOAD_ATTR               12 (received)
+            194 LOAD_GLOBAL             15 (NULL + len)
+            204 LOAD_FAST                2 (chunk)
+            206 CALL                     1
+            214 BINARY_OP               13 (+=)
+            218 SWAP                     2
+            220 STORE_ATTR               6 (received)
+            230 RETURN_CONST             0 (None)
+
+Disassembly of <code object finish_transfer, file "student_app\handlers\file_transfer.py", line 116>:
+116           0 RESUME                   0
+
+117           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_active)
+             24 LOAD_ATTR                3 (NULL|self + pop)
+             44 LOAD_FAST                1 (transfer_id)
+             46 LOAD_CONST               0 (None)
+             48 CALL                     2
+             56 STORE_FAST               2 (tx)
+
+118          58 LOAD_FAST                2 (tx)
+             60 POP_JUMP_IF_NOT_NONE     6 (to 74)
+
+119          62 LOAD_FAST                1 (transfer_id)
+             64 LOAD_CONST               1 (False)
+             66 LOAD_CONST               2 ('Передача не найдена')
+             68 LOAD_CONST               3 (('transfer_id', 'ok', 'error'))
+             70 BUILD_CONST_KEY_MAP      3
+             72 RETURN_VALUE
+
+121     >>   74 NOP
+
+122          76 LOAD_FAST                2 (tx)
+             78 LOAD_ATTR                4 (fh)
+             98 LOAD_ATTR                7 (NULL|self + close)
+            118 CALL                     0
+            126 POP_TOP
+
+126     >>  128 LOAD_FAST                2 (tx)
+            130 LOAD_ATTR               10 (expected_size)
+            150 POP_JUMP_IF_FALSE       85 (to 322)
+            152 LOAD_FAST                2 (tx)
+            154 LOAD_ATTR               12 (received)
+            174 LOAD_FAST                2 (tx)
+            176 LOAD_ATTR               10 (expected_size)
+            196 COMPARE_OP              55 (!=)
+            200 POP_JUMP_IF_FALSE       60 (to 322)
+
+127         202 LOAD_FAST                0 (self)
+            204 LOAD_ATTR               15 (NULL|self + _remove_quiet)
+            224 LOAD_FAST                2 (tx)
+            226 LOAD_ATTR               16 (part_path)
+            246 CALL                     1
+            254 POP_TOP
+
+129         256 LOAD_FAST                1 (transfer_id)
+
+130         258 LOAD_CONST               1 (False)
+
+131         260 LOAD_CONST               4 ('Несовпадение размера (')
+            262 LOAD_FAST                2 (tx)
+            264 LOAD_ATTR               12 (received)
+            284 FORMAT_VALUE             0
+            286 LOAD_CONST               5 (' из ')
+            288 LOAD_FAST                2 (tx)
+            290 LOAD_ATTR               10 (expected_size)
+            310 FORMAT_VALUE             0
+            312 LOAD_CONST               6 (' байт)')
+            314 BUILD_STRING             5
+
+128         316 LOAD_CONST               3 (('transfer_id', 'ok', 'error'))
+            318 BUILD_CONST_KEY_MAP      3
+            320 RETURN_VALUE
+
+134     >>  322 LOAD_FAST                2 (tx)
+            324 LOAD_ATTR               18 (hasher)
+            344 LOAD_ATTR               21 (NULL|self + hexdigest)
+            364 CALL                     0
+            372 LOAD_ATTR               23 (NULL|self + lower)
+            392 CALL                     0
+            400 STORE_FAST               3 (actual_hash)
+
+135         402 LOAD_FAST                2 (tx)
+            404 LOAD_ATTR               24 (expected_sha256)
+            424 POP_JUMP_IF_FALSE       48 (to 522)
+            426 LOAD_FAST                3 (actual_hash)
+            428 LOAD_FAST                2 (tx)
+            430 LOAD_ATTR               24 (expected_sha256)
+            450 COMPARE_OP              55 (!=)
+            454 POP_JUMP_IF_FALSE       33 (to 522)
+
+136         456 LOAD_FAST                0 (self)
+            458 LOAD_ATTR               15 (NULL|self + _remove_quiet)
+            478 LOAD_FAST                2 (tx)
+            480 LOAD_ATTR               16 (part_path)
+            500 CALL                     1
+            508 POP_TOP
+
+137         510 LOAD_FAST                1 (transfer_id)
+            512 LOAD_CONST               1 (False)
+            514 LOAD_CONST               7 ('Ошибка контрольной суммы SHA-256')
+            516 LOAD_CONST               3 (('transfer_id', 'ok', 'error'))
+            518 BUILD_CONST_KEY_MAP      3
+            520 RETURN_VALUE
+
+139     >>  522 NOP
+
+140         524 LOAD_FAST                2 (tx)
+            526 LOAD_ATTR               26 (overwrite)
+            546 POP_JUMP_IF_FALSE       12 (to 572)
+            548 LOAD_FAST                2 (tx)
+            550 LOAD_ATTR               28 (final_path)
+            570 JUMP_FORWARD            20 (to 612)
+        >>  572 LOAD_GLOBAL             31 (NULL + _unique_path)
+            582 LOAD_FAST                2 (tx)
+            584 LOAD_ATTR               28 (final_path)
+            604 CALL                     1
+        >>  612 STORE_FAST               4 (target)
+
+141         614 LOAD_FAST                2 (tx)
+            616 LOAD_ATTR               16 (part_path)
+            636 LOAD_ATTR               33 (NULL|self + replace)
+            656 LOAD_FAST                4 (target)
+            658 CALL                     1
+            666 POP_TOP
+
+146         668 LOAD_GLOBAL             34 (logger)
+            678 LOAD_ATTR               37 (NULL|self + info)
+            698 LOAD_CONST               9 ('Saved incoming file from teacher: %s (%d bytes)')
+            700 LOAD_FAST                4 (target)
+            702 LOAD_FAST                2 (tx)
+            704 LOAD_ATTR               12 (received)
+            724 CALL                     3
+            732 POP_TOP
+
+148         734 LOAD_FAST                2 (tx)
+            736 LOAD_ATTR               38 (open_after)
+            756 POP_JUMP_IF_FALSE       50 (to 858)
+            758 LOAD_GLOBAL             40 (sys)
+            768 LOAD_ATTR               42 (platform)
+            788 LOAD_CONST              10 ('win32')
+            790 COMPARE_OP              40 (==)
+            794 POP_JUMP_IF_FALSE       31 (to 858)
+
+149         796 NOP
+
+150         798 LOAD_GLOBAL             45 (NULL + os)
+            808 LOAD_ATTR               46 (startfile)
+            828 LOAD_GLOBAL             49 (NULL + str)
+            838 LOAD_FAST                4 (target)
+            840 CALL                     1
+            848 CALL                     1
+            856 POP_TOP
+
+155     >>  858 LOAD_FAST                1 (transfer_id)
+
+156         860 LOAD_CONST              12 (True)
+
+157         862 LOAD_GLOBAL             49 (NULL + str)
+            872 LOAD_FAST                4 (target)
+            874 CALL                     1
+
+158         882 LOAD_FAST                2 (tx)
+            884 LOAD_ATTR               12 (received)
+
+154         904 LOAD_CONST              13 (('transfer_id', 'ok', 'saved_path', 'bytes'))
+            906 BUILD_CONST_KEY_MAP      4
+            908 RETURN_VALUE
+        >>  910 PUSH_EXC_INFO
+
+123         912 LOAD_GLOBAL              8 (OSError)
+            922 CHECK_EXC_MATCH
+            924 POP_JUMP_IF_FALSE        4 (to 934)
+            926 POP_TOP
+
+124         928 POP_EXCEPT
+            930 EXTENDED_ARG             1
+            932 JUMP_BACKWARD          403 (to 128)
+
+123     >>  934 RERAISE                  0
+        >>  936 COPY                     3
+            938 POP_EXCEPT
+            940 RERAISE                  1
+        >>  942 PUSH_EXC_INFO
+
+142         944 LOAD_GLOBAL              8 (OSError)
+            954 CHECK_EXC_MATCH
+            956 POP_JUMP_IF_FALSE       46 (to 1050)
+            958 STORE_FAST               5 (exc)
+
+143         960 LOAD_FAST                0 (self)
+            962 LOAD_ATTR               15 (NULL|self + _remove_quiet)
+            982 LOAD_FAST                2 (tx)
+            984 LOAD_ATTR               16 (part_path)
+           1004 CALL                     1
+           1012 POP_TOP
+
+144        1014 LOAD_FAST                1 (transfer_id)
+           1016 LOAD_CONST               1 (False)
+           1018 LOAD_CONST               8 ('Не удалось сохранить файл: ')
+           1020 LOAD_FAST                5 (exc)
+           1022 FORMAT_VALUE             0
+           1024 BUILD_STRING             2
+           1026 LOAD_CONST               3 (('transfer_id', 'ok', 'error'))
+           1028 BUILD_CONST_KEY_MAP      3
+           1030 SWAP                     2
+           1032 POP_EXCEPT
+           1034 LOAD_CONST               0 (None)
+           1036 STORE_FAST               5 (exc)
+           1038 DELETE_FAST              5 (exc)
+           1040 RETURN_VALUE
+        >> 1042 LOAD_CONST               0 (None)
+           1044 STORE_FAST               5 (exc)
+           1046 DELETE_FAST              5 (exc)
+           1048 RERAISE                  1
+
+142     >> 1050 RERAISE                  0
+        >> 1052 COPY                     3
+           1054 POP_EXCEPT
+           1056 RERAISE                  1
+        >> 1058 PUSH_EXC_INFO
+
+151        1060 LOAD_GLOBAL              8 (OSError)
+           1070 CHECK_EXC_MATCH
+           1072 POP_JUMP_IF_FALSE       33 (to 1140)
+           1074 STORE_FAST               5 (exc)
+
+152        1076 LOAD_GLOBAL             34 (logger)
+           1086 LOAD_ATTR               51 (NULL|self + debug)
+           1106 LOAD_CONST              11 ('Could not auto-open file %s: %s')
+           1108 LOAD_FAST                4 (target)
+           1110 LOAD_FAST                5 (exc)
+           1112 CALL                     3
+           1120 POP_TOP
+           1122 POP_EXCEPT
+           1124 LOAD_CONST               0 (None)
+           1126 STORE_FAST               5 (exc)
+           1128 DELETE_FAST              5 (exc)
+           1130 JUMP_BACKWARD          137 (to 858)
+        >> 1132 LOAD_CONST               0 (None)
+           1134 STORE_FAST               5 (exc)
+           1136 DELETE_FAST              5 (exc)
+           1138 RERAISE                  1
+
+151     >> 1140 RERAISE                  0
+        >> 1142 COPY                     3
+           1144 POP_EXCEPT
+           1146 RERAISE                  1
+ExceptionTable:
+  76 to 126 -> 910 [0]
+  524 to 666 -> 942 [0]
+  798 to 856 -> 1058 [0]
+  910 to 926 -> 936 [1] lasti
+  934 to 934 -> 936 [1] lasti
+  942 to 958 -> 1052 [1] lasti
+  960 to 1028 -> 1042 [1] lasti
+  1030 to 1030 -> 1052 [1] lasti
+  1042 to 1050 -> 1052 [1] lasti
+  1058 to 1074 -> 1142 [1] lasti
+  1076 to 1120 -> 1132 [1] lasti
+  1132 to 1140 -> 1142 [1] lasti
+
+Disassembly of <code object cleanup_all, file "student_app\handlers\file_transfer.py", line 161>:
+161           0 RESUME                   0
+
+162           2 LOAD_GLOBAL              1 (NULL + list)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (_active)
+             34 LOAD_ATTR                5 (NULL|self + values)
+             54 CALL                     0
+             62 CALL                     1
+             70 GET_ITER
+        >>   72 FOR_ITER                56 (to 188)
+             76 STORE_FAST               1 (tx)
+
+163          78 NOP
+
+164          80 LOAD_FAST                1 (tx)
+             82 LOAD_ATTR                6 (fh)
+            102 LOAD_ATTR                9 (NULL|self + close)
+            122 CALL                     0
+            130 POP_TOP
+
+167     >>  132 LOAD_FAST                0 (self)
+            134 LOAD_ATTR               13 (NULL|self + _remove_quiet)
+            154 LOAD_FAST                1 (tx)
+            156 LOAD_ATTR               14 (part_path)
+            176 CALL                     1
+            184 POP_TOP
+            186 JUMP_BACKWARD           58 (to 72)
+
+162     >>  188 END_FOR
+
+168         190 LOAD_FAST                0 (self)
+            192 LOAD_ATTR                2 (_active)
+            212 LOAD_ATTR               17 (NULL|self + clear)
+            232 CALL                     0
+            240 POP_TOP
+            242 RETURN_CONST             0 (None)
+        >>  244 PUSH_EXC_INFO
+
+165         246 LOAD_GLOBAL             10 (OSError)
+            256 CHECK_EXC_MATCH
+            258 POP_JUMP_IF_FALSE        3 (to 266)
+            260 POP_TOP
+
+166         262 POP_EXCEPT
+            264 JUMP_BACKWARD           67 (to 132)
+
+165     >>  266 RERAISE                  0
+        >>  268 COPY                     3
+            270 POP_EXCEPT
+            272 RERAISE                  1
+ExceptionTable:
+  80 to 130 -> 244 [1]
+  244 to 260 -> 268 [2] lasti
+  266 to 266 -> 268 [2] lasti
+
+Disassembly of <code object _remove_quiet, file "student_app\handlers\file_transfer.py", line 170>:
+170           0 RESUME                   0
+
+172           2 NOP
+
+173           4 LOAD_FAST                0 (path)
+              6 LOAD_ATTR                1 (NULL|self + exists)
+             26 CALL                     0
+             34 POP_JUMP_IF_FALSE       17 (to 70)
+
+174          36 LOAD_FAST                0 (path)
+             38 LOAD_ATTR                3 (NULL|self + unlink)
+             58 CALL                     0
+             66 POP_TOP
+             68 RETURN_CONST             0 (None)
+
+173     >>   70 RETURN_CONST             0 (None)
+        >>   72 PUSH_EXC_INFO
+
+175          74 LOAD_GLOBAL              4 (OSError)
+             84 CHECK_EXC_MATCH
+             86 POP_JUMP_IF_FALSE        3 (to 94)
+             88 POP_TOP
+
+176          90 POP_EXCEPT
+             92 RETURN_CONST             0 (None)
+
+175     >>   94 RERAISE                  0
+        >>   96 COPY                     3
+             98 POP_EXCEPT
+            100 RERAISE                  1
+ExceptionTable:
+  4 to 66 -> 72 [0]
+  72 to 88 -> 96 [1] lasti
+  94 to 94 -> 96 [1] lasti

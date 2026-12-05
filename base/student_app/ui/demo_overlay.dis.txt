@@ -1,0 +1,732 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Fullscreen Teacher Screen Demonstration viewer overlay on Student PCs (Liquid Glass HUD).')
+              4 STORE_NAME               0 (__doc__)
+
+  3           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  5          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('Qt',))
+             22 IMPORT_NAME              3 (PySide6.QtCore)
+             24 IMPORT_FROM              4 (Qt)
+             26 STORE_NAME               4 (Qt)
+             28 POP_TOP
+
+  6          30 LOAD_CONST               1 (0)
+             32 LOAD_CONST               4 (('QColor', 'QGuiApplication', 'QPainter', 'QPixmap'))
+             34 IMPORT_NAME              5 (PySide6.QtGui)
+             36 IMPORT_FROM              6 (QColor)
+             38 STORE_NAME               6 (QColor)
+             40 IMPORT_FROM              7 (QGuiApplication)
+             42 STORE_NAME               7 (QGuiApplication)
+             44 IMPORT_FROM              8 (QPainter)
+             46 STORE_NAME               8 (QPainter)
+             48 IMPORT_FROM              9 (QPixmap)
+             50 STORE_NAME               9 (QPixmap)
+             52 POP_TOP
+
+  7          54 LOAD_CONST               1 (0)
+             56 LOAD_CONST               5 (('QHBoxLayout', 'QLabel', 'QSizePolicy', 'QVBoxLayout', 'QWidget'))
+             58 IMPORT_NAME             10 (PySide6.QtWidgets)
+             60 IMPORT_FROM             11 (QHBoxLayout)
+             62 STORE_NAME              11 (QHBoxLayout)
+             64 IMPORT_FROM             12 (QLabel)
+             66 STORE_NAME              12 (QLabel)
+             68 IMPORT_FROM             13 (QSizePolicy)
+             70 STORE_NAME              13 (QSizePolicy)
+             72 IMPORT_FROM             14 (QVBoxLayout)
+             74 STORE_NAME              14 (QVBoxLayout)
+             76 IMPORT_FROM             15 (QWidget)
+             78 STORE_NAME              15 (QWidget)
+             80 POP_TOP
+
+  9          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               6 (('make_app_icon', 'make_icon'))
+             86 IMPORT_NAME             16 (teacher_app.ui.theme)
+             88 IMPORT_FROM             17 (make_app_icon)
+             90 STORE_NAME              17 (make_app_icon)
+             92 IMPORT_FROM             18 (make_icon)
+             94 STORE_NAME              18 (make_icon)
+             96 POP_TOP
+
+ 12          98 PUSH_NULL
+            100 LOAD_BUILD_CLASS
+            102 LOAD_CONST               7 (<code object DemoViewerOverlay, file "student_app\ui\demo_overlay.py", line 12>)
+            104 MAKE_FUNCTION            0
+            106 LOAD_CONST               8 ('DemoViewerOverlay')
+            108 LOAD_NAME               15 (QWidget)
+            110 CALL                     3
+            118 STORE_NAME              19 (DemoViewerOverlay)
+            120 RETURN_CONST             9 (None)
+
+Disassembly of <code object DemoViewerOverlay, file "student_app\ui\demo_overlay.py", line 12>:
+              0 MAKE_CELL                0 (__class__)
+
+ 12           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('DemoViewerOverlay')
+             10 STORE_NAME               2 (__qualname__)
+
+ 13          12 LOAD_CONST               1 ("Displays the Teacher's live screen broadcast across the student's display.")
+             14 STORE_NAME               3 (__doc__)
+
+ 15          16 LOAD_CONST              12 (('Ctrl+Alt+Shift+M',))
+             18 LOAD_CONST              13 (('hotkey_hint', 'str', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__, file "student_app\ui\demo_overlay.py", line 15>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+
+104          30 LOAD_CONST              14 (('return', 'None'))
+             32 LOAD_CONST               3 (<code object paintEvent, file "student_app\ui\demo_overlay.py", line 104>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               5 (paintEvent)
+
+109          38 LOAD_CONST              15 (('_hotkey', 'str', 'return', 'None'))
+             40 LOAD_CONST               4 (<code object set_hotkey_hint, file "student_app\ui\demo_overlay.py", line 109>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (set_hotkey_hint)
+
+114          46 NOP
+
+113          48 LOAD_CONST              16 (('Демонстрация экрана учителя', True))
+
+114          50 NOP
+
+113          52 NOP
+
+114          54 NOP
+
+113          56 NOP
+
+115          58 NOP
+
+113          60 LOAD_CONST              17 (('title', 'str', 'fullscreen', 'bool', 'return', 'None'))
+             62 LOAD_CONST               5 (<code object start_demo, file "student_app\ui\demo_overlay.py", line 113>)
+             64 MAKE_FUNCTION            5 (defaults, annotations)
+             66 STORE_NAME               7 (start_demo)
+
+130          68 LOAD_CONST              14 (('return', 'None'))
+             70 LOAD_CONST               6 (<code object stop_demo, file "student_app\ui\demo_overlay.py", line 130>)
+             72 MAKE_FUNCTION            4 (annotations)
+             74 STORE_NAME               8 (stop_demo)
+
+136          76 LOAD_CONST              18 (('jpeg_bytes', 'bytes', 'return', 'None'))
+             78 LOAD_CONST               7 (<code object update_frame, file "student_app\ui\demo_overlay.py", line 136>)
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME               9 (update_frame)
+
+144          84 LOAD_CONST              14 (('return', 'None'))
+             86 LOAD_CLOSURE             0 (__class__)
+             88 BUILD_TUPLE              1
+             90 LOAD_CONST               8 (<code object resizeEvent, file "student_app\ui\demo_overlay.py", line 144>)
+             92 MAKE_FUNCTION           12 (annotations, closure)
+             94 STORE_NAME              10 (resizeEvent)
+
+148          96 LOAD_CONST              14 (('return', 'None'))
+             98 LOAD_CONST               9 (<code object _render_scaled, file "student_app\ui\demo_overlay.py", line 148>)
+            100 MAKE_FUNCTION            4 (annotations)
+            102 STORE_NAME              11 (_render_scaled)
+
+158         104 LOAD_CONST              14 (('return', 'None'))
+            106 LOAD_CLOSURE             0 (__class__)
+            108 BUILD_TUPLE              1
+            110 LOAD_CONST              10 (<code object closeEvent, file "student_app\ui\demo_overlay.py", line 158>)
+            112 MAKE_FUNCTION           12 (annotations, closure)
+            114 STORE_NAME              12 (closeEvent)
+
+164         116 LOAD_CONST              14 (('return', 'None'))
+            118 LOAD_CLOSURE             0 (__class__)
+            120 BUILD_TUPLE              1
+            122 LOAD_CONST              11 (<code object keyPressEvent, file "student_app\ui\demo_overlay.py", line 164>)
+            124 MAKE_FUNCTION           12 (annotations, closure)
+            126 STORE_NAME              13 (keyPressEvent)
+            128 LOAD_CLOSURE             0 (__class__)
+            130 COPY                     1
+            132 STORE_NAME              14 (__classcell__)
+            134 RETURN_VALUE
+
+Disassembly of <code object __init__, file "student_app\ui\demo_overlay.py", line 15>:
+              0 COPY_FREE_VARS           1
+
+ 15           2 RESUME                   0
+
+ 16           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               6 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+
+ 17          22 LOAD_CONST               0 (None)
+
+ 18          24 LOAD_GLOBAL              4 (Qt)
+             34 LOAD_ATTR                6 (WindowType)
+             54 LOAD_ATTR                8 (FramelessWindowHint)
+
+ 19          74 LOAD_GLOBAL              4 (Qt)
+             84 LOAD_ATTR                6 (WindowType)
+            104 LOAD_ATTR               10 (WindowStaysOnTopHint)
+
+ 18         124 BINARY_OP                7 (|)
+
+ 20         128 LOAD_GLOBAL              4 (Qt)
+            138 LOAD_ATTR                6 (WindowType)
+            158 LOAD_ATTR               12 (Tool)
+
+ 18         178 BINARY_OP                7 (|)
+
+ 16         182 CALL                     2
+            190 POP_TOP
+
+ 22         192 LOAD_CONST               1 (False)
+            194 LOAD_FAST                0 (self)
+            196 STORE_ATTR               7 (_active)
+
+ 23         206 LOAD_CONST               0 (None)
+            208 LOAD_FAST                0 (self)
+            210 STORE_ATTR               8 (_last_pixmap)
+
+ 24         220 LOAD_FAST                0 (self)
+            222 LOAD_ATTR               19 (NULL|self + setWindowTitle)
+            242 LOAD_CONST               2 ('Демонстрация экрана учителя')
+            244 CALL                     1
+            252 POP_TOP
+
+ 25         254 LOAD_FAST                0 (self)
+            256 LOAD_ATTR               21 (NULL|self + setWindowIcon)
+            276 LOAD_GLOBAL             23 (NULL + make_app_icon)
+            286 LOAD_CONST               3 ('student')
+            288 CALL                     1
+            296 CALL                     1
+            304 POP_TOP
+
+ 26         306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               25 (NULL|self + setAttribute)
+            328 LOAD_GLOBAL              4 (Qt)
+            338 LOAD_ATTR               26 (WidgetAttribute)
+            358 LOAD_ATTR               28 (WA_StyledBackground)
+            378 LOAD_CONST               4 (True)
+            380 CALL                     2
+            388 POP_TOP
+
+ 27         390 LOAD_FAST                0 (self)
+            392 LOAD_ATTR               31 (NULL|self + setObjectName)
+            412 LOAD_CONST               5 ('DemoViewerRoot')
+            414 CALL                     1
+            422 POP_TOP
+
+ 28         424 LOAD_FAST                0 (self)
+            426 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+            446 LOAD_CONST               6 ('QWidget#DemoViewerRoot { background-color: #050811; }')
+            448 CALL                     1
+            456 POP_TOP
+
+ 30         458 LOAD_GLOBAL             35 (NULL + QVBoxLayout)
+            468 LOAD_FAST                0 (self)
+            470 CALL                     1
+            478 STORE_FAST               2 (root)
+
+ 31         480 LOAD_FAST                2 (root)
+            482 LOAD_ATTR               37 (NULL|self + setContentsMargins)
+            502 LOAD_CONST               7 (0)
+            504 LOAD_CONST               7 (0)
+            506 LOAD_CONST               7 (0)
+            508 LOAD_CONST               7 (0)
+            510 CALL                     4
+            518 POP_TOP
+
+ 32         520 LOAD_FAST                2 (root)
+            522 LOAD_ATTR               39 (NULL|self + setSpacing)
+            542 LOAD_CONST               7 (0)
+            544 CALL                     1
+            552 POP_TOP
+
+ 35         554 LOAD_GLOBAL             41 (NULL + QWidget)
+            564 LOAD_FAST                0 (self)
+            566 CALL                     1
+            574 STORE_FAST               3 (banner)
+
+ 36         576 LOAD_FAST                3 (banner)
+            578 LOAD_ATTR               31 (NULL|self + setObjectName)
+            598 LOAD_CONST               8 ('DemoHudBar')
+            600 CALL                     1
+            608 POP_TOP
+
+ 37         610 LOAD_FAST                3 (banner)
+            612 LOAD_ATTR               43 (NULL|self + setFixedHeight)
+            632 LOAD_CONST               9 (44)
+            634 CALL                     1
+            642 POP_TOP
+
+ 38         644 LOAD_FAST                3 (banner)
+            646 LOAD_ATTR               25 (NULL|self + setAttribute)
+            666 LOAD_GLOBAL              4 (Qt)
+            676 LOAD_ATTR               26 (WidgetAttribute)
+            696 LOAD_ATTR               28 (WA_StyledBackground)
+            716 LOAD_CONST               4 (True)
+            718 CALL                     2
+            726 POP_TOP
+
+ 39         728 LOAD_FAST                3 (banner)
+            730 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+
+ 40         750 LOAD_CONST              10 ('QWidget#DemoHudBar {  background-color: rgba(14, 21, 36, 0.88);  border-bottom: 1px solid rgba(255, 255, 255, 0.12);}')
+
+ 39         752 CALL                     1
+            760 POP_TOP
+
+ 45         762 LOAD_GLOBAL             45 (NULL + QHBoxLayout)
+            772 LOAD_FAST                3 (banner)
+            774 CALL                     1
+            782 STORE_FAST               4 (b_layout)
+
+ 46         784 LOAD_FAST                4 (b_layout)
+            786 LOAD_ATTR               37 (NULL|self + setContentsMargins)
+            806 LOAD_CONST              11 (16)
+            808 LOAD_CONST               7 (0)
+            810 LOAD_CONST              12 (18)
+            812 LOAD_CONST               7 (0)
+            814 CALL                     4
+            822 POP_TOP
+
+ 47         824 LOAD_FAST                4 (b_layout)
+            826 LOAD_ATTR               39 (NULL|self + setSpacing)
+            846 LOAD_CONST              13 (12)
+            848 CALL                     1
+            856 POP_TOP
+
+ 49         858 LOAD_GLOBAL             47 (NULL + QLabel)
+            868 LOAD_CONST              14 ('● LIVE HD')
+            870 CALL                     1
+            878 LOAD_FAST                0 (self)
+            880 STORE_ATTR              24 (live_badge)
+
+ 50         890 LOAD_FAST                0 (self)
+            892 LOAD_ATTR               48 (live_badge)
+            912 LOAD_ATTR               51 (NULL|self + setAlignment)
+            932 LOAD_GLOBAL              4 (Qt)
+            942 LOAD_ATTR               52 (AlignmentFlag)
+            962 LOAD_ATTR               54 (AlignCenter)
+            982 CALL                     1
+            990 POP_TOP
+
+ 51         992 LOAD_FAST                0 (self)
+            994 LOAD_ATTR               48 (live_badge)
+           1014 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+
+ 52        1034 LOAD_CONST              15 ('color: #FF453A;background-color: rgba(255, 69, 58, 0.16);border: 1px solid rgba(255, 105, 97, 0.42);border-radius: 10px;padding: 3px 10px;font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;font-size: 11px;font-weight: 800;letter-spacing: 0.7px;')
+
+ 51        1036 CALL                     1
+           1044 POP_TOP
+
+ 63        1046 LOAD_GLOBAL             47 (NULL + QLabel)
+           1056 CALL                     0
+           1064 STORE_FAST               5 (cast_icon)
+
+ 64        1066 LOAD_FAST                5 (cast_icon)
+           1068 LOAD_ATTR               57 (NULL|self + setPixmap)
+           1088 LOAD_GLOBAL             59 (NULL + make_icon)
+           1098 LOAD_CONST              16 ('cast')
+           1100 LOAD_CONST              17 ('#38BDF8')
+           1102 LOAD_CONST              11 (16)
+           1104 CALL                     3
+           1112 LOAD_ATTR               61 (NULL|self + pixmap)
+           1132 LOAD_CONST              11 (16)
+           1134 LOAD_CONST              11 (16)
+           1136 CALL                     2
+           1144 CALL                     1
+           1152 POP_TOP
+
+ 65        1154 LOAD_FAST                5 (cast_icon)
+           1156 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+           1176 LOAD_CONST              18 ('background: transparent;')
+           1178 CALL                     1
+           1186 POP_TOP
+
+ 67        1188 LOAD_GLOBAL             47 (NULL + QLabel)
+           1198 LOAD_CONST               2 ('Демонстрация экрана учителя')
+           1200 CALL                     1
+           1208 LOAD_FAST                0 (self)
+           1210 STORE_ATTR              31 (banner_lbl)
+
+ 68        1220 LOAD_FAST                0 (self)
+           1222 LOAD_ATTR               62 (banner_lbl)
+           1242 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+
+ 69        1262 LOAD_CONST              19 ('color: #F8FAFC;font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;font-weight: 700;font-size: 13px;background: transparent;')
+
+ 68        1264 CALL                     1
+           1272 POP_TOP
+
+ 76        1274 LOAD_GLOBAL             47 (NULL + QLabel)
+           1284 LOAD_CONST              20 ('Трансляция в реальном времени')
+           1286 CALL                     1
+           1294 LOAD_FAST                0 (self)
+           1296 STORE_ATTR              32 (hint_lbl)
+
+ 77        1306 LOAD_FAST                0 (self)
+           1308 LOAD_ATTR               64 (hint_lbl)
+           1328 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+
+ 78        1348 LOAD_CONST              21 ('color: #8B9BB4;font-size: 12px;font-weight: 500;background: transparent;')
+
+ 77        1350 CALL                     1
+           1358 POP_TOP
+
+ 84        1360 LOAD_FAST                4 (b_layout)
+           1362 LOAD_ATTR               67 (NULL|self + addWidget)
+           1382 LOAD_FAST                0 (self)
+           1384 LOAD_ATTR               48 (live_badge)
+           1404 CALL                     1
+           1412 POP_TOP
+
+ 85        1414 LOAD_FAST                4 (b_layout)
+           1416 LOAD_ATTR               67 (NULL|self + addWidget)
+           1436 LOAD_FAST                5 (cast_icon)
+           1438 CALL                     1
+           1446 POP_TOP
+
+ 86        1448 LOAD_FAST                4 (b_layout)
+           1450 LOAD_ATTR               67 (NULL|self + addWidget)
+           1470 LOAD_FAST                0 (self)
+           1472 LOAD_ATTR               62 (banner_lbl)
+           1492 CALL                     1
+           1500 POP_TOP
+
+ 87        1502 LOAD_FAST                4 (b_layout)
+           1504 LOAD_ATTR               69 (NULL|self + addStretch)
+           1524 CALL                     0
+           1532 POP_TOP
+
+ 88        1534 LOAD_FAST                4 (b_layout)
+           1536 LOAD_ATTR               67 (NULL|self + addWidget)
+           1556 LOAD_FAST                0 (self)
+           1558 LOAD_ATTR               64 (hint_lbl)
+           1578 CALL                     1
+           1586 POP_TOP
+
+ 89        1588 LOAD_FAST                2 (root)
+           1590 LOAD_ATTR               67 (NULL|self + addWidget)
+           1610 LOAD_FAST                3 (banner)
+           1612 CALL                     1
+           1620 POP_TOP
+
+ 92        1622 LOAD_GLOBAL             47 (NULL + QLabel)
+           1632 LOAD_CONST              22 ('Подключение к трансляции экрана учителя...')
+           1634 CALL                     1
+           1642 LOAD_FAST                0 (self)
+           1644 STORE_ATTR              35 (screen_lbl)
+
+ 93        1654 LOAD_FAST                0 (self)
+           1656 LOAD_ATTR               70 (screen_lbl)
+           1676 LOAD_ATTR               51 (NULL|self + setAlignment)
+           1696 LOAD_GLOBAL              4 (Qt)
+           1706 LOAD_ATTR               52 (AlignmentFlag)
+           1726 LOAD_ATTR               54 (AlignCenter)
+           1746 CALL                     1
+           1754 POP_TOP
+
+ 94        1756 LOAD_FAST                0 (self)
+           1758 LOAD_ATTR               70 (screen_lbl)
+           1778 LOAD_ATTR               73 (NULL|self + setSizePolicy)
+           1798 LOAD_GLOBAL             74 (QSizePolicy)
+           1808 LOAD_ATTR               76 (Policy)
+           1828 LOAD_ATTR               78 (Expanding)
+           1848 LOAD_GLOBAL             74 (QSizePolicy)
+           1858 LOAD_ATTR               76 (Policy)
+           1878 LOAD_ATTR               78 (Expanding)
+           1898 CALL                     2
+           1906 POP_TOP
+
+ 95        1908 LOAD_FAST                0 (self)
+           1910 LOAD_ATTR               70 (screen_lbl)
+           1930 LOAD_ATTR               33 (NULL|self + setStyleSheet)
+
+ 96        1950 LOAD_CONST              23 ('color: #8B9BB4;font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;font-size: 15px;font-weight: 500;background-color: #050811;')
+
+ 95        1952 CALL                     1
+           1960 POP_TOP
+
+102        1962 LOAD_FAST                2 (root)
+           1964 LOAD_ATTR               67 (NULL|self + addWidget)
+           1984 LOAD_FAST                0 (self)
+           1986 LOAD_ATTR               70 (screen_lbl)
+           2006 LOAD_CONST              24 (1)
+           2008 KW_NAMES                25 (('stretch',))
+           2010 CALL                     2
+           2018 POP_TOP
+           2020 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent, file "student_app\ui\demo_overlay.py", line 104>:
+104           0 RESUME                   0
+
+105           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+106          24 LOAD_FAST                2 (painter)
+             26 LOAD_ATTR                3 (NULL|self + fillRect)
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                5 (NULL|self + rect)
+             68 CALL                     0
+             76 LOAD_GLOBAL              7 (NULL + QColor)
+             86 LOAD_CONST               1 ('#050811')
+             88 CALL                     1
+             96 CALL                     2
+            104 POP_TOP
+
+107         106 LOAD_FAST                2 (painter)
+            108 LOAD_ATTR                9 (NULL|self + end)
+            128 CALL                     0
+            136 POP_TOP
+            138 RETURN_CONST             0 (None)
+
+Disassembly of <code object set_hotkey_hint, file "student_app\ui\demo_overlay.py", line 109>:
+109           0 RESUME                   0
+
+111           2 RETURN_CONST             0 (None)
+
+Disassembly of <code object start_demo, file "student_app\ui\demo_overlay.py", line 113>:
+113           0 RESUME                   0
+
+116           2 LOAD_CONST               1 (True)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_active)
+
+117          16 LOAD_FAST                0 (self)
+             18 LOAD_ATTR                2 (banner_lbl)
+             38 LOAD_ATTR                5 (NULL|self + setText)
+             58 LOAD_FAST                1 (title)
+             60 CALL                     1
+             68 POP_TOP
+
+118          70 LOAD_FAST                0 (self)
+             72 LOAD_ATTR                6 (_last_pixmap)
+             92 POP_JUMP_IF_NOT_NONE    27 (to 148)
+
+119          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                8 (screen_lbl)
+            116 LOAD_ATTR                5 (NULL|self + setText)
+            136 LOAD_CONST               2 ('Подключение к трансляции экрана учителя...')
+            138 CALL                     1
+            146 POP_TOP
+
+120     >>  148 LOAD_GLOBAL             11 (NULL + QGuiApplication)
+            158 LOAD_ATTR               12 (primaryScreen)
+            178 CALL                     0
+            186 STORE_FAST               3 (primary)
+
+121         188 LOAD_FAST                2 (fullscreen)
+            190 POP_JUMP_IF_FALSE       50 (to 292)
+            192 LOAD_FAST                3 (primary)
+            194 POP_JUMP_IF_NONE        48 (to 292)
+
+122         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               15 (NULL|self + setGeometry)
+            218 LOAD_FAST                3 (primary)
+            220 LOAD_ATTR               17 (NULL|self + geometry)
+            240 CALL                     0
+            248 CALL                     1
+            256 POP_TOP
+
+123         258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR               19 (NULL|self + showFullScreen)
+            280 CALL                     0
+            288 POP_TOP
+            290 JUMP_FORWARD            34 (to 360)
+
+125     >>  292 LOAD_FAST                0 (self)
+            294 LOAD_ATTR               21 (NULL|self + resize)
+            314 LOAD_CONST               3 (1100)
+            316 LOAD_CONST               4 (680)
+            318 CALL                     2
+            326 POP_TOP
+
+126         328 LOAD_FAST                0 (self)
+            330 LOAD_ATTR               23 (NULL|self + show)
+            350 CALL                     0
+            358 POP_TOP
+
+127     >>  360 LOAD_FAST                0 (self)
+            362 LOAD_ATTR               25 (NULL|self + raise_)
+            382 CALL                     0
+            390 POP_TOP
+
+128         392 LOAD_FAST                0 (self)
+            394 LOAD_ATTR               27 (NULL|self + activateWindow)
+            414 CALL                     0
+            422 POP_TOP
+            424 RETURN_CONST             0 (None)
+
+Disassembly of <code object stop_demo, file "student_app\ui\demo_overlay.py", line 130>:
+130           0 RESUME                   0
+
+131           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_active)
+
+132          16 LOAD_CONST               0 (None)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_last_pixmap)
+
+133          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                4 (screen_lbl)
+             52 LOAD_ATTR                7 (NULL|self + clear)
+             72 CALL                     0
+             80 POP_TOP
+
+134          82 LOAD_FAST                0 (self)
+             84 LOAD_ATTR                9 (NULL|self + hide)
+            104 CALL                     0
+            112 POP_TOP
+            114 RETURN_CONST             0 (None)
+
+Disassembly of <code object update_frame, file "student_app\ui\demo_overlay.py", line 136>:
+136           0 RESUME                   0
+
+137           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_active)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+138          26 RETURN_CONST             0 (None)
+
+139     >>   28 LOAD_GLOBAL              3 (NULL + QPixmap)
+             38 CALL                     0
+             46 STORE_FAST               2 (pm)
+
+140          48 LOAD_FAST                2 (pm)
+             50 LOAD_ATTR                5 (NULL|self + loadFromData)
+             70 LOAD_FAST                1 (jpeg_bytes)
+             72 LOAD_CONST               1 ('JPG')
+             74 CALL                     2
+             82 POP_JUMP_IF_FALSE       24 (to 132)
+
+141          84 LOAD_FAST                2 (pm)
+             86 LOAD_FAST                0 (self)
+             88 STORE_ATTR               3 (_last_pixmap)
+
+142          98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                9 (NULL|self + _render_scaled)
+            120 CALL                     0
+            128 POP_TOP
+            130 RETURN_CONST             0 (None)
+
+140     >>  132 RETURN_CONST             0 (None)
+
+Disassembly of <code object resizeEvent, file "student_app\ui\demo_overlay.py", line 144>:
+              0 COPY_FREE_VARS           1
+
+144           2 RESUME                   0
+
+145           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + resizeEvent)
+             22 LOAD_FAST                1 (event)
+             24 CALL                     1
+             32 POP_TOP
+
+146          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + _render_scaled)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             0 (None)
+
+Disassembly of <code object _render_scaled, file "student_app\ui\demo_overlay.py", line 148>:
+148           0 RESUME                   0
+
+149           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_last_pixmap)
+             24 POP_JUMP_IF_NONE        26 (to 78)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                0 (_last_pixmap)
+             48 LOAD_ATTR                3 (NULL|self + isNull)
+             68 CALL                     0
+             76 POP_JUMP_IF_FALSE        1 (to 80)
+
+150     >>   78 RETURN_CONST             0 (None)
+
+151     >>   80 LOAD_FAST                0 (self)
+             82 LOAD_ATTR                0 (_last_pixmap)
+            102 LOAD_ATTR                5 (NULL|self + scaled)
+
+152         122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                6 (screen_lbl)
+            144 LOAD_ATTR                9 (NULL|self + size)
+            164 CALL                     0
+
+153         172 LOAD_GLOBAL             10 (Qt)
+            182 LOAD_ATTR               12 (AspectRatioMode)
+            202 LOAD_ATTR               14 (KeepAspectRatio)
+
+154         222 LOAD_GLOBAL             10 (Qt)
+            232 LOAD_ATTR               16 (TransformationMode)
+            252 LOAD_ATTR               18 (SmoothTransformation)
+
+151         272 CALL                     3
+            280 STORE_FAST               1 (scaled)
+
+156         282 LOAD_FAST                0 (self)
+            284 LOAD_ATTR                6 (screen_lbl)
+            304 LOAD_ATTR               21 (NULL|self + setPixmap)
+            324 LOAD_FAST                1 (scaled)
+            326 CALL                     1
+            334 POP_TOP
+            336 RETURN_CONST             0 (None)
+
+Disassembly of <code object closeEvent, file "student_app\ui\demo_overlay.py", line 158>:
+              0 COPY_FREE_VARS           1
+
+158           2 RESUME                   0
+
+159           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_active)
+             26 POP_JUMP_IF_FALSE       17 (to 62)
+
+160          28 LOAD_FAST                1 (event)
+             30 LOAD_ATTR                3 (NULL|self + ignore)
+             50 CALL                     0
+             58 POP_TOP
+
+161          60 RETURN_CONST             0 (None)
+
+162     >>   62 LOAD_GLOBAL              4 (super)
+             72 LOAD_DEREF               2 (__class__)
+             74 LOAD_FAST                0 (self)
+             76 LOAD_SUPER_ATTR         13 (NULL|self + closeEvent)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+Disassembly of <code object keyPressEvent, file "student_app\ui\demo_overlay.py", line 164>:
+              0 COPY_FREE_VARS           1
+
+164           2 RESUME                   0
+
+165           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_active)
+             26 POP_JUMP_IF_FALSE       17 (to 62)
+
+166          28 LOAD_FAST                1 (event)
+             30 LOAD_ATTR                3 (NULL|self + accept)
+             50 CALL                     0
+             58 POP_TOP
+
+167          60 RETURN_CONST             0 (None)
+
+168     >>   62 LOAD_GLOBAL              4 (super)
+             72 LOAD_DEREF               2 (__class__)
+             74 LOAD_FAST                0 (self)
+             76 LOAD_SUPER_ATTR         13 (NULL|self + keyPressEvent)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
