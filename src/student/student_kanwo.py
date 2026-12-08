@@ -1,5 +1,7 @@
 """Accept only named classroom controls from the existing paired console."""
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import ContextVar
 import ctypes
 from ctypes import wintypes
 import ipaddress
@@ -31,6 +33,123 @@ _student_theme.make_app_icon = _kanwo_icon
 
 
 _original_pack_screen_frame = _student_client.pack_screen_frame
+_base_capture_jpeg = _student_client.capture_screen_jpeg
+
+
+# The packaged control handler caps its legacy _screen_fps field at 25. Keep the
+# negotiated LIVE rate on this paired connection; thumbnail timing still uses that field.
+_live_connection = ContextVar("oracle_live_connection", default=None)
+_original_screen_reader = _student_client.read_frame
+
+
+async def _read_live_settings(*args, **kwargs):
+    kind, body = await _original_screen_reader(*args, **kwargs)
+    if kind == MessageType.SCREEN_CONTROL:
+        client = _live_connection.get()
+        if client is not None:
+            ctrl = _student_client.decode_json(body)
+            if ctrl.get("mode") == int(ScreenMode.LIVE):
+                client.oracle_live_rate = min(30.0, max(.2, float(ctrl.get("fps", 1.0))))
+    return kind, body
+
+
+_student_client.read_frame = _read_live_settings
+
+
+def _live_settings(client):
+    return (client._screen_monitor, client._screen_width, client._screen_quality,
+            getattr(client, "oracle_live_rate", client._screen_fps))
+
+
+async def _stream_live(client, writer, write_lock):
+    loop = asyncio.get_running_loop()
+    settings = _live_settings(client)
+    monitor, width, quality, rate = settings
+    latest = asyncio.Queue(maxsize=1)
+    capture = OracleScreenGrabber()
+    worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="OracleLive")
+
+    def active():
+        return client._running and client._screen_mode == ScreenMode.LIVE and _live_settings(client) == settings
+
+    async def produce():
+        while active():
+            start = loop.time()
+            try:
+                shot = await loop.run_in_executor(worker, capture.grab, monitor)
+                sample = (shot.size, shot)
+            except Exception as exc:
+                _student_client.logger.debug("Live capture fallback: %s", exc)
+                await loop.run_in_executor(worker, capture.close)
+                w, h, jpeg = await loop.run_in_executor(worker, _base_capture_jpeg, width, quality, monitor)
+                sample = ((w, h), jpeg)
+            if latest.full():
+                latest.get_nowait()
+            latest.put_nowait(sample)
+            delay = start + 1 / rate - loop.time()
+            if delay > 0:
+                try:
+                    await asyncio.wait_for(client._screen_event.wait(), delay)
+                except TimeoutError:
+                    pass
+                client._screen_event.clear()
+
+    async def consume():
+        while active():
+            (w, h), shot = await latest.get()
+            jpeg = shot if isinstance(shot, bytes) else await asyncio.to_thread(_encode_oracle_screen, shot, width, quality)
+            async with write_lock:
+                if not active():
+                    return
+                frame = _pack_screen_frame(w, h, ScreenMode.LIVE, _tag_capture_monitor(jpeg, monitor))
+                await _student_client.send_raw(writer, MessageType.SCREEN_FRAME, frame)
+
+    tasks = (asyncio.create_task(produce()), asyncio.create_task(consume()))
+    try:
+        done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        for task in done:
+            task.result()
+    finally:
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        worker.submit(capture.close)
+        worker.shutdown(wait=False)
+
+
+async def _stream_with_monitor(client, writer, write_lock):
+    loop = asyncio.get_running_loop()
+    while client._running:
+        mode = client._screen_mode
+        client._screen_event.clear()
+        if mode == ScreenMode.OFF:
+            await client._screen_event.wait()
+            continue
+        try:
+            if mode == ScreenMode.LIVE:
+                await _stream_live(client, writer, write_lock)
+                continue
+            start = loop.time()
+            monitor = client._screen_monitor
+            w, h, jpeg = await asyncio.to_thread(_base_capture_jpeg, client._screen_width, client._screen_quality, monitor)
+            async with write_lock:
+                if mode != client._screen_mode or monitor != client._screen_monitor:
+                    continue
+                await _student_client.send_raw(writer, MessageType.SCREEN_FRAME, _pack_screen_frame(w, h, mode, jpeg))
+            delay = start + 1 / max(.2, client._screen_fps) - loop.time()
+        except Exception as exc:
+            if writer.is_closing():
+                return
+            _student_client.logger.debug("Screen capture failed: %s", exc)
+            delay = 1.5
+        if delay > 0:
+            try:
+                await asyncio.wait_for(client._screen_event.wait(), delay)
+            except TimeoutError:
+                pass
+
+
+StudentClient._screen_stream_loop = _stream_with_monitor
 
 
 def _pack_screen_frame(width, height, mode, jpeg):
@@ -69,10 +188,12 @@ async def _pointer_connection(client, *args, **kwargs):
     global _student_pointer
     overlay = StudentPointer()
     _student_pointer = overlay
+    token = _live_connection.set(client)
     try:
         client.oracle_sticker.render()
         return await _original_connect_and_serve(client, *args, **kwargs)
     finally:
+        _live_connection.reset(token)
         if _student_pointer is overlay:
             _student_pointer = None
         overlay.stop()
@@ -186,6 +307,27 @@ _original_dispatch = CommandRouter.dispatch
 _original_request = StudentClient._handle_cmd_request
 
 
+async def _view_cursor_sample(client, params):
+    monitor = params.get("monitor")
+    if type(monitor) is not int or monitor < 0:
+        return {"ok": False, "error": "Некорректный монитор."}
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + .4
+    cache = getattr(client, "_oracle_cursor_rect", None)
+    if not cache or cache[0] != monitor or loop.time() >= cache[1]:
+        # Use the same physical-pixel rectangle as the capture backend, including monitor 0.
+        rect = get_monitor_rect(monitor)
+        client._oracle_cursor_rect = monitor, loop.time() + .5, rect
+    else:
+        rect = cache[2]
+    while True:
+        active = client._screen_mode == ScreenMode.LIVE and client._screen_monitor == monitor
+        point = _cursor_in_rect(_system_cursor(), rect) if active else None
+        if not active or point != params.get("previous") or loop.time() >= deadline:
+            return {"ok": True, "data": {"monitor": monitor, "point": point}}
+        await asyncio.sleep(1 / 30)
+
+
 _LEGACY_STARTUP_BACKUP = "ClassroomStudent (1) — ярлык.lnk.before-oracle.bak"
 _STARTUP_ARCHIVE = _UPDATE_HOME / "StartupBackups"
 
@@ -280,11 +422,13 @@ def _private_teacher(writer):
 @wraps(_original_request)
 async def _kanwo_request(client, writer, write_lock, req):
     action = str(req.get("command", "")).strip().upper()
-    if action in ("ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, *_STICKER_COMMANDS):
+    if action in (_CURSOR_SAMPLE, "ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, *_STICKER_COMMANDS):
         params = req.get("params")
         params = params if isinstance(params, dict) else {}
         if not _private_teacher(writer):
             reply = _update_error("Действие доступно из локальной сети кабинета.")
+        elif action == _CURSOR_SAMPLE:
+            reply = await _view_cursor_sample(client, params)
         elif action == "ORACLE_STARTUP_STATUS":
             if req.get("params", {}) != {}:
                 reply = _update_error("Проверка автозагрузки не принимает параметры.")

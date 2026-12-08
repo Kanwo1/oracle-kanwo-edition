@@ -117,7 +117,7 @@ async def _check_smooth_stream(folder):
     window._open_remote_for(front.client_id)
     dialog = window.remote_dialogs[front.client_id]
     settings = await front.writer.settings()
-    assert (settings["width"], settings["quality"], settings["fps"], settings["monitor"]) == (1920, 88, 12, 2)
+    assert (settings["width"], settings["quality"], settings["fps"], settings["monitor"]) == (1920, 88, 30, 2)
     for peer in sessions[1:]:
         assert (await peer.writer.settings())["fps"] == .5
 
@@ -191,7 +191,7 @@ async def _check_preview_quality(window, report):
     assert clients["10"].screen_mode == ScreenMode.LIVE
     assert clients["1"].screen_mode == ScreenMode.OFF
     assert '"thumb_width": 800' in window.config_path.read_text(encoding="utf-8")
-    assert any(width == 1280 and fps == 25 for _, width, _, fps in QUALITY_PRESETS)
+    assert any(width == 1280 and fps == 30 for _, width, _, fps in QUALITY_PRESETS)
     window._select_client("3")
     window.resize(1422, 892)
     window.show()
@@ -247,6 +247,19 @@ def _check_remote_canvas(app):
         assert not canvas._source_pixmap.isNull()
     canvas.update_frame(jpeg)
     assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
+    for cursor_id in (32512, 32513, 32649):
+        image, _, _ = _student_cursor_icon(cursor_id)
+        assert not image.isNull()
+    canvas.set_student_point([32513, 32768, 32768])
+    canvas._cursor_monitor = 2
+    canvas.update_frame(_tag_capture_monitor(jpeg, 1))
+    assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
+    canvas.update_frame(_tag_capture_monitor(jpeg, 2))
+    assert canvas.cursor().shape() == Qt.CursorShape.BlankCursor
+    overlay = canvas.grab().toImage()
+    canvas.set_student_point(None)
+    assert overlay != canvas.grab().toImage()
+    assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
     canvas.set_control_enabled(False)
     received = len(messages)
     QApplication.sendEvent(canvas, QKeyEvent(event_type.KeyPress, key.Key_A, modifiers.NoModifier, "a"))
@@ -267,6 +280,8 @@ async def _check_teacher_pointer(window):
 
     async def check_version(client_id, command, params, timeout):
         assert client_id == "3"
+        if command == _CURSOR_SAMPLE:
+            return {"ok": True, "data": {"monitor": params["monitor"], "point": [32513, 20000, 30000]}}
         if command == _MODE_NOTICE:
             notices.append((params["mode"], params["monitor"]))
             return {"ok": True}
@@ -307,6 +322,18 @@ async def _check_teacher_pointer(window):
 
     window.server.send_command = check_version
     try:
+        view = pointer.student_cursor
+        assert view.monitor is None
+        dialog.show()
+        assert view.monitor == 2 and view.timer.isActive()
+        assert not dialog.control_btn.isChecked() and not pointer.button.isChecked()
+        dialog.canvas._frame_monitor = 2
+        view.poll()
+        await view.request
+        assert dialog.canvas._student_point == [32513, 20000, 30000]
+        dialog.hide()
+        assert view.monitor is None and not view.timer.isActive() and dialog.canvas._student_point is None
+        dialog.show()
         pointer.button.setChecked(True)
         await pointer._check
         assert not pointer.button.isChecked() and not pointer._active
@@ -317,6 +344,8 @@ async def _check_teacher_pointer(window):
         assert not dialog.control_btn.isChecked() and not dialog.canvas._control_enabled
         await pointer._check
         assert pointer._active
+        await view._receive(view.monitor, view.generation)
+        assert dialog.canvas._student_point == [32513, 20000, 30000]
         hand = dialog.canvas.cursor()
         assert not hand.pixmap().isNull() and hand.hotSpot() == _HAND_TIP.toPoint()
         await asyncio.sleep(0)
@@ -579,6 +608,160 @@ async def _check_controls(window):
     assert not panel.findChildren(QTabWidget)
     assert len(panel.buttons) == 6
     await panel.execute("GET_SYSTEM_INFO", "Информация о ПК", [("3", "3")])
+
+
+async def _measure_view_modes(server, cid, folder):
+    import zlib
+    from PySide6.QtCore import QObject
+    app = QApplication.instance() or QApplication(["Local viewer test"])
+    server.attention_button = QPushButton()
+    session = server.clients[cid]
+    monitor = next((e["index"] for e in session.monitors if (e["width"],e["height"]) == (1920,1080)),
+                   session.monitors[0]["index"])
+    dialog = RemoteControlDialog(server, session, None)
+    dialog.resize(1280,850)
+    dialog.show()
+    dialog.monitor_combo.setCurrentIndex(dialog.monitor_combo.findData(monitor))
+    class Paints(QObject):
+        current = None
+        last = None
+        def eventFilter(self, _, event):
+            if event.type() == QEvent.Type.Paint and self.current is not None and self.current != self.last:
+                self.stamps.append(monotonic())
+                self.last = self.current
+            return False
+    paints = Paints(dialog.canvas)
+    paints.stamps = []
+    dialog.canvas.installEventFilter(paints)
+    def frame(pc, w, h, mode, jpeg):
+        if pc == cid and mode == ScreenMode.LIVE and _capture_monitor(jpeg) == monitor:
+            paints.current = zlib.crc32(jpeg)
+            dialog.on_frame(jpeg)
+    server.on_screen_frame = LatestScreenFrames(server, frame).offer
+    rows = []
+    pointer = dialog.teacher_pointer
+    try:
+        for mode in ("view","pointer","control"):
+            if mode == "pointer":
+                pointer.button.setChecked(True)
+                await pointer._check
+            if mode == "control":
+                dialog.control_btn.setChecked(True)
+            assert pointer._active == (mode == "pointer") and dialog.canvas._control_enabled == (mode == "control")
+            end = monotonic() + 5.5
+            while monotonic()<end:
+                app.processEvents()
+                await asyncio.sleep(.003)
+            stamps = [v for v in paints.stamps if end-4 <= v <= end]
+            assert len(stamps) > 5 and not dialog.canvas._source_pixmap.isNull(), (mode,len(stamps))
+            pm = dialog.canvas._source_pixmap
+            rate = (len(stamps)-1)/(stamps[-1]-stamps[0])
+            rows.append(f"{mode} {pm.width()}x{pm.height()} {rate:.2f} fps ({len(stamps)} distinct paints)")
+        (folder/"mode-rates.txt").write_text("\n".join(rows))
+    finally:
+        dialog.close()
+        await asyncio.sleep(.1)
+
+
+async def _check_cursor_connection(folder):
+    from shared.config import StudentConfig, save_config
+    config = TeacherConfig(classroom_id="CursorQA", class_secret=secrets.token_hex(16),
+                           bind_host="127.0.0.1", tcp_port=0, discovery_enabled=False)
+    server = TeacherServer(config, folder / "test-server")
+    await server.start()
+    try:
+        profile = folder / "test-client"
+        path = profile / "student" / "config.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        save_config(path, StudentConfig(initialized=True, admin_password_hash="qa-only",
+                    classroom_id=config.classroom_id, class_secret=config.class_secret,
+                    discovery_enabled=False, manual_host="127.0.0.1", manual_port=server.bound_port,
+                    pinned_fingerprint=server.cert_fingerprint, display_name="CursorQA"))
+        env = {k:v for k,v in os.environ.items() if not k.startswith("_PYI_")}
+        env.update(CLASSROOM_DATA_DIR=str(profile), PYINSTALLER_RESET_ENVIRONMENT="1", QT_QPA_PLATFORM="offscreen")
+        argv = [str(Path(sys.executable).with_name("OracleStudent.exe")), "--cursor-test-client"]
+        if "--measure-modes" in sys.argv:
+            argv.append("--mode-pattern")
+            env["QT_QPA_PLATFORM"] = "windows"
+        child = subprocess.Popen(argv,
+                                 env=env, creationflags=subprocess.CREATE_NO_WINDOW)
+        try:
+            for _ in range(100):
+                if server.clients:
+                    break
+                await asyncio.sleep(.1)
+            cid, = server.clients
+            seen = asyncio.Event()
+            def frame(client_id, w, h, mode, jpeg):
+                if client_id == cid and mode == ScreenMode.LIVE and _capture_monitor(jpeg) == 0:
+                    seen.set()
+            server.on_screen_frame = frame
+            await server.set_screen_mode(cid, ScreenMode.LIVE, fps=1, width=640, quality=72, monitor=0)
+            async def read(monitor):
+                r = await server.send_command(cid, _CURSOR_SAMPLE, {"monitor": monitor, "previous": False}, timeout=3)
+                assert r["ok"] and r["data"]["monitor"] == monitor, r
+                return r["data"]["point"]
+            point = await read(0)
+            assert point and point[0] in _WINDOWS_CURSORS and all(0 <= v <= 65535 for v in point[1:]), point
+            await asyncio.wait_for(seen.wait(), 5)
+            assert await read(1) is None
+            if "--measure-modes" in sys.argv:
+                await _measure_view_modes(server, cid, folder)
+            if "--measure-live" in sys.argv:
+                # Exercise the actual JPEG capture, TLS connection, decoder and Qt canvas.
+                app = QApplication.instance() or QApplication(["Stream test"])
+                canvas = RemoteScreenCanvas(lambda _: None)
+                canvas.resize(1280, 720)
+                canvas.show()
+                canvas._cursor_monitor = 1
+                timestamps = []
+                def present(client_id, w, h, mode, jpeg):
+                    if client_id == cid and mode == ScreenMode.LIVE and _capture_monitor(jpeg) == 1:
+                        canvas.update_frame(jpeg)
+                        timestamps.append(monotonic())
+                server.on_screen_frame = present
+                _, width, quality, fps = next(p for p in QUALITY_PRESETS if p[1] == 1920)
+                await server.set_screen_mode(cid, ScreenMode.LIVE, fps=fps, width=width, quality=quality, monitor=1)
+                async def sample():
+                    previous = None
+                    while True:
+                        r = await server.send_command(cid, _CURSOR_SAMPLE, {"monitor":1,"previous":previous}, timeout=2)
+                        previous = r["data"]["point"]
+                        canvas.set_student_point(previous)
+                        await asyncio.sleep(.033)
+                sampler = asyncio.create_task(sample())
+                try:
+                    end = monotonic() + 5.0
+                    while monotonic() < end:
+                        app.processEvents()
+                        await asyncio.sleep(.005)
+                    stable = [t for t in timestamps if t > end - 4]
+                    assert len(stable) >= 3
+                    measured = (len(stable) - 1) / (stable[-1] - stable[0])
+                    (folder / "fps.txt").write_text(f"HD 88%, target {fps}, received and decoded {measured:.1f} fps")
+                finally:
+                    sampler.cancel()
+                    await asyncio.gather(sampler, return_exceptions=True)
+                    canvas.close()
+            await server.set_screen_mode(cid, ScreenMode.THUMB, fps=1, width=320, quality=72, monitor=0)
+            assert await read(0) is None
+        finally:
+            await server.stop()
+            await asyncio.to_thread(child.wait, 20)
+    finally:
+        if server.clients:
+            await server.stop()
+
+
+if "--oracle-cursor-check" in sys.argv:
+    report = Path(sys.argv[-1])
+    try:
+        asyncio.run(_check_cursor_connection(report.parent))
+        report.write_text("PASS: cursor coordinates and shape over a paired localhost connection, wrong monitor and thumbnail hidden")
+    except Exception:
+        report.write_text(traceback.format_exc(), encoding="utf-8")
+        raise SystemExit(1)
+    raise SystemExit(0)
 
 
 if "--oracle-update-check" in sys.argv:

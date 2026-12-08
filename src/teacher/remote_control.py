@@ -2,7 +2,8 @@
 from functools import wraps
 from time import monotonic
 
-from PySide6.QtCore import QEvent, Qt, QTimer
+from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, QTimer
+from PySide6.QtGui import QColor, QImage, QPainter, QPen, QPolygonF, QRegion
 from teacher_app.ui import remote_view as _remote_view
 
 
@@ -24,10 +25,73 @@ _WINDOWS_CURSORS = {
 }
 
 
+@cache
+def _student_cursor_icon(shape):
+    # Monochrome Windows cursors can be XOR masks. Use contrast-safe glyphs on any background.
+    image = QImage(32, 32, QImage.Format.Format_ARGB32_Premultiplied)
+    image.fill(Qt.GlobalColor.transparent)
+    p = QPainter(image)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    ink, paper = QColor("#182528"), QColor("#ffffff")
+    center = (16, 16)
+
+    def lines(segments):
+        for color, width in ((paper, 4.5), (ink, 2)):
+            p.setPen(QPen(color, width, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            for x1, y1, x2, y2 in segments:
+                p.drawLine(x1, y1, x2, y2)
+
+    def polygon(points):
+        p.setPen(QPen(paper, 1.8))
+        p.setBrush(ink)
+        p.drawPolygon(QPolygonF([QPointF(x, y) for x, y in points]))
+
+    if shape == 32513:
+        lines([(16,5,16,27),(12,5,20,5),(12,27,20,27)])
+    elif shape == 32515:
+        lines([(16,4,16,28),(4,16,28,16)])
+    elif shape == 32649:
+        center = (11, 3)
+        polygon([(11,3),(14,3),(14,13),(17,11),(20,13),(23,13),(26,16),
+                 (25,23),(21,29),(12,29),(5,18),(5,15),(8,15),(11,19)])
+    elif shape in (32642, 32643, 32644, 32645, 32646, 32516):
+        p.translate(16, 16)
+        p.rotate({32642:45, 32643:-45, 32645:90, 32516:-90}.get(shape, 0))
+        arrows = [(-12,0,12,0),(12,0,7,-5),(12,0,7,5)]
+        if shape != 32516:
+            arrows += [(-12,0,-7,-5),(-12,0,-7,5)]
+        if shape == 32646:
+            arrows += [(y1,x1,y2,x2) for x1,y1,x2,y2 in arrows]
+        lines(arrows)
+    elif shape == 32648:
+        for color, width in ((paper, 5), (ink, 2)):
+            p.setPen(QPen(color, width))
+            p.drawEllipse(QRectF(5,5,22,22))
+            p.drawLine(8,8,24,24)
+    else:
+        if shape != 32514:
+            center = (3, 3)
+            polygon([(3,3),(3,25),(9,20),(14,29),(18,27),(13,18),(23,18)])
+        if shape in (32514, 32650):
+            box = QRectF(7,7,18,18) if shape == 32514 else QRectF(17,3,11,11)
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.setPen(QPen(paper, 4))
+            p.drawEllipse(box)
+            p.setPen(QPen(QColor("#267c86"), 2.5))
+            p.drawArc(box, 0, 270 * 16)
+        elif shape == 32651:
+            p.setPen(ink)
+            p.drawText(20, 13, "?")
+    p.end()
+    return image, *center
+
+
 class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
     def __init__(self, on_input, parent=None):
         self._pressed_keys = {}
         self._remote_cursor = Qt.CursorShape.ArrowCursor
+        self._student_point = None
+        self._cursor_monitor = self._frame_monitor = None
         super().__init__(on_input, parent)
 
     def event(self, event):
@@ -72,22 +136,73 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
             self._release_keys()
         super().set_control_enabled(enabled)
         if enabled:
-            self.setCursor(self._remote_cursor)
+            self._set_control_cursor()
+
+    def _set_control_cursor(self):
+        visible = self._student_point and self._cursor_monitor is not None and self._cursor_monitor == self._frame_monitor
+        self.setCursor(Qt.CursorShape.BlankCursor if visible else self._remote_cursor)
+
+    def set_student_point(self, point):
+        if self._student_point != point:
+            old = self._student_point
+            self._student_point = point
+            if self._control_enabled and bool(old) != bool(point):
+                self._set_control_cursor()
+            # Two small repaint regions even when the cursor jumps across an HD frame.
+            if self._cursor_monitor is not None and self._cursor_monitor == self._frame_monitor:
+                region = QRegion()
+                for sample in (old, point):
+                    if sample:
+                        tip = self._cursor_tip(sample)
+                        region |= QRegion(QRectF(tip.x() - 30, tip.y() - 30, 60, 60).toAlignedRect())
+                self.update(region)
+
+    def _cursor_tip(self, point):
+        rect = self._image_rect
+        return QPointF(rect.left() + point[1] * (rect.width() - 1) / _CURSOR_SCALE,
+                       rect.top() + point[2] * (rect.height() - 1) / _CURSOR_SCALE)
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        rect = self._image_rect
+        if (not self._student_point or rect.isEmpty() or self._cursor_monitor is None
+                or self._cursor_monitor != self._frame_monitor):
+            return
+        shape = self._student_point[0]
+        tip = self._cursor_tip(self._student_point)
+        painter = QPainter(self)
+        try:
+            painter.setClipRect(rect)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(QPen(QColor("#19877f"), 1.5))
+            painter.setBrush(QColor(160, 247, 232, 165))
+            painter.drawEllipse(tip, 6, 6)
+            image, x, y = _student_cursor_icon(shape)
+            if not image.isNull():
+                scale = 28 / max(image.width(), image.height())
+                target = QRectF(tip.x() - x * scale, tip.y() - y * scale,
+                                image.width() * scale, image.height() * scale)
+                painter.drawImage(target, image)
+        finally:
+            painter.end()
 
     def update_frame(self, jpeg):
+        monitor = _capture_monitor(jpeg)
+        changed = monitor != self._frame_monitor
+        self._frame_monitor = monitor
         shape = _WINDOWS_CURSORS.get(frame_cursor_id(jpeg), Qt.CursorShape.ArrowCursor)
-        if shape != self._remote_cursor:
+        if shape != self._remote_cursor or changed:
             self._remote_cursor = shape
             if self._control_enabled:
-                self.setCursor(shape)
+                self._set_control_cursor()
         super().update_frame(jpeg)
 
 
 _remote_view.RemoteScreenCanvas = OracleRemoteCanvas
 _remote_view.QUALITY_PRESETS = (
-    *(preset for preset in _remote_view.QUALITY_PRESETS if preset[1] == 1920),
-    ("Плавно (720p, до 25 к/с)", 1280, 75, 25.0),
-    *(preset for preset in _remote_view.QUALITY_PRESETS if preset[1] not in (1920, 1280)),
+    ("HD Чёткое (1080p, 88%)", 1920, 88, 30.0),
+    ("Плавно (720p, до 30 к/с)", 1280, 75, 30.0),
+    *((name, width, quality, 30.0) for name, width, quality, _ in _remote_view.QUALITY_PRESETS if width not in (1920, 1280)),
 )
 
 
@@ -121,7 +236,7 @@ def _init_stream_meter(dialog, *args, **kwargs):
 def _present_stream_frame(dialog, jpeg):
     _original_stream_frame(dialog, jpeg)
     if not dialog._stream_meter.isActive():
-        dialog._stream_frames = 0
+        dialog._stream_frames = 1
         dialog._stream_since = monotonic()
         dialog._stream_meter.start()
     else:

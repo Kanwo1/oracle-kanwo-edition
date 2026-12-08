@@ -77,16 +77,16 @@ if __name__ == "__main__":
         "src/shared/pointer_protocol", "src/shared/pointer_hand", "src/teacher/teacher_sticker",
         "src/teacher/teacher_pointer", "src/teacher/oracle_ui", "src/shared/update_protocol",
         "src/shared/wallpaper_protocol", "src/teacher/teacher_update", "src/teacher/teacher_kanwo",
-        "src/teacher/control_panel", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
+        "src/shared/screen_grab", "src/teacher/control_panel", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
     ]
     student = [
         "src/shared/remote_cursor", "src/shared/pointer_protocol", "src/shared/pointer_hand",
         "src/student/student_pointer", "src/shared/update_protocol", "src/student/student_update",
         "src/shared/wallpaper_protocol", "src/student/student_wallpaper", "src/student/student_sticker",
-        "src/student/student_kanwo", "src/student/student_demo",
+        "src/shared/screen_grab", "src/student/student_kanwo", "src/student/student_demo",
     ]
     if test:
-        teacher.append("tests/check_kanwo_teacher")
-        student.append("tests/check_kanwo_student")
+        teacher.extend(("tests/check_kanwo_teacher", "tests/check_demo_sender"))
+        student.extend(("tests/check_kanwo_student", "tests/check_demo_receiver"))
     build(PROJECT / "ClassroomTeacher (5).exe", folder / "OracleTeacher.exe", teacher)
     build(PROJECT / "ClassroomStudent (1).exe", folder / "OracleStudent.exe", student, release)

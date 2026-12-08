@@ -20,6 +20,7 @@ async def _check():
     startup = _startup_report()["data"]["message"]
     assert sys.executable in startup and "Автозагрузка пользователя" in startup and "Общая автозагрузка" in startup
     _check_cursor_frame()
+    await _check_view_cursor()
     assert (await router.dispatch(_POINTER_STATUS, {}))["data"]["version"] == _POINTER_VERSION
     await _check_student_pointer()
     _check_student_stickers()
@@ -76,6 +77,26 @@ def _check_cursor_frame():
         assert thumb[-1] == jpeg
     finally:
         globals()["system_cursor_id"] = current_cursor
+
+
+async def _check_view_cursor():
+    client = SimpleNamespace(_screen_mode=ScreenMode.LIVE, _screen_monitor=2)
+    sample, bounds = _system_cursor, get_monitor_rect
+    try:
+        globals()["get_monitor_rect"] = lambda _: (-1080, -300, 1080, 1920)
+        globals()["_system_cursor"] = lambda: (32513, -1, 1619)
+        async def point(monitor):
+            return (await _view_cursor_sample(client, {"monitor": monitor, "previous": False}))["data"]["point"]
+        assert await point(2) == [32513, 65535, 65535]
+        assert await point(1) is None
+        globals()["_system_cursor"] = lambda: (32512, 0, 1619)
+        assert await point(2) is None
+        globals()["_system_cursor"] = lambda: (32512, -1080, -300)
+        assert await point(2) == [32512, 0, 0]
+        client._screen_mode = ScreenMode.THUMB
+        assert await point(2) is None
+    finally:
+        globals()["_system_cursor"], globals()["get_monitor_rect"] = sample, bounds
 
 
 async def _check_student_pointer():
@@ -405,6 +426,47 @@ async def _check_demo_displays(report):
         app.processEvents()
         assert not overlay.isVisible()
     report.write_text(f"PASS: {len(screen_list)} Windows monitors, fullscreen placement, fallback, legacy source, stop")
+
+
+if "--cursor-test-client" in sys.argv:
+    _cursor_test_connect = StudentClient._connect_and_serve
+
+    async def _quit_after_cursor_test(client, *args, **kwargs):
+        if "--mode-pattern" in sys.argv:
+            from PySide6.QtGui import QPainter, QColor
+            from PySide6.QtWidgets import QWidget
+            class Motion(QWidget):
+                tick = 0
+                def paintEvent(self, event):
+                    painter = QPainter(self)
+                    painter.fillRect(self.rect(), QColor("#203a53"))
+                    for row in range(24):
+                        x = (row * 53 + self.tick * 9) % self.width()
+                        painter.fillRect(x, row * 11, 48, 9, QColor("#e6bc46"))
+            layout = list_monitors()
+            index = next((e["index"] for e in layout if (e["width"],e["height"]) == (1920,1080)), layout[0]["index"])
+            screen = _student_demo_screen(index)
+            anim = Motion(None, Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint |
+                          Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.WindowTransparentForInput |
+                          Qt.WindowType.WindowDoesNotAcceptFocus)
+            anim.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+            anim.resize(440,275)
+            anim.move(screen.geometry().topLeft())
+            def advance():
+                anim.tick += 1
+                anim.update()
+            clock = QTimer(anim)
+            clock.setInterval(12)
+            clock.timeout.connect(advance)
+            anim.show()
+            clock.start()
+        QTimer.singleShot(45000 if "--mode-pattern" in sys.argv else 17000, QCoreApplication.quit)
+        try:
+            return await _cursor_test_connect(client, *args, **kwargs)
+        finally:
+            QCoreApplication.quit()
+
+    StudentClient._connect_and_serve = _quit_after_cursor_test
 
 
 if "--demo-display-check" in sys.argv:

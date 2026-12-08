@@ -34,6 +34,84 @@ def _add_attention_button(window):
     window.server.attention_button = button
 
 
+class StudentCursorView(QObject):
+    """Keep one read-only request in flight for the currently displayed desk."""
+    def __init__(self, dialog):
+        super().__init__(dialog)
+        self.dialog = dialog
+        self.monitor = None
+        self.generation = 0
+        self.request = None
+        self.last_reply = 0
+        self.timer = QTimer(self)
+        self.timer.setInterval(33)
+        self.timer.timeout.connect(self.poll)
+        dialog.finished.connect(self.stop)
+        dialog.installEventFilter(self)
+        dialog.monitor_combo.currentIndexChanged.connect(self.sync)
+        self.sync()
+
+    def sync(self, *_):
+        monitor = self.dialog.monitor_combo.currentData()
+        visible = self.dialog.isVisible() and not self.dialog.isMinimized()
+        self.select(int(monitor) if visible and monitor is not None else None)
+
+    def eventFilter(self, watched, event):
+        if event.type() == QEvent.Type.Hide:
+            self.stop()
+        elif event.type() in (QEvent.Type.Show, QEvent.Type.WindowStateChange):
+            self.sync()
+        return False
+
+    def select(self, monitor):
+        if self.monitor == monitor:
+            return
+        self.stop()
+        if monitor is not None:
+            self.monitor = monitor
+            self.dialog.canvas._cursor_monitor = monitor
+            self.timer.start(33)
+
+    def stop(self, *_):
+        self.generation += 1
+        self.monitor = None
+        self.timer.stop()
+        self.dialog.canvas.set_student_point(None)
+        self.dialog.canvas._cursor_monitor = None
+
+    def poll(self):
+        if self.monitor is None or self.monitor != self.dialog.canvas._frame_monitor:
+            return
+        if time.monotonic() - self.last_reply > .9:
+            self.dialog.canvas.set_student_point(None)
+        if self.request is None or self.request.done():
+            self.request = asyncio.create_task(self._receive(self.monitor, self.generation))
+
+    async def _receive(self, monitor, generation):
+        previous = self.dialog.canvas._student_point
+        try:
+            reply = await self.dialog.server.send_command(
+                self.dialog.client_id, _CURSOR_SAMPLE, {"monitor": monitor, "previous": previous}, timeout=2)
+        except (OSError, TimeoutError, ConnectionError):
+            reply = {}
+        if self.generation != generation:
+            return
+        if not reply.get("ok"):
+            self.dialog.canvas.set_student_point(None)
+            # Older agents reject the query. A slower retry also covers transient disconnects.
+            self.timer.setInterval(3000)
+            return
+        self.timer.setInterval(33)
+        data = reply.get("data") or {}
+        point = data.get("point")
+        if (data.get("monitor") != monitor or not isinstance(point, list) or len(point) != 3
+                or not all(type(v) is int for v in point) or point[0] not in _WINDOWS_CURSORS
+                or not all(0 <= v <= _CURSOR_SCALE for v in point[1:])):
+            point = None
+        self.last_reply = time.monotonic()
+        self.dialog.canvas.set_student_point(point)
+
+
 class TeacherPointer(QObject):
     def __init__(self, dialog):
         super().__init__(dialog)
@@ -54,6 +132,7 @@ class TeacherPointer(QObject):
         self.timer.setInterval(40)
         self.timer.timeout.connect(self._flush)
         self._active = False
+        self.student_cursor = StudentCursorView(dialog)
         self._monitor = 1
         self._position = None
         self._drag = None
@@ -122,8 +201,10 @@ class TeacherPointer(QObject):
             self._marks.clear()
             self._paths.clear()
             self._queue(self._snapshot(time.monotonic()))
-            self.canvas.setCursor(self.canvas._remote_cursor if self.dialog.control_btn.isChecked()
-                                  else Qt.CursorShape.ArrowCursor)
+            if self.dialog.control_btn.isChecked():
+                self.canvas._set_control_cursor()
+            else:
+                self.canvas.setCursor(Qt.CursorShape.ArrowCursor)
         self.button.setText("Указка учителя")
         self.dialog._update_footer_label(self.dialog.control_btn.isChecked())
 
@@ -251,6 +332,7 @@ def _pointer_dialog_init(dialog, *args, **kwargs):
 @wraps(_original_pointer_dialog_close)
 def _pointer_dialog_close(dialog, event):
     dialog.teacher_pointer.stop()
+    dialog.teacher_pointer.student_cursor.stop()
     dialog.teacher_pointer._set_notice("off")
     _original_pointer_dialog_close(dialog, event)
 
