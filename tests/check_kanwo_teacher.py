@@ -317,6 +317,8 @@ async def _check_teacher_pointer(window):
 
     async def check_version(client_id, command, params, timeout):
         assert client_id == "3"
+        if command in _OI_COMMANDS:
+            return {"ok": True, "data": {"active": command != _OI_STOP, "protocol": 1}}
         if command == _CURSOR_SAMPLE:
             return {"ok": True, "data": {"monitor": params["monitor"], "point": [32513, 20000, 30000]}}
         if command == _MODE_NOTICE:
@@ -341,7 +343,8 @@ async def _check_teacher_pointer(window):
         return {"ok": False, "error": "Неизвестная команда"}
 
     async def next_pointer_packet():
-        await pointer._sender
+        if pointer._sender is not None:
+            await pointer._sender
         while True:
             kind, frame = await asyncio.wait_for(read_frame(session.writer.reader), 1)
             if kind == MessageType.REMOTE_INPUT:
@@ -420,6 +423,7 @@ async def _check_teacher_pointer(window):
         await sticker.task
         assert notes[0]["monitor"] == 1 and notes[0]["position"] == [.8, .7]
         dialog.control_btn.setChecked(True)
+        await dialog.oracle_control.task
         cleared = await next_pointer_packet()
         assert not pointer._active and dialog.canvas._control_enabled
         assert notices[-2:] == [("off", 2), ("control", 2)]
@@ -461,6 +465,7 @@ async def _check_teacher_pointer(window):
         notices.clear()
         quiet = RemoteControlDialog(window.server, session, window)
         quiet.control_btn.setChecked(True)
+        await quiet.oracle_control.task
         assert quiet.canvas._control_enabled
         quiet.teacher_pointer.button.setChecked(True)
         await quiet.teacher_pointer._check
@@ -469,6 +474,7 @@ async def _check_teacher_pointer(window):
         await asyncio.sleep(0)
         assert not notices
         quiet.control_btn.setChecked(True)
+        await quiet.oracle_control.task
         await asyncio.sleep(0)
         assert notices == [("control", 2)]
         attention.click()
@@ -488,7 +494,7 @@ async def _check_mcp(window):
     mcp = window.mcp_server
     advertised = await mcp._dispatch_rpc({"id": 1, "method": "tools/list"})
     names = {tool["name"] for tool in advertised["result"]["tools"]}
-    assert names == {"list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status"}
+    assert names == {"list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status", "input_status", "check_input", "check_shortcuts"}
     calls = []
 
     async def reply(client_id, command, params, timeout):
@@ -684,6 +690,7 @@ async def _measure_view_modes(server, cid, folder):
                 await pointer._check
             if mode == "control":
                 dialog.control_btn.setChecked(True)
+                await dialog.oracle_control.task
             assert pointer._active == (mode == "pointer") and dialog.canvas._control_enabled == (mode == "control")
             end = monotonic() + 5.5
             while monotonic()<end:

@@ -18,6 +18,9 @@ _ORACLE_MCP_TOOLS = {
     "update_status": (_UPDATE_STATUS, "Показать ход обновления или версию Oracle одного ПК", True),
     "set_wallpaper": (_WALLPAPER_APPLY, "Поставить одному указанному ПК его номерные обои из комплекта кабинета", False),
     "wallpaper_status": (_WALLPAPER_STATUS, "Проверить номер установленных обоев одного ПК", True),
+    "input_status": (_OI_STATUS, "Проверить, заблокирован ли ввод ученика на одном ПК", True),
+    "check_input": (_OI_CHECK, "Коротко проверить клавиши и исключительное управление одного ПК без ввода в приложения", False),
+    "check_shortcuts": (_OI_SHORTCUTS, "Проверить действия Ctrl+C, Ctrl+V, Alt+Tab и доставку Windows в тестовых окнах одного ПК; восстановить буфер обмена и фокус", False),
 }
 _oracle_original_rpc = ClassroomMCPServer._dispatch_rpc
 
@@ -96,6 +99,16 @@ async def _oracle_tool_call(mcp, params):
         return True, f"Активны обои №{number}." if number else "Номерные обои Oracle сейчас не активны."
     if name == "pc_info":
         return True, f"{data.get('os', 'Windows')} · мониторов: {len(data.get('monitors') or [])}"
+    if name == "input_status":
+        return True, "Ввод ученика заблокирован управлением учителя." if data.get("active") else "Ввод ученика свободен."
+    if name == "check_shortcuts":
+        valid = all(data.get(key) is True for key in ("ctrl_c","ctrl_v","alt_tab","windows","clipboard_restored")) and data.get("active") is False
+        return valid, ("На ученическом ПК выполнены Ctrl+C, Ctrl+V и Alt+Tab, подтверждена доставка Windows. Открытие Пуска проверьте визуально. Буфер обмена восстановлен, ввод ученика свободен."
+                       if valid else "Проверка сочетаний не подтвердила все действия или очистку после проверки.")
+    if name == "check_input":
+        valid = all(data.get(key) for key in ("unmarked_blocked", "explicit_release", "lease_release", "mouse")) and data.get("active") is False
+        return valid, (f"Проверено клавиш: {data.get('keys', 0)}. Блокировка ученика, ввод учителя, обычный/цифровой Enter и снятие блокировки проверены. Ввод ученика свободен."
+                       if valid else "Проверка ввода не подтвердила все условия.")
     message = {"ping_pc": "Агент отвечает.", "lock_screen": "Экран заблокирован.", "unlock_screen": "Экран разблокирован."}.get(name) or data.get("message")
     return bool(message), str(message or "Ответ агента не содержит результата.")
 

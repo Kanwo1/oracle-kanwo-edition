@@ -3,7 +3,7 @@ from functools import wraps
 from math import ceil
 from time import monotonic
 
-from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QImage, QPainter, QPen, QPolygonF, QRegion
 from teacher_app.ui import remote_view as _remote_view
 
@@ -87,6 +87,10 @@ def _student_cursor_icon(shape):
     return image, *center
 
 
+class _OracleNativeKeys(QObject):
+    received = Signal(object)
+
+
 class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
     def __init__(self, on_input, parent=None):
         self._pressed_keys = {}
@@ -99,6 +103,44 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
         self._move_timer.setSingleShot(True)
         self._move_timer.setTimerType(Qt.TimerType.PreciseTimer)
         self._move_timer.timeout.connect(self._flush_move)
+        self._owns_focus = self.hasFocus()
+        self._capture_epoch = 0
+        self._capture_window = 0
+        self._capture_error = None
+        self._native_keys = _OracleNativeKeys(self)
+        self._native_keys.received.connect(self._receive_native_key, Qt.ConnectionType.QueuedConnection)
+        self._keyboard_capture = OracleKeyboardCapture(
+            lambda: self._control_enabled and self._owns_focus and
+                    _oi_u.GetForegroundWindow() == self._capture_window,
+            lambda packet: self._native_keys.received.emit((self._capture_epoch, packet)))
+
+    def _arm_keyboard_capture(self):
+        if not hasattr(self, "_keyboard_capture"):
+            return
+        self._capture_error = None
+        if self._control_enabled and self._owns_focus:
+            self._capture_window = int(self.window().winId())
+            self._keyboard_capture.receive = lambda packet, epoch=self._capture_epoch: self._native_keys.received.emit((epoch, packet))
+            try:
+                self._keyboard_capture.start()
+            except OSError as exc:
+                self._capture_error = str(exc)
+        else:
+            self._capture_epoch += 1
+            self._keyboard_capture.stop()
+
+    def _receive_native_key(self, sample):
+        epoch, packet = sample
+        if epoch != self._capture_epoch or not self._control_enabled or not self._owns_focus:
+            return
+        if self._pending_move is not None:
+            self._flush_move()
+        identity = (packet.get("scan", 0), packet["vk"], packet.get("extended", False))
+        if packet["event"] == "key_down":
+            self._pressed_keys[identity] = packet
+            self._on_input(packet)
+        elif self._pressed_keys.pop(identity, None) is not None:
+            self._on_input(packet)
 
     def mouseMoveEvent(self, event):
         if not self._control_enabled:
@@ -133,6 +175,9 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
 
     def hideEvent(self, event):
         self._discard_move()
+        self._owns_focus = False
+        self._arm_keyboard_capture()
+        self._release_keys()
         super().hideEvent(event)
 
     def event(self, event):
@@ -159,31 +204,47 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
         if not vk:
             key = event.key()
             vk = _remote_view.QT_KEY_TO_VK.get(key, 0)
-        identity = (event.nativeScanCode(), vk)
+            if not vk and Qt.Key.Key_F1 <= key <= Qt.Key.Key_F24:
+                vk = 0x70 + key - Qt.Key.Key_F1
+            if key == Qt.Key.Key_Backtab:
+                vk = 9
+        scan = event.nativeScanCode()
+        extended = vk == 13 and bool(event.modifiers() & Qt.KeyboardModifier.KeypadModifier)
+        identity = (scan, vk, extended)
         if pressed:
             if 0 < vk <= 254 and vk != 0xE7:  # VK_PACKET carries text, not a physical key.
-                self._pressed_keys[identity] = vk
-                self._on_input({"event": "key_down", "vk": vk})
+                packet = oracle_key_packet(int(vk), int(scan), extended)
+                self._pressed_keys[identity] = packet
+                self._on_input(packet)
             elif (value := event.text()) and value.isprintable():
                 self._on_input({"event": "key_text", "text": value})
         elif not event.isAutoRepeat() and (held := self._pressed_keys.pop(identity, None)) is not None:
-            self._on_input({"event": "key_up", "vk": held})
+            self._on_input(dict(held, event="key_up"))
 
     def _release_keys(self):
-        for vk in reversed(tuple(self._pressed_keys.values())):
-            self._on_input({"event": "key_up", "vk": vk})
+        for packet in reversed(tuple(self._pressed_keys.values())):
+            self._on_input(dict(packet, event="key_up"))
         self._pressed_keys.clear()
 
     def focusOutEvent(self, event):
+        self._owns_focus = False
+        self._arm_keyboard_capture()
         self._discard_move()
         self._release_keys()
         super().focusOutEvent(event)
+
+    def focusInEvent(self, event):
+        self._owns_focus = True
+        super().focusInEvent(event)
+        self._arm_keyboard_capture()
 
     def set_control_enabled(self, enabled):
         if not enabled:
             self._discard_move()
             self._release_keys()
         super().set_control_enabled(enabled)
+        self._owns_focus = self.hasFocus()
+        self._arm_keyboard_capture()
         if enabled:
             self._set_control_cursor()
         self.update()
