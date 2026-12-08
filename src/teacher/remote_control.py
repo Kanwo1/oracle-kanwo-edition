@@ -1,5 +1,6 @@
 """Forward keyboard input from the focused live view and mirror the student cursor."""
 from functools import wraps
+from math import ceil
 from time import monotonic
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, QTimer
@@ -92,9 +93,55 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
         self._remote_cursor = Qt.CursorShape.ArrowCursor
         self._student_point = None
         self._cursor_monitor = self._frame_monitor = None
+        self._pending_move = None
         super().__init__(on_input, parent)
+        self._move_timer = QTimer(self)
+        self._move_timer.setSingleShot(True)
+        self._move_timer.setTimerType(Qt.TimerType.PreciseTimer)
+        self._move_timer.timeout.connect(self._flush_move)
+
+    def mouseMoveEvent(self, event):
+        if not self._control_enabled:
+            return
+        coords = self._map_pos(event.position())
+        if coords is None:
+            return
+        self._pending_move = {"event": "mouse_move", "x": coords[0], "y": coords[1],
+                              "monitor": self._monitor_index}
+        remaining = self._last_move_ts + 1 / 60 - monotonic()
+        if remaining <= 0:
+            self._flush_move()
+        elif not self._move_timer.isActive():
+            self._move_timer.start(ceil(remaining * 1000))
+
+    def _flush_move(self):
+        self._move_timer.stop()
+        move, self._pending_move = self._pending_move, None
+        if move is not None and self._control_enabled and move["monitor"] == self._monitor_index:
+            self._last_move_ts = monotonic()
+            self._on_input(move)
+
+    def _discard_move(self):
+        self._move_timer.stop()
+        self._pending_move = None
+        self._last_move_ts = 0
+
+    def set_monitor_index(self, monitor_index):
+        if self._monitor_index != monitor_index:
+            self._discard_move()
+        super().set_monitor_index(monitor_index)
+
+    def hideEvent(self, event):
+        self._discard_move()
+        super().hideEvent(event)
 
     def event(self, event):
+        if self._pending_move is not None and event.type() in (
+            QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick,
+            QEvent.Type.MouseButtonRelease, QEvent.Type.Wheel,
+            QEvent.Type.KeyPress, QEvent.Type.KeyRelease,
+        ):
+            self._flush_move()
         if getattr(self, "_control_enabled", False) and self.hasFocus():
             kind = event.type()
             if kind == QEvent.Type.ShortcutOverride:
@@ -128,26 +175,26 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
         self._pressed_keys.clear()
 
     def focusOutEvent(self, event):
+        self._discard_move()
         self._release_keys()
         super().focusOutEvent(event)
 
     def set_control_enabled(self, enabled):
         if not enabled:
+            self._discard_move()
             self._release_keys()
         super().set_control_enabled(enabled)
         if enabled:
             self._set_control_cursor()
+        self.update()
 
     def _set_control_cursor(self):
-        visible = self._student_point and self._cursor_monitor is not None and self._cursor_monitor == self._frame_monitor
-        self.setCursor(Qt.CursorShape.BlankCursor if visible else self._remote_cursor)
+        self.setCursor(self._remote_cursor)
 
     def set_student_point(self, point):
         if self._student_point != point:
             old = self._student_point
             self._student_point = point
-            if self._control_enabled and bool(old) != bool(point):
-                self._set_control_cursor()
             # Two small repaint regions even when the cursor jumps across an HD frame.
             if self._cursor_monitor is not None and self._cursor_monitor == self._frame_monitor:
                 region = QRegion()
@@ -177,6 +224,10 @@ class OracleRemoteCanvas(_remote_view.RemoteScreenCanvas):
             painter.setPen(QPen(QColor("#19877f"), 1.5))
             painter.setBrush(QColor(160, 247, 232, 165))
             painter.drawEllipse(tip, 6, 6)
+            # During control the native cursor follows the teacher immediately.
+            # The small marker still shows the last confirmed student position.
+            if self._control_enabled:
+                return
             image, x, y = _student_cursor_icon(shape)
             if not image.isNull():
                 scale = 28 / max(image.width(), image.height())

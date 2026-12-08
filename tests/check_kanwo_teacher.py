@@ -9,7 +9,7 @@ import sys
 import traceback
 
 from PySide6.QtWidgets import QApplication, QLabel, QMessageBox, QPushButton
-from PySide6.QtCore import QBuffer, QCoreApplication, QEvent, QIODevice, QPointF, QRect, Qt
+from PySide6.QtCore import QBuffer, QCoreApplication, QEvent, QEventLoop, QIODevice, QPointF, QRect, Qt, QTimer
 from PySide6.QtGui import QFocusEvent, QFont, QFontDatabase, QImage, QKeyEvent, QMouseEvent
 from shared.config import TeacherConfig
 from shared.protocol import MessageType, ScreenMode, decode_json, read_frame
@@ -255,13 +255,50 @@ def _check_remote_canvas(app):
     canvas.update_frame(_tag_capture_monitor(jpeg, 1))
     assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
     canvas.update_frame(_tag_capture_monitor(jpeg, 2))
-    assert canvas.cursor().shape() == Qt.CursorShape.BlankCursor
+    assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
     overlay = canvas.grab().toImage()
     canvas.set_student_point(None)
     assert overlay != canvas.grab().toImage()
     assert canvas.cursor().shape() == Qt.CursorShape.ArrowCursor
+    canvas._image_rect = QRect(0, 0, 200, 100)
+    canvas.set_monitor_index(2)
+    def mouse(kind, x):
+        button = Qt.MouseButton.NoButton if kind == event_type.MouseMove else Qt.MouseButton.LeftButton
+        buttons = Qt.MouseButton.NoButton if kind == event_type.MouseButtonRelease else Qt.MouseButton.LeftButton
+        QApplication.sendEvent(canvas, QMouseEvent(kind, QPointF(x, 50), QPointF(x, 50),
+                                                    button, buttons, modifiers.NoModifier))
+
+    def wait_for_timer():
+        loop = QEventLoop()
+        QTimer.singleShot(60, loop.quit)
+        loop.exec()
+
+    messages.clear()
+    mouse(event_type.MouseMove, 10)
+    assert len(messages) == 1
+    mouse(event_type.MouseMove, 20)
+    mouse(event_type.MouseMove, 40)
+    wait_for_timer()
+    assert [m["x"] for m in messages] == [.05, .2], messages
+    messages.clear()
+    mouse(event_type.MouseButtonPress, 40)
+    mouse(event_type.MouseMove, 60)
+    mouse(event_type.MouseMove, 80)
+    mouse(event_type.MouseButtonRelease, 100)
+    wait_for_timer()
+    assert [(m["event"], m["x"]) for m in messages] == [
+        ("mouse_down", .2), ("mouse_move", .3), ("mouse_move", .4), ("mouse_up", .5)], messages
+    mouse(event_type.MouseMove, 30)
+    mouse(event_type.MouseMove, 50)
+    canvas.set_monitor_index(1)
+    count = len(messages)
+    wait_for_timer()
+    assert len(messages) == count
+    mouse(event_type.MouseMove, 60)
+    mouse(event_type.MouseMove, 80)
     canvas.set_control_enabled(False)
     received = len(messages)
+    wait_for_timer()
     QApplication.sendEvent(canvas, QKeyEvent(event_type.KeyPress, key.Key_A, modifiers.NoModifier, "a"))
     assert len(messages) == received
     canvas.close()
