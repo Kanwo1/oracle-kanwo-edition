@@ -7,8 +7,10 @@ from PySide6.QtCore import QEvent, QObject, QTimer
 from teacher_app.ui.remote_view import RemoteControlDialog
 
 _oi_base_toggle = RemoteControlDialog._toggle_control
+_oi_base_fullscreen = RemoteControlDialog._toggle_fullscreen
 _oi_base_dialog_init = RemoteControlDialog.__init__
 _oi_base_dialog_close = RemoteControlDialog.closeEvent
+_OI_ACTIVE_LABEL = "Управление включено. Ввод ученика заблокирован до отключения управления."
 
 
 class OracleControlSession(QObject):
@@ -23,13 +25,36 @@ class OracleControlSession(QObject):
         self.timer = QTimer(self)
         self.timer.setInterval(1000)
         self.timer.timeout.connect(self.renew)
+        self.fullscreen_refocus = QTimer(self)
+        self.fullscreen_refocus.setSingleShot(True)
+        self.fullscreen_refocus.timeout.connect(self._finish_fullscreen_change)
         dialog.finished.connect(self.stop)
         dialog.installEventFilter(self)
 
     def eventFilter(self, watched, event):
-        if event.type() == QEvent.Type.Hide:
+        if event.type() == QEvent.Type.Hide and not self.fullscreen_refocus.isActive():
             self.stop()
         return False
+
+    def toggle_fullscreen(self, enabled):
+        if self.ready:
+            self.fullscreen_refocus.start(0)
+        _oi_base_fullscreen(self.dialog, enabled)
+
+    def _finish_fullscreen_change(self):
+        if not self.ready:
+            return
+        if not self.dialog.isVisible() or self.dialog.isMinimized():
+            self.stop()
+            return
+        # Clicking the toolbar transfers focus there. Restore it after Qt
+        # switches the window mode, and refresh the native window reference.
+        canvas = self.dialog.canvas
+        canvas.setFocus()
+        canvas._arm_keyboard_capture()
+        if error := canvas._capture_error:
+            self.stop()
+            self.dialog.info_label.setText("Не удалось перехватить клавиатуру учителя: " + error)
 
     def _spawn(self, coroutine):
         try:
@@ -76,7 +101,7 @@ class OracleControlSession(QObject):
             _oi_base_toggle(self.dialog, True)
             if self.dialog.canvas._capture_error:
                 raise OSError("Не удалось перехватить клавиатуру учителя: " + self.dialog.canvas._capture_error)
-            self.dialog.info_label.setText("Управление включено. Ввод ученика заблокирован до отключения управления.")
+            self.dialog.info_label.setText(_OI_ACTIVE_LABEL)
             self.timer.start()
         except (OSError, TimeoutError, ConnectionError) as exc:
             if generation == self.generation:
@@ -90,8 +115,14 @@ class OracleControlSession(QObject):
     async def _renew(self, generation, token):
         try:
             reply = await self._command(_OI_KEEP, token)
-            if not reply.get("ok") or not (reply.get("data") or {}).get("active"):
+            data = reply.get("data") or {}
+            if not reply.get("ok") or not data.get("active"):
                 raise OSError("Управление отключено: ученический ПК не подтвердил блокировку ввода.")
+            if generation == self.generation:
+                self.dialog.info_label.setText(
+                    "Windows отклонила удалённое нажатие. Управление активно, ввод ученика заблокирован."
+                    if data.get("input_rejected") else _OI_ACTIVE_LABEL
+                )
         except (OSError, TimeoutError, ConnectionError):
             if generation == self.generation:
                 self.stop()
@@ -100,6 +131,7 @@ class OracleControlSession(QObject):
     def stop(self, *_, update_button=True):
         self.generation += 1
         self.timer.stop()
+        self.fullscreen_refocus.stop()
         # Release held keys while the current token is still available.
         _oi_base_toggle(self.dialog, False)
         token, self.token = self.token, None
@@ -145,6 +177,14 @@ def _oi_toggle(dialog, enabled):
         _oi_base_toggle(dialog, enabled)
 
 
+def _oi_fullscreen(dialog, enabled):
+    control = getattr(dialog, "oracle_control", None)
+    if control is None:
+        _oi_base_fullscreen(dialog, enabled)
+    else:
+        control.toggle_fullscreen(enabled)
+
+
 def _oi_send_remote(dialog, payload):
     if hasattr(dialog, "oracle_control"):
         dialog.oracle_control.send(payload)
@@ -158,5 +198,6 @@ def _oi_close_dialog(dialog, event):
 
 RemoteControlDialog.__init__ = _oi_dialog_init
 RemoteControlDialog._toggle_control = _oi_toggle
+RemoteControlDialog._toggle_fullscreen = _oi_fullscreen
 RemoteControlDialog._send_input = _oi_send_remote
 RemoteControlDialog.closeEvent = _oi_close_dialog

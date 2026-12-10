@@ -2,19 +2,23 @@
 from functools import wraps
 from student_app.handlers import remote_input as _oi_remote
 
-_oi_previous_send = _oi_remote._send_input
 _oi_previous_remote = _student_client.handle_remote_input
 _oi_previous_connection = StudentClient._connect_and_serve
 _oi_previous_request = StudentClient._handle_cmd_request
 
 
 def _oi_marked_send(*events):
+    marked = []
     for event in events:
-        if event.type == 0:
-            event.union.mi.dwExtraInfo = _OI_TAG
-        elif event.type == 1:
-            event.union.ki.dwExtraInfo = _OI_TAG
-    return _oi_previous_send(*events)
+        # The bundled mouse handler uses the same Win32 INPUT layout, but
+        # its sender discards the number of events accepted by Windows.
+        native = _OIInput.from_buffer_copy(event)
+        if native.type == 0:
+            native.value.mi.extra = _OI_TAG
+        elif native.type == 1:
+            native.value.ki.extra = _OI_TAG
+        marked.append(native)
+    _oi_send(*marked)
 
 
 def _oi_student_input(payload):
@@ -25,9 +29,7 @@ def _oi_student_input(payload):
     client = _live_connection.get()
     gate = getattr(client, "oracle_input_gate", None)
     token = payload.get("control_token")
-    if token is not None and (gate is None or not gate.active or gate.token != token):
-        return
-    if gate is not None and gate.active and token != gate.token:
+    if token is not None and gate is None:
         return
     def apply():
         if payload.get("event") in ("key_down", "key_up"):
@@ -36,19 +38,27 @@ def _oi_student_input(payload):
             oracle_inject_text(payload.get("text"))
         else:
             _oi_previous_remote(payload)
-        if gate is not None and gate.active:
-            gate.track(payload)
     try:
         if gate is not None:
             with gate.lock:
-                if token is not None and (not gate.active or gate.token != token):
+                active_token = gate.token if gate.active else None
+                if token != active_token:
                     return
-                apply()
+                try:
+                    apply()
+                except OSError:
+                    if active_token is not None and gate.active:
+                        if not gate.input_rejected:
+                            _student_client.logger.warning("Windows rejected input during Oracle control")
+                        gate.input_rejected = True
+                    return
+                if active_token is not None and gate.active:
+                    if payload.get("event") != "mouse_move":
+                        gate.input_rejected = False
+                    gate.track(payload)
         else:
             apply()
     except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
-        if isinstance(exc, OSError) and gate is not None:
-            gate.stop()  # A Windows injection failure must give the pupil their input back.
         _student_client.logger.warning("Remote keyboard input rejected: %s", type(exc).__name__)
 
 
@@ -100,7 +110,8 @@ async def _oi_control_request(client, action, params):
             await asyncio.to_thread(gate.stop, token if gate.token else None)
     except (OSError, ValueError) as exc:
         return _update_error("Windows не включила блокировку ввода: " + str(exc))
-    return {"ok":True,"data":{"active":gate.active,"protocol":1}}
+    return {"ok": True, "data": {"active": gate.active, "protocol": 1,
+                                 "input_rejected": gate.input_rejected}}
 
 
 @wraps(_oi_previous_request)

@@ -40,21 +40,31 @@ if "--oracle-exclusive-check" in sys.argv:
             assert not (await _oi_control_request(client,_OI_STATUS,{"token":token}))["ok"]
             assert not (await _oi_control_request(client,_OI_STATUS,{}))["data"]["active"]
 
-            # Rejected Windows injection cancels ownership immediately.
+            # A protected application may reject SendInput during ownership.
             gate.start(token)
             def rejected(packet):
                 raise OSError("QA injection rejected")
             globals()["oracle_inject_key"] = rejected
             _oi_student_input(dict(packet,control_token=token))
-            assert not gate.active
+            assert gate.active and gate.token == token
+            assert gate._mouse(0x201, _oi_c.addressof(_OIMouse()))
+            assert (await _oi_control_request(client,_OI_KEEP,{"token":token}))["data"]["input_rejected"]
             globals()["oracle_inject_key"] = lambda packet: injected.append(dict(packet))
+            _oi_student_input(dict(packet,control_token=token))
+            assert not (await _oi_control_request(client,_OI_KEEP,{"token":token}))["data"]["input_rejected"]
 
             # Existing mouse SendInput records receive the trusted marker, too.
             events=[]
-            globals()["_oi_previous_send"] = lambda *items: events.extend(items)
-            event=SimpleNamespace(type=0,union=SimpleNamespace(mi=SimpleNamespace(dwExtraInfo=0)))
-            _oi_marked_send(event)
-            assert events[0].union.mi.dwExtraInfo==_OI_TAG
+            old_send = _oi_send
+            globals()["_oi_send"] = lambda *items: events.extend(items)
+            try:
+                event = _oi_remote.INPUT()
+                event.type = 0
+                event.union.mi.dwFlags = 0x0002
+                _oi_marked_send(event)
+                assert events[0].value.mi.extra == _OI_TAG and events[0].value.mi.flags == 0x0002
+            finally:
+                globals()["_oi_send"] = old_send
 
             async def disconnected(active_client,*args,**kwargs):
                 active_client.oracle_input_gate.start(token)

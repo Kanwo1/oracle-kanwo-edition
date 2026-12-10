@@ -64,6 +64,7 @@ if "--oracle-exclusive-check" in sys.argv:
             acknowledgements = []
             commands, inputs = [], []
             renew_ok = True
+            input_rejected = False
 
             async def command(client_id, action, params, timeout):
                 commands.append((action, dict(params)))
@@ -72,7 +73,7 @@ if "--oracle-exclusive-check" in sys.argv:
                     acknowledgements.append(future)
                     return await future
                 if action == _OI_KEEP:
-                    return {"ok":renew_ok, "data":{"active":renew_ok}}
+                    return {"ok":renew_ok, "data":{"active":renew_ok, "input_rejected":input_rejected}}
                 return {"ok":True, "data":{"active":False}}
 
             async def remote(client_id, payload):
@@ -102,6 +103,45 @@ if "--oracle-exclusive-check" in sys.argv:
                 control.send({"event":"key_down", "vk":65, "scan":30})
                 await settle()
                 assert inputs[-1]["control_token"] == token
+
+                dialog.show()
+                QApplication.setActiveWindow(dialog)
+                for fullscreen in (True, False):
+                    dialog.fullscreen_btn.setFocus()
+                    assert dialog.fullscreen_btn.hasFocus()
+                    dialog.fullscreen_btn.click()
+                    app.processEvents()
+                    await settle()
+                    assert dialog.isFullScreen() == fullscreen
+                    assert control.ready and control.token == token
+                    assert dialog.canvas.hasFocus() and dialog.canvas._owns_focus
+                    assert dialog.canvas._capture_window == int(dialog.winId())
+
+                    expected = []
+                    for sequence in (
+                        ((0xA2, 0x1D, False), (0x43, 0x2E, False)),
+                        ((0xA4, 0x38, False), (9, 0x0F, False)),
+                        ((0x5B, 0x5B, True),),
+                        ((0x7B, 0x58, False),),
+                        ((0x0D, 0x1C, True),),
+                    ):
+                        for pressed, keys in ((True, sequence), (False, reversed(sequence))):
+                            for vk, scan, extended in keys:
+                                packet = oracle_key_packet(vk, scan, extended, pressed)
+                                dialog.canvas._receive_native_key((dialog.canvas._capture_epoch, packet))
+                                expected.append(dict(packet, control_token=token))
+                    await settle()
+                    assert inputs[-len(expected):] == expected
+
+                input_rejected = True
+                control.renew()
+                await control.task
+                assert control.ready and "Windows отклонила" in dialog.info_label.text()
+                input_rejected = False
+                control.renew()
+                await control.task
+                assert dialog.info_label.text() == _OI_ACTIVE_LABEL
+
                 renew_ok = False
                 control.renew()
                 await control.task
@@ -156,7 +196,7 @@ if "--oracle-exclusive-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:
         asyncio.run(_oi_check_teacher())
-        report.write_text("PASS: native Ctrl+C/Ctrl+V/Alt+Tab/left and right Windows capture with no local escape; acknowledged ownership, no pre-ack input, token binding, renewal failure, stale START, legacy rejection, rapid toggles, close release, Qt keyboard/mouse and MCP allowlist")
+        report.write_text("PASS: fullscreen entry and exit preserve focus and exclusive ownership; Ctrl+C, Alt+Tab, Win, F12 and numpad Enter forwarded in both modes; native shortcut capture, lease expiry and close release")
     except Exception:
         report.write_text(traceback.format_exc(),encoding="utf-8")
         raise SystemExit(1)

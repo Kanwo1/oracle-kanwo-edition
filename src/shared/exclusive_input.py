@@ -239,6 +239,7 @@ class OracleInputGate:
         self.hooks = None
         self.keys = {}
         self.buttons = set()
+        self.input_rejected = False
         self.lock = _oi_threads.RLock()
 
     @property
@@ -299,6 +300,7 @@ class OracleInputGate:
             if token is not None and token != self.token:
                 return False
             self.deadline, self.token = 0.0, None
+            self.input_rejected = False
             hooks, self.hooks = self.hooks, None
             keys, self.keys = self.keys, {}
             buttons, self.buttons = self.buttons, set()
@@ -355,7 +357,8 @@ def oracle_input_self_test(remote_input=None):
                 raise AssertionError(f"Input check timed out at {phase}: keys={len(seen_keys)}, mouse={len(seen_mouse)}")
         bad = oracle_key_packet(0x41)
         inject(bad, _OI_BAD_TAG)
-        _oi_send(_OIInput(0, _OIUnion(mi=_OIMouseInput(0,0,0,2,0,_OI_BAD_TAG))))
+        for flags in (2, 4, 8, 16):
+            _oi_send(_OIInput(0, _OIUnion(mi=_OIMouseInput(0, 0, 0, flags, 0, _OI_BAD_TAG))))
         _oi_time.sleep(.03)
         assert not seen_keys and not seen_mouse, "Unmarked input passed the pupil gate"
         for vk in cases:
