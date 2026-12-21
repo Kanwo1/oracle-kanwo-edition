@@ -479,6 +479,101 @@ if "--demo-display-check" in sys.argv:
     raise SystemExit(0)
 
 
+def _check_settings_exit():
+    """Run real Qt dialogs with a disposable password and no live agent."""
+    import secrets
+    from PySide6.QtWidgets import QPushButton, QLabel
+    from shared.config import StudentConfig
+    from shared.security import hash_password
+    from student_app.ui.dialogs import StudentPasswordPrompt, StudentSettingsDialog
+    from student_app.ui.tray_agent import StudentTrayAgent
+
+    app = QApplication.instance() or QApplication(["Oracle exit check"])
+    app.setQuitOnLastWindowClosed(False)
+    password = secrets.token_hex(16)
+    unsaved = secrets.token_hex(16)
+    config = StudentConfig()
+    stored = config.admin_password_hash = hash_password(password)
+
+    def button(window, caption):
+        return next(b for b in window.findChildren(QPushButton) if b.text() == caption)
+
+    initial = StudentSettingsDialog(StudentConfig(), first_run=True, status_text="")
+    assert not any(b.text() == "Остановить агент" for b in initial.findChildren(QPushButton))
+    initial.reject()
+    settings = StudentSettingsDialog(config, first_run=False, status_text="Тест")
+    settings.show()
+    app.processEvents()
+    assert button(settings, "Сохранить").isDefault()
+    settings.pwd_edit.setText(unsaved)
+    settings.pwd_confirm.setText(unsaved)
+    stop = button(settings, "Остановить агент")
+
+    def exercise(launch, action, in_settings):
+        errors, seen = [], []
+
+        def answer():
+            prompt = app.activeModalWidget()
+            try:
+                assert isinstance(prompt, StudentPasswordPrompt)
+                assert not prompt.pwd_edit.text()
+                if in_settings:
+                    assert prompt.parent() is settings
+                    assert any("Для выхода" in w.text() for w in prompt.findChildren(QLabel))
+                submit = button(prompt, "Подтвердить")
+                prompt.pwd_edit.setText(unsaved)
+                submit.click()
+                assert prompt.isVisible() and "Неверный пароль" in prompt.err_lbl.text()
+                if in_settings:
+                    assert not settings.exit_requested
+                if action == "confirm":
+                    prompt.pwd_edit.setText(password)
+                    submit.click()
+                elif action == "close":
+                    prompt.close()
+                else:
+                    button(prompt, "Отмена").click()
+                assert not prompt.isVisible()
+                seen.append(True)
+            except BaseException:
+                errors.append(traceback.format_exc())
+                if prompt is not None:
+                    prompt.reject()
+
+        QTimer.singleShot(0, answer)
+        launch()
+        assert not errors, errors
+        assert seen == [True]
+        assert config.admin_password_hash == stored
+
+    for action in ("cancel", "close"):
+        exercise(stop.click, action, True)
+        assert not settings.exit_requested and settings.isVisible()
+    exercise(stop.click, "confirm", True)
+    assert settings.exit_requested and settings.result() == settings.DialogCode.Accepted
+
+    # Check the existing tray action without shutting down an actual client.
+    calls = []
+    tray = SimpleNamespace(config=config, _dialog_open=False,
+                           _shutdown=lambda: "exit", _schedule=calls.append)
+    for action in ("cancel", "close", "confirm"):
+        exercise(lambda: StudentTrayAgent._request_protected_exit(tray), action, False)
+        assert not tray._dialog_open
+        assert calls == (["exit"] if action == "confirm" else [])
+
+
+if "--settings-exit-check" in sys.argv:
+    report = Path(sys.argv[-1])
+    try:
+        _check_settings_exit()
+        report.write_text("PASS: settings stop and tray exit, wrong password, cancel, close, "
+                          "saved password, unchanged config", encoding="utf-8")
+    except Exception:
+        report.write_text(traceback.format_exc(), encoding="utf-8")
+        raise SystemExit(1)
+    raise SystemExit(0)
+
+
 if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:

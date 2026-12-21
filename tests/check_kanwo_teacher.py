@@ -494,7 +494,7 @@ async def _check_mcp(window):
     mcp = window.mcp_server
     advertised = await mcp._dispatch_rpc({"id": 1, "method": "tools/list"})
     names = {tool["name"] for tool in advertised["result"]["tools"]}
-    assert names == {"list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status", "input_status", "check_input", "check_shortcuts"}
+    assert names == {"list_installers","install_software","install_status","chickxel_status","list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status", "input_status", "check_input", "check_shortcuts"}
     calls = []
 
     async def reply(client_id, command, params, timeout):
@@ -504,6 +504,11 @@ async def _check_mcp(window):
     window.server.send_command = reply
     for name, args, ok in [("network_status", {"pc": "3"}, True), ("startup_status", {"pc": "3"}, True),
                            ("startup_status", {"pc": "3", "path": "C:\\"}, False),
+                           ("install_software", {"pc":"3","installer":"../test.exe"},False),
+                           ("install_software", {"pc":"3","installer":"test.exe","args":"/s"},False),
+                           ("install_software", {"pc":"3","installer":"test.ps1"},False),
+                           ("install_software", {"pc":"3","installer":"test.msi:more.exe"},False),
+                           ("install_software", {"pc":"all","installer":"test.msi"},False),
                            ("run_powershell", {"pc": "3"}, False), ("restore_internet", {"pc": "all"}, False)]:
         result = await mcp._dispatch_rpc({"id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}})
         assert result["result"]["isError"] is not ok

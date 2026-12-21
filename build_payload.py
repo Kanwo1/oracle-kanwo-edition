@@ -77,17 +77,18 @@ if __name__ == "__main__":
         "src/shared/pointer_protocol", "src/shared/pointer_hand", "src/teacher/teacher_sticker",
         "src/teacher/teacher_pointer", "src/teacher/oracle_ui", "src/shared/update_protocol",
         "src/shared/wallpaper_protocol", "src/teacher/teacher_update", "src/teacher/teacher_kanwo",
-        "src/shared/screen_grab", "src/teacher/control_panel", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
+        "src/shared/screen_grab", "src/teacher/control_panel", "src/shared/course_protocol", "src/teacher/teacher_course", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
         "src/teacher/exclusive_control",
     ]
     student = [
         "src/shared/remote_cursor", "src/shared/exclusive_input", "src/shared/pointer_protocol", "src/shared/pointer_hand",
         "src/student/student_pointer", "src/shared/update_protocol", "src/student/student_update",
         "src/shared/wallpaper_protocol", "src/student/student_wallpaper", "src/student/student_sticker",
+        "src/shared/course_protocol", "src/student/student_chickxel", "src/student/student_course",
         "src/shared/screen_grab", "src/student/student_kanwo", "src/student/student_demo", "src/student/shortcut_check", "src/student/exclusive_control",
     ]
     if test:
-        teacher.extend(("tests/check_kanwo_teacher", "tests/check_demo_sender", "tests/check_exclusive_teacher"))
-        student.extend(("tests/check_kanwo_student", "tests/check_demo_receiver", "tests/check_exclusive_student"))
+        teacher.extend(("tests/check_kanwo_teacher", "tests/check_course_pair", "tests/check_demo_sender", "tests/check_exclusive_teacher"))
+        student.extend(("tests/check_course_student", "tests/check_kanwo_student", "tests/check_demo_receiver", "tests/check_exclusive_student"))
     build(PROJECT / "ClassroomTeacher (5).exe", folder / "OracleTeacher.exe", teacher)
     build(PROJECT / "ClassroomStudent (1).exe", folder / "OracleStudent.exe", student, release)

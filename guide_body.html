@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle Kanwo Edition 1.4.22 — инструкция</title>
+<title>Oracle Kanwo Edition 1.4.25 — инструкция</title>
 <style>
 :root{font:17px/1.54 "Segoe UI",Arial,sans-serif;color:#222031;background:#efedf4;--violet:#5a3894}
 *{box-sizing:border-box}body{margin:0}main{max-width:920px;margin:24px auto 48px;background:#fff;border-radius:18px;overflow:hidden}
@@ -16,7 +16,7 @@ th{background:#f0e8fb}ol,ul{padding-left:24px}.note{background:#f4effa;border-le
 @media(max-width:640px){main{margin:0;border-radius:0}header,article{padding-left:20px;padding-right:20px}header img{width:72px;height:72px}table{font-size:.9em}}
 @media print{body,main{background:#fff}main{margin:0}header{color:#222;background:#eee}header p,.eyebrow{color:#423259}a{color:#222}tr,li{break-inside:avoid}}
 </style></head>
-<body><main><header><div><div class="eyebrow">KANWO EDITION · 1.4.22</div><h1>Oracle</h1><p>Установка и подключение компьютерного класса</p></div><img src="__ICON_DATA__" alt="Жаба-прорицательница с фиолетовым глазом"></header>
+<body><main><header><div><div class="eyebrow">KANWO EDITION · 1.4.25</div><h1>Oracle</h1><p>Установка и подключение компьютерного класса</p></div><img src="__ICON_DATA__" alt="Жаба-прорицательница с фиолетовым глазом"></header>
 <article>
 <nav><a href="#before">Подготовка</a><a href="#teacher">Учитель</a><a href="#student">Ученик</a><a href="#verify">Проверка</a><a href="#attention">Привлечь внимание</a><a href="#controls">Действия</a><a href="#update">Обновление</a><a href="#trouble">Если что-то пошло не так</a></nav>
 <h2 id="before">Что нужно перед установкой</h2>
@@ -49,6 +49,7 @@ th{background:#f0e8fb}ol,ul{padding-left:24px}.note{background:#f4effa;border-le
 <tr><td>Пароль администратора агента</td><td>Задайте и повторите пароль для настроек и выхода из Oracle на ученическом ПК. Храните его у преподавателя. Ученику вводить пароль при каждом входе в Windows не нужно.</td></tr>
 </tbody></table>
 <p>Нажмите <strong>Сохранить</strong>. Oracle появится в трее рядом с часами. Если его не видно, откройте стрелку <strong>˄</strong> для скрытых значков.</p>
+<p>Для выхода выберите <strong>Выход (по паролю)</strong> у значка Oracle или <strong>Остановить агент</strong> в открытых настройках. В обоих случаях введите действующий пароль администратора агента. Если отменить запрос, Oracle продолжит работу. Проверка действует только при выходе через интерфейс Oracle. При принудительном завершении процесса в диспетчере задач Windows пароль не запрашивается.</p>
 <h2 id="verify">Проверка первого подключения</h2>
 <ol>
 <li>Убедитесь, что учитель вошёл по паролю и оставил Oracle открытым. Выберите нужный кабинет в верхней части окна.</li>
@@ -88,6 +89,9 @@ th{background:#f0e8fb}ol,ul{padding-left:24px}.note{background:#f4effa;border-le
 </tbody></table>
 <p>Пауза рассчитана на обычный кабинет, где учитель и ученики общаются по частным локальным адресам. На сети с прокси, VPN или дополнительными правилами администратора результат зависит от устройства сети. Для публичного адреса учителя паузу применять нельзя, иначе связь может пропасть до окончания таймера.</p>
 <p>Для кнопки <strong>Проверить режим интернета</strong> обновите ученический агент этим установщиком. Управление питанием и блокировкой экрана доступно на странице <strong>Экраны класса</strong>.</p>
+<h3>Учебные программы через MCP</h3>
+<p>На компьютере учителя положите файлы EXE или MSI в <strong>C:\Oracle\Installers</strong>. Команда <code>list_installers</code> покажет имена файлов в этой папке. Вызовите <code>install_software</code> с полями <code>pc</code> для номера парты и <code>installer</code> для точного имени файла. Для каждой парты требуется отдельный вызов. Состояние передачи показывает <code>install_status</code> с полем <code>pc</code>.</p>
+<p>Oracle сверяет контрольную сумму файла. Для подготовленной сборки Chickxel 1.14.159 RU он распаковывает редактор и перевод в профиль ученика, включает русский язык и добавляет ярлыки. Команда <code>chickxel_status</code> заново проверяет установку на выбранной парте. Остальные установщики сохраняются на парте в разделе «Загрузки → Oracle». В уведомлении нажмите «Открыть папку» и запустите файл двойным щелчком. Для таких файлов статус подтверждает только доставку.</p>
 <h2 id="update">Обновление с компьютера учителя</h2>
 <p>Один раз установите эту сборку Oracle на учительском и на ученических ПК. С этого момента новую сборку ученической роли можно ставить из панели учителя. Настройки подключения и автозапуска сохраняются.</p>
 <ol>

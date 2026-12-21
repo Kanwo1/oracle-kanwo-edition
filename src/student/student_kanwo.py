@@ -15,6 +15,8 @@ import winreg
 from functools import wraps
 
 from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QLabel
+from student_app.ui.dialogs import StudentPasswordPrompt, StudentSettingsDialog
 from shared.protocol import MessageType, ScreenMode, send_json
 from student_app.handlers.router import CommandRouter
 from student_app.network import client as _student_client
@@ -30,6 +32,30 @@ def _kanwo_icon(*args, **kwargs):
 
 
 _student_theme.make_app_icon = _kanwo_icon
+
+
+_settings_exit = StudentSettingsDialog._on_exit_agent
+
+
+@wraps(_settings_exit)
+def _confirm_settings_exit(dialog):
+    # An unlocked settings window may have been left unattended. Use the
+    # saved credential, never an unsaved value from the change-password form.
+    prompt = StudentPasswordPrompt(
+        dialog.config.admin_password_hash, "Остановить агент Oracle", parent=dialog
+    )
+    try:
+        for label in prompt.findChildren(QLabel):
+            if label.text() == "Для изменения параметров введите пароль администратора":
+                label.setText("Для выхода введите действующий пароль администратора агента.")
+        if prompt.exec() == StudentPasswordPrompt.DialogCode.Accepted:
+            _settings_exit(dialog)
+    finally:
+        prompt.pwd_edit.clear()
+        prompt.deleteLater()
+
+
+StudentSettingsDialog._on_exit_agent = _confirm_settings_exit
 
 
 _original_pack_screen_frame = _student_client.pack_screen_frame
@@ -170,6 +196,8 @@ _original_start_with_update = StudentClient.start
 def _start_student_with_stickers(client):
     if not hasattr(client, "oracle_sticker"):
         client.oracle_sticker = StudentSticker(client)
+    if not hasattr(client, "oracle_course"):
+        client.oracle_course = _CourseNotice()
     client.oracle_sticker.render()
     return _original_start_with_update(client)
 
@@ -422,11 +450,13 @@ def _private_teacher(writer):
 @wraps(_original_request)
 async def _kanwo_request(client, writer, write_lock, req):
     action = str(req.get("command", "")).strip().upper()
-    if action in (_CURSOR_SAMPLE, "ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, *_STICKER_COMMANDS):
+    if action in (_CURSOR_SAMPLE, "ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, _COURSE_OFFER, _COURSE_CHECK, *_STICKER_COMMANDS):
         params = req.get("params")
         params = params if isinstance(params, dict) else {}
         if not _private_teacher(writer):
             reply = _update_error("Действие доступно из локальной сети кабинета.")
+        elif action in (_COURSE_OFFER, _COURSE_CHECK):
+            reply = await _course_action(client, action, req.get("params", {}))
         elif action == _CURSOR_SAMPLE:
             reply = await _view_cursor_sample(client, params)
         elif action == "ORACLE_STARTUP_STATUS":

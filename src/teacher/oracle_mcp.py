@@ -4,6 +4,10 @@ from teacher_app.network.mcp_server import ClassroomMCPServer
 
 
 _ORACLE_MCP_TOOLS = {
+    "list_installers": (None, "Файлы EXE и MSI в каталоге установщиков учителя", True),
+    "install_software": (_COURSE_OFFER, "Передать на один ПК установщик из списка list_installers. Chickxel RU ставится автоматически, прочие запускает ученик.", False),
+    "install_status": ("COURSE_PROGRESS", "Проверить отправку последнего установщика на одну парту", True),
+    "chickxel_status": (_COURSE_CHECK, "Заново проверить оба файла Chickxel, русский язык и два ярлыка на одной парте", True),
     "list_pcs": (None, "Показать подключённые ПК кабинета", True),
     "ping_pc": ("PING", "Проверить связь с ПК", True),
     "pc_info": ("GET_SYSTEM_INFO", "Посмотреть версию Windows и число мониторов ПК", True),
@@ -27,17 +31,18 @@ _oracle_original_rpc = ClassroomMCPServer._dispatch_rpc
 
 def _oracle_tool_list():
     pc_field = {"type": "string", "description": "Точная подпись ПК в текущем кабинете", "minLength": 1, "maxLength": 80}
+    file_field = {"type": "string", "description": "Имя файла из list_installers без пути и параметров", "minLength": 5, "maxLength": 144}
     return [
         {
             "name": name,
             "description": description,
             "inputSchema": {
                 "type": "object",
-                "properties": {"pc": pc_field} if command else {},
-                "required": ["pc"] if command else [],
+                "properties": {"pc": pc_field, "installer": file_field} if name == "install_software" else ({"pc": pc_field} if command else {}),
+                "required": ["pc", "installer"] if name == "install_software" else (["pc"] if command else []),
                 "additionalProperties": False,
             },
-            "annotations": {"readOnlyHint": read_only, "destructiveHint": name in {"close_browsers", "pause_internet", "lock_screen", "update_student"}},
+            "annotations": {"readOnlyHint": read_only, "destructiveHint": name in {"close_browsers", "pause_internet", "lock_screen", "update_student", "install_software"}},
         }
         for name, (command, description, read_only) in _ORACLE_MCP_TOOLS.items()
     ]
@@ -56,11 +61,26 @@ async def _oracle_tool_call(mcp, params):
         if arguments != {}:
             return False, "Список ПК не принимает параметров."
         return True, ", ".join(sorted(session.label for session in online)) or "В кабинете пока нет подключённых ПК."
-    if not isinstance(arguments, dict) or arguments.keys() != {"pc"}:
+    if name == "list_installers":
+        if arguments != {}:
+            return False, "Каталог не принимает параметры."
+        try:
+            files = await asyncio.to_thread(_course_catalog)
+        except OSError:
+            return False, "Невозможно прочитать каталог установщиков."
+        return True, "\n".join(f"{n} ({size} байт)" for n, (_, size) in sorted(files.items())) or "В каталоге Oracle / Installers пока нет файлов EXE и MSI."
+    required = {"pc", "installer"} if name == "install_software" else {"pc"}
+    if not isinstance(arguments, dict) or arguments.keys() != required:
         return False, "Укажите точную подпись одного ПК в поле pc."
     label = arguments["pc"]
     if not isinstance(label, str) or not 1 <= len(label.strip()) <= 80:
         return False, "Подпись ПК должна содержать от 1 до 80 символов."
+    if name == "install_status":
+        record = _course_records(server).get((room, label.strip().casefold()))
+        if record:
+            state = "В работе" if record["running"] else ("Готово" if record["ok"] else "Ошибка")
+            return record["ok"], f"{state} · {record['name']} · {record['message']}"
+        return True, "Установщики на эту парту ещё не отправлялись."
     if name == "update_status":
         record = _update_records(server).get((room, label.strip().casefold()))
         if record:
@@ -69,6 +89,17 @@ async def _oracle_tool_call(mcp, params):
     if len(matches) != 1:
         return False, "В текущем кабинете должен быть подключён ровно один ПК с этой подписью."
     session = matches[0]
+    if name == "install_software":
+        installer = arguments["installer"]
+        if not _course_name(installer):
+            return False, "Укажите только имя EXE или MSI из каталога."
+        try:
+            entry = (await asyncio.to_thread(_course_catalog)).get(installer)
+        except OSError:
+            entry = None
+        if entry is None:
+            return False, "Файл не найден. Проверьте list_installers."
+        return _course_queue(server, session, entry[0])
     if name == "update_student":
         package = _default_update_package(server)
         if not package.is_file():
@@ -147,7 +178,7 @@ async def _oracle_mcp_dispatch(mcp, request):
     if method in ("initialize", "ping") or isinstance(method, str) and method.startswith("notifications/"):
         result = await _oracle_original_rpc(mcp, request)
         if method == "initialize":
-            result["result"]["serverInfo"] = {"name": "oracle-kanwo", "version": "1.2"}
+            result["result"]["serverInfo"] = {"name": "oracle-kanwo", "version": "1.3"}
             result["result"]["instructions"] = "Используй изменяющие команды только по явной просьбе пользователя с указанным номером ПК. После проверки паузы сразу сними её и проверь статус."
         return result
     reply = {"jsonrpc": "2.0", "id": request.get("id")}
