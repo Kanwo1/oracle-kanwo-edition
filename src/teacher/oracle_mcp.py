@@ -4,6 +4,9 @@ from teacher_app.network.mcp_server import ClassroomMCPServer
 
 
 _ORACLE_MCP_TOOLS = {
+    "gartic_test": ("TEST_LOBBY", "Создать тестовое лобби учителя и пригласить только один указанный ПК после входа учителя", False),
+    "gartic_status": (_GARTIC_STATUS, "Проверить последний вход Gartic Phone одной парты и результат теста учителя", True),
+    "gartic_open": (_GARTIC_OPEN, "Открыть русскую страницу Gartic Phone на одной парте и дождаться ответа", False),
     "list_installers": (None, "Файлы EXE и MSI в каталоге установщиков учителя", True),
     "install_software": (_COURSE_OFFER, "Передать на один ПК установщик из списка list_installers. Chickxel RU ставится автоматически, прочие запускает ученик.", False),
     "install_status": ("COURSE_PROGRESS", "Проверить отправку последнего установщика на одну парту", True),
@@ -106,6 +109,11 @@ async def _oracle_tool_call(mcp, params):
             return False, "Выберите подписанный пакет в учительском Oracle, в разделе «Обновить учеников»."
         queued = _queue_oracle_update(server, [(session.client_id, session.label)], package)
         return True, "Обновление поставлено в очередь. Проверьте update_status." if queued else "Обновление уже запущено."
+    panel = getattr(server,"_gartic_panel",None)
+    if name == "gartic_test":
+        if panel is None or not panel._gartic_begin(((session.client_id,session.label),),trial=True):
+            return False, "Панель занята."
+        return True,"Открыто окно проверки учителя. Ожидается создание лобби."
     command = _ORACLE_MCP_TOOLS[name][0]
     try:
         if name == "lock_screen":
@@ -125,6 +133,10 @@ async def _oracle_tool_call(mcp, params):
         if not data.get("ready"):
             return True, "Нужна разовая установка Oracle с поддержкой обновлений."
         return True, f"Oracle на связи. Версия {data['version']}."
+    if name=="gartic_status":
+        trial=getattr(panel,"gartic_trial",None)
+        prefix=trial[2]+" " if trial and trial[:2]==((session.client_id,session.label),_update_room(server)) else ""
+        return True, prefix + str(data.get("message","Статус неизвестен."))
     if name == "wallpaper_status":
         number = data.get("number")
         return True, f"Активны обои №{number}." if number else "Номерные обои Oracle сейчас не активны."

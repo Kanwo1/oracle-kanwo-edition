@@ -50,6 +50,11 @@ def build(original, output, scripts, release=None):
                 for asset in sorted((HERE / "src/shared/stickers").glob("*.webp")):
                     data = asset.read_bytes()
                     write(f"oracle-stickers\\{asset.name}", (data, len(data), 0, b"x"))
+            if "src/shared/gartic_protocol" in scripts:
+                for asset_name in ("OracleGartic.exe","Microsoft.Web.WebView2.WinForms.dll","Microsoft.Web.WebView2.Core.dll",
+                             "WebView2Loader.dll","LICENSE.txt","NOTICE.txt"):
+                    data = (HERE / "payload/Gartic" / asset_name).read_bytes()
+                    write("oracle-gartic\\"+asset_name,(data,len(data),0,b"x"))
             for script in scripts:
                 source = HERE / f"{script}.py"
                 write(source.stem, packed(compile(source.read_text(encoding="utf-8"), source.name, "exec")))
@@ -77,7 +82,7 @@ if __name__ == "__main__":
         "src/shared/pointer_protocol", "src/shared/pointer_hand", "src/teacher/teacher_sticker",
         "src/teacher/teacher_pointer", "src/teacher/oracle_ui", "src/shared/update_protocol",
         "src/shared/wallpaper_protocol", "src/teacher/teacher_update", "src/teacher/teacher_kanwo",
-        "src/shared/screen_grab", "src/teacher/control_panel", "src/shared/course_protocol", "src/teacher/teacher_course", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
+        "src/shared/screen_grab", "src/shared/gartic_protocol", "src/teacher/control_panel", "src/shared/course_protocol", "src/teacher/teacher_course", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
         "src/teacher/exclusive_control",
     ]
     student = [
@@ -85,7 +90,7 @@ if __name__ == "__main__":
         "src/student/student_pointer", "src/shared/update_protocol", "src/student/student_update",
         "src/shared/wallpaper_protocol", "src/student/student_wallpaper", "src/student/student_sticker",
         "src/shared/course_protocol", "src/student/student_chickxel", "src/student/student_course",
-        "src/shared/screen_grab", "src/student/student_kanwo", "src/student/student_demo", "src/student/shortcut_check", "src/student/exclusive_control",
+        "src/shared/screen_grab", "src/shared/gartic_protocol", "src/student/student_gartic", "src/student/student_kanwo", "src/student/student_demo", "src/student/shortcut_check", "src/student/exclusive_control",
     ]
     if test:
         teacher.extend(("tests/check_kanwo_teacher", "tests/check_course_pair", "tests/check_demo_sender", "tests/check_exclusive_teacher"))

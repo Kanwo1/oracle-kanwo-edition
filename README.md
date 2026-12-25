@@ -8,10 +8,24 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/Kanwo1/oracle-kanwo-downloads/releases/latest/download/Oracle-Kanwo-Guide.html">Скачать инструкцию</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Kanwo1/oracle-kanwo-edition/releases/tag/v1.4.25">Выпуск 1.4.25</a>
+  <a href="https://github.com/Kanwo1/oracle-kanwo-edition/releases/tag/v1.4.29">Выпуск 1.4.29</a>
 </p>
 
 **Oracle помогает преподавателю работать с компьютерным классом по локальной сети.** На панели видны все парты. Если ученику нужна помощь, откройте его экран и покажите нужную кнопку указкой. Ученик при этом может продолжать рисовать или работать с моделью.
+
+## Gartic Phone в Oracle 1.4.29
+
+1. В «Быстрых действиях» нажмите **Gartic Phone · выбор ПК**.
+2. Отметьте одну или несколько парт либо нажмите **Весь класс**. Нажмите **Создать лобби**.
+3. В окне игры выберите имя и нажмите **Начать**. После вашего входа в лобби Oracle откроет приглашение на выбранных ПК. Игроки войдут под именами с номерами парт, например «ПК 4».
+
+![Выбор двух парт для Gartic Phone](screenshots/gartic-picker.png)
+
+Для автоматического входа обновите обе роли Oracle. Понадобятся интернет и Microsoft Edge WebView2 Runtime. Если вы уже создали комнату в другом браузере, скопируйте ссылку через «Пригласить». В разделе «Управление ПК» выберите получателей и нажмите **Вставить приглашение**. Если сайт запросит проверку, пройдите её в окне игры.
+
+### Проверка через MCP
+
+Команда `gartic_test` создаёт пробное лобби учителя и приглашает одну указанную парту. `gartic_status` показывает результат входа. Для обеих команд передайте точную подпись компьютера в поле `pc`. Команда `gartic_open` открывает главную страницу на одной парте без приглашения.
 
 ## Во время занятия
 
@@ -116,9 +130,9 @@
 
 ## Сборка
 
-Нужны Windows x64, Python 3.12 и штатный компилятор .NET Framework 4.x. Положите `ClassroomTeacher (5).exe` и `ClassroomStudent (1).exe` из [Oracle-build-inputs.zip](https://github.com/Kanwo1/oracle-kanwo-edition/releases/download/v1.4.25/Oracle-build-inputs.zip) в родительскую папку относительно этого репозитория. Эти программы служат основой сборки. В репозитории хранится код сделанных доработок, установщика и сетевого компонента.
+Нужны Windows x64, Python 3.12 и штатный компилятор .NET Framework 4.x. Положите `ClassroomTeacher (5).exe` и `ClassroomStudent (1).exe` из [Oracle-build-inputs.zip](https://github.com/Kanwo1/oracle-kanwo-edition/releases/download/v1.4.29/Oracle-build-inputs.zip) в родительскую папку относительно этого репозитория. Эти программы служат основой сборки. В репозитории хранится код сделанных доработок, установщика и сетевого компонента.
 
-В папке репозитория выполните `.\build_install.ps1 -PythonExe 'C:\путь\python.exe'`. `OracleSetup.exe` и HTML-инструкция появятся в родительской папке. Тестовые роли создаются командой `python.exe build_payload.py --check`.
+В папке репозитория выполните `.\build_install.ps1 -PythonExe 'C:\путь\python.exe'`. `OracleSetup.exe` и HTML-инструкция появятся в родительской папке. При первой сборке скрипт загрузит пакет Microsoft.Web.WebView2 из NuGet и проверит SHA-256. Для тестовой сборки сначала запустите `.\build_gartic.ps1`, затем `python.exe build_payload.py --check`.
 
 ## Обновления ученических ПК
 

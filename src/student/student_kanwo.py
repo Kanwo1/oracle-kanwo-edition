@@ -450,11 +450,15 @@ def _private_teacher(writer):
 @wraps(_original_request)
 async def _kanwo_request(client, writer, write_lock, req):
     action = str(req.get("command", "")).strip().upper()
-    if action in (_CURSOR_SAMPLE, "ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, _COURSE_OFFER, _COURSE_CHECK, *_STICKER_COMMANDS):
+    if action in (_GARTIC_STATUS, _GARTIC_OPEN, _GARTIC_JOIN, _CURSOR_SAMPLE, "ORACLE_STARTUP_STATUS", _UPDATE_STATUS, _UPDATE_APPLY, _WALLPAPER_STATUS, _WALLPAPER_APPLY, _COURSE_OFFER, _COURSE_CHECK, *_STICKER_COMMANDS):
         params = req.get("params")
         params = params if isinstance(params, dict) else {}
         if not _private_teacher(writer):
             reply = _update_error("Действие доступно из локальной сети кабинета.")
+        elif action == _GARTIC_STATUS:
+            reply = _gartic_state(client)
+        elif action in (_GARTIC_OPEN, _GARTIC_JOIN):
+            reply = await _gartic_accept(client, req.get("params"), action == _GARTIC_OPEN)
         elif action in (_COURSE_OFFER, _COURSE_CHECK):
             reply = await _course_action(client, action, req.get("params", {}))
         elif action == _CURSOR_SAMPLE:

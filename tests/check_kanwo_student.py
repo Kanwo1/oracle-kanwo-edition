@@ -12,6 +12,58 @@ from student_app.handlers.router import CommandRouter
 
 
 async def _check():
+    opened=[]
+    original_open=_gartic_launch
+    original_nav=_gartic_navigate
+    assert (Path(sys._MEIPASS)/"oracle-gartic"/"OracleGartic.exe").is_file()
+    globals()["_gartic_navigate"]=lambda c,room:False
+    original_send=send_json
+    replies=[]
+    async def fake_send(w,typ,msg): replies.append(msg)
+    try:
+        globals()["_gartic_launch"]=lambda url:opened.append(url) or True
+        globals()["send_json"]=fake_send
+        test=SimpleNamespace()
+        async def route(params,host="192.168.0.10"):
+            writer=SimpleNamespace(get_extra_info=lambda key:(host,3000))
+            await _kanwo_request(test,writer,asyncio.Lock(),{"request_id":"test","command":_GARTIC_JOIN,"params":params})
+            return replies[-1]["ok"]
+        good={"room":"A01B2c3d4"}
+        assert not await route(good,"8.8.8.8")
+        for bad in (None, {}, {"room":None}, {"room":"x"*65}, {"room":"abc123?a=2"}, {"room":"https://evil.test"},dict(good,url="test"), dict(good,desk="4\nHOME")):
+            assert not await route(bad)
+        assert not opened
+        assert await route(good)
+        assert await route(good)
+        assert opened==["https://garticphone.com/ru/A01B2c3d4"]
+        assert not await route({"room":"abc12345"})
+        globals()["_gartic_launch"]=lambda url:False
+        assert not (await _gartic_accept(SimpleNamespace(),good))["ok"]
+        views=[]
+        globals()["_gartic_navigate"]=lambda c,room:views.append(room) or True
+        assert not (await _gartic_accept(test,good,True))["ok"]
+        test=SimpleNamespace()
+        assert (await _gartic_accept(test,{},True))["ok"]
+        assert await route(good)
+        assert await route(good)
+        assert views==[None,good["room"]],views
+        import queue
+        cold=_GarticView.__new__(_GarticView)
+        cold.pending=False
+        cold.responses=SimpleNamespace(get=lambda timeout: (_ for _ in ()).throw(queue.Empty()))
+        cold.process=SimpleNamespace(poll=lambda:None,stdin=SimpleNamespace(write=lambda x:None,flush=lambda:None))
+        test=SimpleNamespace(_gartic_window=cold)
+        globals()["_gartic_navigate"]=original_nav
+        assert (await _gartic_accept(test,{},True))["ok"] and cold.pending
+        cold.responses=queue.Queue()
+        cold.responses.put(b"HOME_OK")
+        cold.responses.put(b"JOIN_OK")
+        assert await route(good)
+        assert not cold.pending and test._gartic_window is cold and cold.responses.empty()
+    finally:
+        globals()["_gartic_navigate"]=original_nav
+        globals()["_gartic_launch"]=original_open
+        globals()["send_json"]=original_send
     router = CommandRouter()
     assert _private_teacher(SimpleNamespace(get_extra_info=lambda _: ("192.168.0.10", 45455)))
     assert not _private_teacher(SimpleNamespace(get_extra_info=lambda _: ("8.8.8.8", 45455)))
@@ -578,7 +630,7 @@ if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:
         asyncio.run(_check())
-        report.write_text("PASS student: all five bundled assets render, both animations loop and advance, notes and stickers remove independently")
+        report.write_text("PASS Gartic paired dispatch / fixed URL / duplicate / offline browser / student: all five bundled assets render, both animations loop and advance, notes and stickers remove independently")
     except Exception:
         report.write_text(traceback.format_exc(), encoding="utf-8")
         raise SystemExit(1)

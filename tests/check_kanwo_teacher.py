@@ -53,6 +53,7 @@ async def _check(report):
     await _check_teacher_pointer(window)
     _check_remote_canvas(app)
     await _check_controls(window)
+    await _check_invites(window, report, app)
     await _check_mcp(window)
     await _check_smooth_stream(report.parent)
     window.grab().save(str(report.with_suffix(".png")))
@@ -494,7 +495,7 @@ async def _check_mcp(window):
     mcp = window.mcp_server
     advertised = await mcp._dispatch_rpc({"id": 1, "method": "tools/list"})
     names = {tool["name"] for tool in advertised["result"]["tools"]}
-    assert names == {"list_installers","install_software","install_status","chickxel_status","list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status", "input_status", "check_input", "check_shortcuts"}
+    assert names == {"gartic_test","gartic_status","gartic_open","list_installers","install_software","install_status","chickxel_status","list_pcs", "ping_pc", "pc_info", "startup_status", "network_status", "pause_internet", "restore_internet", "close_browsers", "lock_screen", "unlock_screen", "update_student", "update_status", "set_wallpaper", "wallpaper_status", "input_status", "check_input", "check_shortcuts"}
     calls = []
 
     async def reply(client_id, command, params, timeout):
@@ -603,6 +604,114 @@ async def _check_update_end_to_end(folder):
         await ctl.stop()
         await server.stop()
 
+
+async def _check_invites(window, report, app):
+    from PySide6.QtCore import QObject, Signal, QMimeData
+    from types import SimpleNamespace
+    class TestClipboard(QObject):
+        dataChanged = Signal()
+        def mimeData(self):
+            return self.data
+        def put(self, text):
+            self.data = QMimeData()
+            self.data.setText(text)
+            self.dataChanged.emit()
+    q = TestClipboard()
+    old = QApplication, _gartic_launch, window.server.send_command, QInputDialog
+    assert (Path(sys._MEIPASS)/"oracle-gartic"/"OracleGartic.exe").is_file()
+    opened, calls = [], []
+    async def send(cid, command, params, timeout):
+        calls.append((cid, command, params))
+        return _update_ok(state="joined",message="Игрок в лобби.")
+    async def settle():
+        for _ in range(25):
+            await asyncio.sleep(0)
+            if not panel.busy: return
+        assert False, "stuck"
+    try:
+        window._switch_page(1)
+        panel=window.oracle_controls
+        panel.scope.setCurrentIndex(1)
+        globals()["QApplication"]=SimpleNamespace(clipboard=lambda:q)
+        panel._gartic_host=lambda token,trial:opened.append(_GARTIC_HOME)
+        window.server.send_command=send
+        link="https://garticphone.com/ru/?c=123abc7890"
+        q.put(link)
+        panel.invite_start.click()
+        panel.gartic_picker.go.click()
+        assert opened==[_GARTIC_HOME] and panel.invite_targets and not calls
+        for bad in ["https://garticphone.com/ru", "https://evil.test/?c=12345678", "https://garticphone.com.evil.test/ru/?c=123456789",link+"&x=9",link+"#something","file:///tmp/test",link+";x","",None]:
+            assert not _gartic_parse(bad)
+            if bad: q.put(bad)
+        assert not calls and panel.invite_targets
+        panel.invite_stop.click()
+        q.put(link)
+        assert not panel.invite_targets and not calls
+        panel.invite_start.click()
+        panel.gartic_picker.go.click()
+        panel._gartic_expire()
+        assert not panel.invite_targets
+        panel.scope.setCurrentIndex(0)
+        panel.quick_game.click()
+        dlg=panel.gartic_picker
+        assert not dlg.selected() and not dlg.go.isEnabled()
+        dlg.all_button.click()
+        assert len(dlg.selected())==4
+        dlg.clear_button.click()
+        assert not dlg.selected()
+        dlg.reject()
+        assert not panel.invite_targets and not calls
+        panel.quick_game.click()
+        panel.gartic_picker.desks[("1","1")].click()
+        panel.gartic_picker.go.click()
+        assert panel.invite_targets==(("1","1"),) and not calls
+        panel.invite_stop.click()
+        panel.quick_game.click()
+        dlg=panel.gartic_picker
+        dlg.desks[("3","3")].click()
+        dlg.desks[("10","10")].click()
+        app.processEvents()
+        dlg.grab().save(str(report.parent / "picker.png"))
+        dlg.go.click()
+        assert set(panel.invite_targets)=={("3","3"),("10","10")} and not calls
+        panel._gartic_send("01ABCDE4",panel.invite_targets,panel.invite_room)
+        await settle()
+        assert sorted(x[0] for x in calls)==["10","3"],calls
+        calls.clear()
+        panel.quick_game.click()
+        panel.gartic_picker.all_button.click()
+        panel.gartic_picker.go.click()
+        total=len(panel.invite_targets)
+        q.put(link)
+        assert not calls
+        assert _gartic_parse("https://garticphone.com/ru/01ABCDE2")=="01ABCDE2"
+        assert not _gartic_parse("https://garticphone.com/ru/lobby")
+        panel._gartic_send("01ABCDE2",panel.invite_targets,panel.invite_room)
+        await settle()
+        assert total>1 and len(calls)==total and all(x[1:]==(_GARTIC_JOIN,{"room":"01ABCDE2","desk":x[0].removeprefix("ПК ")}) for x in calls),calls
+        calls.clear()
+        assert not panel.invite_timer.isActive()
+        window.resize(1300,830)
+        app.processEvents()
+        window.grab().save(str(report.parent / "gartic-qa.png"))
+        panel.scope.setCurrentIndex(0)
+        panel.refresh_targets("3")
+        globals()["QInputDialog"]=SimpleNamespace(getText=lambda *args:("https://garticphone.com/?c=abC_1234",True))
+        panel.invite_manual.click()
+        await settle()
+        assert calls==[("3",_GARTIC_JOIN,{"room":"abC_1234","desk":"3"})]
+        calls.clear()
+        panel.scope.setCurrentIndex(2)
+        panel.invite_start.click()
+        panel.gartic_picker.go.click()
+        await asyncio.sleep(0)
+        assert not calls
+        panel._gartic_send("01ABCDE3",panel.invite_targets,panel.invite_room)
+        await settle()
+        assert {x[0] for x in calls}=={"1","3"},calls
+        assert len(calls)==2 and all(x[1]==_GARTIC_JOIN for x in calls)
+    finally:
+        globals()["QApplication"], globals()["_gartic_launch"], window.server.send_command, globals()["QInputDialog"] = old
 
 async def _check_controls(window):
     window._handle_card_action("3", "powershell")
@@ -828,7 +937,7 @@ if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:
         asyncio.run(_check(report))
-        report.write_text("PASS teacher: right-click notes and stickers menu, pin/move/delete, pointer and existing classroom controls")
+        report.write_text("PASS Gartic picker (cancel, clear, PC 3+10, all) / invitation / cancel / expiry / scope / URL validation / teacher: right-click notes and stickers menu, pin/move/delete, pointer and existing classroom controls")
     except Exception:
         report.write_text(traceback.format_exc(), encoding="utf-8")
         raise SystemExit(1)

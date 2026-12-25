@@ -2,6 +2,7 @@ param([string]$PythonExe)
 
 $ErrorActionPreference = 'Stop'
 $build = $PSScriptRoot
+& (Join-Path $build 'build_gartic.ps1')
 $output = Split-Path -Parent $build
 $py = if ($PythonExe) { $PythonExe } else { 'python.exe' }
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
