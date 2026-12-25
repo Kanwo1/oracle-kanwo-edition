@@ -49,6 +49,72 @@ async def _check(report):
               for i in range(window.grid_layout.count())]
     assert labels == ["1", "ПК 2", "3", "10"], labels
     assert not (await window.server.run_powershell())["ok"]
+    window.resize(1440,900)
+    window.show()
+    app.processEvents()
+    window._relayout_grid()
+    window.oracle_controls.update_availability()
+    window.online_pill.setText("4 онлайн")
+    window.btn_demo.setEnabled(True)
+    window.btn_files.setEnabled(True)
+    app.processEvents()
+    window.classroom_combo.setFocus()
+    window._ink_title.slider.setValue(33)
+    app.processEvents()
+    pix=window.grab()
+    pix.save(str(report.parent / "home.png"))
+    def inspect_alpha():
+        im=window.grab().toImage()
+        return [im.pixelColor(x,y).alpha() for x,y in [(10,4),(630,30),(1100,720),(375,435),(112,720),(800,110)]]
+    printfile=report.parent / "alpha.txt"
+    alphas=[inspect_alpha()]
+    for amount in (0,70,33):
+        window._ink_title.slider.setValue(amount)
+        app.processEvents()
+        alphas.append(inspect_alpha())
+    printfile.write_text(str(alphas)+" "+str(window._ink_store.fileName()),encoding='utf-8')
+    assert alphas[0][2]==171 and alphas[1][2]==255 and alphas[2][2]==76
+    preview=window.cards["1"].preview_lbl
+    point=preview.mapTo(window,preview.rect().center())
+    image=QPixmap(300,169)
+    image.fill(QColor("#987654"))
+    preview.setPixmap(image)
+    for amount in (0,33,70):
+        window._ink_title.slider.setValue(amount)
+        app.processEvents()
+        sample=window.grab().toImage().pixelColor(point)
+        assert sample.alpha()==255 and sample.name()=="#987654",sample
+    preview.setText("Ожидание кадра...")
+    window._ink_title.slider.setValue(33)
+    assert window._ink_title.slider.value()==33
+    assert window._ink_store.value("backgroundTransparency",type=int)==33
+    assert window._ink_details.isVisible() and not window.net_info_lbl.isVisible()
+    window._ink_details.click()
+    app.processEvents()
+    assert window.net_info_lbl.isVisible()
+    window._ink_details.click()
+    app.processEvents()
+    assert window.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+    window._ink_title.zoom.click()
+    app.processEvents()
+    assert window.isMaximized()
+    window._ink_title.zoom.click()
+    app.processEvents()
+    assert not window.isMaximized()
+    window.resize(1440,900)
+    login.grab().save(str(report.parent / "login.png"))
+    _theme.set_active_theme("light")
+    app.setStyleSheet(get_stylesheet("light"))
+    app.processEvents()
+    window.grab().save(str(report.parent / "light.png"))
+    _theme.set_active_theme("dark")
+    app.setStyleSheet(get_stylesheet("dark"))
+    window.resize(1366,748)
+    app.processEvents()
+    window.grab().save(str(report.parent / "small.png"))
+    assert window.oracle_controls.quick_close.width()>=32,window.oracle_controls.quick_close.width()
+    window.resize(1440,900)
+    window.hide()
     await _check_preview_quality(window, report)
     await _check_teacher_pointer(window)
     _check_remote_canvas(app)
@@ -622,6 +688,8 @@ async def _check_invites(window, report, app):
     opened, calls = [], []
     async def send(cid, command, params, timeout):
         calls.append((cid, command, params))
+        if command==_GARTIC_CLOSE:
+            return _update_ok(state="closed",message="Игра закрыта.")
         return _update_ok(state="joined",message="Игрок в лобби.")
     async def settle():
         for _ in range(25):
@@ -677,6 +745,36 @@ async def _check_invites(window, report, app):
         panel._gartic_send("01ABCDE4",panel.invite_targets,panel.invite_room)
         await settle()
         assert sorted(x[0] for x in calls)==["10","3"],calls
+        calls.clear()
+        panel.quick_close.click()
+        dlg=panel.gartic_picker
+        assert {k for k,_ in dlg.selected()}=={"3","10"}
+        dlg.reject()
+        assert not calls
+        class DummyHost:
+            closed=False
+            def closeWriteChannel(self):self.closed=True
+        host=DummyHost()
+        panel.gartic_hosts[host]=_update_room(window.server)
+        panel.quick_close.click()
+        dlg=panel.gartic_picker
+        assert dlg.host.isChecked()
+        dlg.desks[("3","3")].click()
+        app.processEvents()
+        dlg.grab().save(str(report.parent/"close.png"))
+        dlg.go.click()
+        for _ in range(10):
+            await asyncio.sleep(0)
+        assert calls==[("10",_GARTIC_CLOSE,{})] and not host.closed,calls
+        panel.quick_close.click()
+        dlg=panel.gartic_picker
+        dlg.clear_button.click()
+        assert not dlg.go.isEnabled()
+        dlg.host.click()
+        dlg.go.click()
+        assert host.closed and len(calls)==1
+        panel.gartic_hosts.clear()
+        assert panel.gartic_desks[_update_room(window.server)]=={("3","3")}
         calls.clear()
         panel.quick_game.click()
         panel.gartic_picker.all_button.click()
@@ -937,7 +1035,7 @@ if "--oracle-check" in sys.argv:
     report = Path(sys.argv[-1])
     try:
         asyncio.run(_check(report))
-        report.write_text("PASS Gartic picker (cancel, clear, PC 3+10, all) / invitation / cancel / expiry / scope / URL validation / teacher: right-click notes and stickers menu, pin/move/delete, pointer and existing classroom controls")
+        report.write_text("PASS background alpha, opaque preview, maximize, key panel / Gartic close (single desk, host only, cancel) / picker (cancel, clear, PC 3+10, all) / invitation / cancel / expiry / scope / URL validation / teacher: right-click notes and stickers menu, pin/move/delete, pointer and existing classroom controls")
     except Exception:
         report.write_text(traceback.format_exc(), encoding="utf-8")
         raise SystemExit(1)

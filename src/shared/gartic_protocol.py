@@ -3,6 +3,7 @@ import re
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 
+_GARTIC_CLOSE = "ORACLE_GARTIC_CLOSE"
 _GARTIC_STATUS = "ORACLE_GARTIC_STATUS"
 _GARTIC_OPEN = "ORACLE_GARTIC_OPEN"
 _GARTIC_JOIN = "ORACLE_GARTIC_JOIN"

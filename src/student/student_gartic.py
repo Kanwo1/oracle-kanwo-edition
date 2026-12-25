@@ -111,6 +111,7 @@ async def _gartic_accept(client, params, home=False):
         if last and room and now - previous < 2:
             return _update_error("Подождите пару секунд перед следующим приглашением.")
         try:
+            client._gartic_external = False
             client._gartic_desk = "" if home else desk
             loaded = await asyncio.to_thread(_gartic_navigate, client, room)
         except (RuntimeError, OSError, AttributeError):
@@ -124,7 +125,37 @@ async def _gartic_accept(client, params, home=False):
         try:
             if _gartic_launch(_GARTIC_HOME if home else _GARTIC_HOME + "/" + room):
                 client._gartic_last = (room, now)
+                client._gartic_external = True
                 return _update_ok(state="manual", message="Адрес передан обычному браузеру. Нажмите «Войти» вручную.")
         except (RuntimeError, OSError):
             pass
         return _update_error("Проверьте интернет и браузер по умолчанию.")
+
+
+async def _gartic_close_window(client, params):
+    if params != {}:
+        return _update_error("Команда закрытия игры не принимает параметров.")
+    if not hasattr(client, "_gartic_guard"):
+        client._gartic_guard = asyncio.Lock()
+    async with client._gartic_guard:
+        view = getattr(client, "_gartic_window", None)
+        if getattr(client,"_gartic_external",False) and not view:
+            return _update_error("Игра открыта в обычном браузере. Закройте вкладку вручную.")
+        running = view is not None and view.process.poll() is None
+        if running:
+            # Only the dedicated WebView child receives EOF. Never close another browser.
+            def close_game():
+                try:
+                    view.process.stdin.close()
+                except OSError:
+                    pass
+                try:
+                    view.process.wait(timeout=4)
+                    return True
+                except subprocess.TimeoutExpired:
+                    return False
+            if not await asyncio.to_thread(close_game):
+                return _update_error("Окно игры ещё не закрылось. Повторите попытку.")
+        client._gartic_window = None
+        client._gartic_last = ("",-100.0)
+        return _update_ok(state="closed", message="Игра закрыта." if running else "Игра уже закрыта.")

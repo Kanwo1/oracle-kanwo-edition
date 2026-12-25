@@ -7,7 +7,7 @@ from functools import wraps
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QApplication, QDialog, QScrollArea, QInputDialog, QComboBox, QGridLayout, QHBoxLayout, QLabel, QMessageBox, QPushButton,
+    QApplication, QCheckBox, QDialog, QScrollArea, QInputDialog, QComboBox, QGridLayout, QHBoxLayout, QLabel, QMessageBox, QPushButton,
     QTableWidget, QTableWidgetItem, QHeaderView, QVBoxLayout, QWidget,
 )
 from teacher_app.ui import main_window as _console
@@ -39,30 +39,21 @@ def _result_text(command, data):
     return str(data.get("message", "Выполнено."))
 
 
-class _GarticPicker(QDialog):
-    def __init__(self, parent, targets, initial):
+class _GarticPicker(_theme.LiquidDialog):
+    def __init__(self, parent, targets, initial, closing=False, host=False):
         super().__init__(parent)
-        self.setWindowTitle("Gartic Phone · Выбор ПК")
+        self.setWindowTitle("Закрыть Gartic Phone" if closing else "Gartic Phone · Выбор ПК")
         self.setMinimumWidth(494)
         self.setObjectName("GarticPicker")
-        self.setStyleSheet("""
-            QDialog#GarticPicker {background:#121928;}
-            QLabel {background:transparent;color:#c4cde1;}
-            QPushButton {border-radius:8px;padding:7px 12px;color:#e3e8fa;background:#242e44;border:1px solid #394560;}
-            QPushButton:hover {background:#343f59;}
-            QPushButton#desk {font-family:"Segoe UI Symbol";text-align:left;padding:10px 12px;font-weight:600;}
-            QPushButton#desk:checked {background:#402c70;color:#faf6ff;border:1px solid #b599ff;}
-            QPushButton#go {background:#7041cd;color:white;border:1px solid #9866ec;font-weight:600;}
-            QPushButton#go:hover {background:#8351da;}
-            QPushButton:disabled {background:#252d3e;color:#8390aa;border:1px solid #313d55;}
-        """)
+        self.setStyleSheet(_oracle_picker_style(closing))
         root=QVBoxLayout(self)
         root.setContentsMargins(22,20,22,20)
         root.setSpacing(12)
-        title=QLabel("Кого пригласить в Gartic Phone?")
-        title.setStyleSheet("font-size:20px;font-weight:700;color:white;")
+        title=QLabel("Где закрыть Gartic Phone?" if closing else "Кого пригласить в Gartic Phone?")
+        title.setObjectName("DialogTitle")
         root.addWidget(title)
-        hint=QLabel("Игра откроется на выбранных ПК после вашего входа в лобби.")
+        hint=QLabel("Закроются только окна игры в Oracle. Вкладки браузеров останутся открыты." if closing else "Игра откроется на выбранных ПК после вашего входа в лобби.")
+        hint.setObjectName("MutedLabel")
         hint.setWordWrap(True)
         root.addWidget(hint)
         line=QHBoxLayout()
@@ -102,9 +93,22 @@ class _GarticPicker(QDialog):
             root.addWidget(scroll)
         else:
             root.addWidget(box)
+        self.host=QCheckBox("Также закрыть мои окна Gartic Phone в Oracle")
+        self.host.setChecked(host)
+        if closing and host:
+            for desk in self.desks.values():
+                desk.clicked.connect(lambda checked: self.host.setChecked(False) if not checked else None)
+            self.clear_button.clicked.connect(lambda: self.host.setChecked(False))
+        if closing and host:
+            root.addWidget(self.host)
+            self.host.toggled.connect(self.refresh)
+        else:
+            self.host.setParent(self)
+            self.host.hide()
         footer=QHBoxLayout()
         cancel=QPushButton("Отмена")
-        self.go=QPushButton("Создать лобби")
+        self.go=QPushButton("Закрыть игру" if closing else "Создать лобби")
+        self.go.setObjectName("go")
         footer.addWidget(cancel)
         footer.addStretch(1)
         footer.addWidget(self.go)
@@ -131,7 +135,7 @@ class _GarticPicker(QDialog):
     def refresh(self,*args):
         count=len(self.selected())
         self.count.setText(f"Выбрано {count} из {len(self.desks)}")
-        self.go.setEnabled(count>0)
+        self.go.setEnabled(count>0 or self.host.isChecked())
         self.clear_button.setEnabled(count>0)
         self.all_button.setEnabled(count<len(self.desks))
         for (_,label),desk in self.desks.items():
@@ -232,6 +236,11 @@ class OracleControlPanel(QWidget):
         self.invite_room = None
         self.invite_token = None
         self.gartic_session = None
+        self.gartic_hosts = {}
+        self.gartic_desks = {}
+        self.gartic_busy = False
+        self.gartic_closing = False
+        self.gartic_closing_targets = set()
         self.gartic_trial = None
         for b in (self.invite_start, self.invite_manual, self.invite_stop):
             b.setMinimumHeight(35)
@@ -241,6 +250,77 @@ class OracleControlPanel(QWidget):
         row.addWidget(self.invite_manual)
         row.addWidget(self.invite_stop)
         return box
+
+    def _gartic_stop_picker(self):
+        if self.gartic_picker or self.gartic_closing or (self.busy and not self.gartic_busy):
+            return
+        room=_update_room(self.window.server)
+        items=tuple((cid,s.label) for cid,s in self.window._active_clients().items())
+        initial=self.gartic_desks.get(room,set()).union(self.invite_targets)
+        hosts=tuple(proc for proc,key in self.gartic_hosts.items() if key==room)
+        if not items and not hosts:
+            return
+        dialog=self.gartic_picker=_GarticPicker(self.window,items,initial,True,bool(hosts))
+        self._gartic_deferred=None
+        def resume_invite(_result):
+            pending=self._gartic_deferred
+            self._gartic_deferred=None
+            if pending and pending[0] is self.invite_token and self.invite_targets:
+                self._gartic_send(pending[1],self.invite_targets,self.invite_room)
+        def done(result):
+            self.gartic_picker=None
+            chosen=dialog.selected()
+            host=dialog.host.isChecked()
+            dialog.deleteLater()
+            if result!=QDialog.DialogCode.Accepted or (not chosen and not host):
+                return
+            if room!=_update_room(self.window.server) or self.gartic_closing or (self.busy and not self.gartic_busy):
+                return
+            if host:
+                self._gartic_cancel()
+                for proc in hosts:
+                    if proc in self.gartic_hosts:
+                        proc.closeWriteChannel()
+            elif self.invite_targets:
+                self.invite_targets=tuple(pair for pair in self.invite_targets if pair not in chosen)
+                if not self.invite_targets:
+                    self._gartic_cancel()
+            if not chosen:
+                self.window.statusBar().showMessage("Закрываю окно Gartic Phone учителя.",4000)
+                return
+            self.gartic_closing=True
+            self.gartic_closing_targets.update(chosen)
+            self.update_availability()
+            _console._spawn_task(self._gartic_stop_selected(chosen,room))
+        dialog.finished.connect(done)
+        dialog.finished.connect(resume_invite)
+        dialog.open()
+
+    async def _gartic_stop_selected(self,chosen,room):
+        async def close_one(cid,label):
+            session=self.window._active_clients().get(cid)
+            if room!=_update_room(self.window.server) or session is None or session.label!=label:
+                return False
+            try:
+                reply=await self.window.server.send_command(cid,_GARTIC_CLOSE,{},timeout=18)
+                if reply.get("ok") and (reply.get("data") or {}).get("state")=="closed":
+                    self.gartic_desks.get(room,set()).discard((cid,label))
+                    return True
+            except Exception:
+                pass
+            return False
+        try:
+            states=await asyncio.gather(*(close_one(*pair) for pair in chosen))
+            failed=[label for (_,label),ok in zip(chosen,states) if not ok]
+            msg=f"Gartic Phone закрыт на {sum(states)} из {len(chosen)} ПК."
+            if failed:
+                msg+=" Нет подтверждения от ПК " + ", ".join(failed)
+            self.window.statusBar().showMessage(msg,9000)
+            if not self.invite_targets:
+                self.invite_hint.setText(msg)
+        finally:
+            self.gartic_closing=False
+            self.update_availability()
 
     def _gartic_quick(self):
         if self.invite_targets or self.busy:
@@ -287,7 +367,7 @@ class OracleControlPanel(QWidget):
         self._gartic_choose(self._gartic_targets())
 
     def _gartic_begin(self, targets, trial=False):
-        if self.busy or self.invite_targets or not targets or (trial and len(targets)!=1):
+        if self.busy or self.invite_targets or self.gartic_closing or self.gartic_picker or not targets or (trial and len(targets)!=1):
             return False
         self.invite_room = _update_room(self.window.server)
         self.invite_targets = targets
@@ -306,6 +386,8 @@ class OracleControlPanel(QWidget):
     def _gartic_host(self, token, trial):
         proc = QProcess(self)
         self.gartic_session = proc
+        self.gartic_hosts[proc] = self.invite_room
+        self.update_availability()
         proc.setWorkingDirectory(str(Path(sys._MEIPASS)/"oracle-gartic"))
         def read():
             while proc.canReadLine():
@@ -319,11 +401,17 @@ class OracleControlPanel(QWidget):
                 if line.startswith("ROOM ") and _GARTIC_CODE.fullmatch(line[5:]):
                     if trial:
                         self.gartic_trial = (*self.gartic_trial[:2],"Лобби создано. Приглашение отправляется.")
-                    self._gartic_send(line[5:], self.invite_targets, self.invite_room)
+                    if self.gartic_picker is not None:
+                        self._gartic_deferred=(token,line[5:])
+                    else:
+                        self._gartic_send(line[5:], self.invite_targets, self.invite_room)
                 elif line in ("MANUAL","ERROR"):
                     self._gartic_cancel()
                     self.invite_hint.setText("Не удалось получить ссылку. Вставьте приглашение вручную.")
         def ended(*args):
+            self.gartic_hosts.pop(proc,None)
+            if not self.window.isHidden():
+                self.update_availability()
             if proc is self.gartic_session and token is self.invite_token and self.invite_targets:
                 self._gartic_cancel()
                 self.invite_hint.setText("Окно закрыто. Приглашение не отправлено.")
@@ -373,6 +461,10 @@ class OracleControlPanel(QWidget):
             return
         self.busy = True
         self.update_availability()
+        self.gartic_busy = True
+        self.gartic_closing_targets.clear()
+        self.gartic_desks.setdefault(room,set()).update(targets)
+        self.update_availability()
         self.invite_hint.setText("Отправка приглашения…")
         _console._spawn_task(self.execute(_GARTIC_JOIN, "Gartic Phone", targets, {"room": code}, room))
 
@@ -421,10 +513,11 @@ class OracleControlPanel(QWidget):
         self.scope.setEnabled(not self.busy and not waiting)
         enabled = (bool(active) if scoped else self.target.currentData() in active) and not self.busy
         if hasattr(self, "quick_game"):
-            self.quick_game.setEnabled(bool(self.window._active_clients()) and not self.busy)
+            self.quick_close.setEnabled(not self.gartic_closing and (self.gartic_busy or not self.busy) and bool(self.window._active_clients() or self.gartic_hosts))
+            self.quick_game.setEnabled(bool(self.window._active_clients()) and not self.busy and not self.gartic_closing)
             self.quick_game.setText("Gartic Phone · жду лобби" if waiting else "Gartic Phone · выбор ПК")
-        self.invite_start.setEnabled(bool(self.window._active_clients()) and not self.busy and not waiting)
-        self.invite_manual.setEnabled((waiting and not self.busy) or enabled)
+        self.invite_start.setEnabled(bool(self.window._active_clients()) and not self.busy and not waiting and not self.gartic_closing)
+        self.invite_manual.setEnabled(not self.gartic_closing and ((waiting and not self.busy) or enabled))
         if waiting and self.invite_room != _update_room(self.window.server):
             self._gartic_cancel()
             return
@@ -483,6 +576,9 @@ class OracleControlPanel(QWidget):
         async def request(row, cid, label):
             try:
                 if command == _GARTIC_JOIN:
+                    if (cid,label) in self.gartic_closing_targets:
+                        self.write_row(row,label,"Отмена","Игра закрывается.")
+                        return False
                     session = self.window._active_clients().get(cid)
                     if session is None or session.label != label or _update_room(self.window.server) != room:
                         self.write_row(row, label, "Пропуск", "Парты нет в текущем кабинете.")
@@ -494,6 +590,9 @@ class OracleControlPanel(QWidget):
                 reply = await self.window.server.send_command(cid, command, packet, timeout=14)
                 if command == _GARTIC_JOIN and reply.get("ok"):
                     for _ in range(35):
+                        if (cid,label) in self.gartic_closing_targets:
+                            self.write_row(row,label,"Отмена","Игра закрывается.")
+                            return False
                         if (reply.get("data") or {}).get("state") != "pending":
                             break
                         self.write_row(row,label,"Вход","Ожидаем лобби.")
@@ -523,6 +622,7 @@ class OracleControlPanel(QWidget):
             if command == _GARTIC_JOIN:
                 self.invite_hint.setText(f"Вход в лобби подтверждён на {sum(outcome)} из {len(outcome)} ПК.")
         finally:
+            self.gartic_busy = False
             self.busy = False
             self.refresh_targets()
 
@@ -570,9 +670,20 @@ def _with_control_panel(window, *args, **kwargs):
     panel.quick_game.setToolTip("Выбрать одну парту, несколько ПК или весь класс для игры.")
     panel.quick_game.setMinimumHeight(36)
     panel.quick_game.setCursor(Qt.CursorShape.PointingHandCursor)
-    panel.quick_game.setStyleSheet("QPushButton { background:#623ac2; color:#ffffff; border:1px solid #916cea; border-radius:10px; font-weight:600; } QPushButton:hover {background:#7449dc;} QPushButton:disabled {background:#413565;color:#c5b7df;}")
+    panel.quick_game.setObjectName("GarticStart")
     panel.quick_game.clicked.connect(panel._gartic_quick)
-    quick_layout.insertWidget(quick_layout.indexOf(files),panel.quick_game)
+    panel.quick_close=QPushButton("×",files.parentWidget())
+    panel.quick_close.setObjectName("GarticClose")
+    panel.quick_close.setAccessibleName("Закрыть Gartic Phone")
+    panel.quick_close.setToolTip("Выбрать ПК и закрыть Gartic Phone")
+    panel.quick_close.setFixedSize(38,36)
+    panel.quick_close.setCursor(Qt.CursorShape.PointingHandCursor)
+    panel.quick_close.clicked.connect(panel._gartic_stop_picker)
+    game_row=QHBoxLayout()
+    game_row.setSpacing(6)
+    game_row.addWidget(panel.quick_game,1)
+    game_row.addWidget(panel.quick_close)
+    quick_layout.insertLayout(quick_layout.indexOf(files),game_row)
     panel.update_availability()
     window.nav_commands.setText("Управление ПК")
     window.nav_commands.show()

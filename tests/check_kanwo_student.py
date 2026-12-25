@@ -28,6 +28,20 @@ async def _check():
             writer=SimpleNamespace(get_extra_info=lambda key:(host,3000))
             await _kanwo_request(test,writer,asyncio.Lock(),{"request_id":"test","command":_GARTIC_JOIN,"params":params})
             return replies[-1]["ok"]
+        async def close_game(params,host="192.168.0.10"):
+            writer=SimpleNamespace(get_extra_info=lambda key:(host,3000))
+            await _kanwo_request(test,writer,asyncio.Lock(),{"request_id":"test","command":_GARTIC_CLOSE,"params":params})
+            return replies[-1]["ok"]
+        assert not await close_game({},"8.8.8.8")
+        assert not await close_game({"pid":42})
+        assert await close_game({})
+        stopped=[]
+        pipe=SimpleNamespace(close=lambda:stopped.append("close"))
+        fake=SimpleNamespace(poll=lambda:None,wait=lambda timeout:stopped.append("wait"),stdin=pipe)
+        test._gartic_window=SimpleNamespace(process=fake)
+        assert await close_game({}) and stopped==["close","wait"]
+        assert not test._gartic_window
+        assert await close_game({}) and stopped==["close","wait"]
         good={"room":"A01B2c3d4"}
         assert not await route(good,"8.8.8.8")
         for bad in (None, {}, {"room":None}, {"room":"x"*65}, {"room":"abc123?a=2"}, {"room":"https://evil.test"},dict(good,url="test"), dict(good,desk="4\nHOME")):

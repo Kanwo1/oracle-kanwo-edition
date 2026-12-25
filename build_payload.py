@@ -83,7 +83,7 @@ if __name__ == "__main__":
         "src/teacher/teacher_pointer", "src/teacher/oracle_ui", "src/shared/update_protocol",
         "src/shared/wallpaper_protocol", "src/teacher/teacher_update", "src/teacher/teacher_kanwo",
         "src/shared/screen_grab", "src/shared/gartic_protocol", "src/teacher/control_panel", "src/shared/course_protocol", "src/teacher/teacher_course", "src/teacher/oracle_mcp", "src/teacher/teacher_demo",
-        "src/teacher/exclusive_control",
+        "src/teacher/exclusive_control", "src/teacher/glass_ui",
     ]
     student = [
         "src/shared/remote_cursor", "src/shared/exclusive_input", "src/shared/pointer_protocol", "src/shared/pointer_hand",

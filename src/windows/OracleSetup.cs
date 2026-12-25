@@ -11,8 +11,8 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Установщик Oracle для школьного компьютерного класса")]
 [assembly: AssemblyProduct("Oracle Kanwo Edition")]
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.4.29.0")]
-[assembly: AssemblyInformationalVersion("1.4.29")]
+[assembly: AssemblyFileVersion("1.4.31.0")]
+[assembly: AssemblyInformationalVersion("1.4.31")]
 
 internal static class OracleSetup
 {
